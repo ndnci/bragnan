@@ -11,7 +11,7 @@ import { DemoValues } from "./values";
 import { namesData } from "./words";
 
 const PATH =
-  /^\/api\/v1\/pages(?:\/([^/]+))?(?:\/(tiles|places|shares|public|picture))?(?:\/([^/]+?))?(\/items)?$/;
+  /^\/api\/v1\/pages(?:\/([^/]+))?(?:\/(tiles|places|shares|public|picture|versions))?(?:\/([^/]+?))?(\/items|\/restore)?$/;
 /** Characters of a note or an answer in the list. */
 const FIRST_WORDS = 280;
 
@@ -59,6 +59,23 @@ type Web = Item & { page_id: string };
 type Mark = { item: string; by: string | null };
 export type Tile = Item & Place & { kind: string; config: Item; marks: Mark[] };
 export type Page = Item & { id: string; tiles: Tile[] };
+/** What a page looks like and holds: what going back to an earlier version changes (ADR-0291). */
+type Was = { name: string; icon: unknown; colour: unknown; picture: unknown; tiles: Tile[] };
+type Version = { id: string; changed_at: string; by_agent: boolean; going_back: boolean; was: Was };
+/** What one does without waiting longer than this is one change. */
+const TOGETHER_MS = 10 * 60_000;
+const MOST_VERSIONS = 30;
+
+const asItIs = ({ name, icon, colour, picture, tiles }: Page): Was =>
+  structuredClone({
+    name: text(name),
+    icon: icon ?? null,
+    colour: colour ?? null,
+    picture: picture ?? null,
+    tiles,
+  });
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
 /** What is wrong with a request, by field. */
 export class Refused {
   constructor(
@@ -75,6 +92,7 @@ export class DemoPages {
   private readonly pages: Page[] = [];
   private readonly shares = new Map<string, Share[]>();
   private readonly web = new Map<string, Web>();
+  private readonly versions = new Map<string, Version[]>();
   /** What the widgets share (ADR-0285). */
   readonly values: DemoValues;
 
@@ -109,6 +127,12 @@ export class DemoPages {
       title: "To ask",
       config: { text: "Do the gutters come with the roof? And who takes the old tiles away?" },
     });
+    this.place(house, [
+      [0, 0, 8, 6],
+      [8, 0, 4, 3],
+    ]);
+    // The assistant was asked for the time and two charts beside them: the page says so, and it can be taken back.
+    const asked = asItIs(house);
     this.add(house, { kind: "clock" });
     if (table)
       this.add(house, {
@@ -135,6 +159,7 @@ export class DemoPages {
     ]);
     this.shares.set(house.id, [{ ...HOUSE, id: this.state.id(), can_change: true }]);
     this.sharesOf(house);
+    this.keep(house, asked, { by_agent: true });
     const trip = this.make({ name: "Lisbon", icon: "plane", colour: "teal" });
     trip.picture = { ...AS_FIRST, id: this.state.uuid(), ready: "lisbon", veil: "light" };
     this.add(trip, { kind: "weather", config: { ...LISBON } });
@@ -373,6 +398,7 @@ export class DemoPages {
       owner: null,
       shared: false,
       on_the_web: false,
+      undo: null,
       spaces: [],
       tiles: [],
     }) as Page;
@@ -415,6 +441,62 @@ export class DemoPages {
     page.updated_at = this.state.now();
     page.tiles.sort((a, b) => a.y - b.y || a.x - b.x);
     return page;
+  }
+
+  /** What a page was before a change: one done in one go joins the one before. */
+  private keep(page: Page, was: Was, how: { by_agent?: boolean; going_back?: boolean } = {}) {
+    const { by_agent = false, going_back = false } = how;
+    const all = this.versions.get(page.id) ?? [];
+    const now = this.state.now();
+    const [last] = all;
+    const joins =
+      last &&
+      !by_agent &&
+      !going_back &&
+      !last.by_agent &&
+      !last.going_back &&
+      Date.parse(now) - Date.parse(last.changed_at) < TOGETHER_MS;
+    if (joins) last.changed_at = now;
+    else all.unshift({ id: this.state.uuid(), changed_at: now, by_agent, going_back, was });
+    this.versions.set(page.id, all.slice(0, MOST_VERSIONS));
+    page.undo = by_agent ? all[0]!.id : null;
+  }
+
+  private history(page: Page) {
+    let after = asItIs(page);
+    return (this.versions.get(page.id) ?? []).flatMap(({ was, ...v }) => {
+      const now = after;
+      const there = (t: Tile) => now.tiles.find((n) => n.id === t.id);
+      const shows = (t: Tile) => [t.title ?? null, t.colour ?? null, t.config];
+      const at = (t: Tile) => [t.x, t.y, t.w, t.h];
+      const stayed = was.tiles.filter(there);
+      const changed = stayed.filter((t) => !same(shows(t), shows(there(t)!)));
+      const change = {
+        added: now.tiles.filter((t) => !was.tiles.some((w) => w.id === t.id)).length,
+        removed: was.tiles.length - stayed.length,
+        changed: changed.length,
+        moved: stayed.filter((t) => !changed.includes(t) && !same(at(t), at(there(t)!))).length,
+        looks: !same(
+          [was.name, was.icon, was.colour, was.picture],
+          [now.name, now.icon, now.colour, now.picture],
+        ),
+      };
+      if (!change.looks && !change.added && !change.removed && !change.changed && !change.moved) return [];
+      after = was;
+      return [{ ...v, ...was, by: null, run_id: null, change, tiles: was.tiles.map(short) }];
+    });
+  }
+
+  private goBack(page: Page, id: string | undefined): Page | undefined {
+    const version = this.versions.get(page.id)?.find((v) => v.id === id);
+    if (!version) return undefined;
+    const now = asItIs(page);
+    const was = structuredClone(version.was);
+    // What was ticked since in a widget that is still there stays ticked.
+    for (const tile of was.tiles) tile.marks = now.tiles.find((t) => t.id === tile.id)?.marks ?? tile.marks;
+    Object.assign(page, was);
+    this.keep(page, now, { going_back: true });
+    return this.changed(page);
   }
 
   private sharesOf(page: Page) {
@@ -542,8 +624,20 @@ export class DemoPages {
     };
   }
 
-  /** Answers a request about pages; `undefined` when there is no such thing. */
+  /** Answers a request about pages; `undefined` when there is no such thing. What it changes of a page is kept first. */
   answer(method: string, url: URL, input: Item): unknown {
+    const [, id, part, , last] = PATH.exec(url.pathname) ?? [];
+    const page = this.pages.find((p) => p.id === id);
+    const ticks = last === "/items" && typeof input.on === "boolean";
+    if (!page || method === "GET" || ticks || ["shares", "public", "versions"].includes(part ?? ""))
+      return this.act(method, url, input);
+    const was = asItIs(page);
+    const done = this.act(method, url, input);
+    if (this.pages.includes(page) && !same(was, asItIs(page))) this.keep(page, was);
+    return done;
+  }
+
+  private act(method: string, url: URL, input: Item): unknown {
     const [, id, part, tileId, items] = PATH.exec(url.pathname) ?? [];
     if (!id) {
       if (method === "POST") return text(input.name) ? this.make(input) : new Refused("name", "required");
@@ -554,6 +648,7 @@ export class DemoPages {
     if (!page) return undefined;
     if (part === "shares") return this.share(method, page, tileId, input);
     if (part === "public") return this.publish(method, page, input);
+    if (part === "versions") return tileId ? this.goBack(page, tileId) : this.history(page);
     if (part === "picture") {
       const known = isItem(page.picture) ? page.picture : null;
       if (method === "DELETE") page.picture = null;

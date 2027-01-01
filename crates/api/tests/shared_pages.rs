@@ -1048,6 +1048,147 @@ async fn people_tick_the_same_list_and_vote_each_for_themselves() {
     assert!(!v.to_string().contains("Bob"), "{v}");
 }
 
+/// The words of the notes of a page, and its name.
+async fn notes(app: &Router, w: &Who, page: &str) -> (String, Vec<String>) {
+    let (_, now) = send(app, w, "GET", &format!("/api/v1/pages/{page}"), Value::Null).await;
+    let tiles = now["tiles"].as_array().unwrap();
+    let mut words: Vec<String> = tiles
+        .iter()
+        .filter_map(|t| t["config"]["text"].as_str().map(str::to_owned))
+        .collect();
+    words.sort();
+    (now["name"].as_str().unwrap().to_owned(), words)
+}
+
+#[tokio::test]
+async fn a_page_goes_back_to_what_it_was_and_forth_again() {
+    let (app, ada, bob, home, db) = instance_and_db(true).await;
+    let (_, made) = send(&app, &ada, "POST", "/api/v1/pages", json!({ "name": "Garden" })).await;
+    let page = made["id"].as_str().unwrap().to_owned();
+    let at = format!("/api/v1/pages/{page}");
+    let versions = format!("{at}/versions");
+    let add = |body: Value| {
+        send(
+            &app,
+            &ada,
+            "POST",
+            Box::leak(format!("{at}/tiles").into_boxed_str()),
+            body,
+        )
+    };
+    // What was done long enough ago is a change of its own.
+    let later = || async {
+        sqlx::query("UPDATE page_versions SET changed_at = changed_at - interval '1 hour', created_at = created_at - interval '1 hour'")
+            .execute(db.system())
+            .await
+            .unwrap();
+    };
+
+    let (s, _) = add(json!({ "kind": "note", "config": { "text": "Seeds" } })).await;
+    assert_eq!(s, StatusCode::CREATED);
+    let (_, now) =
+        add(json!({ "kind": "checklist", "config": { "items": [{ "id": "a1", "text": "Water" }] } })).await;
+    let list = now["tiles"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|t| t["kind"] == "checklist")
+        .unwrap();
+    let list = list["id"].as_str().unwrap().to_owned();
+    let tick = format!("{at}/tiles/{list}/items");
+    let (s, _) = send(&app, &ada, "PATCH", &tick, json!({ "item": "a1", "on": true })).await;
+    assert_eq!(s, StatusCode::OK);
+    let (_, all) = send(&app, &ada, "GET", &versions, Value::Null).await;
+    assert_eq!(all.as_array().unwrap().len(), 1, "done in one go: {all}");
+    assert_eq!(all[0]["change"]["added"], 2);
+    assert_eq!(
+        (&all[0]["by"], &all[0]["by_agent"]),
+        (&Value::Null, &json!(false))
+    );
+
+    later().await;
+    let (s, _) = send(&app, &ada, "DELETE", &format!("{at}/tiles/{list}"), Value::Null).await;
+    assert_eq!(s, StatusCode::OK);
+    send(
+        &app,
+        &ada,
+        "PATCH",
+        &at,
+        json!({ "name": "Allotment", "colour": "green" }),
+    )
+    .await;
+    let (_, all) = send(&app, &ada, "GET", &versions, Value::Null).await;
+    assert_eq!(all.as_array().unwrap().len(), 2);
+    let change = json!({ "added": 0, "removed": 1, "changed": 0, "moved": 0, "looks": true });
+    assert_eq!(all[0]["change"], change);
+
+    // Back: the list is there again with what was ticked in it, under the same id.
+    let back = |v: &Value| format!("{versions}/{}/restore", v["id"].as_str().unwrap());
+    let (s, now) = send(&app, &ada, "POST", &back(&all[0]), Value::Null).await;
+    assert_eq!(
+        (s, &now["name"], &now["colour"]),
+        (StatusCode::OK, &json!("Garden"), &Value::Null),
+        "{now}"
+    );
+    let again = now["tiles"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|t| t["id"] == *list)
+        .unwrap();
+    assert_eq!(again["marks"][0]["item"], "a1", "{again}");
+
+    // And forth: what it was until then is a version too.
+    let (_, all) = send(&app, &ada, "GET", &versions, Value::Null).await;
+    assert_eq!(
+        (all.as_array().unwrap().len(), &all[0]["going_back"]),
+        (3, &json!(true))
+    );
+    let (_, now) = send(&app, &ada, "POST", &back(&all[0]), Value::Null).await;
+    assert_eq!(
+        (&now["name"], now["tiles"].as_array().unwrap().len()),
+        (&json!("Allotment"), 1)
+    );
+
+    // Bob, who may change it, takes back what he did, and does not read what it was before.
+    let share = json!({ "workspace_id": home, "can_change": true });
+    let (s, told) = send(&app, &ada, "PUT", &format!("{at}/shares"), share).await;
+    assert!(s.is_success(), "{told}");
+    let (_, all) = send(&app, &bob, "GET", &versions, Value::Null).await;
+    assert_eq!(all, json!([]));
+    let (_, hers) = send(&app, &ada, "GET", &versions, Value::Null).await;
+    let (s, _) = send(&app, &bob, "POST", &back(&hers[0]), Value::Null).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    let (s, _) = send(&app, &bob, "PATCH", &at, json!({ "name": "Bob's garden" })).await;
+    assert_eq!(s, StatusCode::OK);
+    let (_, his) = send(&app, &bob, "GET", &versions, Value::Null).await;
+    assert_eq!(his.as_array().unwrap().len(), 1);
+    let (s, _) = send(&app, &bob, "POST", &back(&his[0]), Value::Null).await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(
+        notes(&app, &ada, &page).await,
+        ("Allotment".into(), vec!["Seeds".into()])
+    );
+
+    // A page keeps so many, and none for ever.
+    for n in 0..35 {
+        later().await;
+        send(&app, &ada, "PATCH", &at, json!({ "name": format!("Garden {n}") })).await;
+    }
+    let (_, all) = send(&app, &ada, "GET", &versions, Value::Null).await;
+    assert_eq!(all.as_array().unwrap().len(), 30);
+    let oldest = &all[29];
+    let (s, now) = send(&app, &ada, "POST", &back(oldest), Value::Null).await;
+    assert_eq!((s, &now["name"]), (StatusCode::OK, &oldest["name"]));
+    sqlx::query("UPDATE page_versions SET changed_at = now() - interval '91 days'")
+        .execute(db.system())
+        .await
+        .unwrap();
+    assert!(bragnan_pages::history::sweep(&db).await.unwrap() >= 30);
+    let (_, all) = send(&app, &ada, "GET", &versions, Value::Null).await;
+    assert_eq!(all, json!([]));
+}
+
 #[tokio::test]
 async fn a_timeline_shows_the_rows_of_a_table_and_its_visitors_only_the_steps() {
     let (app, ada, _, _) = instance(true).await;

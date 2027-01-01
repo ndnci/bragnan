@@ -14206,7 +14206,7 @@
       "copy_data": "Kopierer en hel liste fra en tjeneste du har koblet til i API-er, for eksempel en Notion-database eller en Airtable-tabell, til en av tabellene dine. Den leser den første siden før den starter, og deretter fortsetter denne serveren i bakgrunnen, sakte nok for tjenesten. Etter en feil fortsetter den fra den siste raden, og ingen rad legges til to ganger. Det er én kopi: senere endringer i tjenesten kommer ikke med. Ingenting skrives eller slettes i tjenesten, og nøkkelen din havner ingen andre steder. I et delt rom ser de andre radene.",
       "list_data_copies": "Leser listen over dine egne kopier: fra hvilken tjeneste, til hvilken tabell, hvor mange rader, hva den venter på, og hva som ikke kunne beholdes. Den endrer ingenting.",
       "list_pages": "Leser navnene på sidene dine og, for én side, hva hver widget viser: typen, tittelen, de første ordene i et notat eller i et festet svar. Den endrer ingenting og ser aldri sidene til noen andre.",
-      "change_page": "Lager en side, gir den et annet navn, et annet symbol eller en annen farge, legger et av bildene dine eller et ferdig bilde bak den eller fjerner det, og legger til, endrer eller fjerner widgetene på den, når du ber om det. Når andre ser siden, blir du spurt først. Et notat eller et festet svar som den fjerner, er borte for godt. Å slette en side er en annen handling, som spør deg hver gang. Den kan ikke vise noe der som du ikke selv kunne åpne.",
+      "change_page": "Lager en side, gir den et annet navn, et annet symbol eller en annen farge, legger et av bildene dine eller et ferdig bilde bak den eller fjerner det, og legger til, endrer eller fjerner widgetene på den, når du ber om det. Når andre ser siden, blir du spurt først. Det som var på siden før, blir liggende i historikken i {$pageVersionDays} dager, og du eller Bragnan kan legge det tilbake. Sletting av en side er en annen handling, som spør deg hver gang. Den kan ikke vise noe der som du ikke selv kunne åpne.",
       "change_page_data": "Lager, endrer eller sletter dataene som widgetene på sidene dine deler, for eksempel et antall gjester, en dato, en by eller en sum beregnet fra en tabell, når du ber om det. Hver widget som bruker det, følger med, på alle sidene dine. Når andre ser en av disse sidene, blir du spurt først. Data det sletter, er borte for godt. På en side som noen deler med deg, endrer det bare hva dataene er verdt, når du har lov til å endre den siden.",
       "list_spaces": "Leser navnene på de delte områdene dine, hvem som er i dem med e-postadresse og rolle, og invitasjonene som venter på svar. Det endrer ingenting.",
       "change_space": "Oppretter et delt område med bare deg i det, eller gir et nytt navn til et du administrerer. Alle i et område ser navnet, så et nytt navn spør deg først, slik Bragnan spør før det handler. Det sletter aldri et område: det gjør du på skjermen for det.",
@@ -17387,7 +17387,7 @@
     },
     "pageTile": {
       "title": "Fjerne «{name}» fra denne siden?",
-      "what": "Et notat eller et festet svar slettes for godt. Det som kommer fra andre steder i Bragnan, blir værende der.",
+      "what": "Et notat eller et festet svar blir liggende i historikken til siden i {$pageVersionDays} dager, der du kan hente det tilbake. Det som kommer fra andre steder i Bragnan, blir liggende der.",
       "do": "Fjern"
     },
     "pageValue": {
@@ -17887,7 +17887,9 @@
       "stepNew": "Legger til en linje for å skrive hva som skjer, med dag, tid og et notat.",
       "siteShow": "Nettstedet leses hver gang noen åpner denne siden, og mottar adressen til vedkommende. Du kan fjerne widgeten når som helst.",
       "htmlAlone": "Koden forblir som den er nå: den laster ingenting fra andre steder. Innstillingene kan endre dette senere.",
-      "htmlOutside": "Koden kan laste bilder, skript og figurer fra andre nettsteder, over en sikker tilkobling. Den kan fortsatt ikke lese kontoen din."
+      "htmlOutside": "Koden kan laste bilder, skript og figurer fra andre nettsteder, over en sikker tilkobling. Den kan fortsatt ikke lese kontoen din.",
+      "keepChange": "Lar siden være slik Bragnan laget den, og skjuler denne meldingen. Historikken kan fortsatt hente den tilbake.",
+      "goBack": "Navnet, utseendet og widgetene på siden blir slik de var før denne endringen. Det som er haket av, forblir haket av, og du kan angre dette."
     },
     "tryWebhook": "Starter automatiseringen som om tjenesten nettopp hadde kalt. Det den gjør, er ekte: en melding sendes, en forespørsel koster sin pris.",
     "letSignIn": "Avslutter denne ventingen: neste forsøk godtas med en gang. Tellingen starter på nytt fra null.",
@@ -18605,6 +18607,7 @@
       "tabs": {
         "looks": "Navn og utseende",
         "data": "Data",
+        "history": "Historikk",
         "sharing": "Deling"
       }
     },
@@ -18921,6 +18924,33 @@
       "none": "Ingen bilder i denne mappen ennå.",
       "more": "{shown} av {total} bilder. De andre er i mappen.",
       "open": "Åpne «{name}» i filene dine"
+    },
+    "history": {
+      "intro": "Hver endring av denne siden, gjort av deg eller av Bragnan. Bildet viser siden rett før endringen.",
+      "kept": "De siste {$pageVersions} endringene beholdes i {$pageVersionDays} dager.",
+      "introShared": "Det du endret på denne siden. Bildet viser siden rett før endringen.",
+      "none": "Ingenting er endret på denne siden i det siste.",
+      "who": {
+        "you": "Du",
+        "agent": "Bragnan",
+        "agentFor": "Bragnan, for {name}",
+        "gone": "Noen som har sluttet"
+      },
+      "did": {
+        "added": "{count, plural, one {# widget lagt til} other {# widgeter lagt til}}",
+        "removed": "{count, plural, one {# widget fjernet} other {# widgeter fjernet}}",
+        "changed": "{count, plural, one {# widget endret} other {# widgeter endret}}",
+        "moved": "{count, plural, one {# widget flyttet} other {# widgeter flyttet}}",
+        "looks": "Navn eller utseende endret",
+        "back": "Gikk tilbake til en tidligere versjon"
+      },
+      "back": "Gå tilbake til før",
+      "backTo": "Gå tilbake til før denne endringen: {what}",
+      "isBack": "Siden er slik den var før. Du kan angre dette i Historikk.",
+      "agentDid": "Denne siden ble endret av Bragnan {ago}.",
+      "undo": "Sett den tilbake slik den var",
+      "keep": "Behold den",
+      "all": "Se historikken"
     }
   },
   "signInProtection": {

@@ -435,5 +435,6 @@
   "renamed_the_shared_space": "أُعيدت تسمية المساحة المشتركة “{was}” إلى “{name}”.",
   "made_the_shared_space": "أُنشئت المساحة المشتركة “{name}”.",
   "invited_to_the_space": "دُعِيَ إلى “{space}”: {n}.",
-  "changed_who_is_in_the_space": "غُيِّر من هم في “{space}”."
+  "changed_who_is_in_the_space": "غُيِّر من هم في “{space}”.",
+  "put_the_page_back": "أُعيدت الصفحة “{page}” إلى ما كانت عليه."
 }

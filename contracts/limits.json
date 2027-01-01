@@ -18,6 +18,8 @@
     "find": "LONGEST: Duration = Duration::from_secs("
   },
   "terminalsAtOnce": { "value": 3, "file": "crates/manager/src/terminal.rs", "find": "MOST: usize = " },
+  "pageVersions": { "value": 30, "file": "crates/pages/src/history.rs", "find": "MAX_VERSIONS: i32 = " },
+  "pageVersionDays": { "value": 90, "file": "crates/pages/src/history.rs", "find": "VERSION_DAYS: i32 = " },
   "backupsAsked": { "value": 10, "file": "crates/backups/src/lib.rs", "find": "ASKED: i64 = " },
   "backupsByItself": { "value": 5, "file": "crates/backups/src/lib.rs", "find": "BY_ITSELF: i64 = " },
   "offlineDays": { "value": 30, "file": "apps/web/src/lib/offline/copies.ts", "find": "KEPT_DAYS = " },

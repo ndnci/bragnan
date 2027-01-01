@@ -1127,6 +1127,14 @@ enum PageCmd {
         #[arg(long, value_parser = ["light", "medium", "strong"])]
         veil: Option<String>,
     },
+    /// What one was before each change, the last one first
+    History { page: String },
+    /// Put one back as it was before a change: its number in `history`; without it, before the last one
+    Back {
+        page: String,
+        #[arg(default_value_t = 1)]
+        change: usize,
+    },
     /// Delete one, with what is on it
     Delete {
         page: String,
@@ -1894,6 +1902,8 @@ async fn run(cli: Cli) -> Result<u8> {
                 });
                 pages::picture(c, &page, file.as_deref(), looks, out).await?
             }
+            Some(PageCmd::History { page }) => pages::history(c, &page, out).await?,
+            Some(PageCmd::Back { page, change }) => pages::back(c, &page, change, out).await?,
             Some(PageCmd::Delete { page, yes }) => pages::delete(c, &page, yes, out).await?,
             Some(PageCmd::Share {
                 page,

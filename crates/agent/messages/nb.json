@@ -435,5 +435,6 @@
   "renamed_the_shared_space": "Endret navn på det delte området «{was}» til «{name}».",
   "made_the_shared_space": "Opprettet det delte området «{name}».",
   "invited_to_the_space": "Invitert til «{space}»: {n}.",
-  "changed_who_is_in_the_space": "Endret hvem som er i «{space}»."
+  "changed_who_is_in_the_space": "Endret hvem som er i «{space}».",
+  "put_the_page_back": "Siden «{page}» satt tilbake slik den var."
 }

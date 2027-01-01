@@ -29206,6 +29206,116 @@
         }
       }
     },
+    "/api/v1/pages/{id}/versions": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "What a page was before each change, the last one first (ADR-0291). Somebody a page is shared with only has what they changed.",
+        "operationId": "listPageVersions",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PageVersion"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pages/{id}/versions/{version_id}/restore": {
+      "post": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "Puts a page back as it was then. What it was until now becomes a version too.",
+        "operationId": "restorePageVersion",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/people": {
       "get": {
         "tags": [
@@ -68734,6 +68844,41 @@
           }
         }
       },
+      "PageChange": {
+        "type": "object",
+        "description": "What the change after a version did.",
+        "required": [
+          "added",
+          "removed",
+          "changed",
+          "moved",
+          "looks"
+        ],
+        "properties": {
+          "added": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "changed": {
+            "type": "integer",
+            "description": "Widgets that show something else than before, or are called otherwise.",
+            "minimum": 0
+          },
+          "looks": {
+            "type": "boolean",
+            "description": "Its name, its symbol, its colour or its picture."
+          },
+          "moved": {
+            "type": "integer",
+            "description": "Widgets that only have another place or size.",
+            "minimum": 0
+          },
+          "removed": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
       "PageDomain": {
         "type": "object",
         "description": "A domain of the instance kept for pages.",
@@ -69432,6 +69577,88 @@
         ],
         "description": "Where a value that nobody types comes from."
       },
+      "PageVersion": {
+        "type": "object",
+        "description": "A page as it was before a change, and what that change did.",
+        "required": [
+          "id",
+          "changed_at",
+          "by_agent",
+          "going_back",
+          "change",
+          "name",
+          "tiles"
+        ],
+        "properties": {
+          "by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who made that change, when it is not the caller; empty when they are gone."
+          },
+          "by_agent": {
+            "type": "boolean",
+            "description": "The assistant made it for them, in this request, unless it was deleted since."
+          },
+          "change": {
+            "$ref": "#/components/schemas/PageChange"
+          },
+          "changed_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the change that followed ended."
+          },
+          "colour": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "going_back": {
+            "type": "boolean",
+            "description": "That change was going back to an earlier version."
+          },
+          "icon": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "picture": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PagePicture",
+                "description": "Its picture, when it can still come back."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "tiles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PageTile"
+            },
+            "description": "Of an answer or a note, only the first words."
+          }
+        }
+      },
       "PairedDevice": {
         "type": "object",
         "required": [
@@ -69701,6 +69928,14 @@
             "items": {
               "$ref": "#/components/schemas/PageTile"
             }
+          },
+          "undo": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The version before what the assistant changed last, for a day: gone once somebody changed the page since, or went back."
           },
           "updated_at": {
             "type": "string",

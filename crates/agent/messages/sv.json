@@ -435,5 +435,6 @@
   "renamed_the_shared_space": "Bytte namn på det delade utrymmet ”{was}” till ”{name}”.",
   "made_the_shared_space": "Skapade det delade utrymmet ”{name}”.",
   "invited_to_the_space": "Bjöd in till ”{space}”: {n}.",
-  "changed_who_is_in_the_space": "Ändrade vilka som är i ”{space}”."
+  "changed_who_is_in_the_space": "Ändrade vilka som är i ”{space}”.",
+  "put_the_page_back": "Sidan ”{page}” återställd som den var."
 }

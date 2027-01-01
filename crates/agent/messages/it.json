@@ -435,5 +435,6 @@
   "renamed_the_shared_space": "Spazio condiviso «{was}» rinominato in «{name}».",
   "made_the_shared_space": "Spazio condiviso «{name}» creato.",
   "invited_to_the_space": "Invitati in «{space}»: {n}.",
-  "changed_who_is_in_the_space": "Modificato chi è in «{space}»."
+  "changed_who_is_in_the_space": "Modificato chi è in «{space}».",
+  "put_the_page_back": "Pagina «{page}» ripristinata com’era."
 }

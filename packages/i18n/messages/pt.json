@@ -14206,7 +14206,7 @@
       "copy_data": "Copia uma lista inteira de um serviço que ligou em APIs, como uma base de dados do Notion ou uma tabela do Airtable, para uma das suas tabelas. Lê a primeira página antes de começar; depois, este servidor continua em segundo plano, devagar o suficiente para o serviço. Após um erro, continua a partir da última linha e nenhuma linha é adicionada duas vezes. É uma única cópia: alterações posteriores no serviço não são trazidas. Nada é escrito ou eliminado no serviço, e a sua chave não vai para mais nenhum lugar. Num espaço partilhado, os outros veem as linhas.",
       "list_data_copies": "Lê a lista das suas próprias cópias: de qual serviço, para qual tabela, quantas linhas, o que ela espera e o que não pôde ser mantido. Não altera nada.",
       "list_pages": "Lê os nomes das suas páginas e, para uma delas, o que cada widget mostra: o seu tipo, o seu título, as primeiras palavras de uma nota ou de uma resposta fixada. Não altera nada e nunca vê as páginas de outra pessoa.",
-      "change_page": "Cria uma página, dá-lhe outro nome, símbolo ou cor, coloca uma das suas imagens ou uma fotografia pronta por trás dela ou retira-a, e adiciona, altera ou remove os seus widgets, quando o pede. Quando outros veem a página, pergunta-se-lhe primeiro. Uma nota ou uma resposta fixada que remove desaparece para sempre. Eliminar uma página é outra ação, que pergunta a cada vez. Não pode mostrar aí nada que não pudesse abrir por si.",
+      "change_page": "Cria uma página, dá-lhe outro nome, símbolo ou cor, coloca por trás dela uma das suas imagens ou uma fotografia pronta ou retira-a, e adiciona, altera ou remove os seus widgets, quando o pedir. Quando outros veem a página, pergunta-se-lhe primeiro. O que a página era antes fica no seu Histórico durante {$pageVersionDays} dias, e o utilizador ou o Bragnan podem repô-la. Eliminar uma página é outra ação, que pergunta ao utilizador de cada vez. Não pode mostrar lá nada que o próprio utilizador não conseguisse abrir.",
       "change_page_data": "Cria, altera ou elimina os dados que os widgets das suas páginas partilham, como um número de convidados, uma data, uma cidade ou um total calculado a partir de uma tabela, quando o pedir. Todos os widgets que o usam acompanham, em todas as suas páginas. Quando outros veem uma destas páginas, é-lhe perguntado primeiro. Os dados que elimina desaparecem para sempre. Numa página que alguém partilha consigo, só altera o valor dos dados, quando pode alterar essa página.",
       "list_spaces": "Lê os nomes dos seus espaços partilhados, quem está neles com o seu endereço de e-mail e função, e os convites que aguardam resposta. Não altera nada.",
       "change_space": "Cria um espaço partilhado só consigo, ou dá um novo nome a um espaço que administra. Todos num espaço veem o seu nome, por isso um novo nome pergunta-lhe primeiro, tal como Bragnan pergunta antes de agir. Nunca elimina um espaço: faz isso no ecrã do espaço.",
@@ -17387,7 +17387,7 @@
     },
     "pageTile": {
       "title": "Remover “{name}” desta página?",
-      "what": "Uma nota ou uma resposta fixada é eliminada para sempre. O que vem de outro lugar no Bragnan fica lá.",
+      "what": "Uma nota ou uma resposta fixada fica no Histórico da página durante {$pageVersionDays} dias, onde a pode recuperar. O que vem de outro lugar no Bragnan fica lá.",
       "do": "Remover"
     },
     "pageValue": {
@@ -17887,7 +17887,9 @@
       "stepNew": "Adiciona uma linha para escrever o que acontece, com o seu dia, a sua hora e uma nota.",
       "siteShow": "O site é lido cada vez que alguém abre esta página, e recebe o endereço da pessoa. Pode remover o widget a qualquer momento.",
       "htmlAlone": "O código fica como está agora: não carrega nada de outro lugar. As definições dele podem mudar isso mais tarde.",
-      "htmlOutside": "O código pode carregar imagens, scripts e figuras de outros sites, por uma ligação segura. Ainda assim, não consegue ler a sua conta."
+      "htmlOutside": "O código pode carregar imagens, scripts e figuras de outros sites, por uma ligação segura. Ainda assim, não consegue ler a sua conta.",
+      "keepChange": "Mantenha a página como Bragnan a deixou e oculte esta mensagem. O histórico ainda pode revertê-la.",
+      "goBack": "O nome, a aparência e os widgets da página voltam a ser o que eram antes desta alteração. O que está marcado continua marcado, e pode desfazer isso."
     },
     "tryWebhook": "Inicia a automação como se o serviço tivesse acabado de chamar. O que ela faz é real: uma mensagem é enviada, um pedido tem o seu custo.",
     "letSignIn": "Encerra esta espera: a próxima tentativa é aceita imediatamente. A contagem recomeça do zero.",
@@ -18605,6 +18607,7 @@
       "tabs": {
         "looks": "Nome e aspeto",
         "data": "Dados",
+        "history": "Histórico",
         "sharing": "Partilha"
       }
     },
@@ -18921,6 +18924,33 @@
       "none": "Ainda não há imagens nesta pasta.",
       "more": "{shown} de {total} imagens. As outras estão na pasta.",
       "open": "Abrir “{name}” nos seus ficheiros"
+    },
+    "history": {
+      "intro": "Cada alteração desta página, feita por si ou pelo Bragnan. A imagem mostra a página imediatamente antes da alteração.",
+      "kept": "As últimas {$pageVersions} alterações são mantidas por {$pageVersionDays} dias.",
+      "introShared": "O que alterou nesta página. A imagem mostra a página imediatamente antes da alteração.",
+      "none": "Nada foi alterado nesta página ultimamente.",
+      "who": {
+        "you": "O utilizador",
+        "agent": "Bragnan",
+        "agentFor": "Bragnan, em nome de {name}",
+        "gone": "Alguém que saiu"
+      },
+      "did": {
+        "added": "{count, plural, one {# widget adicionado} other {# widgets adicionados}}",
+        "removed": "{count, plural, one {# widget removido} other {# widgets removidos}}",
+        "changed": "{count, plural, one {# widget alterado} other {# widgets alterados}}",
+        "moved": "{count, plural, one {# widget movido} other {# widgets movidos}}",
+        "looks": "Nome ou aparência alterados",
+        "back": "Voltou a uma versão anterior"
+      },
+      "back": "Voltar ao estado anterior",
+      "backTo": "Voltar ao estado anterior a esta alteração: {what}",
+      "isBack": "A página está como era antes. Pode desfazer isso no Histórico.",
+      "agentDid": "Bragnan alterou esta página {ago}.",
+      "undo": "Restaurar como estava",
+      "keep": "Manter",
+      "all": "Ver o histórico"
     }
   },
   "signInProtection": {

@@ -20,6 +20,7 @@ import { useFailure } from "@/ui/failure";
 import { Icon } from "@/ui/icons";
 import { Actions, Button, IconButton, Note, Notice, Screen } from "@/ui/kit";
 import { Behind, behindPath } from "@/ui/pages/Behind";
+import { AgentDid } from "@/ui/pages/History";
 import { iconOf, PageMark, useTileName, useTone } from "@/ui/pages/looks";
 import { PageData } from "@/ui/pages/data";
 import { PageSettings, type PageTab } from "@/ui/pages/PageSettings";
@@ -159,6 +160,7 @@ function Opened({
             <Note>{t("fullPage", { max: MOST_TILES })}</Note>
           </View>
         )}
+        {changes && <AgentDid page={page} onAll={() => onSettings("history")} />}
         {page.picture?.gone && changes && (
           <>
             <Notice>{t("behind.gone")}</Notice>

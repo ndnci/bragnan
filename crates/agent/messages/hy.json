@@ -435,5 +435,6 @@
   "renamed_the_shared_space": "Ընդհանուր տարածքը «{was}» վերանվանվել է «{name}»։",
   "made_the_shared_space": "Ստեղծվել է ընդհանուր տարածքը՝ «{name}»։",
   "invited_to_the_space": "Հրավիրվել է «{space}» տարածք՝ {n}։",
-  "changed_who_is_in_the_space": "Փոխվել է, թե ովքեր են «{space}» տարածքում։"
+  "changed_who_is_in_the_space": "Փոխվել է, թե ովքեր են «{space}» տարածքում։",
+  "put_the_page_back": "Վերադարձվել է «{page}» էջը նախկին վիճակին։"
 }

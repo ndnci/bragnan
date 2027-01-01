@@ -16,7 +16,7 @@ use tokio::sync::Semaphore;
 use utoipa::ToSchema;
 use uuid::Uuid;
 
-use crate::{Page, hold};
+use crate::{Page, history, hold};
 
 /// Pictures made at the same time: decoding a large photo takes a processor and memory.
 static MAKING: Semaphore = Semaphore::const_new(2);
@@ -55,6 +55,10 @@ pub struct PictureRequest {
     pub fit: Option<String>,
     pub blurred: Option<bool>,
     pub veil: Option<String>,
+    /// The request of the assistant that asks for it: never said from outside.
+    #[serde(skip)]
+    #[schema(ignore)]
+    pub by_run: Option<Uuid>,
 }
 
 /// One as it is served.
@@ -133,7 +137,10 @@ pub async fn put(
         None => None,
     };
     let mut tx = db.scoped(scope).await?;
-    hold(&mut tx, page).await?;
+    if let Some(run) = req.by_run {
+        history::by_run(&mut tx, run).await?;
+    }
+    history::begin(&mut tx, page).await?;
     if new.is_some() || ready.is_some() {
         let (file, picture) = new.unzip();
         // A new one is shown as the one before was.
@@ -184,7 +191,7 @@ pub async fn put(
 
 /// Takes the picture off a page: its colour is behind it again.
 pub async fn remove(tx: &mut Tx, page: Uuid) -> Result<Page, Error> {
-    hold(tx, page).await?;
+    history::begin(tx, page).await?;
     sqlx::query("UPDATE page_pictures SET current = false WHERE page_id = $1 AND current")
         .bind(page)
         .execute(&mut **tx)
@@ -194,7 +201,30 @@ pub async fn remove(tx: &mut Tx, page: Uuid) -> Result<Page, Error> {
     crate::get(tx, page).await
 }
 
-/// Deletes the pictures a page no longer has, but the one that the visitors of its copy on the web still see.
+/// The picture of an earlier version, behind the page again; one whose file is gone stays away.
+pub(crate) async fn back(tx: &mut Tx, page: Uuid, was: Option<&Picture>) -> Result<(), Error> {
+    sqlx::query("UPDATE page_pictures SET current = false WHERE page_id = $1 AND current")
+        .bind(page)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    if let Some(p) = was {
+        sqlx::query(
+            "UPDATE page_pictures SET current = true, fit = $3, blurred = $4, veil = $5 WHERE id = $1 AND page_id = $2",
+        )
+        .bind(p.id)
+        .bind(page)
+        .bind(&p.fit)
+        .bind(p.blurred)
+        .bind(&p.veil)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    }
+    tidy(tx, page).await
+}
+
+/// Deletes the pictures a page no longer has, but those of its earlier versions, and the one that the visitors of its copy on the web still see.
 pub(crate) async fn tidy(tx: &mut Tx, page: Uuid) -> Result<(), Error> {
     sqlx::query("SELECT app_tidy_page_pictures($1)")
         .bind(page)
@@ -204,11 +234,13 @@ pub(crate) async fn tidy(tx: &mut Tx, page: Uuid) -> Result<(), Error> {
     Ok(())
 }
 
-/// The picture of a page, for whoever sees the page.
+/// The picture of a page, for whoever sees the page; those of its earlier versions, for who may go back to them.
 pub async fn read(tx: &mut Tx, page: Uuid, id: Uuid) -> Result<Stored, Error> {
     sqlx::query_as(
         "SELECT content_type, bytes FROM page_pictures
-         WHERE id = $2 AND page_id = $1 AND current AND bytes IS NOT NULL AND app_page_picture_there(id)",
+         WHERE id = $2 AND page_id = $1 AND bytes IS NOT NULL
+           AND (current OR EXISTS (SELECT 1 FROM page_versions v WHERE v.page_id = $1 AND v.was #>> '{picture,id}' = $2::text))
+           AND app_page_picture_there(id)",
     )
     .bind(page)
     .bind(id)

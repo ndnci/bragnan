@@ -435,5 +435,6 @@
   "renamed_the_shared_space": "将共享空间“{was}”重命名为“{name}”。",
   "made_the_shared_space": "创建了共享空间“{name}”。",
   "invited_to_the_space": "邀请加入“{space}”：{n}。",
-  "changed_who_is_in_the_space": "更改了“{space}”中的成员。"
+  "changed_who_is_in_the_space": "更改了“{space}”中的成员。",
+  "put_the_page_back": "页面“{page}”已恢复原样。"
 }

@@ -6,6 +6,7 @@
 //! Everything runs in the caller's scope; the agent uses the same functions through its tools.
 
 mod chart;
+pub mod history;
 pub mod items;
 mod kinds;
 pub mod picture;
@@ -36,7 +37,7 @@ const MAX_TITLE: usize = 120;
 const MAX_ROWS: i32 = 1000;
 const MAX_HEIGHT: i32 = 30;
 
-#[derive(Debug, Clone, Serialize, sqlx::FromRow, ToSchema)]
+#[derive(Debug, Clone, Serialize, Deserialize, sqlx::FromRow, ToSchema)]
 #[schema(as = PageTile)]
 pub struct Tile {
     pub id: Uuid,
@@ -55,6 +56,8 @@ pub struct Tile {
     pub h: i32,
     /// Of a checklist or a poll: what was ticked, and who voted. Not in a list of pages.
     #[sqlx(skip)]
+    #[serde(default)]
+    #[schema(required = true)]
     pub marks: Vec<items::Mark>,
 }
 
@@ -74,6 +77,8 @@ pub struct Page {
     /// The caller shows it to somebody, or on the web.
     pub shared: bool,
     pub on_the_web: bool,
+    /// The version before what the assistant changed last, for a day: gone once somebody changed the page since, or went back.
+    pub undo: Option<Uuid>,
     /// What is behind it (ADR-0266).
     #[sqlx(json(nullable))]
     pub picture: Option<picture::Picture>,
@@ -134,6 +139,9 @@ const PAGE: &str = "SELECT p.id, p.name, p.icon, p.colour, p.updated_at, app_pag
         CASE WHEN p.user_id <> app_user() THEN coalesce((SELECT u.display_name FROM users u WHERE u.id = p.user_id), '') END AS owner,
         p.user_id = app_user() AND EXISTS (SELECT 1 FROM page_shares s WHERE s.page_id = p.id) AS shared,
         EXISTS (SELECT 1 FROM public_pages w WHERE w.page_id = p.id) AS on_the_web,
+        (SELECT v.id FROM (SELECT * FROM page_versions l WHERE l.page_id = p.id ORDER BY l.created_at DESC, l.id DESC LIMIT 1) v
+          WHERE v.by_agent AND v.by_user = app_user() AND NOT v.going_back AND v.changed_at > now() - interval '1 day'
+            AND (p.user_id = app_user() OR v.changed_at >= p.updated_at)) AS undo,
         ARRAY(SELECT s.workspace_id FROM page_shares s
                WHERE s.page_id = p.id AND s.workspace_id = ANY (app_workspaces()) ORDER BY 1) AS spaces";
 const TILE: &str = "SELECT id, kind, title, colour, config, x, y, w, h FROM page_tiles";
@@ -304,7 +312,7 @@ pub async fn create(tx: &mut Tx, req: &PageRequest) -> Result<Page, Error> {
 }
 
 pub async fn update(tx: &mut Tx, id: Uuid, req: &PageRequest) -> Result<Page, Error> {
-    hold(tx, id).await?;
+    history::begin(tx, id).await?;
     if let Some(name) = &req.name {
         let name = words("name", name, MAX_NAME)?;
         if name.is_empty() {
@@ -425,7 +433,7 @@ async fn put(
 
 /// Adds a tile at the first place where it fits. Gives the page, and which tile is new.
 pub async fn add(tx: &mut Tx, page: Uuid, req: &TileRequest) -> Result<(Page, Uuid), Error> {
-    hold(tx, page).await?;
+    history::begin(tx, page).await?;
     let kind = req
         .kind
         .as_deref()
@@ -461,7 +469,7 @@ pub async fn add(tx: &mut Tx, page: Uuid, req: &TileRequest) -> Result<(Page, Uu
 }
 
 pub async fn change(tx: &mut Tx, page: Uuid, id: Uuid, req: &TileRequest) -> Result<Page, Error> {
-    hold(tx, page).await?;
+    history::begin(tx, page).await?;
     let mut tile = tiles(tx, page)
         .await?
         .into_iter()
@@ -498,7 +506,7 @@ pub async fn change(tx: &mut Tx, page: Uuid, id: Uuid, req: &TileRequest) -> Res
 }
 
 pub async fn remove(tx: &mut Tx, page: Uuid, id: Uuid) -> Result<Page, Error> {
-    hold(tx, page).await?;
+    history::begin(tx, page).await?;
     let gone = sqlx::query("DELETE FROM page_tiles WHERE id = $1 AND page_id = $2")
         .bind(id)
         .bind(page)
@@ -513,7 +521,7 @@ pub async fn remove(tx: &mut Tx, page: Uuid, id: Uuid) -> Result<Page, Error> {
 
 /// Puts every tile where the person left it. All of them are named: one added meanwhile from elsewhere is never covered.
 pub async fn arrange(tx: &mut Tx, page: Uuid, places: &[Place]) -> Result<Page, Error> {
-    hold(tx, page).await?;
+    history::begin(tx, page).await?;
     let there = tiles(tx, page).await?;
     if places.len() != there.len() || there.iter().any(|t| !places.iter().any(|p| p.id == t.id)) {
         return Err(Error::conflict(

@@ -3133,6 +3133,7 @@
         "tabs": {
           "looks": "Name and looks",
           "data": "Data",
+          "history": "History",
           "sharing": "Sharing"
         }
       },
@@ -3259,6 +3260,33 @@
         "whereColumn": "Column of condition {n}",
         "whereValue": "Data of condition {n}",
         "whereRemove": "Remove condition {n}"
+      },
+      "history": {
+        "intro": "Every change of this page, by you or by Bragnan. The picture shows the page just before it.",
+        "kept": "The last 30 changes are kept, for 90 days.",
+        "introShared": "What you changed on this page. The picture shows the page just before it.",
+        "none": "Nothing changed on this page lately.",
+        "who": {
+          "you": "You",
+          "agent": "Bragnan",
+          "agentFor": "Bragnan, for {name}",
+          "gone": "Somebody who left"
+        },
+        "did": {
+          "added": "{count, plural, one {# widget added} other {# widgets added}}",
+          "removed": "{count, plural, one {# widget removed} other {# widgets removed}}",
+          "changed": "{count, plural, one {# widget changed} other {# widgets changed}}",
+          "moved": "{count, plural, one {# widget moved} other {# widgets moved}}",
+          "looks": "Name or looks changed",
+          "back": "Went back to an earlier version"
+        },
+        "back": "Go back to before",
+        "backTo": "Go back to before this change: {what}",
+        "isBack": "The page is as it was before. You can take this back in History.",
+        "agentDid": "Bragnan changed this page {ago}.",
+        "undo": "Put it back as it was",
+        "keep": "Keep it",
+        "all": "See the history"
       },
       "map": {
         "places": "Places of this map",
@@ -3634,7 +3662,7 @@
         },
         "pageTile": {
           "title": "Remove “{name}” from this page?",
-          "what": "A note or a pinned answer is deleted for good. What comes from elsewhere in Bragnan stays there.",
+          "what": "A note or a pinned answer stays in the History of the page for 90 days, where you can bring it back. What comes from elsewhere in Bragnan stays there.",
           "do": "Remove"
         },
         "pageShare": {
@@ -7125,6 +7153,7 @@
         "tabs": {
           "looks": "Nom et apparence",
           "data": "Données",
+          "history": "Historique",
           "sharing": "Partage"
         }
       },
@@ -7200,7 +7229,7 @@
         "choices": "Choix",
         "choicesAbout": "Saisissez-en un, puis Entrée.",
         "unit": "Unité",
-        "unitAbout": "Choisissez-en une, ou saisissez un mot tel que « guests ».",
+        "unitAbout": "Choisissez-en une, ou saisissez un mot tel que « invités ».",
         "unitNone": "Aucune",
         "units": "Unités",
         "min": "Minimum",
@@ -7251,6 +7280,33 @@
         "whereColumn": "Colonne de la condition {n}",
         "whereValue": "Donnée de la condition {n}",
         "whereRemove": "Supprimer la condition {n}"
+      },
+      "history": {
+        "intro": "Chaque modification de cette page, par vous ou par Bragnan. L’image montre la page juste avant la modification.",
+        "kept": "Les 30 dernières modifications sont conservées pendant 90 jours.",
+        "introShared": "Ce que vous avez modifié sur cette page. L’image montre la page juste avant la modification.",
+        "none": "Rien n’a changé sur cette page récemment.",
+        "who": {
+          "you": "Vous",
+          "agent": "Bragnan",
+          "agentFor": "Bragnan, pour {name}",
+          "gone": "Quelqu’un qui est parti"
+        },
+        "did": {
+          "added": "{count, plural, one {# widget ajouté} other {# widgets ajoutés}}",
+          "removed": "{count, plural, one {# widget supprimé} other {# widgets supprimés}}",
+          "changed": "{count, plural, one {# widget modifié} other {# widgets modifiés}}",
+          "moved": "{count, plural, one {# widget déplacé} other {# widgets déplacés}}",
+          "looks": "Nom ou apparence modifiés",
+          "back": "Retour à une version antérieure"
+        },
+        "back": "Revenir à l’état précédent",
+        "backTo": "Revenir à l’état d’avant cette modification : {what}",
+        "isBack": "La page est telle qu’elle était avant. Vous pouvez annuler cette action dans l’historique.",
+        "agentDid": "Bragnan a modifié cette page {ago}.",
+        "undo": "Rétablir l’état précédent",
+        "keep": "Conserver",
+        "all": "Voir l’historique"
       },
       "map": {
         "places": "Lieux de cette carte",
@@ -7626,7 +7682,7 @@
         },
         "pageTile": {
           "title": "Retirer « {name} » de cette page ?",
-          "what": "Une note ou une réponse épinglée est supprimée définitivement. Ce qui vient d’ailleurs dans Bragnan y reste.",
+          "what": "Une note ou une réponse épinglée reste dans l’Historique de la page pendant 90 jours, où vous pouvez la restaurer. Ce qui provient d’ailleurs dans Bragnan y reste.",
           "do": "Retirer"
         },
         "pageShare": {
@@ -11117,6 +11173,7 @@
         "tabs": {
           "looks": "Nombre y aspecto",
           "data": "Datos",
+          "history": "Historial",
           "sharing": "Compartir"
         }
       },
@@ -11192,7 +11249,7 @@
         "choices": "Opciones",
         "choicesAbout": "Escribe una y pulsa Enter.",
         "unit": "Unidad",
-        "unitAbout": "Elige una o escribe una palabra como «guests».",
+        "unitAbout": "Elige una o escribe una palabra como «invitados».",
         "unitNone": "Ninguna",
         "units": "Unidades",
         "min": "Mínimo",
@@ -11243,6 +11300,33 @@
         "whereColumn": "Columna de la condición {n}",
         "whereValue": "Dato de la condición {n}",
         "whereRemove": "Eliminar condición {n}"
+      },
+      "history": {
+        "intro": "Cada cambio de esta página, hecho por ti o por Bragnan. La imagen muestra la página justo antes del cambio.",
+        "kept": "Se conservan los últimos 30 cambios durante 90 días.",
+        "introShared": "Lo que cambiaste en esta página. La imagen muestra la página justo antes del cambio.",
+        "none": "No ha habido cambios en esta página últimamente.",
+        "who": {
+          "you": "Tú",
+          "agent": "Bragnan",
+          "agentFor": "Bragnan, por {name}",
+          "gone": "Alguien que se fue"
+        },
+        "did": {
+          "added": "{count, plural, one {# widget añadido} other {# widgets añadidos}}",
+          "removed": "{count, plural, one {# widget eliminado} other {# widgets eliminados}}",
+          "changed": "{count, plural, one {# widget cambiado} other {# widgets cambiados}}",
+          "moved": "{count, plural, one {# widget movido} other {# widgets movidos}}",
+          "looks": "Nombre o aspecto cambiado",
+          "back": "Volvió a una versión anterior"
+        },
+        "back": "Volver a como estaba antes",
+        "backTo": "Volver a como estaba antes de este cambio: {what}",
+        "isBack": "La página está como estaba antes. Puedes deshacer esto en el Historial.",
+        "agentDid": "Bragnan cambió esta página {ago}.",
+        "undo": "Dejarla como estaba",
+        "keep": "Mantenerlo",
+        "all": "Ver el historial"
       },
       "map": {
         "places": "Lugares de este mapa",
@@ -11618,7 +11702,7 @@
         },
         "pageTile": {
           "title": "¿Quitar «{name}» de esta página?",
-          "what": "Una nota o una respuesta fijada se elimina para siempre. Lo que viene de otro lugar de Bragnan permanece allí.",
+          "what": "Una nota o una respuesta fijada permanece en el Historial de la página durante 90 días, donde puedes recuperarla. Lo que proviene de otro lugar de Bragnan permanece allí.",
           "do": "Quitar"
         },
         "pageShare": {
@@ -15109,6 +15193,7 @@
         "tabs": {
           "looks": "Nome e aspetto",
           "data": "Dati",
+          "history": "Cronologia",
           "sharing": "Condivisione"
         }
       },
@@ -15184,7 +15269,7 @@
         "choices": "Scelte",
         "choicesAbout": "Digita una, poi Invio.",
         "unit": "Unità",
-        "unitAbout": "Scegline una o digita una parola come «guests».",
+        "unitAbout": "Scegline una o digita una parola come «ospiti».",
         "unitNone": "Nessuna",
         "units": "Unità",
         "min": "Minimo",
@@ -15235,6 +15320,33 @@
         "whereColumn": "Colonna della condizione {n}",
         "whereValue": "Dati della condizione {n}",
         "whereRemove": "Rimuovi la condizione {n}"
+      },
+      "history": {
+        "intro": "Ogni modifica di questa pagina, fatta da te o da Bragnan. L'immagine mostra la pagina subito prima della modifica.",
+        "kept": "Le ultime 30 modifiche vengono conservate per 90 giorni.",
+        "introShared": "Cosa hai cambiato in questa pagina. L'immagine mostra la pagina subito prima della modifica.",
+        "none": "Ultimamente non è stato cambiato nulla in questa pagina.",
+        "who": {
+          "you": "Tu",
+          "agent": "Bragnan",
+          "agentFor": "Bragnan, per {name}",
+          "gone": "Qualcuno che se n'è andato"
+        },
+        "did": {
+          "added": "{count, plural, one {# widget aggiunto} other {# widget aggiunti}}",
+          "removed": "{count, plural, one {# widget rimosso} other {# widget rimossi}}",
+          "changed": "{count, plural, one {# widget modificato} other {# widget modificati}}",
+          "moved": "{count, plural, one {# widget spostato} other {# widget spostati}}",
+          "looks": "Nome o aspetto modificati",
+          "back": "Ripristinata una versione precedente"
+        },
+        "back": "Torna allo stato precedente",
+        "backTo": "Torna a prima di questa modifica: {what}",
+        "isBack": "La pagina è come era prima. Puoi annullare questa operazione nella Cronologia.",
+        "agentDid": "Bragnan ha modificato questa pagina {ago}.",
+        "undo": "Rimettila com'era",
+        "keep": "Mantienila",
+        "all": "Vedi la cronologia"
       },
       "map": {
         "places": "Luoghi di questa mappa",
@@ -15610,7 +15722,7 @@
         },
         "pageTile": {
           "title": "Rimuovere «{name}» da questa pagina?",
-          "what": "Una nota o una risposta fissata viene eliminata per sempre. Ciò che proviene da altrove in Bragnan resta lì.",
+          "what": "Una nota o una risposta fissata resta nella Cronologia della pagina per 90 giorni, dove puoi ripristinarla. Ciò che proviene da altre parti di Bragnan resta lì.",
           "do": "Rimuovi"
         },
         "pageShare": {
@@ -19101,6 +19213,7 @@
         "tabs": {
           "looks": "Name und Aussehen",
           "data": "Daten",
+          "history": "Verlauf",
           "sharing": "Teilen"
         }
       },
@@ -19176,7 +19289,7 @@
         "choices": "Optionen",
         "choicesAbout": "Tippe eine ein, dann Enter.",
         "unit": "Einheit",
-        "unitAbout": "Wähle eine aus oder tippe ein Wort wie „guests“ ein.",
+        "unitAbout": "Wähle eine aus oder tippe ein Wort wie „Gäste“ ein.",
         "unitNone": "Keine",
         "units": "Einheiten",
         "min": "Minimum",
@@ -19227,6 +19340,33 @@
         "whereColumn": "Spalte der Bedingung {n}",
         "whereValue": "Daten der Bedingung {n}",
         "whereRemove": "Bedingung {n} entfernen"
+      },
+      "history": {
+        "intro": "Jede Änderung an dieser Seite, von dir oder von Bragnan. Das Bild zeigt die Seite unmittelbar davor.",
+        "kept": "Die letzten 30 Änderungen werden 90 Tage lang aufbewahrt.",
+        "introShared": "Was du an dieser Seite geändert hast. Das Bild zeigt die Seite unmittelbar davor.",
+        "none": "An dieser Seite wurde in letzter Zeit nichts geändert.",
+        "who": {
+          "you": "Du",
+          "agent": "Bragnan",
+          "agentFor": "Bragnan, für {name}",
+          "gone": "Jemand, der gegangen ist"
+        },
+        "did": {
+          "added": "{count, plural, one {# Widget hinzugefügt} other {# Widgets hinzugefügt}}",
+          "removed": "{count, plural, one {# Widget entfernt} other {# Widgets entfernt}}",
+          "changed": "{count, plural, one {# Widget geändert} other {# Widgets geändert}}",
+          "moved": "{count, plural, one {# Widget verschoben} other {# Widgets verschoben}}",
+          "looks": "Name oder Aussehen geändert",
+          "back": "Zu einer früheren Version zurückgekehrt"
+        },
+        "back": "Zum Stand davor zurückkehren",
+        "backTo": "Zum Stand vor dieser Änderung zurückkehren: {what}",
+        "isBack": "Die Seite ist wie zuvor. Du kannst das im Verlauf rückgängig machen.",
+        "agentDid": "Bragnan hat diese Seite {ago} geändert.",
+        "undo": "Wieder so herstellen, wie es war",
+        "keep": "Behalten",
+        "all": "Verlauf ansehen"
       },
       "map": {
         "places": "Orte dieser Karte",
@@ -19602,7 +19742,7 @@
         },
         "pageTile": {
           "title": "„{name}“ von dieser Seite entfernen?",
-          "what": "Eine Notiz oder eine angeheftete Antwort wird endgültig gelöscht. Was von anderswo in Bragnan kommt, bleibt dort.",
+          "what": "Eine Notiz oder eine angeheftete Antwort bleibt 90 Tage lang im Verlauf der Seite, wo du sie wiederherstellen kannst. Was von anderswo in Bragnan kommt, bleibt dort.",
           "do": "Entfernen"
         },
         "pageShare": {
@@ -23093,6 +23233,7 @@
         "tabs": {
           "looks": "Naam en uiterlijk",
           "data": "Gegevens",
+          "history": "Geschiedenis",
           "sharing": "Delen"
         }
       },
@@ -23219,6 +23360,33 @@
         "whereColumn": "Kolom van voorwaarde {n}",
         "whereValue": "Gegevens van voorwaarde {n}",
         "whereRemove": "Voorwaarde {n} verwijderen"
+      },
+      "history": {
+        "intro": "Elke wijziging van deze pagina, door jou of door Bragnan. De afbeelding toont de pagina net vóór de wijziging.",
+        "kept": "De laatste 30 wijzigingen worden bewaard, gedurende 90 dagen.",
+        "introShared": "Wat jij op deze pagina hebt gewijzigd. De afbeelding toont de pagina net vóór de wijziging.",
+        "none": "Er is de laatste tijd niets op deze pagina gewijzigd.",
+        "who": {
+          "you": "Jij",
+          "agent": "Bragnan",
+          "agentFor": "Bragnan, voor {name}",
+          "gone": "Iemand die vertrokken is"
+        },
+        "did": {
+          "added": "{count, plural, one {# widget toegevoegd} other {# widgets toegevoegd}}",
+          "removed": "{count, plural, one {# widget verwijderd} other {# widgets verwijderd}}",
+          "changed": "{count, plural, one {# widget gewijzigd} other {# widgets gewijzigd}}",
+          "moved": "{count, plural, one {# widget verplaatst} other {# widgets verplaatst}}",
+          "looks": "Naam of uiterlijk gewijzigd",
+          "back": "Teruggegaan naar een eerdere versie"
+        },
+        "back": "Teruggaan naar de vorige toestand",
+        "backTo": "Teruggaan naar de toestand van vóór deze wijziging: {what}",
+        "isBack": "De pagina is zoals hij ervoor was. Je kunt dit terugdraaien in Geschiedenis.",
+        "agentDid": "Bragnan heeft deze pagina {ago} gewijzigd.",
+        "undo": "Terugzetten zoals het was",
+        "keep": "Behouden",
+        "all": "De geschiedenis bekijken"
       },
       "map": {
         "places": "Plaatsen van deze kaart",
@@ -23594,7 +23762,7 @@
         },
         "pageTile": {
           "title": "“{name}” van deze pagina verwijderen?",
-          "what": "Een notitie of een vastgezet antwoord wordt voorgoed verwijderd. Wat ergens anders in Bragnan vandaan komt, blijft daar.",
+          "what": "Een notitie of een vastgezet antwoord blijft 90 dagen in de Geschiedenis van de pagina staan, waar je het kunt terugzetten. Wat van elders in Bragnan komt, blijft daar.",
           "do": "Verwijderen"
         },
         "pageShare": {
@@ -27085,6 +27253,7 @@
         "tabs": {
           "looks": "Nome e aspeto",
           "data": "Dados",
+          "history": "Histórico",
           "sharing": "Partilha"
         }
       },
@@ -27211,6 +27380,33 @@
         "whereColumn": "Coluna da condição {n}",
         "whereValue": "Dados da condição {n}",
         "whereRemove": "Remover condição {n}"
+      },
+      "history": {
+        "intro": "Cada alteração desta página, feita por si ou pelo Bragnan. A imagem mostra a página imediatamente antes da alteração.",
+        "kept": "As últimas 30 alterações são mantidas por 90 dias.",
+        "introShared": "O que alterou nesta página. A imagem mostra a página imediatamente antes da alteração.",
+        "none": "Nada foi alterado nesta página ultimamente.",
+        "who": {
+          "you": "O utilizador",
+          "agent": "Bragnan",
+          "agentFor": "Bragnan, em nome de {name}",
+          "gone": "Alguém que saiu"
+        },
+        "did": {
+          "added": "{count, plural, one {# widget adicionado} other {# widgets adicionados}}",
+          "removed": "{count, plural, one {# widget removido} other {# widgets removidos}}",
+          "changed": "{count, plural, one {# widget alterado} other {# widgets alterados}}",
+          "moved": "{count, plural, one {# widget movido} other {# widgets movidos}}",
+          "looks": "Nome ou aparência alterados",
+          "back": "Voltou a uma versão anterior"
+        },
+        "back": "Voltar ao estado anterior",
+        "backTo": "Voltar ao estado anterior a esta alteração: {what}",
+        "isBack": "A página está como era antes. Pode desfazer isso no Histórico.",
+        "agentDid": "Bragnan alterou esta página {ago}.",
+        "undo": "Restaurar como estava",
+        "keep": "Manter",
+        "all": "Ver o histórico"
       },
       "map": {
         "places": "Lugares deste mapa",
@@ -27586,7 +27782,7 @@
         },
         "pageTile": {
           "title": "Remover “{name}” desta página?",
-          "what": "Uma nota ou uma resposta fixada é eliminada para sempre. O que vem de outro lugar no Bragnan fica lá.",
+          "what": "Uma nota ou uma resposta fixada fica no Histórico da página durante 90 dias, onde a pode recuperar. O que vem de outro lugar no Bragnan fica lá.",
           "do": "Remover"
         },
         "pageShare": {
@@ -31077,6 +31273,7 @@
         "tabs": {
           "looks": "Namn och utseende",
           "data": "Data",
+          "history": "Historik",
           "sharing": "Delning"
         }
       },
@@ -31203,6 +31400,33 @@
         "whereColumn": "Kolumn för villkor {n}",
         "whereValue": "Data för villkor {n}",
         "whereRemove": "Ta bort villkor {n}"
+      },
+      "history": {
+        "intro": "Varje ändring av den här sidan, av dig eller av Bragnan. Bilden visar sidan precis innan ändringen.",
+        "kept": "De senaste 30 ändringarna sparas i 90 dagar.",
+        "introShared": "Det du ändrade på den här sidan. Bilden visar sidan precis innan ändringen.",
+        "none": "Inget har ändrats på den här sidan nyligen.",
+        "who": {
+          "you": "Du",
+          "agent": "Bragnan",
+          "agentFor": "Bragnan, för {name}",
+          "gone": "Någon som har lämnat"
+        },
+        "did": {
+          "added": "{count, plural, one {# widget tillagd} other {# widgetar tillagda}}",
+          "removed": "{count, plural, one {# widget borttagen} other {# widgetar borttagna}}",
+          "changed": "{count, plural, one {# widget ändrad} other {# widgetar ändrade}}",
+          "moved": "{count, plural, one {# widget flyttad} other {# widgetar flyttade}}",
+          "looks": "Namn eller utseende ändrat",
+          "back": "Gick tillbaka till en tidigare version"
+        },
+        "back": "Gå tillbaka till innan",
+        "backTo": "Gå tillbaka till innan den här ändringen: {what}",
+        "isBack": "Sidan är som den var innan. Du kan ångra detta i Historik.",
+        "agentDid": "Bragnan ändrade den här sidan {ago}.",
+        "undo": "Sätt tillbaka den som den var",
+        "keep": "Behåll den",
+        "all": "Se historiken"
       },
       "map": {
         "places": "Platser på den här kartan",
@@ -31578,7 +31802,7 @@
         },
         "pageTile": {
           "title": "Ta bort ”{name}” från denna sida?",
-          "what": "En anteckning eller ett fäst svar raderas för alltid. Det som kommer från annat håll i Bragnan finns kvar där.",
+          "what": "En anteckning eller ett fäst svar finns kvar i sidans historik i 90 dagar, där du kan hämta tillbaka det. Det som kommer från annat håll i Bragnan finns kvar där.",
           "do": "Ta bort"
         },
         "pageShare": {
@@ -35069,6 +35293,7 @@
         "tabs": {
           "looks": "Navn og udseende",
           "data": "Data",
+          "history": "Historik",
           "sharing": "Deling"
         }
       },
@@ -35195,6 +35420,33 @@
         "whereColumn": "Kolonne for betingelse {n}",
         "whereValue": "Data for betingelse {n}",
         "whereRemove": "Fjern betingelse {n}"
+      },
+      "history": {
+        "intro": "Hver ændring af denne side, foretaget af dig eller af Bragnan. Billedet viser siden lige før ændringen.",
+        "kept": "De sidste 30 ændringer gemmes i 90 dage.",
+        "introShared": "Det, du har ændret på denne side. Billedet viser siden lige før ændringen.",
+        "none": "Der er ikke ændret noget på denne side for nylig.",
+        "who": {
+          "you": "Dig",
+          "agent": "Bragnan",
+          "agentFor": "Bragnan, for {name}",
+          "gone": "En person, der er stoppet"
+        },
+        "did": {
+          "added": "{count, plural, one {# widget tilføjet} other {# widgets tilføjet}}",
+          "removed": "{count, plural, one {# widget fjernet} other {# widgets fjernet}}",
+          "changed": "{count, plural, one {# widget ændret} other {# widgets ændret}}",
+          "moved": "{count, plural, one {# widget flyttet} other {# widgets flyttet}}",
+          "looks": "Navn eller udseende ændret",
+          "back": "Gik tilbage til en tidligere version"
+        },
+        "back": "Gå tilbage til før",
+        "backTo": "Gå tilbage til før denne ændring: {what}",
+        "isBack": "Siden er, som den var før. Du kan fortryde dette i Historik.",
+        "agentDid": "Bragnan ændrede denne side {ago}.",
+        "undo": "Sæt den tilbage, som den var",
+        "keep": "Behold den",
+        "all": "Se historikken"
       },
       "map": {
         "places": "Steder på dette kort",
@@ -35570,7 +35822,7 @@
         },
         "pageTile": {
           "title": "Fjern “{name}” fra denne side?",
-          "what": "En note eller et fastgjort svar slettes for altid. Det, der kommer fra andre steder i Bragnan, bliver der.",
+          "what": "En note eller et fastgjort svar bliver i sidens Historik i 90 dage, hvor du kan hente det frem igen. Det, der kommer fra andre steder i Bragnan, bliver der.",
           "do": "Fjern"
         },
         "pageShare": {
@@ -39061,6 +39313,7 @@
         "tabs": {
           "looks": "Navn og utseende",
           "data": "Data",
+          "history": "Historikk",
           "sharing": "Deling"
         }
       },
@@ -39187,6 +39440,33 @@
         "whereColumn": "Kolonne for betingelse {n}",
         "whereValue": "Data for betingelse {n}",
         "whereRemove": "Fjern betingelse {n}"
+      },
+      "history": {
+        "intro": "Hver endring av denne siden, gjort av deg eller av Bragnan. Bildet viser siden rett før endringen.",
+        "kept": "De siste 30 endringene beholdes i 90 dager.",
+        "introShared": "Det du endret på denne siden. Bildet viser siden rett før endringen.",
+        "none": "Ingenting er endret på denne siden i det siste.",
+        "who": {
+          "you": "Du",
+          "agent": "Bragnan",
+          "agentFor": "Bragnan, for {name}",
+          "gone": "Noen som har sluttet"
+        },
+        "did": {
+          "added": "{count, plural, one {# widget lagt til} other {# widgeter lagt til}}",
+          "removed": "{count, plural, one {# widget fjernet} other {# widgeter fjernet}}",
+          "changed": "{count, plural, one {# widget endret} other {# widgeter endret}}",
+          "moved": "{count, plural, one {# widget flyttet} other {# widgeter flyttet}}",
+          "looks": "Navn eller utseende endret",
+          "back": "Gikk tilbake til en tidligere versjon"
+        },
+        "back": "Gå tilbake til før",
+        "backTo": "Gå tilbake til før denne endringen: {what}",
+        "isBack": "Siden er slik den var før. Du kan angre dette i Historikk.",
+        "agentDid": "Denne siden ble endret av Bragnan {ago}.",
+        "undo": "Sett den tilbake slik den var",
+        "keep": "Behold den",
+        "all": "Se historikken"
       },
       "map": {
         "places": "Steder på dette kartet",
@@ -39562,7 +39842,7 @@
         },
         "pageTile": {
           "title": "Fjerne «{name}» fra denne siden?",
-          "what": "Et notat eller et festet svar slettes for godt. Det som kommer fra andre steder i Bragnan, blir værende der.",
+          "what": "Et notat eller et festet svar blir liggende i historikken til siden i 90 dager, der du kan hente det tilbake. Det som kommer fra andre steder i Bragnan, blir liggende der.",
           "do": "Fjern"
         },
         "pageShare": {
@@ -43053,6 +43333,7 @@
         "tabs": {
           "looks": "Nimi ja ulkoasu",
           "data": "Tiedot",
+          "history": "Historia",
           "sharing": "Jakaminen"
         }
       },
@@ -43179,6 +43460,33 @@
         "whereColumn": "Ehdon {n} sarake",
         "whereValue": "Ehdon {n} data",
         "whereRemove": "Poista ehto {n}"
+      },
+      "history": {
+        "intro": "Jokainen tämän sivun muutos, sinun tai Bragnanin tekemä. Kuva näyttää sivun juuri ennen sitä.",
+        "kept": "Viimeiset 30 muutosta säilytetään 90 päivän ajan.",
+        "introShared": "Se, mitä muutit tällä sivulla. Kuva näyttää sivun juuri ennen sitä.",
+        "none": "Tällä sivulla ei ole muutettu mitään viime aikoina.",
+        "who": {
+          "you": "Sinä",
+          "agent": "Bragnan",
+          "agentFor": "Bragnan, käyttäjälle {name}",
+          "gone": "Joku, joka on lähtenyt"
+        },
+        "did": {
+          "added": "{count, plural, one {# widget lisätty} other {# widgettiä lisätty}}",
+          "removed": "{count, plural, one {# widget poistettu} other {# widgettiä poistettu}}",
+          "changed": "{count, plural, one {# widget muutettu} other {# widgettiä muutettu}}",
+          "moved": "{count, plural, one {# widget siirretty} other {# widgettiä siirretty}}",
+          "looks": "Nimeä tai ulkoasua muutettu",
+          "back": "Palattu aiempaan versioon"
+        },
+        "back": "Palaa ennen tätä",
+        "backTo": "Palaa ennen tätä muutosta: {what}",
+        "isBack": "Sivu on kuten se oli ennen. Voit perua tämän Historiassa.",
+        "agentDid": "Bragnan muutti tätä sivua {ago}.",
+        "undo": "Palauta ennalleen",
+        "keep": "Pidä se",
+        "all": "Näytä historia"
       },
       "map": {
         "places": "Tämän kartan paikat",
@@ -43554,7 +43862,7 @@
         },
         "pageTile": {
           "title": "Poistetaanko ”{name}” tältä sivulta?",
-          "what": "Muistiinpano tai kiinnitetty vastaus poistetaan lopullisesti. Muualta Bragnanista tuleva jää sinne.",
+          "what": "Muistiinpano tai kiinnitetty vastaus säilyy sivun historiassa 90 päivää, mistä voit palauttaa sen. Se, mikä tulee muualta Bragnanista, säilyy siellä.",
           "do": "Poista"
         },
         "pageShare": {
@@ -47045,6 +47353,7 @@
         "tabs": {
           "looks": "名称与外观",
           "data": "数据",
+          "history": "历史记录",
           "sharing": "共享"
         }
       },
@@ -47120,7 +47429,7 @@
         "choices": "选项",
         "choicesAbout": "输入一个，然后按 Enter。",
         "unit": "单位",
-        "unitAbout": "选择一个，或输入一个词，例如“guests”。",
+        "unitAbout": "选择一个，或输入一个词，例如“客人”。",
         "unitNone": "无",
         "units": "单位",
         "min": "最小值",
@@ -47171,6 +47480,33 @@
         "whereColumn": "条件 {n} 的列",
         "whereValue": "条件 {n} 的数据",
         "whereRemove": "移除条件 {n}"
+      },
+      "history": {
+        "intro": "此页面的每一次更改，无论是您还是 Bragnan 所做的。图片显示的是更改前的页面。",
+        "kept": "保留最近 30 次更改，为期 90 天。",
+        "introShared": "您在此页面上所做的更改。图片显示的是更改前的页面。",
+        "none": "此页面最近没有任何更改。",
+        "who": {
+          "you": "您",
+          "agent": "Bragnan",
+          "agentFor": "Bragnan，代表 {name}",
+          "gone": "已离开的人员"
+        },
+        "did": {
+          "added": "{count, plural, other {添加了 # 个小组件}}",
+          "removed": "{count, plural, other {移除了 # 个小组件}}",
+          "changed": "{count, plural, other {更改了 # 个小组件}}",
+          "moved": "{count, plural, other {移动了 # 个小组件}}",
+          "looks": "名称或外观已更改",
+          "back": "恢复到较早的版本"
+        },
+        "back": "恢复到之前",
+        "backTo": "恢复到此次更改之前：{what}",
+        "isBack": "页面已恢复为之前的状态。您可以在历史记录中撤销此操作。",
+        "agentDid": "Bragnan 在 {ago} 更改了此页面。",
+        "undo": "恢复原样",
+        "keep": "保留",
+        "all": "查看历史记录"
       },
       "map": {
         "places": "此地图的地点",
@@ -47546,7 +47882,7 @@
         },
         "pageTile": {
           "title": "从此页面移除“{name}”？",
-          "what": "笔记或固定回答将被永久删除。来自 Bragnan 其他位置的内容会保留在那里。",
+          "what": "笔记或置顶的回答会在页面的历史记录中保留 90 天，您可以在那里将其恢复。来自 Bragnan 其他地方的内容会保留在那里。",
           "do": "移除"
         },
         "pageShare": {
@@ -51037,6 +51373,7 @@
         "tabs": {
           "looks": "名前と見た目",
           "data": "データ",
+          "history": "履歴",
           "sharing": "共有"
         }
       },
@@ -51112,7 +51449,7 @@
         "choices": "選択肢",
         "choicesAbout": "1つ入力して Enter を押します。",
         "unit": "単位",
-        "unitAbout": "選択するか、「guests」などの単語を入力します。",
+        "unitAbout": "選択するか、「ゲスト」などの単語を入力します。",
         "unitNone": "なし",
         "units": "単位",
         "min": "最小",
@@ -51163,6 +51500,33 @@
         "whereColumn": "条件 {n} の列",
         "whereValue": "条件 {n} のデータ",
         "whereRemove": "条件 {n} を削除"
+      },
+      "history": {
+        "intro": "あなたまたはBragnanによる、このページのすべての変更です。画像には変更直前のページが表示されます。",
+        "kept": "直近の30件の変更が90日間保持されます。",
+        "introShared": "このページで行った変更です。画像には変更直前のページが表示されます。",
+        "none": "最近このページに変更はありません。",
+        "who": {
+          "you": "あなた",
+          "agent": "Bragnan",
+          "agentFor": "Bragnan（{name}のため）",
+          "gone": "退職したユーザー"
+        },
+        "did": {
+          "added": "{count, plural, other {#件のウィジェットを追加}}",
+          "removed": "{count, plural, other {#件のウィジェットを削除}}",
+          "changed": "{count, plural, other {#件のウィジェットを変更}}",
+          "moved": "{count, plural, other {#件のウィジェットを移動}}",
+          "looks": "名前または見た目を変更",
+          "back": "以前のバージョンに戻した"
+        },
+        "back": "変更前に戻す",
+        "backTo": "この変更前に戻す: {what}",
+        "isBack": "ページは変更前の状態です。履歴でこの操作を取り消せます。",
+        "agentDid": "Bragnanが{ago}にこのページを変更しました。",
+        "undo": "元の状態に戻す",
+        "keep": "このままにする",
+        "all": "履歴を見る"
       },
       "map": {
         "places": "この地図の場所",
@@ -51538,7 +51902,7 @@
         },
         "pageTile": {
           "title": "このページから「{name}」を削除しますか？",
-          "what": "メモや固定された回答は完全に削除されます。Bragnan の他の場所から来たものはそのまま残ります。",
+          "what": "メモや固定された回答は90日間ページの履歴に残り、そこから元に戻せます。Bragnanの他の場所から来たものはそこに残ります。",
           "do": "削除"
         },
         "pageShare": {
@@ -55029,6 +55393,7 @@
         "tabs": {
           "looks": "이름과 모양",
           "data": "데이터",
+          "history": "기록",
           "sharing": "공유"
         }
       },
@@ -55104,7 +55469,7 @@
         "choices": "선택지",
         "choicesAbout": "하나를 입력한 다음 Enter를 누르세요.",
         "unit": "단위",
-        "unitAbout": "하나를 선택하거나 “guests” 같은 단어를 입력하세요.",
+        "unitAbout": "하나를 선택하거나 “손님” 같은 단어를 입력하세요.",
         "unitNone": "없음",
         "units": "단위",
         "min": "최소",
@@ -55155,6 +55520,33 @@
         "whereColumn": "조건 {n}의 열",
         "whereValue": "조건 {n}의 데이터",
         "whereRemove": "조건 {n} 제거"
+      },
+      "history": {
+        "intro": "사용자 또는 Bragnan이 이 페이지에 가한 모든 변경 사항입니다. 그림은 변경 직전의 페이지를 보여줍니다.",
+        "kept": "최근 30개의 변경 사항이 90일 동안 보관됩니다.",
+        "introShared": "이 페이지에서 변경한 내용입니다. 그림은 변경 직전의 페이지를 보여줍니다.",
+        "none": "최근 이 페이지에 변경된 내용이 없습니다.",
+        "who": {
+          "you": "나",
+          "agent": "Bragnan",
+          "agentFor": "Bragnan, {name}을(를) 위해",
+          "gone": "떠난 사람"
+        },
+        "did": {
+          "added": "{count, plural, one {위젯 #개 추가됨} other {위젯 #개 추가됨}}",
+          "removed": "{count, plural, one {위젯 #개 제거됨} other {위젯 #개 제거됨}}",
+          "changed": "{count, plural, one {위젯 #개 변경됨} other {위젯 #개 변경됨}}",
+          "moved": "{count, plural, one {위젯 #개 이동됨} other {위젯 #개 이동됨}}",
+          "looks": "이름 또는 모양 변경됨",
+          "back": "이전 버전으로 되돌림"
+        },
+        "back": "이전 상태로 되돌리기",
+        "backTo": "이 변경 이전으로 되돌리기: {what}",
+        "isBack": "페이지가 이전 상태로 돌아갔습니다. 기록에서 이 작업을 되돌릴 수 있습니다.",
+        "agentDid": "Bragnan이 {ago}에 이 페이지를 변경했습니다.",
+        "undo": "원래대로 되돌리기",
+        "keep": "유지하기",
+        "all": "기록 보기"
       },
       "map": {
         "places": "이 지도의 장소",
@@ -55530,7 +55922,7 @@
         },
         "pageTile": {
           "title": "이 페이지에서 “{name}”을(를) 제거할까요?",
-          "what": "메모나 고정된 답변은 영구히 삭제됩니다. Bragnan의 다른 곳에서 온 것은 그대로 유지됩니다.",
+          "what": "메모나 고정된 답변은 90일 동안 페이지 기록에 남아 있으며, 여기서 복원할 수 있습니다. Bragnan의 다른 곳에서 온 내용은 그곳에 남아 있습니다.",
           "do": "제거"
         },
         "pageShare": {
@@ -59021,6 +59413,7 @@
         "tabs": {
           "looks": "الاسم والمظهر",
           "data": "البيانات",
+          "history": "السجل",
           "sharing": "المشاركة"
         }
       },
@@ -59147,6 +59540,33 @@
         "whereColumn": "عمود الشرط {n}",
         "whereValue": "بيانات الشرط {n}",
         "whereRemove": "إزالة الشرط {n}"
+      },
+      "history": {
+        "intro": "كل تغيير في هذه الصفحة، منك أو من Bragnan. تُظهر الصورة الصفحة قبل التغيير مباشرة.",
+        "kept": "يتم الاحتفاظ بآخر 30 تغييرات لمدة 90 يومًا.",
+        "introShared": "ما غيّرته في هذه الصفحة. تُظهر الصورة الصفحة قبل التغيير مباشرة.",
+        "none": "لم يتغير شيء في هذه الصفحة مؤخرًا.",
+        "who": {
+          "you": "أنت",
+          "agent": "Bragnan",
+          "agentFor": "Bragnan، نيابةً عن {name}",
+          "gone": "شخص غادر"
+        },
+        "did": {
+          "added": "{count, plural, zero {تمت إضافة # أداة} one {تمت إضافة أداة واحدة} two {تمت إضافة أداتين} few {تمت إضافة # أدوات} many {تمت إضافة # أداة} other {تمت إضافة # أداة}}",
+          "removed": "{count, plural, zero {تمت إزالة # أداة} one {تمت إزالة أداة واحدة} two {تمت إزالة أداتين} few {تمت إزالة # أدوات} many {تمت إزالة # أداة} other {تمت إزالة # أداة}}",
+          "changed": "{count, plural, zero {تم تغيير # أداة} one {تم تغيير أداة واحدة} two {تم تغيير أداتين} few {تم تغيير # أدوات} many {تم تغيير # أداة} other {تم تغيير # أداة}}",
+          "moved": "{count, plural, zero {تم نقل # أداة} one {تم نقل أداة واحدة} two {تم نقل أداتين} few {تم نقل # أدوات} many {تم نقل # أداة} other {تم نقل # أداة}}",
+          "looks": "تم تغيير الاسم أو المظهر",
+          "back": "العودة إلى إصدار سابق"
+        },
+        "back": "العودة إلى ما قبل",
+        "backTo": "العودة إلى ما قبل هذا التغيير: {what}",
+        "isBack": "الصفحة كما كانت قبل ذلك. يمكنك التراجع عن هذا في السجل.",
+        "agentDid": "غيّر Bragnan هذه الصفحة {ago}.",
+        "undo": "إعادتها كما كانت",
+        "keep": "الاحتفاظ بها",
+        "all": "عرض السجل"
       },
       "map": {
         "places": "أماكن هذه الخريطة",
@@ -59522,7 +59942,7 @@
         },
         "pageTile": {
           "title": "إزالة “{name}” من هذه الصفحة؟",
-          "what": "تُحذف الملاحظة أو الإجابة المثبتة إلى الأبد. ما يأتي من مكان آخر في Bragnan يبقى هناك.",
+          "what": "تبقى الملاحظة أو الإجابة المثبتة في سجل الصفحة لمدة 90 يومًا، حيث يمكنك استعادتها. وما يأتي من مكان آخر في Bragnan يبقى هناك.",
           "do": "إزالة"
         },
         "pageShare": {
@@ -63013,6 +63433,7 @@
         "tabs": {
           "looks": "नाम और रूप",
           "data": "डेटा",
+          "history": "इतिहास",
           "sharing": "साझाकरण"
         }
       },
@@ -63088,7 +63509,7 @@
         "choices": "विकल्प",
         "choicesAbout": "एक टाइप करें, फिर Enter दबाएँ।",
         "unit": "इकाई",
-        "unitAbout": "एक चुनें, या “guests” जैसा कोई शब्द टाइप करें।",
+        "unitAbout": "एक चुनें, या “मेहमान” जैसा कोई शब्द टाइप करें।",
         "unitNone": "कोई नहीं",
         "units": "इकाइयाँ",
         "min": "न्यूनतम",
@@ -63139,6 +63560,33 @@
         "whereColumn": "शर्त {n} का कॉलम",
         "whereValue": "शर्त {n} का डेटा",
         "whereRemove": "शर्त {n} हटाएँ"
+      },
+      "history": {
+        "intro": "इस पेज का हर बदलाव, आपके द्वारा या Bragnan द्वारा। तस्वीर उससे ठीक पहले का पेज दिखाती है।",
+        "kept": "पिछले 30 बदलाव 90 दिनों तक रखे जाते हैं।",
+        "introShared": "इस पेज पर आपने जो बदला। तस्वीर उससे ठीक पहले का पेज दिखाती है।",
+        "none": "इस पेज पर हाल में कुछ नहीं बदला।",
+        "who": {
+          "you": "आप",
+          "agent": "Bragnan",
+          "agentFor": "Bragnan, {name} के लिए",
+          "gone": "कोई जो चला गया"
+        },
+        "did": {
+          "added": "{count, plural, one {# विजेट जोड़ा गया} other {# विजेट जोड़े गए}}",
+          "removed": "{count, plural, one {# विजेट हटाया गया} other {# विजेट हटाए गए}}",
+          "changed": "{count, plural, one {# विजेट बदला गया} other {# विजेट बदले गए}}",
+          "moved": "{count, plural, one {# विजेट स्थानांतरित किया गया} other {# विजेट स्थानांतरित किए गए}}",
+          "looks": "नाम या रूप बदला गया",
+          "back": "पिछले संस्करण पर वापस गया"
+        },
+        "back": "इससे पहले की स्थिति पर वापस जाएँ",
+        "backTo": "इस बदलाव से पहले की स्थिति पर वापस जाएँ: {what}",
+        "isBack": "पेज वैसा ही है जैसा पहले था। आप इसे इतिहास में वापस ले सकते हैं।",
+        "agentDid": "Bragnan ने यह पेज {ago} बदला।",
+        "undo": "इसे वैसा ही वापस रखें जैसा था",
+        "keep": "इसे रखें",
+        "all": "इतिहास देखें"
       },
       "map": {
         "places": "इस नक्शे के स्थान",
@@ -63514,7 +63962,7 @@
         },
         "pageTile": {
           "title": "इस पेज से “{name}” हटाएं?",
-          "what": "नोट या पिन किया गया उत्तर हमेशा के लिए हटा दिया जाता है। Bragnan में कहीं और से आने वाला हिस्सा वहीं रहता है।",
+          "what": "एक नोट या पिन किया गया उत्तर 90 दिनों तक पृष्ठ के इतिहास में रहता है, जहाँ से आप उसे वापस ला सकते हैं। Bragnan में कहीं और से आने वाली चीज़ें वहीं रहती हैं।",
           "do": "हटाएं"
         },
         "pageShare": {
@@ -67005,6 +67453,7 @@
         "tabs": {
           "looks": "Ad və görünüş",
           "data": "Məlumat",
+          "history": "Tarixçə",
           "sharing": "Paylaşma"
         }
       },
@@ -67131,6 +67580,33 @@
         "whereColumn": "{n} şərtinin sütunu",
         "whereValue": "{n} şərtinin məlumatı",
         "whereRemove": "{n} şərtini sil"
+      },
+      "history": {
+        "intro": "Bu səhifədə sizin və ya Bragnan tərəfindən edilən hər dəyişiklik. Şəkil səhifəni dəyişiklikdən dərhal əvvəl göstərir.",
+        "kept": "Son 30 dəyişiklik 90 gün saxlanılır.",
+        "introShared": "Bu səhifədə etdiyiniz dəyişikliklər. Şəkil səhifəni dəyişiklikdən dərhal əvvəl göstərir.",
+        "none": "Bu səhifədə son vaxtlar heç nə dəyişməyib.",
+        "who": {
+          "you": "Siz",
+          "agent": "Bragnan",
+          "agentFor": "Bragnan, {name} üçün",
+          "gone": "Ayrılmış bir şəxs"
+        },
+        "did": {
+          "added": "{count, plural, one {# vidcet əlavə edildi} other {# vidcet əlavə edildi}}",
+          "removed": "{count, plural, one {# vidcet silindi} other {# vidcet silindi}}",
+          "changed": "{count, plural, one {# vidcet dəyişdirildi} other {# vidcet dəyişdirildi}}",
+          "moved": "{count, plural, one {# vidcet köçürüldü} other {# vidcet köçürüldü}}",
+          "looks": "Ad və ya görünüş dəyişdirildi",
+          "back": "Əvvəlki versiyaya qayıdıldı"
+        },
+        "back": "Əvvəlki vəziyyətə qayıt",
+        "backTo": "Bu dəyişiklikdən əvvəlki vəziyyətə qayıt: {what}",
+        "isBack": "Səhifə əvvəlki vəziyyətindədir. Bunu Tarixçədə geri qaytara bilərsiniz.",
+        "agentDid": "Bragnan bu səhifəni {ago} dəyişdirib.",
+        "undo": "Əvvəlki vəziyyətinə qaytar",
+        "keep": "Saxla",
+        "all": "Tarixçəyə bax"
       },
       "map": {
         "places": "Bu xəritənin yerləri",
@@ -67506,7 +67982,7 @@
         },
         "pageTile": {
           "title": "“{name}” bu səhifədən çıxarılsın?",
-          "what": "Qeyd və ya bərkidilmiş cavab birdəfəlik silinir. Bragnanın başqa yerlərindən gələnlər orada qalır.",
+          "what": "Qeyd və ya bərkidilmiş cavab 90 gün ərzində səhifənin Tarixçəsində qalır və oradan onu geri qaytara bilərsiniz. Bragnanın başqa yerlərindən gələnlər orada qalır.",
           "do": "Çıxar"
         },
         "pageShare": {
@@ -70997,6 +71473,7 @@
         "tabs": {
           "looks": "Անունը և տեսքը",
           "data": "Տվյալներ",
+          "history": "Պատմություն",
           "sharing": "Կիսում"
         }
       },
@@ -71072,7 +71549,7 @@
         "choices": "Ընտրանքներ",
         "choicesAbout": "Մուտքագրեք մեկը, ապա սեղմեք Enter։",
         "unit": "Միավոր",
-        "unitAbout": "Ընտրեք մեկը կամ մուտքագրեք բառ, օրինակ՝ «guests»։",
+        "unitAbout": "Ընտրեք մեկը կամ մուտքագրեք բառ, օրինակ՝ «հյուրեր»։",
         "unitNone": "Ոչ մեկը",
         "units": "Միավորներ",
         "min": "Նվազագույն",
@@ -71123,6 +71600,33 @@
         "whereColumn": "Պայման {n}-ի սյունակ",
         "whereValue": "Պայման {n}-ի տվյալ",
         "whereRemove": "Հեռացնել պայման {n}"
+      },
+      "history": {
+        "intro": "Այս էջի յուրաքանչյուր փոփոխություն՝ ձեր կամ Bragnan-ի կողմից։ Նկարը ցույց է տալիս էջը դրանից անմիջապես առաջ։",
+        "kept": "Վերջին 30 փոփոխությունները պահվում են 90 օր։",
+        "introShared": "Ինչ եք փոխել այս էջում։ Նկարը ցույց է տալիս էջը դրանից անմիջապես առաջ։",
+        "none": "Վերջերս այս էջում ոչինչ չի փոխվել։",
+        "who": {
+          "you": "Դուք",
+          "agent": "Bragnan",
+          "agentFor": "Bragnan, {name}-ի համար",
+          "gone": "Ինչ-որ մեկը, ով հեռացել է"
+        },
+        "did": {
+          "added": "{count, plural, one {Ավելացվել է # վիջեթ} other {Ավելացվել է # վիջեթ}}",
+          "removed": "{count, plural, one {Հեռացվել է # վիջեթ} other {Հեռացվել է # վիջեթ}}",
+          "changed": "{count, plural, one {Փոխվել է # վիջեթ} other {Փոխվել է # վիջեթ}}",
+          "moved": "{count, plural, one {Տեղափոխվել է # վիջեթ} other {Տեղափոխվել է # վիջեթ}}",
+          "looks": "Անվանումը կամ տեսքը փոխվել է",
+          "back": "Վերադարձվել է ավելի վաղ տարբերակին"
+        },
+        "back": "Վերադառնալ նախկին վիճակին",
+        "backTo": "Վերադառնալ այս փոփոխությունից առաջ՝ {what}։",
+        "isBack": "Էջը այնպիսին է, ինչպիսին եղել է առաջ։ Դուք կարող եք հետ վերցնել սա Պատմություն բաժնում։",
+        "agentDid": "Bragnan-ը փոխել է այս էջը {ago}։",
+        "undo": "Վերադարձնել այնպիսին, ինչպիսին եղել է",
+        "keep": "Թողնել այսպես",
+        "all": "Տեսնել պատմությունը"
       },
       "map": {
         "places": "Այս քարտեզի վայրերը",
@@ -71498,7 +72002,7 @@
         },
         "pageTile": {
           "title": "Հեռացնե՞լ «{name}»-ը այս էջից։",
-          "what": "Գրառումը կամ ամրացված պատասխանը անվերադարձ ջնջվում է։ Այն, ինչ գալիս է Bragnan-ի այլ մասերից, մնում է այնտեղ։",
+          "what": "Գրառումը կամ ամրացված պատասխանը մնում է էջի Պատմության մեջ 90 օր, որտեղ դուք կարող եք վերականգնել այն։ Այն, ինչ գալիս է Bragnan-ի այլ մասերից, մնում է այնտեղ։",
           "do": "Հեռացնել"
         },
         "pageShare": {
@@ -74989,6 +75493,7 @@
         "tabs": {
           "looks": "სახელი და გარეგნობა",
           "data": "მონაცემები",
+          "history": "ისტორია",
           "sharing": "გაზიარება"
         }
       },
@@ -75064,7 +75569,7 @@
         "choices": "ვარიანტები",
         "choicesAbout": "აკრიფეთ ერთი, შემდეგ Enter.",
         "unit": "ერთეული",
-        "unitAbout": "აირჩიეთ ერთი ან აკრიფეთ სიტყვა, მაგალითად „guests“.",
+        "unitAbout": "აირჩიეთ ერთი ან აკრიფეთ სიტყვა, მაგალითად „სტუმარი“.",
         "unitNone": "არცერთი",
         "units": "ერთეულები",
         "min": "მინიმუმი",
@@ -75115,6 +75620,33 @@
         "whereColumn": "პირობის {n} სვეტი",
         "whereValue": "პირობის {n} მონაცემი",
         "whereRemove": "პირობის {n} წაშლა"
+      },
+      "history": {
+        "intro": "ამ გვერდის ყველა ცვლილება, თქვენ მიერ ან Bragnan-ის მიერ. სურათი აჩვენებს გვერდს ცვლილებამდე.",
+        "kept": "ბოლო 30 ცვლილება ინახება 90 დღის განმავლობაში.",
+        "introShared": "რაც თქვენ შეცვალეთ ამ გვერდზე. სურათი აჩვენებს გვერდს ცვლილებამდე.",
+        "none": "ამ გვერდზე ბოლო დროს არაფერი შეცვლილა.",
+        "who": {
+          "you": "თქვენ",
+          "agent": "Bragnan",
+          "agentFor": "Bragnan, {name}-ისთვის",
+          "gone": "ვინც წავიდა"
+        },
+        "did": {
+          "added": "{count, plural, one {# ვიჯეტი დაემატა} other {# ვიჯეტი დაემატა}}",
+          "removed": "{count, plural, one {# ვიჯეტი წაიშალა} other {# ვიჯეტი წაიშალა}}",
+          "changed": "{count, plural, one {# ვიჯეტი შეიცვალა} other {# ვიჯეტი შეიცვალა}}",
+          "moved": "{count, plural, one {# ვიჯეტი გადაადგილდა} other {# ვიჯეტი გადაადგილდა}}",
+          "looks": "სახელი ან გარეგნობა შეიცვალა",
+          "back": "დაბრუნდა ადრინდელ ვერსიაზე"
+        },
+        "back": "უკან დაბრუნება",
+        "backTo": "დაბრუნება ამ ცვლილებამდე: {what}",
+        "isBack": "გვერდი ისეთია, როგორიც ადრე იყო. ამის უკან დაბრუნება შეგიძლიათ ისტორიაში.",
+        "agentDid": "Bragnan-მა შეცვალა ეს გვერდი {ago}.",
+        "undo": "დაბრუნება ისე, როგორც იყო",
+        "keep": "დატოვება",
+        "all": "ისტორიის ნახვა"
       },
       "map": {
         "places": "ამ რუკის ადგილები",
@@ -75490,7 +76022,7 @@
         },
         "pageTile": {
           "title": "ამოვაცილოთ „{name}“ ამ გვერდიდან?",
-          "what": "შენიშვნა ან დამაგრებული პასუხი სამუდამოდ წაიშლება. ის, რაც Bragnan-ის სხვა ადგილიდან მოდის, იქ რჩება.",
+          "what": "შენიშვნა ან დამაგრებული პასუხი რჩება გვერდის ისტორიაში 90 დღის განმავლობაში, სადაც შეგიძლიათ მისი დაბრუნება. რაც Bragnan-ის სხვა ადგილიდან მოდის, იქ რჩება.",
           "do": "ამოცილება"
         },
         "pageShare": {
@@ -78981,6 +79513,7 @@
         "tabs": {
           "looks": "Ad ve görünüm",
           "data": "Veri",
+          "history": "Geçmiş",
           "sharing": "Paylaşım"
         }
       },
@@ -79107,6 +79640,33 @@
         "whereColumn": "{n}. koşulun sütunu",
         "whereValue": "{n}. koşulun verisi",
         "whereRemove": "{n}. koşulu kaldırın"
+      },
+      "history": {
+        "intro": "Bu sayfadaki her değişiklik, sizin ya da Bragnan tarafından yapıldı. Resim, sayfayı hemen öncesindeki haliyle gösterir.",
+        "kept": "Son 30 değişiklik, 90 gün boyunca saklanır.",
+        "introShared": "Bu sayfada yaptığınız değişiklikler. Resim, sayfayı hemen öncesindeki haliyle gösterir.",
+        "none": "Bu sayfada son zamanlarda hiçbir şey değişmedi.",
+        "who": {
+          "you": "Siz",
+          "agent": "Bragnan",
+          "agentFor": "Bragnan, {name} için",
+          "gone": "Ayrılan biri"
+        },
+        "did": {
+          "added": "{count, plural, one {# widget eklendi} other {# widget eklendi}}",
+          "removed": "{count, plural, one {# widget kaldırıldı} other {# widget kaldırıldı}}",
+          "changed": "{count, plural, one {# widget değiştirildi} other {# widget değiştirildi}}",
+          "moved": "{count, plural, one {# widget taşındı} other {# widget taşındı}}",
+          "looks": "Ad veya görünüm değiştirildi",
+          "back": "Önceki bir sürüme geri dönüldü"
+        },
+        "back": "Öncesine geri dön",
+        "backTo": "Bu değişiklikten öncesine geri dön: {what}",
+        "isBack": "Sayfa öncesindeki gibi. Bunu Geçmiş'ten geri alabilirsiniz.",
+        "agentDid": "Bragnan bu sayfayı {ago} değiştirdi.",
+        "undo": "Eski haline getir",
+        "keep": "Böyle kalsın",
+        "all": "Geçmişi gör"
       },
       "map": {
         "places": "Bu haritanın yerleri",
@@ -79482,7 +80042,7 @@
         },
         "pageTile": {
           "title": "“{name}” bu sayfadan kaldırılsın mı?",
-          "what": "Bir not veya sabitlenmiş bir yanıt kalıcı olarak silinir. Bragnan'ın başka bir yerinden gelenler orada kalır.",
+          "what": "Bir not veya sabitlenmiş bir yanıt, 90 gün boyunca sayfanın Geçmişinde kalır ve onu oradan geri getirebilirsiniz. Bragnan'ın başka bir yerinden gelenler orada kalır.",
           "do": "Kaldır"
         },
         "pageShare": {
@@ -82973,6 +83533,7 @@
         "tabs": {
           "looks": "Название и внешний вид",
           "data": "Данные",
+          "history": "История",
           "sharing": "Доступ"
         }
       },
@@ -83099,6 +83660,33 @@
         "whereColumn": "Столбец условия {n}",
         "whereValue": "Данные условия {n}",
         "whereRemove": "Удалить условие {n}"
+      },
+      "history": {
+        "intro": "Каждое изменение этой страницы, сделанное вами или Bragnan. На изображении показана страница непосредственно перед изменением.",
+        "kept": "Хранятся последние 30 изменений в течение 90 дней.",
+        "introShared": "Что вы изменили на этой странице. На изображении показана страница непосредственно перед изменением.",
+        "none": "На этой странице в последнее время ничего не менялось.",
+        "who": {
+          "you": "Вы",
+          "agent": "Bragnan",
+          "agentFor": "Bragnan, для {name}",
+          "gone": "Кто-то, кто ушёл"
+        },
+        "did": {
+          "added": "{count, plural, one {Добавлен # виджет} few {Добавлено # виджета} many {Добавлено # виджетов} other {Добавлено # виджета}}",
+          "removed": "{count, plural, one {Удалён # виджет} few {Удалено # виджета} many {Удалено # виджетов} other {Удалено # виджета}}",
+          "changed": "{count, plural, one {Изменён # виджет} few {Изменено # виджета} many {Изменено # виджетов} other {Изменено # виджета}}",
+          "moved": "{count, plural, one {Перемещён # виджет} few {Перемещено # виджета} many {Перемещено # виджетов} other {Перемещено # виджета}}",
+          "looks": "Изменено название или внешний вид",
+          "back": "Возврат к более ранней версии"
+        },
+        "back": "Вернуть как было до",
+        "backTo": "Вернуть как было до этого изменения: {what}",
+        "isBack": "Страница такая, какой была раньше. Вы можете отменить это в разделе «История».",
+        "agentDid": "Bragnan изменил эту страницу {ago}.",
+        "undo": "Вернуть как было",
+        "keep": "Оставить",
+        "all": "Посмотреть историю"
       },
       "map": {
         "places": "Места этой карты",
@@ -83474,7 +84062,7 @@
         },
         "pageTile": {
           "title": "Убрать «{name}» с этой страницы?",
-          "what": "Заметка или закреплённый ответ удаляются навсегда. То, что приходит из других мест Bragnan, остаётся там.",
+          "what": "Заметка или закреплённый ответ остаётся в Истории страницы 90 дней, откуда вы можете вернуть её или его. То, что приходит из других мест в Bragnan, остаётся там.",
           "do": "Убрать"
         },
         "pageShare": {
@@ -86965,6 +87553,7 @@
         "tabs": {
           "looks": "Назва та вигляд",
           "data": "Дані",
+          "history": "Історія",
           "sharing": "Спільний доступ"
         }
       },
@@ -87040,7 +87629,7 @@
         "choices": "Варіанти",
         "choicesAbout": "Введіть один, потім Enter.",
         "unit": "Одиниця",
-        "unitAbout": "Виберіть одну або введіть слово, наприклад «guests».",
+        "unitAbout": "Виберіть одну або введіть слово, наприклад «гості».",
         "unitNone": "Немає",
         "units": "Одиниці",
         "min": "Найменше",
@@ -87091,6 +87680,33 @@
         "whereColumn": "Стовпець умови {n}",
         "whereValue": "Дані умови {n}",
         "whereRemove": "Видалити умову {n}"
+      },
+      "history": {
+        "intro": "Кожна зміна цієї сторінки, яку зробили ви або Bragnan. Зображення показує сторінку безпосередньо перед зміною.",
+        "kept": "Останні 30 змін зберігаються протягом 90 днів.",
+        "introShared": "Що ви змінили на цій сторінці. Зображення показує сторінку безпосередньо перед зміною.",
+        "none": "Останнім часом на цій сторінці нічого не змінювалося.",
+        "who": {
+          "you": "Ви",
+          "agent": "Bragnan",
+          "agentFor": "Bragnan, для {name}",
+          "gone": "Хтось, хто пішов"
+        },
+        "did": {
+          "added": "{count, plural, one {Додано # віджет} few {Додано # віджети} many {Додано # віджетів} other {Додано # віджетів}}",
+          "removed": "{count, plural, one {Видалено # віджет} few {Видалено # віджети} many {Видалено # віджетів} other {Видалено # віджетів}}",
+          "changed": "{count, plural, one {Змінено # віджет} few {Змінено # віджети} many {Змінено # віджетів} other {Змінено # віджетів}}",
+          "moved": "{count, plural, one {Переміщено # віджет} few {Переміщено # віджети} many {Переміщено # віджетів} other {Переміщено # віджетів}}",
+          "looks": "Змінено назву або вигляд",
+          "back": "Повернено до попередньої версії"
+        },
+        "back": "Повернути до стану перед зміною",
+        "backTo": "Повернути до стану перед цією зміною: {what}",
+        "isBack": "Сторінка така, якою була раніше. Ви можете скасувати це в Історії.",
+        "agentDid": "Bragnan змінив цю сторінку {ago}.",
+        "undo": "Повернути як було",
+        "keep": "Залишити",
+        "all": "Переглянути історію"
       },
       "map": {
         "places": "Місця цієї карти",
@@ -87466,7 +88082,7 @@
         },
         "pageTile": {
           "title": "Вилучити «{name}» із цієї сторінки?",
-          "what": "Нотатку або закріплену відповідь буде видалено назавжди. Те, що походить з інших місць у Bragnan, залишиться там.",
+          "what": "Нотатка або закріплена відповідь залишається в Історії сторінки протягом 90 днів, де ви можете її повернути. Те, що надходить з інших місць Bragnan, залишається там.",
           "do": "Вилучити"
         },
         "pageShare": {
