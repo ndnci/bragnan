@@ -49,25 +49,14 @@
       "behind": 14
     }
   },
-  "groups": [
-    "mine",
-    "write",
-    "data",
-    "files",
-    "time",
-    "web",
-    "server"
-  ],
+  "groups": ["mine", "write", "data", "files", "time", "web", "server"],
   "tiles": [
     {
       "id": "answer",
       "group": "write",
       "w": 6,
       "h": 6,
-      "least": [
-        3,
-        2
-      ],
+      "least": [3, 2],
       "once": false,
       "public": true
     },
@@ -76,10 +65,7 @@
       "group": "write",
       "w": 4,
       "h": 4,
-      "least": [
-        2,
-        2
-      ],
+      "least": [2, 2],
       "once": false,
       "public": true
     },
@@ -88,10 +74,7 @@
       "group": "data",
       "w": 6,
       "h": 6,
-      "least": [
-        4,
-        3
-      ],
+      "least": [4, 3],
       "once": false,
       "public": true
     },
@@ -100,10 +83,7 @@
       "group": "data",
       "w": 6,
       "h": 7,
-      "least": [
-        3,
-        4
-      ],
+      "least": [3, 4],
       "once": false,
       "public": true
     },
@@ -112,10 +92,7 @@
       "group": "data",
       "w": 4,
       "h": 5,
-      "least": [
-        2,
-        2
-      ],
+      "least": [2, 2],
       "once": false
     },
     {
@@ -123,10 +100,7 @@
       "group": "time",
       "w": 6,
       "h": 8,
-      "least": [
-        3,
-        4
-      ],
+      "least": [3, 4],
       "once": false,
       "public": true
     },
@@ -135,10 +109,7 @@
       "group": "time",
       "w": 5,
       "h": 7,
-      "least": [
-        3,
-        3
-      ],
+      "least": [3, 3],
       "once": false,
       "public": true
     },
@@ -147,10 +118,7 @@
       "group": "write",
       "w": 4,
       "h": 6,
-      "least": [
-        2,
-        3
-      ],
+      "least": [2, 3],
       "once": false,
       "public": true
     },
@@ -159,10 +127,7 @@
       "group": "write",
       "w": 4,
       "h": 6,
-      "least": [
-        3,
-        3
-      ],
+      "least": [3, 3],
       "once": false
     },
     {
@@ -170,10 +135,7 @@
       "group": "write",
       "w": 4,
       "h": 3,
-      "least": [
-        2,
-        2
-      ],
+      "least": [2, 2],
       "once": false
     },
     {
@@ -181,10 +143,7 @@
       "group": "files",
       "w": 6,
       "h": 6,
-      "least": [
-        3,
-        3
-      ],
+      "least": [3, 3],
       "once": false
     },
     {
@@ -192,10 +151,7 @@
       "group": "web",
       "w": 6,
       "h": 7,
-      "least": [
-        4,
-        3
-      ],
+      "least": [4, 3],
       "once": false
     },
     {
@@ -203,10 +159,7 @@
       "group": "mine",
       "w": 4,
       "h": 6,
-      "least": [
-        3,
-        3
-      ],
+      "least": [3, 3],
       "once": false
     },
     {
@@ -214,10 +167,7 @@
       "group": "mine",
       "w": 4,
       "h": 6,
-      "least": [
-        3,
-        3
-      ],
+      "least": [3, 3],
       "once": false
     },
     {
@@ -225,10 +175,7 @@
       "group": "mine",
       "w": 4,
       "h": 5,
-      "least": [
-        3,
-        3
-      ],
+      "least": [3, 3],
       "once": true
     },
     {
@@ -236,10 +183,7 @@
       "group": "mine",
       "w": 4,
       "h": 5,
-      "least": [
-        3,
-        3
-      ],
+      "least": [3, 3],
       "once": true
     },
     {
@@ -247,10 +191,7 @@
       "group": "time",
       "w": 3,
       "h": 3,
-      "least": [
-        2,
-        2
-      ],
+      "least": [2, 2],
       "once": false,
       "public": true
     },
@@ -259,10 +200,7 @@
       "group": "write",
       "w": 6,
       "h": 9,
-      "least": [
-        4,
-        6
-      ],
+      "least": [4, 6],
       "once": true
     },
     {
@@ -270,10 +208,7 @@
       "group": "mine",
       "w": 4,
       "h": 5,
-      "least": [
-        3,
-        3
-      ],
+      "least": [3, 3],
       "once": true
     },
     {
@@ -281,10 +216,7 @@
       "group": "files",
       "w": 4,
       "h": 5,
-      "least": [
-        3,
-        3
-      ],
+      "least": [3, 3],
       "once": true
     },
     {
@@ -292,10 +224,7 @@
       "group": "files",
       "w": 8,
       "h": 8,
-      "least": [
-        3,
-        5
-      ],
+      "least": [3, 5],
       "once": false
     },
     {
@@ -303,10 +232,7 @@
       "group": "files",
       "w": 3,
       "h": 3,
-      "least": [
-        2,
-        2
-      ],
+      "least": [2, 2],
       "once": false
     },
     {
@@ -314,10 +240,7 @@
       "group": "mine",
       "w": 4,
       "h": 6,
-      "least": [
-        3,
-        3
-      ],
+      "least": [3, 3],
       "once": true
     },
     {
@@ -325,10 +248,7 @@
       "group": "mine",
       "w": 4,
       "h": 4,
-      "least": [
-        3,
-        2
-      ],
+      "least": [3, 2],
       "once": true
     },
     {
@@ -336,10 +256,7 @@
       "group": "mine",
       "w": 3,
       "h": 4,
-      "least": [
-        3,
-        2
-      ],
+      "least": [3, 2],
       "once": true
     },
     {
@@ -347,10 +264,7 @@
       "group": "mine",
       "w": 4,
       "h": 4,
-      "least": [
-        3,
-        2
-      ],
+      "least": [3, 2],
       "once": true
     },
     {
@@ -358,10 +272,7 @@
       "group": "time",
       "w": 4,
       "h": 6,
-      "least": [
-        3,
-        5
-      ],
+      "least": [3, 5],
       "once": true
     },
     {
@@ -369,10 +280,7 @@
       "group": "time",
       "w": 4,
       "h": 4,
-      "least": [
-        3,
-        3
-      ],
+      "least": [3, 3],
       "once": false,
       "public": true
     },
@@ -381,10 +289,7 @@
       "group": "time",
       "w": 4,
       "h": 5,
-      "least": [
-        3,
-        4
-      ],
+      "least": [3, 4],
       "once": false,
       "public": true
     },
@@ -393,10 +298,7 @@
       "group": "web",
       "w": 4,
       "h": 4,
-      "least": [
-        2,
-        2
-      ],
+      "least": [2, 2],
       "once": false,
       "public": true
     },
@@ -405,10 +307,7 @@
       "group": "time",
       "w": 3,
       "h": 3,
-      "least": [
-        2,
-        2
-      ],
+      "least": [2, 2],
       "once": false,
       "public": true
     },
@@ -417,10 +316,7 @@
       "group": "time",
       "w": 3,
       "h": 3,
-      "least": [
-        2,
-        3
-      ],
+      "least": [2, 3],
       "once": false,
       "public": true
     },
@@ -429,10 +325,7 @@
       "group": "files",
       "w": 4,
       "h": 5,
-      "least": [
-        2,
-        2
-      ],
+      "least": [2, 2],
       "once": false,
       "public": true
     },
@@ -441,10 +334,7 @@
       "group": "files",
       "w": 6,
       "h": 7,
-      "least": [
-        3,
-        3
-      ],
+      "least": [3, 3],
       "once": false
     },
     {
@@ -452,10 +342,7 @@
       "group": "files",
       "w": 5,
       "h": 7,
-      "least": [
-        3,
-        4
-      ],
+      "least": [3, 4],
       "once": false
     },
     {
@@ -463,10 +350,7 @@
       "group": "web",
       "w": 6,
       "h": 8,
-      "least": [
-        3,
-        3
-      ],
+      "least": [3, 3],
       "once": false
     },
     {
@@ -474,10 +358,7 @@
       "group": "web",
       "w": 4,
       "h": 6,
-      "least": [
-        2,
-        2
-      ],
+      "least": [2, 2],
       "once": false
     },
     {
@@ -485,10 +366,7 @@
       "group": "mine",
       "w": 4,
       "h": 4,
-      "least": [
-        3,
-        3
-      ],
+      "least": [3, 3],
       "once": true
     },
     {
@@ -496,10 +374,7 @@
       "group": "mine",
       "w": 4,
       "h": 4,
-      "least": [
-        3,
-        3
-      ],
+      "least": [3, 3],
       "once": true
     },
     {
@@ -507,10 +382,7 @@
       "group": "mine",
       "w": 4,
       "h": 4,
-      "least": [
-        3,
-        3
-      ],
+      "least": [3, 3],
       "once": true
     },
     {
@@ -518,10 +390,7 @@
       "group": "server",
       "w": 4,
       "h": 5,
-      "least": [
-        3,
-        4
-      ],
+      "least": [3, 4],
       "once": true
     },
     {
@@ -529,10 +398,7 @@
       "group": "server",
       "w": 8,
       "h": 8,
-      "least": [
-        5,
-        5
-      ],
+      "least": [5, 5],
       "once": true
     }
   ],
@@ -555,78 +421,38 @@
       "tiles": [
         {
           "kind": "ask",
-          "at": [
-            0,
-            0,
-            8,
-            7
-          ]
+          "at": [0, 0, 8, 7]
         },
         {
           "kind": "clock",
-          "at": [
-            8,
-            0,
-            4,
-            3
-          ]
+          "at": [8, 0, 4, 3]
         },
         {
           "kind": "inbox",
-          "at": [
-            8,
-            3,
-            4,
-            4
-          ]
+          "at": [8, 3, 4, 4]
         },
         {
           "kind": "agenda",
-          "at": [
-            0,
-            7,
-            4,
-            6
-          ]
+          "at": [0, 7, 4, 6]
         },
         {
           "kind": "tasks",
-          "at": [
-            4,
-            7,
-            4,
-            6
-          ],
+          "at": [4, 7, 4, 6],
           "config": {
             "when": "today"
           }
         },
         {
           "kind": "month",
-          "at": [
-            8,
-            7,
-            4,
-            6
-          ]
+          "at": [8, 7, 4, 6]
         },
         {
           "kind": "reminders",
-          "at": [
-            0,
-            13,
-            4,
-            5
-          ]
+          "at": [0, 13, 4, 5]
         },
         {
           "kind": "weather",
-          "at": [
-            4,
-            13,
-            5,
-            5
-          ],
+          "at": [4, 13, 5, 5],
           "needs": "weather",
           "config": {
             "place_value": "~city"
@@ -634,18 +460,11 @@
         },
         {
           "kind": "values",
-          "at": [
-            9,
-            13,
-            3,
-            5
-          ],
+          "at": [9, 13, 3, 5],
           "title": "@where",
           "needs": "weather",
           "config": {
-            "values": [
-              "~city"
-            ]
+            "values": ["~city"]
           }
         }
       ]
@@ -656,66 +475,31 @@
       "tiles": [
         {
           "kind": "tasks",
-          "at": [
-            0,
-            0,
-            5,
-            8
-          ]
+          "at": [0, 0, 5, 8]
         },
         {
           "kind": "note",
-          "at": [
-            5,
-            0,
-            4,
-            4
-          ]
+          "at": [5, 0, 4, 4]
         },
         {
           "kind": "inbox",
-          "at": [
-            5,
-            4,
-            4,
-            4
-          ]
+          "at": [5, 4, 4, 4]
         },
         {
           "kind": "automations",
-          "at": [
-            9,
-            0,
-            3,
-            8
-          ]
+          "at": [9, 0, 3, 8]
         },
         {
           "kind": "timer",
-          "at": [
-            0,
-            8,
-            3,
-            5
-          ]
+          "at": [0, 8, 3, 5]
         },
         {
           "kind": "requests",
-          "at": [
-            3,
-            8,
-            5,
-            5
-          ]
+          "at": [3, 8, 5, 5]
         },
         {
           "kind": "goals",
-          "at": [
-            8,
-            8,
-            4,
-            5
-          ],
+          "at": [8, 8, 4, 5],
           "needs": "goals"
         }
       ]
@@ -795,31 +579,15 @@
       "tiles": [
         {
           "kind": "values",
-          "at": [
-            0,
-            0,
-            4,
-            9
-          ],
+          "at": [0, 0, 4, 9],
           "title": "@trip",
           "config": {
-            "values": [
-              "~destination",
-              "~departure",
-              "~nights",
-              "~travellers",
-              "~budget"
-            ]
+            "values": ["~destination", "~departure", "~nights", "~travellers", "~budget"]
           }
         },
         {
           "kind": "countdown",
-          "at": [
-            4,
-            0,
-            4,
-            5
-          ],
+          "at": [4, 0, 4, 5],
           "title": "@leaving",
           "config": {
             "symbol": "plane",
@@ -828,12 +596,7 @@
         },
         {
           "kind": "weather",
-          "at": [
-            8,
-            0,
-            4,
-            5
-          ],
+          "at": [8, 0, 4, 5],
           "needs": "weather",
           "config": {
             "place_value": "~destination"
@@ -841,46 +604,23 @@
         },
         {
           "kind": "map",
-          "at": [
-            4,
-            5,
-            8,
-            9
-          ],
+          "at": [4, 5, 8, 9],
           "title": "@there",
           "config": {
-            "values": [
-              "~destination"
-            ]
+            "values": ["~destination"]
           }
         },
         {
           "kind": "checklist",
-          "at": [
-            0,
-            9,
-            4,
-            10
-          ],
+          "at": [0, 9, 4, 10],
           "title": "@pack",
           "config": {
-            "items": [
-              "@papers",
-              "@tickets",
-              "@charger",
-              "@medicine",
-              "@clothes"
-            ]
+            "items": ["@papers", "@tickets", "@charger", "@medicine", "@clothes"]
           }
         },
         {
           "kind": "note",
-          "at": [
-            4,
-            14,
-            4,
-            5
-          ],
+          "at": [4, 14, 4, 5],
           "title": "@sums",
           "config": {
             "text": "@plan"
@@ -888,20 +628,11 @@
         },
         {
           "kind": "currencies",
-          "at": [
-            8,
-            14,
-            4,
-            5
-          ],
+          "at": [8, 14, 4, 5],
           "needs": "currency_rates",
           "config": {
             "currency": "EUR",
-            "into": [
-              "USD",
-              "GBP",
-              "CHF"
-            ],
+            "into": ["USD", "GBP", "CHF"],
             "amount_value": "~budget"
           }
         }
@@ -1054,41 +785,22 @@
       "tiles": [
         {
           "kind": "values",
-          "at": [
-            0,
-            0,
-            4,
-            5
-          ],
+          "at": [0, 0, 4, 5],
           "title": "@sums",
           "config": {
-            "values": [
-              "~budget",
-              "~spent",
-              "~left"
-            ]
+            "values": ["~budget", "~spent", "~left"]
           }
         },
         {
           "kind": "note",
-          "at": [
-            0,
-            5,
-            4,
-            3
-          ],
+          "at": [0, 5, 4, 3],
           "config": {
             "text": "@rest"
           }
         },
         {
           "kind": "chart",
-          "at": [
-            4,
-            0,
-            4,
-            8
-          ],
+          "at": [4, 0, 4, 8],
           "title": "@where",
           "config": {
             "table_id": "~table",
@@ -1102,12 +814,7 @@
         },
         {
           "kind": "chart",
-          "at": [
-            8,
-            0,
-            4,
-            8
-          ],
+          "at": [8, 0, 4, 8],
           "title": "@weeks",
           "config": {
             "table_id": "~table",
@@ -1123,12 +830,7 @@
         },
         {
           "kind": "table",
-          "at": [
-            0,
-            8,
-            12,
-            8
-          ],
+          "at": [0, 8, 12, 8],
           "title": "@expenses",
           "config": {
             "table_id": "~table"
@@ -1200,12 +902,7 @@
       "tiles": [
         {
           "kind": "countdown",
-          "at": [
-            0,
-            0,
-            4,
-            4
-          ],
+          "at": [0, 0, 4, 4],
           "title": "@party",
           "config": {
             "symbol": "star",
@@ -1214,30 +911,15 @@
         },
         {
           "kind": "values",
-          "at": [
-            4,
-            0,
-            4,
-            6
-          ],
+          "at": [4, 0, 4, 6],
           "title": "@sums",
           "config": {
-            "values": [
-              "~guests",
-              "~day",
-              "~each",
-              "~total"
-            ]
+            "values": ["~guests", "~day", "~each", "~total"]
           }
         },
         {
           "kind": "buttons",
-          "at": [
-            8,
-            0,
-            4,
-            3
-          ],
+          "at": [8, 0, 4, 3],
           "title": "@coming",
           "config": {
             "buttons": [
@@ -1258,12 +940,7 @@
         },
         {
           "kind": "note",
-          "at": [
-            8,
-            3,
-            4,
-            9
-          ],
+          "at": [8, 3, 4, 9],
           "title": "@buy",
           "config": {
             "text": "@list"
@@ -1271,38 +948,18 @@
         },
         {
           "kind": "poll",
-          "at": [
-            0,
-            4,
-            4,
-            8
-          ],
+          "at": [0, 4, 4, 8],
           "config": {
             "text": "@when",
-            "items": [
-              "@friday",
-              "@saturday",
-              "@sunday"
-            ]
+            "items": ["@friday", "@saturday", "@sunday"]
           }
         },
         {
           "kind": "checklist",
-          "at": [
-            4,
-            6,
-            4,
-            6
-          ],
+          "at": [4, 6, 4, 6],
           "title": "@todo",
           "config": {
-            "items": [
-              "@invite",
-              "@place",
-              "@music",
-              "@food",
-              "@neighbours"
-            ]
+            "items": ["@invite", "@place", "@music", "@food", "@neighbours"]
           }
         }
       ]
@@ -1381,12 +1038,7 @@
       "tiles": [
         {
           "kind": "timeline",
-          "at": [
-            0,
-            0,
-            5,
-            8
-          ],
+          "at": [0, 0, 5, 8],
           "title": "@ahead",
           "config": {
             "table_id": "~table",
@@ -1397,12 +1049,7 @@
         },
         {
           "kind": "chart",
-          "at": [
-            5,
-            0,
-            3,
-            8
-          ],
+          "at": [5, 0, 3, 8],
           "title": "@progress",
           "config": {
             "table_id": "~table",
@@ -1412,29 +1059,15 @@
         },
         {
           "kind": "checklist",
-          "at": [
-            8,
-            0,
-            4,
-            5
-          ],
+          "at": [8, 0, 4, 5],
           "title": "@questions",
           "config": {
-            "items": [
-              "@who",
-              "@cost",
-              "@risk"
-            ]
+            "items": ["@who", "@cost", "@risk"]
           }
         },
         {
           "kind": "buttons",
-          "at": [
-            8,
-            5,
-            4,
-            3
-          ],
+          "at": [8, 5, 4, 3],
           "title": "@help",
           "config": {
             "buttons": [
@@ -1448,12 +1081,7 @@
         },
         {
           "kind": "table",
-          "at": [
-            0,
-            8,
-            8,
-            6
-          ],
+          "at": [0, 8, 8, 6],
           "title": "@steps",
           "config": {
             "table_id": "~table"
@@ -1461,12 +1089,7 @@
         },
         {
           "kind": "files",
-          "at": [
-            8,
-            8,
-            4,
-            6
-          ]
+          "at": [8, 8, 4, 6]
         }
       ]
     },
@@ -1476,69 +1099,34 @@
       "tiles": [
         {
           "kind": "checklist",
-          "at": [
-            0,
-            0,
-            4,
-            8
-          ],
+          "at": [0, 0, 4, 8],
           "title": "@shopping",
           "config": {
-            "items": [
-              "@milk",
-              "@bread",
-              "@fruit",
-              "@soap"
-            ]
+            "items": ["@milk", "@bread", "@fruit", "@soap"]
           }
         },
         {
           "kind": "month",
-          "at": [
-            4,
-            0,
-            4,
-            6
-          ]
+          "at": [4, 0, 4, 6]
         },
         {
           "kind": "birthdays",
-          "at": [
-            8,
-            0,
-            4,
-            4
-          ]
+          "at": [8, 0, 4, 4]
         },
         {
           "kind": "reminders",
-          "at": [
-            8,
-            4,
-            4,
-            4
-          ]
+          "at": [8, 4, 4, 4]
         },
         {
           "kind": "tasks",
-          "at": [
-            4,
-            6,
-            4,
-            6
-          ],
+          "at": [4, 6, 4, 6],
           "config": {
             "when": "week"
           }
         },
         {
           "kind": "note",
-          "at": [
-            0,
-            8,
-            4,
-            4
-          ],
+          "at": [0, 8, 4, 4],
           "title": "@know",
           "config": {
             "text": "@numbers"
@@ -1546,12 +1134,7 @@
         },
         {
           "kind": "links",
-          "at": [
-            8,
-            8,
-            4,
-            4
-          ],
+          "at": [8, 8, 4, 4],
           "title": "@sites",
           "config": {
             "links": [
@@ -1637,30 +1220,15 @@
       "tiles": [
         {
           "kind": "values",
-          "at": [
-            0,
-            0,
-            4,
-            7
-          ],
+          "at": [0, 0, 4, 7],
           "title": "@project",
           "config": {
-            "values": [
-              "~version",
-              "~released",
-              "~stars",
-              "~issues"
-            ]
+            "values": ["~version", "~released", "~stars", "~issues"]
           }
         },
         {
           "kind": "countdown",
-          "at": [
-            4,
-            0,
-            4,
-            4
-          ],
+          "at": [4, 0, 4, 4],
           "title": "@since",
           "config": {
             "symbol": "rocket",
@@ -1669,12 +1237,7 @@
         },
         {
           "kind": "links",
-          "at": [
-            8,
-            0,
-            4,
-            4
-          ],
+          "at": [8, 0, 4, 4],
           "title": "@sites",
           "config": {
             "links": [
@@ -1695,12 +1258,7 @@
         },
         {
           "kind": "note",
-          "at": [
-            4,
-            4,
-            8,
-            3
-          ],
+          "at": [4, 4, 8, 3],
           "title": "@another",
           "config": {
             "text": "@how"
@@ -1708,29 +1266,15 @@
         },
         {
           "kind": "checklist",
-          "at": [
-            0,
-            7,
-            6,
-            5
-          ],
+          "at": [0, 7, 6, 5],
           "title": "@try",
           "config": {
-            "items": [
-              "@notes",
-              "@update",
-              "@star"
-            ]
+            "items": ["@notes", "@update", "@star"]
           }
         },
         {
           "kind": "buttons",
-          "at": [
-            6,
-            7,
-            6,
-            5
-          ],
+          "at": [6, 7, 6, 5],
           "title": "@help",
           "config": {
             "buttons": [
