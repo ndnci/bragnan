@@ -34,6 +34,7 @@ export function SpacesInBrief({
   error?: string;
 }) {
   const t = useTranslations("brief.spaces");
+  const tv = useTranslations("views");
   const format = useFormatter();
   const label = useWorkspaceLabel();
   const offered = useOffered("space_threads");
@@ -63,6 +64,7 @@ export function SpacesInBrief({
           required
           data={shared.map((w) => ({ value: w.id, label: label(w) }))}
           value={value.space_ids}
+          placeholder={tv("choose")}
           error={error}
           onChange={(space_ids) => onChange({ ...value, space_ids })}
         />
