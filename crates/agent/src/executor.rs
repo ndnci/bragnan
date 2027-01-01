@@ -125,6 +125,12 @@ a line ```, before anything that is not in it.";
 const ANSWER_NOW: &str = "[System notice] Your last reply was empty: nobody saw a word of it. Do not think at \
 length again: call the next tool now, or write your answer with what you already have.";
 const MAX_REPLY_CHARS: usize = 100_000;
+/// The result of an action the person stopped: read again when they launch the request again, which goes on from there.
+const STOPPED: &str = "Interrupted: the user stopped the request while this action ran. If the work goes on, they \
+launched it again: do this action again when it is still needed.";
+/// The same for one that may have done something.
+const STOPPED_UNSURE: &str = "Interrupted: the user stopped the request while this action ran, and whether it took \
+effect is uncertain. If the work goes on, they launched it again: look at what is there before doing this action again.";
 /// The switch of what a model thinks, in `contracts/features.json`.
 const SHOW_THOUGHTS: &str = "thoughts";
 const DELTA_FLUSH: Duration = Duration::from_millis(80);
@@ -1804,6 +1810,7 @@ async fn work(
         holds: true,
         research: run.researching(),
         tested,
+        fast: run.fast,
         clock,
         publish_deltas: true,
         check: None,
@@ -1987,6 +1994,7 @@ pub async fn read(
         holds: false,
         research: false,
         tested: false,
+        fast: false,
         clock: Clock::from(run),
         publish_deltas: false,
         check: None,
@@ -2073,6 +2081,8 @@ enum StopRule {
     UnknownCost,
     /// The person asked for what it found so far.
     Asked,
+    /// The person wants a quick answer, and it worked long enough for one.
+    Fast,
     Loop,
     NoProgress,
 }
@@ -2086,7 +2096,7 @@ impl StopRule {
             StopRule::Time | StopRule::HelperTime => "time_limit",
             StopRule::OwnBudget => "request_budget",
             StopRule::UnknownCost => "cost_unknown",
-            StopRule::Asked => "concluded",
+            StopRule::Asked | StopRule::Fast => "concluded",
             StopRule::Loop => "loop_detected",
             StopRule::NoProgress => "no_progress",
         }
@@ -2104,6 +2114,7 @@ impl StopRule {
                 "it was given a budget, and what this model costs is not known, so the budget cannot be followed"
             }
             StopRule::Asked => "the user asked for what you found so far",
+            StopRule::Fast => "the user wants a quick answer",
             StopRule::Loop => "the same action was being repeated without progress",
             StopRule::NoProgress => "several actions failed in a row",
         }
@@ -2314,6 +2325,8 @@ struct AgentLoop<'a> {
     research: bool,
     /// Code that is kept is given with its tests ([`tested_code`]).
     tested: bool,
+    /// The person wants a quick answer, as read at the last checkpoint (ADR-0286).
+    fast: bool,
     clock: Clock,
     publish_deltas: bool,
     /// The check of the answer before it is given, while there is one (ADR-0237).
@@ -2339,6 +2352,8 @@ struct Thought {
     hidden: Mutex<BTreeSet<String>>,
     /// The person will read in the details which model could not follow.
     told: AtomicBool,
+    /// An action of this request did not fit in the first length: the next ones have the longer one at once.
+    long_actions: AtomicBool,
 }
 
 impl Thought {
@@ -2350,15 +2365,20 @@ impl Thought {
             refused: Mutex::default(),
             hidden: Mutex::default(),
             told: AtomicBool::new(false),
+            long_actions: AtomicBool::new(false),
         }
     }
 
     /// The longest reply asked for at first, and once one was cut before it said anything.
     fn room(&self) -> (u32, u32) {
-        match self.asked {
+        let (first, more) = match self.asked {
             Some(Thinking::Deep) => (MORE_OUTPUT_TOKENS, DEEP_OUTPUT_TOKENS),
             _ => (MAX_OUTPUT_TOKENS, MORE_OUTPUT_TOKENS),
+        };
+        if self.long_actions.load(Ordering::Relaxed) {
+            return (more, more);
         }
+        (first, more)
     }
 
     fn hide(&self, model: &str) {
@@ -2561,7 +2581,12 @@ impl AgentLoop<'_> {
                 .into_iter()
                 .filter(|n| self.registry.get(n).is_some()),
         );
-        if self.can_ask && !offered.is_empty() {
+        if self.fast {
+            // What takes long is not for a quick answer.
+            for name in [DELEGATE, UPDATE_PLAN, RESEARCH_MODE, SHARE_PROGRESS] {
+                offered.remove(name);
+            }
+        } else if self.can_ask && !offered.is_empty() {
             let mut own = vec![RESEARCH_MODE];
             if self.research {
                 own.push(SHARE_PROGRESS);
@@ -2573,6 +2598,15 @@ impl AgentLoop<'_> {
             );
         }
         offered
+    }
+
+    /// What the person asked since, read between two steps. A quick answer is one as long as the instance offers them.
+    async fn controls(&self) -> Result<runs::Controls, JobError> {
+        let mut now = runs::controls(self.db, self.scope, self.control_run)
+            .await
+            .map_err(retry)?;
+        now.fast &= self.registry.switches().has(runs::FAST_FEATURE);
+        Ok(now)
     }
 
     /// What the request may use now, as read at a checkpoint.
@@ -2590,7 +2624,9 @@ impl AgentLoop<'_> {
         offered: &BTreeSet<String>,
     ) {
         self.research = controls.research;
-        self.context = if self.research {
+        self.context = if self.fast {
+            format!("{}{FAST}", self.base_context)
+        } else if self.research {
             format!(
                 "{}{}",
                 self.base_context,
@@ -2600,6 +2636,7 @@ impl AgentLoop<'_> {
             self.base_context.clone()
         };
         if self.tested
+            && !self.fast
             && let Some(guide) = tested_code::guide(offered.iter())
         {
             self.context.push_str(&guide);
@@ -2913,6 +2950,7 @@ impl AgentLoop<'_> {
     /// correction.
     async fn begin_check(&mut self, run: &Run) -> Result<(), JobError> {
         if !run.self_check
+            || self.fast
             || run.id != self.control_run
             || !self.publish_deltas
             || !self.registry.switches().has(self_check::FEATURE)
@@ -3063,15 +3101,14 @@ impl AgentLoop<'_> {
                 continue;
             }
 
-            let controls = runs::controls(self.db, self.scope, self.control_run)
-                .await
-                .map_err(retry)?;
+            let controls = self.controls().await?;
             if controls.cancel || self.stop.asked() {
                 return Ok(LoopEnd::Cancelled(String::new()));
             }
             if controls.pause && (self.can_ask || self.holds) {
                 return self.pause_here(run).await;
             }
+            self.fast = controls.fast;
             if run.id == self.control_run {
                 runs::set_worked(self.db, self.scope, run.id, self.clock.worked_ms())
                     .await
@@ -3600,9 +3637,7 @@ impl AgentLoop<'_> {
                 }
                 _ = tokio::time::sleep(left.min(CONTROL_CHECK)) => {}
             }
-            let controls = runs::controls(self.db, self.scope, self.control_run)
-                .await
-                .map_err(retry)?;
+            let controls = self.controls().await?;
             if controls.cancel {
                 return Ok(true);
             }
@@ -3680,6 +3715,9 @@ impl AgentLoop<'_> {
     async fn limit(&self, run: &Run, rule: StopRule) -> Result<LoopEnd, JobError> {
         if self.has_draft() {
             return Ok(LoopEnd::Answered(String::new()));
+        }
+        if self.fast && rule.of_the_instance() {
+            return self.stop(run, StopRule::Fast).await;
         }
         let a_limit = matches!(rule, StopRule::MaxTurns | StopRule::MaxToolCalls) || rule.shared();
         if self.held_at_limits() && a_limit && (run.id == self.control_run || rule.shared()) {
@@ -3849,7 +3887,7 @@ impl AgentLoop<'_> {
     /// How much this model is asked to think: what the person chose, in its own terms. One that cannot
     /// follow does as it usually does, and the details of the request say so.
     async fn level(&self, cand: &Candidate) -> Result<Option<Level>, JobError> {
-        let Some(asked) = self.thought.asked else {
+        let Some(asked) = self.fast.then_some(Thinking::Quick).or(self.thought.asked) else {
             return Ok(None);
         };
         let known = self
@@ -3879,7 +3917,7 @@ impl AgentLoop<'_> {
             .or_else(|| bragnan_providers::thinking::by_name(cand.provider.kind(), &cand.model))
             .and_then(|t| t.level(asked))
             .filter(|_| !refused);
-        if level.is_none() && !self.thought.told.swap(true, Ordering::Relaxed) {
+        if level.is_none() && !self.fast && !self.thought.told.swap(true, Ordering::Relaxed) {
             runs::thinking_unheard(self.db, self.scope, self.control_run, &cand.model)
                 .await
                 .map_err(retry)?;
@@ -4310,6 +4348,9 @@ impl AgentLoop<'_> {
                     continue;
                 }
                 if !said && room < more_room {
+                    if calls.last().is_some_and(is_broken) {
+                        self.thought.long_actions.store(true, Ordering::Relaxed);
+                    }
                     room = more_room;
                     kept = Some(ModelTurn {
                         text: format!("{before}{text}"),
@@ -4358,9 +4399,7 @@ impl AgentLoop<'_> {
         transcript: &[ChatMessage],
         calls: Vec<Part>,
     ) -> Result<CallsOutcome, JobError> {
-        let controls = runs::controls(self.db, self.scope, self.control_run)
-            .await
-            .map_err(retry)?;
+        let controls = self.controls().await?;
         let limits = self.limits(&controls);
         let all = reliability::actions(transcript, |name| self.only_reads(name));
         let mut delegations = all
@@ -4375,6 +4414,8 @@ impl AgentLoop<'_> {
         let mut stop = None;
         if controls.conclude {
             stop = Some(StopRule::Asked);
+        } else if controls.fast && total_calls > limits.actions as usize {
+            stop = Some(StopRule::Fast);
         } else if total_calls > limits.actions as usize {
             // The request waits with its calls, which are made if it is given more.
             if self.held_at_limits() && run.id == self.control_run {
@@ -4400,9 +4441,7 @@ impl AgentLoop<'_> {
             // One turn may hold many long actions: the person and the limits are heard between them.
             // What is already done is kept in its steps, and given back when the request goes on.
             if at > 0 && stop.is_none() {
-                let controls = runs::controls(self.db, self.scope, self.control_run)
-                    .await
-                    .map_err(retry)?;
+                let controls = self.controls().await?;
                 if controls.cancel || self.stop.asked() {
                     return Ok(CallsOutcome::Cancelled);
                 }
@@ -4415,6 +4454,8 @@ impl AgentLoop<'_> {
                     .is_some_and(|m| self.clock.worked_ms() >= i64::from(m) * 60_000);
                 if controls.conclude {
                     stop = Some(StopRule::Asked);
+                } else if late && controls.fast {
+                    stop = Some(StopRule::Fast);
                 } else if late {
                     if self.held_at_limits() {
                         return Ok(CallsOutcome::Held(Some(StopRule::Time)));
@@ -4648,7 +4689,11 @@ impl AgentLoop<'_> {
         // Already finished in an earlier attempt: replay the stored result.
         if step.status.is_terminal() {
             return Ok(CallResult::Done(step.result.unwrap_or_else(|| {
-                error_record("The outcome of this action is unknown.")
+                error_record(match step.status {
+                    StepStatus::Cancelled => STOPPED,
+                    StepStatus::Uncertain => STOPPED_UNSURE,
+                    _ => "The outcome of this action is unknown.",
+                })
             })));
         }
 
@@ -5061,12 +5106,12 @@ impl AgentLoop<'_> {
                     // Worker shutdown: the step stays `running`; the next attempt replays or reconciles it.
                     self.stop.by_person()?;
                     let (status, summary, told) = if def.effect == Effect::Read {
-                        (StepStatus::Cancelled, "Stopped at your request.", "The user stopped this action.")
+                        (StepStatus::Cancelled, "Stopped at your request.", STOPPED)
                     } else {
                         (
                             StepStatus::Uncertain,
                             "Stopped at your request: whether this action took effect is unknown.",
-                            "The user stopped this action; whether it took effect is uncertain.",
+                            STOPPED_UNSURE,
                         )
                     };
                     return self.finish_call(run, step.id, status, summary, error_record(told)).await;
@@ -5891,6 +5936,7 @@ impl AgentLoop<'_> {
             holds: self.can_ask || self.holds,
             research: self.research,
             tested: self.tested,
+            fast: self.fast,
             clock: self.clock,
             publish_deltas: false,
             check: None,
@@ -6002,7 +6048,7 @@ impl AgentLoop<'_> {
     /// A stop rule fired: ask the model once, without tools, to report honestly; then end. When
     /// the person asked for what it found, that is its answer, and nothing stopped it early.
     async fn stop(&self, run: &Run, rule: StopRule) -> Result<LoopEnd, JobError> {
-        if rule != StopRule::Asked {
+        if !matches!(rule, StopRule::Asked | StopRule::Fast) {
             runs::set_stop_reason(self.db, self.scope, run.id, rule.code())
                 .await
                 .map_err(retry)?;
@@ -6033,6 +6079,14 @@ impl AgentLoop<'_> {
                  not check or finish."
                     .to_owned(),
                 "Writing the conclusion",
+            )
+        } else if rule == StopRule::Fast {
+            (
+                "[System notice] The user wants a quick answer, and you worked long enough for one. Without \
+                 calling any tool, answer now from what you found so far: the answer itself first, with its \
+                 sources, then in one or two sentences what you did not check."
+                    .to_owned(),
+                "Writing the answer",
             )
         } else {
             self.offer(run, rule, &[]).await?;
@@ -6161,6 +6215,12 @@ fn research_brief(own: bool, limits: &RunLimits, turns_done: usize, worked_ms: i
 
 /// Minutes in which a deep research gives a first whole answer.
 const FIRST_ANSWER_MIN: i64 = 15;
+
+/// What a request whose person wants a quick answer is told (ADR-0286).
+const FAST: &str = "\n\nThe user chose a quick answer: they would rather have a good one within a minute or two than a perfect one \
+                    later. Answer at once from what you know when it does not change. Otherwise make your searches in one call, \
+                    open two or three pages at most, those that decide, and answer. Say in a few words what you did not \
+                    check, and never present a guess as a fact. What they asked you to do is still done, and done well.";
 
 /// What a helper of a deep research is told.
 const HELPER_RESEARCH: &str = "\n\nThis sub-task is part of a deep research, whose user waits. You have a few minutes: make several \

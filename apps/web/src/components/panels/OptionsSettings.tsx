@@ -51,6 +51,7 @@ import {
   IconLock,
   IconLogin2,
   IconMail,
+  IconMicrophone,
   IconMessages,
   IconPalette,
   IconPlugConnected,
@@ -94,6 +95,7 @@ import { InfoBadge } from "../Explain";
 import { OptionForm, OptionRemoval } from "./options/OptionForm";
 import { SignalLink } from "./options/SignalLink";
 import { SearchPart } from "./server/SearchPart";
+import { DictationNow } from "./voice/DictationNow";
 import { Card, PanelSkeleton } from "./ui";
 
 const ICONS: Record<string, Icon> = {
@@ -156,6 +158,7 @@ const ICONS: Record<string, Icon> = {
   model_failover: IconArrowsExchange,
   learning: IconSchool,
   topics: IconFolders,
+  dictation: IconMicrophone,
   home_layout: IconLayoutDashboard,
   accent: IconPalette,
   request_limits: IconGauge,
@@ -212,6 +215,7 @@ export function OptionCard({ id, only }: OptionsOf) {
     backups: { title: t("units.backups.name") },
     home: { title: t("home.title"), intro: t("home.intro") },
     wake: { title: t("units.wake_phrase.name") },
+    dictation: { title: t("units.dictation.name") },
     models: { title: t("models.title"), intro: t("models.intro") },
     requests: { title: t("requests.title"), intro: t("requests.intro", { tab: tt("limits") }) },
   };
@@ -227,9 +231,8 @@ export function OptionCard({ id, only }: OptionsOf) {
 }
 
 /** The same settings, inside the card of what they are about. */
-export function OptionRows({ id }: OptionsOf) {
-  const t = useTranslations("options");
-  return <>{useOptionRows({ id }, t("units.backups.name")).content}</>;
+export function OptionRows({ id, title }: OptionsOf & { title: string }) {
+  return <>{useOptionRows({ id }, title).content}</>;
 }
 
 function useOptionRows(
@@ -392,6 +395,7 @@ function Now({ setting: s }: { setting: InstanceSetting }) {
         {isOn(s) ? t("on") : t("off")}
       </small>
     );
+  if (s.id === "dictation") return <DictationNow setting={s} />;
   // Several values (the limits of a request): each one with its name.
   if (s.fields.length > 1) {
     const said = s.fields

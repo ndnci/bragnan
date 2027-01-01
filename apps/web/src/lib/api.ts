@@ -358,6 +358,7 @@ export function useStartRun() {
       check?: boolean;
       /** What is done in its conversation is accepted beforehand, or not any more (ADR-0283). */
       accept_all?: boolean;
+      fast?: boolean;
       /** It is a goal: other turns follow by themselves until it is reached (ADR-0193). */
       goal?: boolean;
       /** What this request may spend, in micro-units of the instance's currency. */
@@ -535,6 +536,8 @@ export type LimitsChange = {
   budget_micros?: number | null;
   time_limit_min?: number | null;
   research?: boolean;
+  /** A quick answer from now on (ADR-0286), or not any more. */
+  fast?: boolean;
   /** The instance's limits once again, for a request that waits at one. */
   more?: boolean;
 };
@@ -545,7 +548,14 @@ export function useSetRunLimits() {
   return useMutation({
     mutationFn: ({ id, change }: { id: string; change: LimitsChange }) =>
       unwrap(api.PATCH("/api/v1/runs/{id}/limits", { params: { path: { id } }, body: change })),
-    onSuccess: (_, { id }) => qc.invalidateQueries({ queryKey: ["runs", "limits", id] }),
+    onSuccess: (run, { id }) => {
+      const { queryKey } = requestQuery(id);
+      qc.setQueryData<typeof run>(
+        queryKey,
+        (was) => was && { ...was, fast: run.fast, research: run.research },
+      );
+      return qc.invalidateQueries({ queryKey: ["runs", "limits", id] });
+    },
   });
 }
 
@@ -7267,10 +7277,19 @@ export function useBenchmarkVoiceModel() {
 }
 
 /** Turns a recording into text with the caller's voice settings (the audio is not kept). */
-export async function transcribeAudio(audio: Blob, language?: string): Promise<string> {
+export async function transcribeAudio(
+  audio: Blob,
+  language?: string,
+  /**
+   * `seconds`: how long it lasts, which a provider's price is counted with. `preview`: it goes on, and its words so
+   * far are only looked at.
+   */
+  { seconds, preview }: { seconds?: number; preview?: boolean } = {},
+): Promise<string> {
+  const query = { language: language ?? null, seconds: seconds ?? null, preview: preview || undefined };
   const res = await unwrap(
     api.POST("/api/v1/voice/transcribe", {
-      params: { query: { language: language ?? null } },
+      params: { query },
       body: audio as unknown as number[],
       bodySerializer: (b: unknown) => b as BodyInit,
       headers: { "content-type": audio.type || "audio/webm" },

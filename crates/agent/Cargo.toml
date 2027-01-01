@@ -72,7 +72,7 @@ jsonschema.workspace = true
 jiff.workspace = true
 sha2.workspace = true
 # arXiv answers in Atom XML; the same version as bragnan-memory's.
-quick-xml = "0.42"
+quick-xml = "0.43"
 zip.workspace = true
 tar.workspace = true
 flate2.workspace = true

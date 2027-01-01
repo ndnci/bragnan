@@ -190,6 +190,21 @@ async fn a_program_that_works_gets_its_tests() {
         "{said}"
     );
 
+    // Neither is a fast request, whose person is in a hurry.
+    let fast = async |on: bool| {
+        sqlx::query("UPDATE runs SET fast = $2 WHERE id = $1")
+            .bind(w.run)
+            .bind(on)
+            .execute(w.db.system())
+            .await
+            .unwrap();
+    };
+    fast(true).await;
+    let id = w.write("python", PYTHON).await.unwrap();
+    assert!(!w.test(&id, None).await.0.contains("wanted"));
+    fast(false).await;
+    assert!(w.test(&id, None).await.0.contains("wanted"));
+
     // Who does without is asked for nothing.
     sqlx::query("UPDATE users SET preferences = jsonb_build_object('tested_code', false) WHERE id = $1")
         .bind(w.me.user_id)

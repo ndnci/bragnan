@@ -35,7 +35,8 @@ import { AutomationCareSettings } from "./AutomationCareSettings";
 import { BackupsSettings } from "./BackupsSettings";
 import { BrowserSettings } from "./BrowserSettings";
 import { BrowserSites } from "./BrowserSites";
-import { VoiceModelsSettings, VoiceSettings } from "./VoiceSettings";
+import { InstanceVoice } from "./voice/InstanceVoice";
+import { MyVoice } from "./voice/MyVoice";
 import { BudgetsSettings, InstanceLimitsSettings } from "./BudgetsSettings";
 import { DevicePairing } from "./DevicePairing";
 import { EmbeddingsSettings } from "./EmbeddingsSettings";
@@ -152,7 +153,7 @@ export const sections: Record<string, React.ComponentType> = {
   agent: Agent,
   brief: BriefSettings,
   models: ModelsSettings,
-  voice: VoiceSettings,
+  voice: MyVoice,
   budgets: BudgetsSettings,
   permissions: PermissionsSettings,
   storage: StorageSettings,
@@ -168,7 +169,7 @@ export const sections: Record<string, React.ComponentType> = {
   providers: SharedModelsSettings,
   limits: InstanceLimitsSettings,
   localModels: LocalModelsSettings,
-  voices: VoiceModelsSettings,
+  voices: InstanceVoice,
   memory: EmbeddingsSettings,
   apps: AppsSettings,
   kits: KitsSettings,

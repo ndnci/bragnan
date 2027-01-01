@@ -146,7 +146,7 @@ function Talk() {
   const read = (text: string, code: string, then?: () => void) => {
     setNote(null);
     void speaker.speak(text, {
-      mode: settings?.mode ?? "system",
+      mode: settings?.speak_mode ?? settings?.mode ?? "system",
       lang: speechTag(code),
       rate: settings?.rate ?? 1,
       voice: settings?.voice,

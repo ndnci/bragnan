@@ -32,6 +32,7 @@ never have said anything, on any day. It is a small sample, with one model: it s
 - **Elsewhere it is asked**: in the workshop, a repository or a computer, the assistant is told to write tests once the code works, with the project's own tool, to correct the code three times at most, and to
   say what still fails. Nothing there can prove that it did.
 - **It is told only when it may write code**: while a tool that writes some is offered. A request about anything else pays nothing for it. A calculation that is thrown away has no tests.
+- **Not in a fast request** ([ADR-0286](0286-fast-mode.md)): who asked for speed gets the program at once. Its next version is asked for its tests.
 - **On by default, with two switches**: the feature `tested_code` for the instance, and one for each person. Off, nothing is asked nor refused; the tests that a version has still run.
 
 ## Alternatives considered

@@ -253,7 +253,7 @@
     {
       "id": "edit_messages",
       "name": "Changing a message",
-      "about": "People ask an earlier message again in other words, and go from one version of the conversation to the other",
+      "about": "People ask an earlier message again, as it was or in other words, and go from one version of the conversation to the other",
       "group": "work",
       "switch": "own",
       "default": true,
@@ -277,6 +277,15 @@
       "default": true,
       "section": "features",
       "tools": []
+    },
+    {
+      "id": "fast",
+      "name": "Fast mode",
+      "about": "A person can choose a fast answer, also for a request that takes long: fewer searches, and less checked",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features"
     },
     {
       "id": "accept_all",

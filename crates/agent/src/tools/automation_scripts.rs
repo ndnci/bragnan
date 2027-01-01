@@ -900,7 +900,7 @@ impl Tool for TestScript {
             let runs = scripts::run_once_tested(&mut tx, ctx.scope, id, v.id, now)
                 .await?
                 .is_some();
-            let wanted = ok && checked.is_none() && tested_code::on(&mut tx, tools).await?;
+            let wanted = ok && checked.is_none() && tested_code::wanted(&mut tx, tools, ctx.run_id).await?;
             tx.commit().await.map_err(db_err)?;
             let mut then = if runs { runs_now(&v) } else { String::new() };
             if let Some(t) = &checked {

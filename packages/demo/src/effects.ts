@@ -1034,6 +1034,7 @@ export const EFFECTS: Record<string, Effect> = {
   "POST /api/v1/runs/{id}/cancel": run({ cancel_requested: true }),
   "POST /api/v1/runs/{id}/pause": run({ pause_requested: true }),
   "POST /api/v1/runs/{id}/resume": run({ pause_requested: false }),
+  // One that goes on: from the beginning, it is a request of its own (`api.ts`).
   "POST /api/v1/runs/{id}/retry": run({
     status: "queued",
     error_code: null,
@@ -1046,6 +1047,10 @@ export const EFFECTS: Record<string, Effect> = {
     if ("budget_micros" in w.input) change.budget_micros = w.input.budget_micros ?? null;
     if ("time_limit_min" in w.input) change.time_limit_min = w.input.time_limit_min ?? null;
     if (typeof w.input.research === "boolean") change.research = w.input.research ? "person" : "never";
+    if (typeof w.input.fast === "boolean") change.fast = w.input.fast;
+    // A quick answer and a deep research do not go together: the last one asked stays (ADR-0286).
+    if (w.input.fast === true) change.research = null;
+    if (w.input.research === true) change.fast = false;
     return run(change)(s, w);
   },
   "POST /api/v1/runs/{id}/conclude": run({ conclude: true }),

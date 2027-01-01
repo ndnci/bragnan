@@ -87,6 +87,9 @@ struct WithArgs {
     /// It checks its answer against what you asked, and corrects it, before it gives it (longer, and it costs more)
     #[arg(long)]
     check: bool,
+    /// A quick answer: a few searches at most, and less checked
+    #[arg(long, conflicts_with_all = ["deep", "goal", "check"])]
+    fast: bool,
     /// It stops asking you before it acts in this conversation, but for a few things such as paying
     #[arg(long)]
     accept_all: bool,
@@ -445,6 +448,13 @@ enum RequestCmd {
     Pause { request: String },
     /// Let it go on
     Resume { request: String },
+    /// Get a quick answer from a request at work: it ends with what it has found, with less checked
+    Fast {
+        request: String,
+        /// It takes the time it needs again
+        #[arg(long)]
+        off: bool,
+    },
     /// In its conversation, what your assistant does is accepted beforehand, but for a few things such as paying; what waits goes on
     Accept {
         request: String,
@@ -459,8 +469,14 @@ enum RequestCmd {
         #[arg(long)]
         off: bool,
     },
-    /// Take up one that failed where it stopped, and see it work; the last one without an id
-    Retry { request: Option<String> },
+    /// Launch one again and see it work, without writing it a second time; the last one without an id. One that failed or
+    /// was stopped goes on with what it had found, one that is over gets another answer from the beginning
+    Retry {
+        request: Option<String>,
+        /// From the beginning in every case; its first answer stays, beside the new one
+        #[arg(long)]
+        anew: bool,
+    },
     /// Delete one for good, with its answer and its steps
     Delete {
         request: String,
@@ -1330,6 +1346,7 @@ fn with(args: WithArgs) -> talk::With {
         think: args.think,
         urgent: args.urgent,
         check: args.check,
+        fast: args.fast,
         accept: args.accept_all.then_some(true),
         goal: args.goal,
         budget: args.budget,
@@ -1471,6 +1488,18 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(RequestCmd::Cancel { request }) => act(c, &request, "cancel", out).await?,
             Some(RequestCmd::Pause { request }) => act(c, &request, "pause", out).await?,
             Some(RequestCmd::Resume { request }) => act(c, &request, "resume", out).await?,
+            Some(RequestCmd::Fast { request, off }) => {
+                let id = things::request(c, Some(&request)).await?;
+                if !things::fast(c, &id, !off).await? {
+                    bail!("this request is over");
+                }
+                let words = if off {
+                    "It takes the time it needs."
+                } else {
+                    "It answers as soon as it can, with what it has found."
+                };
+                out.done(&serde_json::json!({ "id": id, "fast": !off }), words);
+            }
             Some(RequestCmd::Accept { request, off }) => {
                 let id = things::request(c, Some(&request)).await?;
                 things::accept_all(c, &id, !off).await?;
@@ -1487,9 +1516,9 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(RequestCmd::Delete { request, yes }) => {
                 things::delete_request(c, &request, yes, out).await?
             }
-            Some(RequestCmd::Retry { request }) => {
+            Some(RequestCmd::Retry { request, anew }) => {
                 let id = things::request(c, request.as_deref()).await?;
-                things::retry(c, &id).await?;
+                let id = things::retry(c, &id, anew).await?;
                 return talk::watch(c, &id, true, out).await;
             }
         },

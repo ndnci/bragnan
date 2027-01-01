@@ -19,6 +19,7 @@ import {
 } from "react";
 import { can, useOffered } from "@/lib/access";
 import { useAccepting } from "@/lib/accepting";
+import { useHurrying } from "@/lib/hurrying";
 import {
   useAgentReady,
   useCancelRun,
@@ -27,10 +28,8 @@ import {
   useMe,
   requestQuery,
   useRequest,
-  useRetryRun,
   useSetupStatus,
   useSteerRun,
-  modelChoiceKeys,
 } from "@/lib/api";
 import { useCards, useLiveCards, useTopic } from "@/lib/board";
 import { errorMessage } from "@/lib/errors";
@@ -50,7 +49,8 @@ import { useZoneQuestion } from "@/lib/deviceZone";
 import { usePhone } from "@/lib/screen";
 import { useSwipe } from "@/lib/swipe";
 import { arrangement, settingsOf } from "@/lib/layouts";
-import { forgetOne } from "@/lib/runsOver";
+import { useLaunchAgain } from "@/lib/launchAgain";
+import { useCanEdit } from "@/lib/versions";
 import { useCardsOpen, useShownLayout, useSphere } from "@/lib/preferences";
 import { useUsual } from "@/lib/usual";
 import { useUi, type ShownRequest } from "@/lib/store";
@@ -62,8 +62,6 @@ import { WakeWatcher } from "./wake/WakeWatcher";
 import { OrbSpin } from "@bragnan/presence/orbSpin";
 import { Composer } from "./Composer";
 import { confirmAction } from "./Confirm";
-import { choicePlace } from "./composer/ModelPicker";
-import { useCurrentWorkspace } from "./WorkspaceIcon";
 import { FirstWays } from "./FirstWays";
 import { Guide } from "./Guide";
 import { Header } from "./Header";
@@ -149,7 +147,8 @@ export function Presence({ opening }: { opening?: string }) {
   const agent = useAgentReady();
   // What the sphere says of the request on screen goes there (RunResult).
   const [beside, setBeside] = useState<HTMLDivElement | null>(null);
-  const retryRun = useRetryRun();
+  const { launch, launching } = useLaunchAgain();
+  const canEdit = useCanEdit();
   /** How many times a request that failed was taken up again from here. */
   const [tries, setTries] = useState(0);
   const cancelRun = useCancelRun();
@@ -201,6 +200,11 @@ export function Presence({ opening }: { opening?: string }) {
     else useUi.setState({ home: HOME });
   }, [asked.error, t]);
   const [running, setRunning] = useState(false);
+  // It stopped: launched again, the same request is not stopping any more.
+  const { reset: stopped } = cancelRun;
+  useEffect(() => {
+    if (!running) stopped();
+  }, [running, stopped]);
   const onPhase = useCallback((terminal: boolean) => setRunning(!terminal), []);
   // On a phone the answer needs the screen: from its first words, the sphere is a small one beside the
   // buttons of the header, and what it says is on the same line.
@@ -255,7 +259,6 @@ export function Presence({ opening }: { opening?: string }) {
   const fail = useSaysFailure();
 
   const qc = useQueryClient();
-  const place = choicePlace(useCurrentWorkspace());
 
   const { send, uploading, sending } = useSend({
     run,
@@ -268,6 +271,7 @@ export function Presence({ opening }: { opening?: string }) {
   // A question proposed under an answer goes with what they usually give, as one they write.
   const [usual] = useUsual();
   const accepting = useAccepting(run);
+  const hurrying = useHurrying(run?.id ?? null, running);
 
   /** Out of the private conversation on screen: what is written next is an ordinary request. */
   const leavePrivate = () => useUi.getState().go(HOME);
@@ -293,32 +297,18 @@ export function Presence({ opening }: { opening?: string }) {
   };
 
   /**
-   * Takes up a request that failed where it stopped: the same one, nothing is said twice in its
-   * conversation.
+   * Launches the request again: where it failed or was stopped, or from the beginning. Its message is in its
+   * conversation once.
    */
-  const retry = () => {
+  const again = async (anew: boolean) => {
     if (!run) return;
-    const chosen = useUi.getState().nextModel;
-    retryRun.mutate(
-      {
-        id: run.id,
-        model: chosen ? { provider_id: chosen.provider_id, model: chosen.model } : undefined,
-        workspace_id: place ?? undefined,
-      },
-      {
-        onSuccess: () => {
-          if (chosen) useUi.getState().setNextModel(null);
-          forgetOne(run.id);
-          setTries((n) => n + 1);
-          setRunning(true);
-        },
-        onError: (e) => {
-          fail(e);
-          if (e instanceof ApiError && e.fields.some((f) => f.field === "model" || f.field === "kept_model"))
-            void qc.invalidateQueries({ queryKey: modelChoiceKeys.all });
-        },
-      },
-    );
+    // Without the versions of a message, what was answered is sent once more.
+    if (anew && !canEdit) return askAgain();
+    const now = await launch(run.id, anew);
+    if (!now) return;
+    if (now.same) setTries((n) => n + 1);
+    else setRun(now.request);
+    setRunning(true);
   };
 
   /**
@@ -557,8 +547,8 @@ export function Presence({ opening }: { opening?: string }) {
       projection={projection}
       discreet={!!run.private}
       onAsk={(text, given) => void send(text, [], false, { ...usual, ...given })}
-      onRetry={(failed) => (failed ? retry() : void askAgain())}
-      asking={sending || retryRun.isPending}
+      onRetry={(anew) => void again(anew)}
+      asking={sending || launching}
       topic={apart ? undefined : topic}
       onTopicRequest={openInTopic}
     />
@@ -733,6 +723,7 @@ export function Presence({ opening }: { opening?: string }) {
         }
         onTopic={run !== null}
         accepting={accepting}
+        hurrying={hurrying}
         secret={
           run?.private
             ? { how: run.private, onLeave: leavePrivate, onDelete: () => void deletePrivate() }

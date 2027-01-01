@@ -264,10 +264,9 @@
       "again": "Yeniden başlat",
       "againInfo": "Mikrofonu kapatır ve bir kez daha açar. Daha önce anlaşılanlar korunur.",
       "failed": "Tarayıcının konuşma tanıma özelliği yanıt vermedi. Tekrar deneyin veya Ayarlar'dan başka bir ses seçin.",
-      "device": "Bu cihazın dikte özelliği yanıt vermiyor. Bu, iOS 27'den beri iPhone ve iPad'lerde görülen bir hatadır. Bragnan'ı tamamen kapatıp yeniden açın veya klavyenin mikrofonunu kullanın. Bir yönetici ayrıca Yönetim, Sunucu bölümünden ses hizmetini kurabilir; böylece Bragnan kendi başına dinler.",
+      "device": "Bu cihazın dikte özelliği yanıt vermiyor. Bu, iOS 27'den beri iPhone ve iPad'lerde görülen bir hatadır. Bragnan'ı tamamen kapatıp yeniden açın veya klavyenin mikrofonunu kullanın. Bu sunucunun ses hizmetiyle Bragnan kendi başına dinler ve hata artık önemli değildir.",
       "server": "Bragnan ile dikte edin",
       "serverInfo": "Sayfayı kapatana kadar tarayıcınız yerine bu sunucu dinler. Söyledikleriniz sunucudan dışarı çıkmaz.",
-      "installInfo": "Yönetim, Sunucu bölümünü açar. Ses hizmetiyle herkesin dikte ettikleri bu sunucuda anlaşılır ve iPhone hatası artık önemli olmaz.",
       "kept": "Söyledikleriniz bu sayfada saklanır: tekrar söylemenize gerek yok.",
       "keptDevice": "Söyledikleriniz, Bragnan'ı kapatsanız bile bu cihazda saklanır.",
       "waits": "Dikte ettiğiniz bir şey henüz yazıya dökülmedi.",
@@ -428,7 +427,7 @@
       "backups": "Yedekler",
       "providers": "Paylaşılan modeller",
       "limits": "Sınırlar ve fiyatlar",
-      "voices": "Ses modelleri",
+      "voices": "Ses",
       "outgoing": "Giden e-posta",
       "server": "Sunucu",
       "calendars": "Takvimler",
@@ -3880,6 +3879,7 @@
     "thinking": "Düşünme",
     "research": "Derin araştırma",
     "check": "Yanıtlamadan önce kontrol edin",
+    "fast": "Hızlı mod",
     "accept": "Her şeyi kabul edin",
     "limits": "Bütçe ve süre",
     "noLimits": "Kendilerine ait sınır yok: örnek için geçerli olanlar uygulanır.",
@@ -7638,7 +7638,7 @@
         "ok": "Konuşmadan metne ve sesler bu sunucuda çalışır ({stt} ve {tts} yüklü); ses buradan dışarı çıkmaz.",
         "off": "Bu sunucuda ses hizmeti yok; kişiler tarayıcılarının konuşma özelliğini veya bir model sağlayıcısını kullanır.",
         "unreachable": "Ses hizmeti adresine yanıt vermiyor. Yanıt verene kadar ses, tarayıcıya veya bir sağlayıcıya düşer.",
-        "missing": "Ses hizmeti yanıt veriyor, ancak bir konuşmadan metne modeli veya bir ses eksik. Bunları Yönetim <arrow></arrow> Ses modelleri bölümüne yükleyin.",
+        "missing": "Ses hizmeti yanıt veriyor, ancak konuşmayı yazıya döken hiçbir model yüklü değil. Yönetim <arrow></arrow> Ses bölümünden bir tane seçin.",
         "unfit": "Bu sunucu, yüklü bazı modeller için çok küçük ({unfit}): konuşma çok yavaş olabilir. Daha küçük bir model seçin.",
         "actionOff": "Ses hizmetini yükle"
       },
@@ -10498,9 +10498,6 @@
     "deleted": "{count, plural, =0 {Silinecek bir şey yok.} one {# resim silindi.} other {# resim silindi.}}"
   },
   "voice": {
-    "title": "Ses",
-    "intro": "Asistanınızın sizi nasıl duyduğu ve sizinle nasıl konuştuğu.",
-    "mode": "Konuşma şu tarafından işlenir",
     "modes": {
       "system": "Tarayıcınız",
       "systemHint": "Ücretsiz, kurulum gerektirmez. Kalite ve diller tarayıcınıza ve cihazınıza bağlıdır.",
@@ -10508,7 +10505,7 @@
       "localHint": "Sesiniz bu sunucuda kalır: başka hiçbir yere gönderilmez. Hız, sunucunun donanımına bağlıdır.",
       "localMissing": "Kullanılamıyor: bu sunucuda ses hizmeti yok.",
       "provider": "Bir model sağlayıcı",
-      "providerHint": "Kayıtlarınız ve okunacak yanıtlar, seçtiğiniz sağlayıcıya gider ve sağlayıcı bunları faturalandırır.",
+      "providerHint": "Söyledikleriniz, bunun ücretini faturalandıran seçtiğiniz sağlayıcıya gider.",
       "providerMissing": "Kullanılamıyor: model sağlayıcılarınızdan hiçbiri konuşma sunmuyor. Modeller'den bir tane ekleyin."
     },
     "systemPrivacy": "Tarayıcınızın konuşma tanıma özelliği, söylediklerinizi satıcısına (örneğin Google, Apple veya Microsoft) gönderebilir. Özel değildir: buna ihtiyacınız varsa bu sunucuyu seçin.",
@@ -10517,7 +10514,6 @@
     "ttsModel": "Konuşma modeli",
     "voiceName": "Ses",
     "usual": "Sağlayıcının olağan sesi",
-    "providerCost": "Her kayıt ve her sesli okunan yanıt, sağlayıcı tarafından faturalandırılır. Ses kullanımı bütçelerinize dahil edilmez.",
     "automatic": "Yüklü olan en iyisi",
     "automaticVoice": "Otomatik (varsa bir kadın sesi)",
     "noneInstalled": "Henüz hiçbir şey yüklü değil",
@@ -10535,18 +10531,13 @@
     "try": "Kaydet ve dene",
     "sample": "Merhaba! Yanıtlarımı size okuduğumda sesim böyle olacak.",
     "local": {
-      "title": "Bu sunucunun sesi",
-      "intro": "Bu sunucuda çalışan modeller. Bir yönetici istek etmedikçe hiçbir şey indirilmez; her dosya yayınlanan sağlama toplamına karşı kontrol edilir.",
-      "notConfigured": "Bu sunucuda ses hizmeti yok. Yönetim, Sunucu bölümünde kurun.",
       "unreachable": "Ses hizmeti şu anda cevap vermiyor.",
       "hardware": "Bu sunucu: {cores} çekirdek ({arch}), {memory} bellek, modeller için {disk} boş alan.",
       "gpuUnused": "Bir grafik kartı mevcut ancak kullanılmıyor: konuşma işlemcide çalışıyor.",
-      "honest": "Küçük bir sunucu kısa mesajları yazıya dökebilir ancak akıcı bir konuşmaya yetişemez: güvenmeden önce alttaki ölçütü kullanın.",
-      "sttTitle": "Konuşmadan metne",
-      "ttsTitle": "Sesler",
-      "whoTitle": "Bir kayıtta kim konuşuyor",
+      "sttTitle": "İnsanların ne söylediğini anlama",
+      "ttsTitle": "Yüksek sesle okuma",
+      "whoTitle": "Bir kayıtta sesleri birbirinden ayırma",
       "whoIntro": "Bir kaydın notlarında veya Bragnan'ın katıldığı bir aramanın notlarında, her cümle sesine atanır: “Ses 1”, “Ses 2”. Bu, bir sağlayıcı kelimeleri yazsa bile bu sunucuda gerçekleşir. Bir sesin, bir dakika sonra tekrar tanınması için neyin saklandığı, kayıt yazıldıktan sonra unutulur.",
-      "multilingual": "birçok dil",
       "reasons": {
         "memory_low": "Bu model için yeterli bellek yok.",
         "memory_tight": "Bellek sıkışık: diğer işler yavaşlatabilir.",
@@ -10564,7 +10555,6 @@
       "waiting": "İndirilmeyi bekliyor",
       "failed": "İndirme başarısız: {error}",
       "install": "Yükle",
-      "installConfirm": "{name} ({size}) dosyasını {host} sunucusundan indir? Lisans: {license}.",
       "notRecommendedWarning": "Bu sunucu bu model için önerilmez: çok yavaş olabilir veya başarısız olabilir.",
       "remove": "Kaldır",
       "removeConfirm": "{name} sunucusundan kaldırılsın mı?",
@@ -10577,12 +10567,89 @@
         "not_recommended": "Bu sunucu bu model için çok küçük. Nedenleri burada listelenmiştir."
       },
       "installedInfo": "Bu model sunucuda ve kullanıma hazır.",
-      "receivingInfo": "Sunucu bu modeli getiriyor. Bu sayfadan ayrılabilirsiniz."
+      "receivingInfo": "Sunucu bu modeli getiriyor. Bu sayfadan ayrılabilirsiniz.",
+      "sttIntro": "Konuşmayı metne dönüştürür: dikte, Telegram ve diğer uygulamalardan gönderilen sesli mesajlar, kayıt ve arama notları.",
+      "sttModels": "Bu sunucudaki modeller",
+      "oneIsEnough": "Bunların hepsi için tek bir model yeterlidir. Bu sunucuda çalışır: söylenen hiçbir şey sunucudan çıkmaz. Her dosya yayımlanan sağlama toplamına göre denetlenir.",
+      "ttsIntro": "Bu sunucuda yanıtları yüksek sesle okuyan sesler. İnsanların konuştuğu her dil için bir tane yeterlidir. Olmadığında her cihaz kendi sesiyle okur.",
+      "absent": "Bu sunucuda henüz ses hizmeti yok. Bu hizmetle konuşma burada yazıya dökülür ve uzun dikte kayıtları dahil hiçbir yere gitmez; Bragnan da kendi sesleriyle okuyabilir.",
+      "installService": "Ses hizmetini yükle",
+      "installServiceInfo": "Önce bu sunucuda ne kadar yer kapladığını görürsünüz. Siz onaylayana kadar hiçbir şey yüklenmez.",
+      "advised": "Önerilen",
+      "advisedInfo": "Bu sunucunun gücünün yettiği, diliniz için en iyi model.",
+      "notYours": "Dilinizi bilmiyor ({language}).",
+      "otherModels": "{count, plural, one {# diğer model} other {# diğer model}}",
+      "otherVoices": "{count, plural, one {# başka dilde ses} other {# başka dillerde ses}}",
+      "size": "İndirilecek boyut: {size}",
+      "ram": "Çalışırken yaklaşık {memory} bellek kullanır ve {$voiceRestMinutes} dakika sonra geri verir.",
+      "follow": "İlerlemeyi gör",
+      "measureInfo": "Bu sunucuda ne kadar hızlı olduğunu anlamak için birkaç saniye yazmasını veya okumasını sağlar. Hiçbir şey değişmez.",
+      "good": {
+        "parakeet-ultra": "En kesin olanı ve küçük bir sunucuda bile hızlı. Avrupa'nın 25 dilini bilir.",
+        "whisper-tiny": "En hafifi, birçok hatayla: çok küçük bir sunucu için. Yaklaşık yüz dil.",
+        "whisper-base": "Hafif, birkaç hatayla. Yaklaşık yüz dil.",
+        "whisper-small": "Whisper base'den daha kesin ve daha yavaş. Yaklaşık yüz dil."
+      },
+      "window": {
+        "title": "{name} yükle",
+        "before": "{size} {host} adresinden indirilir, ardından denetlenir. Lisans: {license}.",
+        "waiting": "İndirme başlamak üzere…",
+        "receiving": "İndiriliyor…",
+        "checking": "Dosyalar denetleniyor…",
+        "received": "{total} içinden {done}",
+        "background": "Arka planda devam et",
+        "backgroundInfo": "Sunucu kendi kendine devam eder. Bu sayfadan ayrılabilir ve ilerlemeyi modelden yeniden görebilirsiniz.",
+        "ready": "{name} yüklendi.",
+        "notYet": "Şimdilik her kişinin tarayıcısı veya telefonu söylediklerini yazıya döker. Bu sunucu artık bunu yapabilir.",
+        "useForAll": "Herkes için kullan",
+        "useForAllInfo": "İnsanların söyledikleri artık bu sunucu tarafından yazıya dökülür; kendileri için başka bir şey seçmedikçe. Bunu bu ekrandan değiştirebilirsiniz.",
+        "uses": {
+          "stt": "Artık bu sunucunun yazıya döktüğü şeyler için kullanılır.",
+          "tts": "Benim Bragnan'ım, Ses bölümünde bu sunucuyu seçen kişiler için okur.",
+          "who": "Sonraki kayıtlar kimin konuştuğunu söyler: “Ses 1”, “Ses 2”."
+        }
+      }
     },
     "conversationNeeds": "Önce Cevapları sesli oku seçeneğini açın.",
-    "manageModels": "Bu sunucunun ses modelleri",
     "voicesNone": "Bu sağlayıcı seslerinin listesini vermiyor: istediğiniz sesin adını yazın.",
-    "systemFalters": "Bu cihazda tarayıcı yerine bu sunucu dinler: iOS 27'den beri iPhone ve iPad'lerin dikte özelliği ilk seferden sonra yanıt vermeyi bırakır."
+    "systemFalters": "Bu cihazda tarayıcı yerine bu sunucu dinler: iOS 27'den beri iPhone ve iPad'lerin dikte özelliği ilk seferden sonra yanıt vermeyi bırakır.",
+    "listen": {
+      "title": "Siz konuştuğunuzda",
+      "intro": "Diktenizi, sesli mesajlarınızı ve kayıtlarınızı yazıya döken şey.",
+      "by": "Yazıya döken",
+      "instance": "Herkes için kararlaştırıldığı gibi",
+      "now": {
+        "system": "Şimdi: her kişinin tarayıcısı veya telefonu.",
+        "local": "Şimdi: bu sunucu. Söyledikleriniz bu sunucuda kalır.",
+        "provider": "Şimdi: {provider}. Kendi anahtarınıza ihtiyacınız yok ve maliyeti bütçelerinize yansır."
+      },
+      "forAll": "Herkes için",
+      "forAllInfo": "Yönetim, Ses bölümünü açar: herkes için konuşmayı yazıya döken şey ve bu sunucunun modelleri.",
+      "cost": "Sağlayıcı her kayıt için ücret alır. Fiyatı bilindiğinde bütçelerinize yansır."
+    },
+    "speak": {
+      "title": "Bragnan konuştuğunda",
+      "intro": "Yanıtları size neyin okuduğu ve nasıl okuduğu.",
+      "by": "Sesli okuyan",
+      "hints": {
+        "system": "Ücretsiz, kurulum gerektirmez. Sesler cihazınızın sesleridir.",
+        "local": "Bu sunucu yanıtları okur: bunun için başka hiçbir yere gönderilmez. Sesler sunucuda yüklü olanlardır.",
+        "provider": "Okunacak yanıtlar, ücretlerini faturalandıran seçtiğiniz sağlayıcıya gider."
+      },
+      "cost": "Sağlayıcı, sesli okunan her yanıt için ücret alır. Fiyatı bilindiğinde bütçelerinize yansır.",
+      "none": "Bu sunucuda henüz ses yok: cihazınız kendi seslerinden biriyle okur. Bir yönetici, Yönetim, Ses bölümünden bir tane ekler."
+    },
+    "everyone": {
+      "deviceHint": "Ücretsiz, kurulum gerektirmez. Bazı iPhone'larda dikte yanıt vermeyi durdurur.",
+      "devicePrivacy": "Tarayıcı veya telefon, insanların söylediklerini üreticisine (örneğin Google, Apple veya Microsoft) gönderebilir.",
+      "serverHint": "Ücretsiz. İnsanların söyledikleri bu sunucuda kalır, uzun bir dikte bile.",
+      "serviceMissing": "Bu sunucuda henüz ses hizmeti yok. Bu ekrandan kurulur.",
+      "serverMissing": "Konuşmayı yazıya döken bir model henüz kurulu değil. Bu ekrandan bir tane seçin: önerilen en üsttedir.",
+      "providerHint": "Kimsenin kendi anahtarına ihtiyacı yok. Sağlayıcı kendi hesabı üzerinden faturalandırır ve her kişinin kullanımı kendi bütçesine yansır.",
+      "providerMissing": "Herkese açık paylaşılan sağlayıcıların hiçbiri konuşmayı yazıya dökmüyor. Yönetim, Paylaşılan modeller bölümünden bir tane ekleyin veya paylaşın.",
+      "providerFirst": "Önce sağlayıcıyı seçin.",
+      "providerGone": "Bu sağlayıcı kapatıldı veya artık paylaşılmıyor: bunun yerine her kişinin tarayıcısı veya telefonu yazar. Başka bir tane seçin."
+    }
   },
   "wake": {
     "title": "Bragnan'ı sesle uyandır",
@@ -11519,7 +11586,7 @@
       "engine": "Bragnan {engine, select, none {kapsayıcı olmadan, bu makinenin hizmetleri olarak} podman {kapsayıcılarda, Podman ile} other {kapsayıcılarda, Docker ile}} çalışır.",
       "needs": "{need} belleğe kadar kullanır.",
       "memory": "{need} belleğe kadar kullanır; şu anda {free} boş.",
-      "short": "Bu, boş olandan daha fazla: sunucu yavaşlayabilir veya diğer hizmetleri durdurabilir.",
+      "short": "En yüksek kullanımı şu an boş olandan fazla: o anlarda sunucu yavaşlayabilir veya diğer hizmetleri durdurabilir.",
       "running": "Çalışıyor",
       "stopped": "Durduruldu",
       "absent": "Yüklü değil",
@@ -11580,6 +11647,13 @@
         "name": "Tüneller (WireGuard, Tailscale)",
         "what": "Bir site bu sunucunun adresini reddettiğinde, asistanın sitelere bir ev bağlantısı veya VPN üzerinden ulaşmasını sağlar. Çalışmaya başladığında herkes kendininkini Bragnan'ım, İnternet çıkışları bölümünde ayarlar.",
         "removing": "WireGuard veya Tailscale üzerinden internet çıkışları çalışmaz olur ve yalnızca onlardan geçen her şey de durur: yerine hiçbir şey doğrudan çıkmaz. Yeniden kurarsanız geri gelirler."
+      },
+      "needsRest": "Beklemede yaklaşık {rest} bellek, en fazla {need}.",
+      "memoryRest": "Beklemede yaklaşık {rest} bellek alır, çalışırken en fazla {need}; şu an {free} boş.",
+      "most": {
+        "voice": "En yüksek değer, sonradan seçeceğiniz modellere bağlıdır: her biri çalışırken kendi belleğini alır, sonra geri verir. Dikte için bir model yeterlidir.",
+        "antivirus": "En yüksek değere yalnızca yeni listelerini yüklerken bir an için ulaşılır.",
+        "sandbox": "Çalıştırdığı her program veya tarayıcı, çalıştığı sürece kendi belleğini ekler."
       }
     },
     "memory": {
@@ -15164,8 +15238,8 @@
       },
       "feature_edit_messages": {
         "name": "Mesajı değiştirme",
-        "about": "İnsanlar gönderdikleri bir mesajı değiştirir ve Bragnan oradan tekrar cevap verir. Konuşmanın ilk versiyonu kalır ve mesajın altındaki oklar birinden diğerine gider. Kapalıyken, hiçbir mesaj artık değiştirilemez; zaten var olan versiyonlar hâlâ okunabilir.",
-        "value_on": "Açık: insanlar gönderdikleri mesajları değiştirir",
+        "about": "İnsanlar gönderdikleri bir mesajı değiştirir ya da olduğu gibi yeniden başlatır ve Bragnan oradan tekrar yanıtlar. Konuşmanın ilk sürümü kalır ve mesajın altındaki oklar birinden diğerine gider. Kapalıyken hiçbir mesaj artık değiştirilemez ve baştan yeniden başlatılan bir mesaj ikinci kez gönderilir; orada bulunan sürümler yine de okunabilir.",
+        "value_on": "Açık: insanlar gönderdikleri mesajları değiştirir ya da yeniden başlatır",
         "value_off": "Kapalı: bir mesaj gönderildiği gibi kalır"
       },
       "feature_thoughts": {
@@ -15525,6 +15599,12 @@
         "value_on": "Açık: sunucu yöneticileri bir tane açabilir",
         "value_off": "Kapalı: kimse bir tane açamaz"
       },
+      "feature_fast": {
+        "name": "Hızlı mod",
+        "about": "Kişiler bir istek için hızlı bir yanıt seçebilir; daha az arama yapılır ve daha az kontrol edilir. Bir istek uzun süre çalıştığında Bragnan, bulduğu şeylerle hemen yanıt vermeyi önerir.",
+        "value_on": "Açık: kişiler bunu bir istek için seçebilir",
+        "value_off": "Kapalı: seçilemez"
+      },
       "feature_accept_all": {
         "name": "Her şeyi kabul edin",
         "about": "Kişiler tek bir konuşmada soruları durdurabilir: asistan o zaman onlara sormadan hareket eder. Yine de ödeme yapmadan, kasadan bir kaydı silmeden veya örneğin ayarlarını değiştirmeden önce ve bir sayfa onu manipüle etmeye çalıştığında sorar.",
@@ -15540,6 +15620,16 @@
         "minutes_60": "1 saat sonra",
         "minutes_240": "4 saat sonra",
         "minutes_480": "8 saat sonra"
+      },
+      "dictation": {
+        "name": "Herkes için dikte",
+        "about": "İnsanlar dikte ederken veya sesli mesaj gönderirken, Bragnan'ım, Ses bölümünde başka bir şey seçmedikçe söylediklerini yazıya döken şey.",
+        "by": "Yazıya döken",
+        "by_device": "Her kişinin tarayıcısı veya telefonu",
+        "by_server": "Bu sunucu",
+        "by_provider": "Paylaşılan bir sağlayıcı",
+        "provider": "Sağlayıcı",
+        "model": "Model"
       }
     },
     "amounts": {
@@ -15937,7 +16027,7 @@
     },
     "quick": {
       "name": "Hızlı",
-      "chip": "Hızlı yanıt",
+      "chip": "Az düşünme",
       "about": "Az düşünerek veya hiç düşünmeden yanıt verir. Daha hızlı ve daha ucuz; zor bir soruda daha az emin."
     },
     "deep": {
@@ -16878,6 +16968,12 @@
     "options": "Bu mesaj için seçenekler",
     "whole": "Mesajın tamamını gör",
     "yours": "Talebiniz",
+    "again": {
+      "name": "Yeniden başlat",
+      "anew": "Baştan yeniden başlat",
+      "goesOn": "Aynı istek, zaten bulduğu şeyle devam eder. Hiçbir şey ikinci kez gönderilmez.",
+      "about": "Aynı mesajı baştan yanıtlıyorum. Bu yanıt kalır: mesajınızın altındaki oklar birinden diğerine gider. Yeni bir istek kadar maliyetlidir."
+    },
     "edit": "Düzenle",
     "editing": "Bir mesajı değiştiriyorsunuz",
     "editLeave": "Olduğu gibi bırak",
@@ -17424,7 +17520,8 @@
     "askedOff": "Kapatılması istendi",
     "askedOffInfo": "Bunun kapatılmasını {when} istediniz. Bir yönetici yanıt verir vermez size bildirilir.",
     "whyOff": "Neden kapatılmalı?",
-    "sentOff": "Kapatılması istendi: {name}. Yanıt size bildirilecek."
+    "sentOff": "Kapatılması istendi: {name}. Yanıt size bildirilecek.",
+    "askAdministrators": "Yöneticilere sorun"
   },
   "tips": {
     "kept": {
@@ -17449,7 +17546,8 @@
     },
     "slow": {
       "look": "Sunucunun üzerinde çalıştığı işlerin listesini, kullanımdaki bellek ve işlemcilerle birlikte açar.",
-      "tell": "Yöneticilere, isteklerinizden birinin uzun sürdüğü adınızla bildirilir. Ne sorduğunuzu görmezler."
+      "tell": "Yöneticilere, isteklerinizden birinin uzun sürdüğü adınızla bildirilir. Ne sorduğunuzu görmezler.",
+      "fast": "Şimdiye kadar bulunan hiçbir şey kaybolmaz. Bragnan devam eden adımı sonlandırır, ardından yanıtını yazar; bu yanıt, bitirmesine izin verdiğinizden daha az eksiksiz olur."
     },
     "siteWay": "Bragnan'ın web'de okudukları, bir site reddettiğinde bu diğer bağlantı üzerinden çıkabilir. Bunu Benim Bragnan'ım, Çıkış yolları bölümünden değiştirebilirsiniz.",
     "goOn": "Bragnan'a işin bittiğini söyler, böylece isteğinizi yeniden ele alır.",
@@ -17871,6 +17969,18 @@
         "name": "İşte",
         "about": "Görevleriniz, bir not, sizi bekleyenler ve otomasyonlarınız."
       }
+    },
+    "wish": {
+      "ask": "Bragnan'dan yapmasını isteyin",
+      "about": "Üzerinde görmek istediklerinizi söyleyin: asistanınız bileşenleri seçer ve düzenler. Sonrasında her şeyi değiştirebilirsiniz.",
+      "example": "Bahçem için bir sayfa: bu hafta yapılacaklar, hava durumu ve bitkilerimin listesi",
+      "ideas": {
+        "week": "Haftam: takvim, görevler ve hava durumu",
+        "project": "Bir proje: adımları, bir tablo ve notlarım",
+        "news": "Her sabah: mesajlarım, günüm ve beni bekleyenler"
+      },
+      "send": "İsteği hazırlayın",
+      "request": "Bana bir sayfa yapın: {wish}"
     },
     "kinds": {
       "answer": {
@@ -18538,5 +18648,22 @@
       "where": "Fotoğraflar ve dosyalar terminalin bulunduğu klasöre gider ve yolları komut satırına yazılır. Başka hiçbir dosya değiştirilmez."
     },
     "press": "Terminal açmak için buraya basın"
+  },
+  "fast": {
+    "title": "Hızlı mod",
+    "hint": "Yaklaşık {$fastMinutes} dakika içinde bir yanıt: daha az arama ve daha az kontrol.",
+    "now": "Bragnan, şimdiye kadar bulduğu şeylerle mümkün olan en kısa sürede yanıt verir.",
+    "about": "Bragnan daha az arama yapar, daha az kontrol eder ve yaklaşık {$fastMinutes} dakika içinde yanıt verir. Kontrol etmediği şeyleri söyler.",
+    "remove": "İhtiyaç duyduğu zamanı verin",
+    "offAbout": "Bragnan, isteğin gerektirdiği kadar arar ve kontrol eder.",
+    "late": {
+      "said": "Bragnan bu istek üzerinde {minutes, plural, one {# dakikadır} other {# dakikadır}} çalışıyor. Hızlı modda, şimdi bulduğu şeylerle yanıt verir ve kontrol etmediği şeyleri söyler.",
+      "do": "Hızlı modda yanıtla"
+    }
+  },
+  "marks": {
+    "label": "Bu isteğin çalıştığı şeyler",
+    "byBragnan": "Bragnan tarafından açılan derin araştırma",
+    "reason": "Bragnan bunu şu nedenle açtı: {reason}"
   }
 }

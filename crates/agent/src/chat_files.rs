@@ -10,7 +10,6 @@ use std::sync::Arc;
 use bragnan_channels::links::Link;
 use bragnan_channels::media::{Attached, MAX_BYTES};
 use bragnan_channels::{Clients, Outgoing, places};
-use bragnan_core::config::Mode;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Db, Tx, db_err, sqlx};
 use bragnan_files::{Limits, Stores, Upload};
@@ -23,7 +22,6 @@ use uuid::Uuid;
 
 use crate::runs::MAX_ATTACHMENTS;
 use crate::voice;
-use crate::voice_local::LocalVoice;
 
 pub const RECEIVE_KIND: &str = "chat.receive";
 
@@ -107,8 +105,7 @@ pub struct Receiver {
     pub stores: Arc<Stores>,
     pub limits: Limits,
     pub envelope: Envelope,
-    pub mode: Mode,
-    pub voice: Option<LocalVoice>,
+    pub voice: voice::Means,
 }
 
 /// What came of the files of a message.
@@ -291,16 +288,7 @@ impl Receiver {
             (_, Some(said)) if said.starts_with("audio/") => said,
             _ => "audio/ogg",
         };
-        let heard = voice::listen(
-            &self.db,
-            &self.envelope,
-            self.mode,
-            link.scope(),
-            self.voice.as_ref(),
-            bytes,
-            mime,
-        )
-        .await;
+        let heard = voice::listen(&self.db, &self.envelope, link.scope(), &self.voice, bytes, mime).await;
         match heard {
             Ok(Some(text)) if text.trim().is_empty() => got.tell(w.heard_nothing.to_owned()),
             Ok(Some(text)) => got.heard.push(text.trim().to_owned()),

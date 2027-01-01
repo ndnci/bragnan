@@ -1984,6 +1984,32 @@ async fn a_conclusion_has_its_views_corrected_as_any_answer() {
 }
 
 #[tokio::test]
+async fn a_request_with_long_actions_does_not_lose_a_reply_at_each_of_them() {
+    let w = world(vec![(
+        "main",
+        Box::new(|n, _| match n {
+            0 => FullCall("get_current_time", "{\"timezone\": \"Eur"),
+            1 | 2 => Call("get_current_time", json!({})),
+            _ => Say("Both are done."),
+        }),
+    )])
+    .await;
+    w.provider("main").await;
+    let r = w.run("two long actions", FIVE).await;
+    assert_eq!(w.answer(&r).await, "Both are done.");
+    let room = |n| {
+        let asked: Value = serde_json::from_str(&w.models.request("main", n)).unwrap();
+        asked["max_tokens"].as_u64().unwrap()
+    };
+    assert!(room(1) > room(0));
+    assert_eq!(
+        (room(2), room(3)),
+        (room(1), room(1)),
+        "the longer length is kept"
+    );
+}
+
+#[tokio::test]
 async fn a_model_that_thought_too_long_to_answer_gets_more_room_once() {
     let room = |w: &World, n| {
         let asked: Value = serde_json::from_str(&w.models.request("main", n)).unwrap();
@@ -2122,6 +2148,57 @@ async fn a_request_that_failed_is_tried_again_as_it_was() {
     assert!(r.last_seq > failed);
     // Only what failed is tried again.
     assert!(runs::retry(&w.db, w.me, r.id, None, None).await.is_err());
+}
+
+#[tokio::test]
+async fn a_request_that_was_stopped_goes_on_with_what_it_had_found() {
+    let w = world(vec![(
+        "main",
+        Box::new(|n, _| match n {
+            0 => Call("get_current_time", json!({})),
+            1 => Fail(429, Some(20)),
+            _ => Say("It is late."),
+        }),
+    )])
+    .await;
+    w.provider("main").await;
+    let job = run_job(&w.db, w.me, "what time is it?").await;
+    let never = CancellationToken::new();
+    tokio::join!(w.execute(&job, FIVE, &never), async {
+        while w.events(job.run_id, "model.retry").await.is_empty() {
+            tokio::time::sleep(Duration::from_millis(20)).await;
+        }
+        runs::cancel(&w.db, w.me, job.run_id).await.unwrap();
+    });
+    let stopped = w.get(job.run_id).await;
+    assert_eq!(stopped.status, "cancelled");
+    // The beginning of an answer, written when it was stopped.
+    runs::add_agent_message(&w.db, w.me, &stopped, "It is la")
+        .await
+        .unwrap();
+
+    let again = runs::retry(&w.db, w.me, stopped.id, None, None).await.unwrap();
+    assert_eq!((again.id, again.status.as_str()), (stopped.id, "queued"));
+    let r = w.again(&again, FIVE).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    let sent = w.models.request("main", w.models.hits("main") - 1);
+    assert!(sent.contains("\"tool\""), "the time it had read is kept: {sent}");
+    assert_eq!(sent.matches("what time is it?").count(), 1, "{sent}");
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    let said = runs::messages(&mut tx, r.conversation_id, 50).await.unwrap();
+    drop(tx);
+    let said: Vec<&str> = said.iter().map(|m| m.content.as_str()).collect();
+    assert_eq!(said, ["what time is it?", "It is late."]);
+    // Read from the start, it neither ends nor speaks where it was stopped.
+    let statuses = w.events(r.id, "run.status").await;
+    assert!(
+        statuses.iter().all(|s| s["status"] != "cancelled"),
+        "{statuses:?}"
+    );
+    let taken_up = statuses.iter().rfind(|s| s["status"] == "queued").unwrap();
+    assert_eq!(taken_up["cancel_requested"], false);
+    let answers = w.events(r.id, "message.created").await;
+    assert!(answers.iter().all(|m| m["content"] != "It is la"), "{answers:?}");
 }
 
 /// How it was before: the same request, sent once more for each try.
@@ -2383,4 +2460,101 @@ async fn an_instance_may_write_no_notes_and_a_failure_costs_no_answer() {
     let run = w.get(job.run_id).await;
     assert_eq!(run.status, "succeeded");
     assert_eq!(w.answer(&run).await, "Of course.");
+}
+
+/// Works for as long as it has tools, then says that it answers.
+fn working_until_told() -> Script {
+    Box::new(|n, request| {
+        if request["tools"].as_array().is_some_and(|t| !t.is_empty()) {
+            Call(
+                "remember",
+                json!({ "content": format!("Fact number {n}"), "layer": "semantic", "user_stated": true }),
+            )
+        } else {
+            Say("Here is what was found.")
+        }
+    })
+}
+
+/// A request that wants a quick answer from its beginning.
+async fn quick(w: &World, text: &str) -> runs::Run {
+    let input = runs::StartRun {
+        text: text.into(),
+        fast: true,
+        ..Default::default()
+    };
+    runs::start(&w.db, w.me, input).await.unwrap().0
+}
+
+#[tokio::test]
+async fn a_quick_answer_ends_with_what_it_has_and_never_waits() {
+    let w = world(vec![("m", working_until_told())]).await;
+    w.provider("m").await;
+    let r = quick(&w, "compare a few phones").await;
+    assert!(r.fast && !r.goal);
+    let r = w.again(&r, FIVE).await;
+    assert_eq!(
+        (r.status.as_str(), r.stop_reason.as_deref()),
+        ("succeeded", None),
+        "{:?}",
+        r.error_message
+    );
+    assert_eq!(w.answer(&r).await, "Here is what was found.");
+    // Eight steps, and the answer.
+    assert_eq!(w.models.hits("m"), 9);
+    let first = w.models.request("m", 0);
+    assert!(first.contains("The user chose a quick answer"), "{first}");
+    for slow in ["\"delegate\"", "\"research_mode\"", "\"update_plan\""] {
+        assert!(!first.contains(slow), "{slow}");
+    }
+    assert!(w.models.request("m", 8).contains("The user wants a quick answer"));
+}
+
+#[tokio::test]
+async fn a_request_that_waits_at_a_limit_answers_when_a_quick_answer_is_asked() {
+    let w = world(vec![("m", working_until_told())]).await;
+    w.provider("m").await;
+    let r = w.run("compare every phone there is", FIVE).await;
+    assert_eq!(
+        (r.status.as_str(), r.stop_reason.as_deref()),
+        ("paused", Some("max_steps"))
+    );
+    let hits = w.models.hits("m");
+    let change = runs::LimitsChange {
+        fast: Some(true),
+        ..Default::default()
+    };
+    let now = runs::set_limits(&w.db, w.me, r.id, change).await.unwrap();
+    assert!(now.fast);
+    assert_eq!((now.status.as_str(), now.stop_reason), ("queued", None));
+    let said = w.events(r.id, "run.limits").await;
+    assert_eq!(said.last().unwrap()["fast"], true);
+    let r = w.again(&r, FIVE).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    assert_eq!(w.answer(&r).await, "Here is what was found.");
+    // It had worked long enough: nothing more is looked for.
+    assert_eq!(w.models.hits("m"), hits + 1);
+}
+
+#[tokio::test]
+async fn a_deep_research_and_a_quick_answer_replace_each_other() {
+    let w = world(vec![("m", working_until_told())]).await;
+    w.provider("m").await;
+    let job = run_job(&w.db, w.me, "a question").await;
+    let set = async |research: Option<bool>, fast: Option<bool>| {
+        let change = runs::LimitsChange {
+            research,
+            fast,
+            ..Default::default()
+        };
+        let r = runs::set_limits(&w.db, w.me, job.run_id, change).await.unwrap();
+        (r.research, r.fast)
+    };
+    let person = Some("person".to_owned());
+    assert_eq!(set(Some(true), None).await, (person.clone(), false));
+    assert_eq!(set(None, Some(true)).await, (None, true));
+    assert_eq!(set(Some(true), None).await, (person, false));
+    // What they turned off stays off.
+    assert_eq!(set(Some(false), Some(true)).await, (Some("never".into()), true));
+    assert_eq!(set(None, Some(false)).await, (Some("never".into()), false));
 }

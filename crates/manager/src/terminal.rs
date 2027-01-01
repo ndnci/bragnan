@@ -333,7 +333,8 @@ struct Shell {
 }
 
 /// As the person who owns the folder of the install: what a terminal of theirs would give. `script` gives a terminal of
-/// the machine itself, which `sudo` and others ask for; without it, the one of the container does.
+/// the machine itself, which `sudo` and others ask for; without it, the one of the container does. Trying it reads nothing: what
+/// was typed as soon as the terminal opened would be lost.
 const AS_THE_OWNER: &str = r#"
 who=$(stat -c %U "$1" 2>/dev/null)
 case "$who" in
@@ -341,7 +342,7 @@ case "$who" in
 esac
 cd /
 export TERMINAL_OF="$who"
-if [ "$2" = container ] && script -q -f -e -c true /dev/null >/dev/null 2>&1; then
+if [ "$2" = container ] && script -q -f -e -c true /dev/null </dev/null >/dev/null 2>&1; then
   exec script -q -f -e -c 'exec su -l "$TERMINAL_OF"' /dev/null
 fi
 exec su -l "$who"

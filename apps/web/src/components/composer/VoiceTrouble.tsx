@@ -3,8 +3,7 @@
 import { Button } from "@mantine/core";
 import { IconMicrophone, IconRefresh } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useCan } from "@/lib/access";
-import { useUi } from "@/lib/store";
+import { AskAdministrators } from "../AskAdministrators";
 import { Explained } from "../Explain";
 import { Notice } from "../Notice";
 import type { Voice } from "./useVoice";
@@ -22,9 +21,6 @@ export function VoiceTrouble({
 }) {
   const t = useTranslations("composer.voice");
   const tc = useTranslations("common");
-  const th = useTranslations("health.checks.voice");
-  const mayInstall = useCan("server");
-  const openSettings = useUi((s) => s.openSettings);
   if (stuck)
     return (
       <Notice tone="warn" role="status" className={className} data-testid="voice-trouble">
@@ -41,12 +37,8 @@ export function VoiceTrouble({
               </Button>
             </Explained>
           )}
-          {stuck.why === "device" && !stuck.server && mayInstall && (
-            <Explained info={t("installInfo")}>
-              <Button size="xs" variant="default" onClick={() => openSettings("server")}>
-                {th("actionOff")}
-              </Button>
-            </Explained>
+          {stuck.why === "device" && !stuck.server && (
+            <AskAdministrators feature="voice" section="voices" needs="models" />
           )}
           <Explained info={t("againInfo")}>
             <Button

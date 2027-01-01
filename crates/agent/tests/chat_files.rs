@@ -2,17 +2,20 @@
 //! Voice messages, pictures and files sent from a chat app (ADR-0184), end to end against PostgreSQL, with
 //! the stand-in for the chat apps' APIs and one for the voice service.
 
+use std::collections::HashMap;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
+use axum::extract::Query;
 use axum::routing::{get, post};
 use axum::{Json, Router};
 use bragnan_agent::chat;
 use bragnan_agent::chat_files::{RECEIVE_KIND, Receiver};
+use bragnan_agent::voice::Means;
 use bragnan_agent::voice_local::LocalVoice;
 use bragnan_channels::testing::{FakeChats, PNG};
 use bragnan_channels::{Attached, Channel, Inbound, Kind, links};
-use bragnan_core::config::Mode;
+use bragnan_core::config::{Dictation, DictationBy, Mode};
 use bragnan_core::redact::Secret;
 use bragnan_db::{Db, sqlx, testing::fresh_db};
 use bragnan_files::{Limits, Stores};
@@ -33,17 +36,32 @@ struct World {
 
 /// A voice service with one model, which hears the same words each time.
 async fn listener(heard: &'static str) -> LocalVoice {
+    service(&["whisper-base"], move |_| heard.to_owned()).await
+}
+
+/// A voice service with these models: what it hears depends on the one that is asked.
+async fn service(
+    models: &[&str],
+    hears: impl Fn(&str) -> String + Clone + Send + Sync + 'static,
+) -> LocalVoice {
+    let models: Vec<Value> = models
+        .iter()
+        .map(|id| {
+            json!({ "id": id, "kind": "stt", "name": id, "languages": ["en"], "gender": null, "license": "MIT",
+                "source": "", "size": 1, "installed": true, "receiving": null,
+                "assessment": { "rating": "suited", "reasons": [] } })
+        })
+        .collect();
     let status = json!({
         "hardware": { "arch": "x64", "cores": 4, "memory_mb": 8000, "disk_free_mb": 9000, "gpu": false },
-        "models": [{ "id": "whisper-base", "kind": "stt", "name": "Whisper base", "languages": [], "gender": null,
-            "license": "MIT", "source": "", "size": 1, "installed": true, "receiving": null,
-            "assessment": { "rating": "suited", "reasons": [] } }],
-        "loaded": null, "busy": 0 });
+        "models": models, "loaded": null, "busy": 0 });
     let app = Router::new()
         .route("/v1/status", get(move || async move { Json(status) }))
         .route(
             "/v1/transcribe",
-            post(move || async move { Json(json!({ "text": heard })) }),
+            post(move |Query(asked): Query<HashMap<String, String>>| async move {
+                Json(json!({ "text": hears(&asked["model"]) }))
+            }),
         );
     let socket = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let url = format!("http://{}/", socket.local_addr().unwrap());
@@ -67,8 +85,7 @@ async fn world(voice: Option<LocalVoice>, quota: Option<u64>) -> World {
             scanning: false,
         },
         envelope: env(),
-        mode: Mode::Test,
-        voice,
+        voice: Means::new(Mode::Test, voice),
     };
     let w = World {
         db,
@@ -189,6 +206,28 @@ async fn a_voice_message_is_heard_shown_and_answered() {
         .await
         .unwrap();
     assert_eq!((files, w.waiting().await), (0, 0));
+}
+
+#[tokio::test]
+async fn a_voice_message_is_written_down_by_what_was_chosen_for_everyone() {
+    let means = service(&["parakeet-ultra", "whisper-small"], str::to_owned).await;
+    let mut w = world(Some(means), None).await;
+    let mut heard = Vec::new();
+    // Nobody chose: the best model of this server. An administrator chose one: that one.
+    for model in [None, Some("whisper-small".to_owned())] {
+        if model.is_some() {
+            w.receiver.voice.everyone = Dictation {
+                by: DictationBy::Server,
+                model,
+                ..Dictation::default()
+            };
+        }
+        w.sends("", vec![voice("voice-1")]).await;
+        assert_eq!(w.work().await, 1);
+        heard.push(w.calls.texts().pop().unwrap());
+        w.calls.clear();
+    }
+    assert_eq!(heard, ["🎙️ « parakeet-ultra »", "🎙️ « whisper-small »"]);
 }
 
 #[tokio::test]

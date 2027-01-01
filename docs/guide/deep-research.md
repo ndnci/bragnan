@@ -67,6 +67,8 @@ you which limit it reached. A notification and the inbox say so too. You then ch
 - **Change the budget or the time**, when the limit was yours;
 - **Give me what you have**: it writes its conclusion from what it found, without starting anything new.
 
+In [fast mode](fast-mode.md), a request never waits at a limit: it answers with what it has.
+
 ### Fewer stops
 
 - **When the same limit stops three of your requests in a week, Bragnan proposes better values**, made from what those requests

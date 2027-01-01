@@ -8,7 +8,8 @@
 
 use bragnan_automations::tested::Tested;
 use bragnan_core::error::Error;
-use bragnan_db::Tx;
+use bragnan_db::{Tx, db_err, sqlx};
+use uuid::Uuid;
 
 use crate::tools::{Registry, automation_scripts, computer, github, workshop};
 
@@ -31,6 +32,17 @@ const WRITES: [&str; 5] = [
 /// Whether this person's code comes with its tests.
 pub async fn on(tx: &mut Tx, tools: &Registry) -> Result<bool, Error> {
     Ok(tools.switches().has(FEATURE) && bragnan_identity::profile::preferences(tx).await?.tested_code)
+}
+
+/// Whether the tests of a program that works are asked for in this request: not in a fast one, whose person is in a hurry.
+pub async fn wanted(tx: &mut Tx, tools: &Registry, run: Uuid) -> Result<bool, Error> {
+    let fast: bool = sqlx::query_scalar("SELECT fast FROM runs WHERE id = $1")
+        .bind(run)
+        .fetch_optional(&mut **tx)
+        .await
+        .map_err(db_err)?
+        .unwrap_or(false);
+    Ok(!fast && on(tx, tools).await?)
 }
 
 /// What the assistant is told while one of these tools is at hand.

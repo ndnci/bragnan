@@ -173,6 +173,7 @@ pub async fn asked_again(db: &Db, scope: Scope, edits: Uuid, mut input: StartRun
             // It thinks as much as the person had asked.
             thinking: input.thinking.or(run.thinking()),
             self_check: input.self_check || run.self_check,
+            fast: input.fast || run.fast,
             ..input
         }
     };

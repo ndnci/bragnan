@@ -99,6 +99,24 @@
     var(--bg);
   container-type: inline-size;
 }
+/* Nothing on it yet: the place of what will be added. */
+.page-miniature-empty {
+  position: absolute;
+  inset: 8px;
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: 10px;
+}
+.page-miniature-empty > svg {
+  box-sizing: border-box;
+  width: clamp(28px, 18cqw, 44px);
+  height: auto;
+  padding: 7px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+  color: var(--accent);
+}
 .page-miniature-tiles {
   position: absolute;
   inset: 6px;

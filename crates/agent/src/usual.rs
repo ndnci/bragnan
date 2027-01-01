@@ -28,10 +28,17 @@ fn with(input: StartRun, usual: &Preferences, may_research: bool) -> StartRun {
     if input.space.is_some() || input.introduction {
         return input;
     }
+    // What they ask for goes before what they usually give: one that takes its time is not a quick one.
+    let takes_time =
+        input.research || input.self_check || input.goal.is_some() || input.thinking == Some(Thinking::Deep);
+    let fast = input.fast || (usual.usual_fast && !takes_time);
     StartRun {
-        research: input.research || (usual.usual_research && may_research),
-        thinking: input.thinking.or_else(|| Thinking::parse(&usual.usual_thinking)),
-        self_check: input.self_check || usual.usual_check,
+        fast,
+        research: input.research || (usual.usual_research && may_research && !fast),
+        thinking: input
+            .thinking
+            .or_else(|| Thinking::parse(&usual.usual_thinking).filter(|_| !fast)),
+        self_check: input.self_check || (usual.usual_check && !fast),
         // A conversation that goes on is as they left it.
         accept_all: input
             .accept_all
@@ -94,6 +101,27 @@ mod tests {
             (run.thinking, run.budget_micros),
             (Some(Thinking::Quick), Some(1))
         );
+    }
+
+    #[test]
+    fn a_quick_answer_leaves_out_what_takes_time() {
+        let mut usual = usual();
+        let asked = StartRun {
+            fast: true,
+            ..StartRun::default()
+        };
+        let run = with(asked, &usual, true);
+        assert!(run.fast && !run.research && !run.self_check && run.thinking.is_none());
+        assert_eq!(run.accept_all, Some(true));
+
+        usual.usual_fast = true;
+        assert!(with(StartRun::default(), &usual, true).fast);
+        // What they ask for this time goes first.
+        let deep = StartRun {
+            research: true,
+            ..StartRun::default()
+        };
+        assert!(!with(deep, &usual, true).fast);
     }
 
     #[test]

@@ -13,6 +13,7 @@ import { Alert } from "../Alert";
 import { SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { Tile as Choice } from "../panels/AvatarSettings";
+import { AskForPage } from "./AskForPage";
 import { ColourChoice } from "./ColourChoice";
 import { PageMark } from "./meta";
 import { Miniature } from "./Miniature";
@@ -69,7 +70,7 @@ export function PageLooks({ page, start, onClose }: { page?: Page; start?: Start
       // Said under the fields.
     }
   };
-  return (
+  const fields = (
     <form
       className="flex flex-col gap-5"
       aria-label={page ? t("settings.tabs.looks") : t("new")}
@@ -150,5 +151,13 @@ export function PageLooks({ page, start, onClose }: { page?: Page; start?: Start
         </SubmitButton>
       </FormActions>
     </form>
+  );
+  // Once it is made, only what is wrong with its picture is left to change.
+  if (page || made) return fields;
+  return (
+    <div className="flex flex-col gap-6">
+      <AskForPage />
+      {fields}
+    </div>
   );
 }

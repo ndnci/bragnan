@@ -264,10 +264,9 @@
       "again": "Ricomincia",
       "againInfo": "Chiude il microfono e lo riapre ancora una volta. Ciò che è già stato compreso viene mantenuto.",
       "failed": "Il riconoscimento vocale del browser non ha risposto. Riprova o scegli un’altra voce nelle Impostazioni.",
-      "device": "La dettatura di questo dispositivo non risponde. È un difetto di iPhone e iPad da iOS 27. Chiudi completamente Bragnan e riaprilo, oppure usa il microfono della tastiera. Un amministratore può anche installare il servizio vocale in Amministrazione, Server: Bragnan poi ascolta da solo.",
+      "device": "La dettatura di questo dispositivo non risponde. È un difetto degli iPhone e degli iPad da iOS 27. Chiudi completamente Bragnan e riaprilo, oppure usa il microfono della tastiera. Con il servizio vocale di questo server, Bragnan ascolta da solo e il difetto non conta più.",
       "server": "Detta con Bragnan",
       "serverInfo": "Questo server ascolta al posto del tuo browser, finché non chiudi la pagina. Ciò che dici non esce dal server.",
-      "installInfo": "Apre Amministrazione, Server. Con il servizio vocale, ciò che tutti dettano viene compreso su questo server e il difetto dell'iPhone non conta più.",
       "kept": "Quello che hai detto è conservato in questa pagina: non c'è bisogno di ripeterlo.",
       "keptDevice": "Ciò che hai detto viene conservato su questo dispositivo, anche se chiudi Bragnan.",
       "waits": "Qualcosa che hai dettato non è ancora stato trascritto.",
@@ -428,7 +427,7 @@
       "backups": "Backup",
       "providers": "Modelli condivisi",
       "limits": "Limiti e prezzi",
-      "voices": "Modelli vocali",
+      "voices": "Voce",
       "outgoing": "Posta in uscita",
       "server": "Server",
       "calendars": "Calendari",
@@ -3880,6 +3879,7 @@
     "thinking": "Ragionamento",
     "research": "Ricerca approfondita",
     "check": "Verifica prima di rispondere",
+    "fast": "Modalità veloce",
     "accept": "Accetta tutto",
     "limits": "Budget e tempo",
     "noLimits": "Nessuno proprio: si applicano quelli dell'istanza.",
@@ -7638,7 +7638,7 @@
         "ok": "Trascrizione e voci funzionano su questo server ({stt} e {tts} installati); l’audio non ne esce.",
         "off": "Nessun servizio vocale su questo server; si usa la voce del browser o un fornitore di modelli.",
         "unreachable": "Il servizio vocale non risponde al suo indirizzo. Nel frattempo la voce passa dal browser o da un fornitore.",
-        "missing": "Il servizio vocale risponde, ma manca un modello di trascrizione o una voce. Installali in Amministrazione <arrow></arrow> Modelli vocali.",
+        "missing": "Il servizio vocale risponde, ma non è installato alcun modello che trascriva il parlato. Scegline uno in Amministrazione <arrow></arrow> Voce.",
         "unfit": "Questo server è troppo piccolo per alcuni modelli installati ({unfit}): la voce può essere molto lenta. Scegli un modello più piccolo.",
         "actionOff": "Installa il servizio vocale"
       },
@@ -10498,9 +10498,6 @@
     "deleted": "{count, plural, =0 {Niente da eliminare.} one {# immagine eliminata.} other {# immagini eliminate.}}"
   },
   "voice": {
-    "title": "Voce",
-    "intro": "Come il tuo assistente ti ascolta e ti parla.",
-    "mode": "La voce è gestita da",
     "modes": {
       "system": "Il tuo browser",
       "systemHint": "Gratis, niente da configurare. Qualità e lingue dipendono dal browser e dal dispositivo.",
@@ -10508,7 +10505,7 @@
       "localHint": "La tua voce resta su questo server: non viene inviata altrove. La velocità dipende dall’hardware del server.",
       "localMissing": "Non disponibile: questo server non ha un servizio vocale.",
       "provider": "Un fornitore di modelli",
-      "providerHint": "Le tue registrazioni e le risposte da leggere vanno al fornitore che scegli, che le fattura.",
+      "providerHint": "Ciò che dici va al fornitore che scegli, che te lo fattura.",
       "providerMissing": "Non disponibile: nessuno dei tuoi fornitori di modelli gestisce la voce. Aggiungine uno in Modelli."
     },
     "systemPrivacy": "Il riconoscimento vocale del tuo browser può inviare ciò che dici al suo produttore (per esempio Google, Apple o Microsoft). Non è privato: scegli questo server se ti serve.",
@@ -10517,7 +10514,6 @@
     "ttsModel": "Modello vocale",
     "voiceName": "Voce",
     "usual": "Quello abituale del fornitore",
-    "providerCost": "Ogni registrazione e ogni risposta letta viene fatturata dal fornitore. La voce non rientra nei tuoi budget.",
     "automatic": "Il migliore installato",
     "automaticVoice": "Automatica (una voce femminile se c’è)",
     "noneInstalled": "Ancora niente di installato",
@@ -10535,18 +10531,13 @@
     "try": "Salva e prova",
     "sample": "Ciao! Ecco come suonerò quando ti leggerò le mie risposte.",
     "local": {
-      "title": "La voce di questo server",
-      "intro": "Modelli che funzionano su questo server. Non si scarica nulla finché un amministratore non lo chiede; ogni file viene verificato con il suo checksum pubblicato.",
-      "notConfigured": "Questo server non ha un servizio vocale. Installalo in Amministrazione, Server.",
       "unreachable": "Il servizio vocale non risponde in questo momento.",
       "hardware": "Questo server: {cores} core ({arch}), {memory} di memoria, {disk} liberi per i modelli.",
       "gpuUnused": "C’è una scheda grafica, ma non viene usata: la voce gira sul processore.",
-      "honest": "Un server piccolo può trascrivere messaggi brevi, ma non seguire una conversazione fluida: usa la misura qui sotto prima di contarci.",
-      "sttTitle": "Trascrizione",
-      "ttsTitle": "Voci",
-      "whoTitle": "Chi parla in una registrazione",
+      "sttTitle": "Capire ciò che le persone dicono",
+      "ttsTitle": "Leggere ad alta voce",
+      "whoTitle": "Distinguere le voci in una registrazione",
       "whoIntro": "Nelle note di una registrazione, o di una chiamata a cui Bragnan ha partecipato, ogni frase è attribuita alla sua voce: «Voce 1», «Voce 2». Ciò avviene su questo server, anche quando un fornitore trascrive le parole. Ciò che viene conservato di una voce, per riconoscerla un minuto dopo, viene dimenticato una volta che la registrazione è stata trascritta.",
-      "multilingual": "molte lingue",
       "reasons": {
         "memory_low": "Memoria insufficiente per questo modello.",
         "memory_tight": "Memoria scarsa: altre attività possono rallentarlo.",
@@ -10564,7 +10555,6 @@
       "waiting": "In attesa del download",
       "failed": "Il download non è riuscito: {error}",
       "install": "Installa",
-      "installConfirm": "Scaricare {name} ({size}) da {host}? Licenza: {license}.",
       "notRecommendedWarning": "Questo server è sconsigliato per questo modello: può essere molto lento o non riuscire.",
       "remove": "Rimuovi",
       "removeConfirm": "Rimuovere {name} da questo server?",
@@ -10577,12 +10567,89 @@
         "not_recommended": "Questo server è troppo piccolo per questo modello. I motivi sono indicati qui."
       },
       "installedInfo": "Questo modello è sul server e pronto all’uso.",
-      "receivingInfo": "Il server sta scaricando questo modello. Puoi lasciare questa pagina."
+      "receivingInfo": "Il server sta scaricando questo modello. Puoi lasciare questa pagina.",
+      "sttIntro": "Trasforma il parlato in testo: dettatura, messaggi vocali inviati da Telegram e altre app, note di registrazioni e chiamate.",
+      "sttModels": "Modelli su questo server",
+      "oneIsEnough": "Un modello basta per tutto. Funziona su questo server: nulla di ciò che viene detto lo lascia. Ogni file viene verificato rispetto al checksum pubblicato.",
+      "ttsIntro": "Le voci che leggono ad alta voce le risposte su questo server. Ne basta una per ogni lingua parlata dalle persone. Senza una, ogni dispositivo legge con la propria.",
+      "absent": "Questo server non ha ancora un servizio vocale. Con esso, il parlato viene trascritto qui e non va da nessun’altra parte, comprese le dettature lunghe, e Bragnan può leggere con voci proprie.",
+      "installService": "Installa il servizio vocale",
+      "installServiceInfo": "Prima vedi che cosa occupa su questo server. Nulla viene installato finché non confermi.",
+      "advised": "Consigliato",
+      "advisedInfo": "Il migliore per la tua lingua che questo server ha la potenza di gestire.",
+      "notYours": "Non conosce la tua lingua ({language}).",
+      "otherModels": "{count, plural, one {# altro modello} other {# altri modelli}}",
+      "otherVoices": "{count, plural, one {# voce in un'altra lingua} other {# voci in altre lingue}}",
+      "size": "{size} da scaricare",
+      "ram": "Occupa circa {memory} di memoria mentre funziona e la restituisce {$voiceRestMinutes} minuti dopo.",
+      "follow": "Vedi i progressi",
+      "measureInfo": "Gli fa scrivere o leggere qualche secondo, per sapere quanto è veloce su questo server. Nulla cambia.",
+      "good": {
+        "parakeet-ultra": "Il più preciso, e veloce anche su un piccolo server. Conosce 25 lingue d'Europa.",
+        "whisper-tiny": "Il più leggero, con molti errori: per un server molto piccolo. Circa un centinaio di lingue.",
+        "whisper-base": "Leggero, con pochi errori. Circa un centinaio di lingue.",
+        "whisper-small": "Più preciso di Whisper base e più lento. Circa un centinaio di lingue."
+      },
+      "window": {
+        "title": "Installa {name}",
+        "before": "{size} vengono scaricati da {host}, poi verificati. Licenza: {license}.",
+        "waiting": "Il download sta per iniziare…",
+        "receiving": "Download in corso…",
+        "checking": "Verifica dei file…",
+        "received": "{done} di {total}",
+        "background": "Continua in background",
+        "backgroundInfo": "Il server prosegue da solo. Puoi lasciare questa pagina e rivedere i progressi dal modello.",
+        "ready": "{name} è installato.",
+        "notYet": "Per ora, il browser o il telefono di ciascuna persona trascrive ciò che dice. Questo server può farlo d'ora in poi.",
+        "useForAll": "Usalo per tutti",
+        "useForAllInfo": "Ciò che le persone dicono viene trascritto da questo server d'ora in poi, a meno che non abbiano scelto qualcos'altro per sé. Puoi cambiarlo in questa schermata.",
+        "uses": {
+          "stt": "Viene usato d'ora in poi per ciò che questo server trascrive.",
+          "tts": "Legge per le persone che hanno scelto questo server, in Il mio Bragnan, Voce.",
+          "who": "Le prossime registrazioni dicono chi parla: «Voce 1», «Voce 2»."
+        }
+      }
     },
     "conversationNeeds": "Attiva prima la lettura ad alta voce delle risposte.",
-    "manageModels": "Modelli vocali di questo server",
     "voicesNone": "Questo fornitore non fornisce un elenco delle sue voci: digita il nome di quella che desideri.",
-    "systemFalters": "Su questo dispositivo, questo server ascolta al posto del browser: da iOS 27, la dettatura di iPhone e iPad smette di rispondere dopo la prima volta."
+    "systemFalters": "Su questo dispositivo, questo server ascolta al posto del browser: da iOS 27, la dettatura di iPhone e iPad smette di rispondere dopo la prima volta.",
+    "listen": {
+      "title": "Quando parli",
+      "intro": "Ciò che trascrive la tua dettatura, i tuoi messaggi vocali e le tue registrazioni.",
+      "by": "Trascritto da",
+      "instance": "Come deciso per tutti",
+      "now": {
+        "system": "Ora: il browser o il telefono di ciascuna persona.",
+        "local": "Ora: questo server. Ciò che dici resta su di esso.",
+        "provider": "Ora: {provider}. Non ti serve una chiave propria e ciò che costa conta nei tuoi budget."
+      },
+      "forAll": "Per tutti",
+      "forAllInfo": "Apre Amministrazione, Voce: ciò che trascrive il parlato per tutti e i modelli di questo server.",
+      "cost": "Il fornitore fattura ogni registrazione. Conta nei tuoi budget quando il suo prezzo è noto."
+    },
+    "speak": {
+      "title": "Quando Bragnan parla",
+      "intro": "Cosa ti legge le risposte, e come.",
+      "by": "Letto ad alta voce da",
+      "hints": {
+        "system": "Gratuito, nessuna configurazione. Le voci sono quelle del tuo dispositivo.",
+        "local": "Questo server legge le risposte: non vengono inviate altrove per questo. Le voci sono quelle installate su di esso.",
+        "provider": "Le risposte da leggere vanno al fornitore che scegli, che te le fattura."
+      },
+      "cost": "Il fornitore addebita ogni risposta letta ad alta voce. Viene conteggiata nei tuoi budget quando il suo prezzo è noto.",
+      "none": "Questo server non ha ancora una voce: il tuo dispositivo ne usa una propria. Un amministratore ne aggiunge una in Amministrazione, Voce."
+    },
+    "everyone": {
+      "deviceHint": "Gratuito, niente da installare. Su alcuni iPhone, la dettatura smette di rispondere.",
+      "devicePrivacy": "Il browser o il telefono possono inviare ciò che le persone dicono al proprio produttore, ad esempio Google, Apple o Microsoft.",
+      "serverHint": "Gratuito. Ciò che le persone dicono resta su questo server, anche una dettatura lunga.",
+      "serviceMissing": "Questo server non ha ancora un servizio vocale. Si installa da questa schermata.",
+      "serverMissing": "Non è ancora installato alcun modello che trascriva il parlato. Scegline uno in questa schermata: quello consigliato è in cima.",
+      "providerHint": "Nessuno ha bisogno di una chiave propria. Il fornitore addebita sul proprio account e l'uso di ciascuna persona viene conteggiato nei propri budget.",
+      "providerMissing": "Nessuno dei fornitori condivisi con tutti trascrive il parlato. Aggiungine o condividine uno in Amministrazione, Modelli condivisi.",
+      "providerFirst": "Scegli prima il fornitore.",
+      "providerGone": "Questo fornitore è disattivato o non è più condiviso: trascrive invece il browser o il telefono di ciascuna persona. Scegline un altro."
+    }
   },
   "wake": {
     "title": "Sveglia Bragnan con la voce",
@@ -11519,7 +11586,7 @@
       "engine": "Bragnan funziona {engine, select, none {senza container, come servizi di questa macchina} podman {in container, con Podman} other {in container, con Docker}}.",
       "needs": "Usa fino a {need} di memoria.",
       "memory": "Usa fino a {need} di memoria; ora ne sono liberi {free}.",
-      "short": "È più di quanto sia libero: il server potrebbe rallentare o fermare altri servizi.",
+      "short": "Il suo massimo supera ciò che è libero ora: in quei momenti, il server può diventare lento o fermare altri servizi.",
       "running": "In esecuzione",
       "stopped": "Fermo",
       "absent": "Non installato",
@@ -11580,6 +11647,13 @@
         "name": "Tunnel (WireGuard, Tailscale)",
         "what": "Permette all'assistente di raggiungere siti web tramite una connessione di casa o una VPN, quando un sito rifiuta l'indirizzo di questo server. Una volta attivo, ogni persona configura la propria in Il mio Bragnan, Vie d'uscita.",
         "removing": "Le vie d'uscita tramite WireGuard o Tailscale smettono di funzionare, e ciò che passa solo da lì si ferma con loro: niente esce direttamente al loro posto. Tornano se lo installi di nuovo."
+      },
+      "needsRest": "Circa {rest} di memoria a riposo, {need} al massimo.",
+      "memoryRest": "Occupa circa {rest} di memoria a riposo e {need} al massimo mentre lavora; ora sono liberi {free}.",
+      "most": {
+        "voice": "Il massimo dipende dai modelli che scegli dopo: ciascuno occupa la propria memoria mentre lavora, poi la restituisce. Un modello basta per la dettatura.",
+        "antivirus": "Il massimo si raggiunge solo per un momento, quando carica le sue nuove liste.",
+        "sandbox": "Ogni programma o browser che esegue aggiunge la propria memoria, per tutto il tempo in cui viene eseguito."
       }
     },
     "memory": {
@@ -15164,8 +15238,8 @@
       },
       "feature_edit_messages": {
         "name": "Modificare un messaggio",
-        "about": "Le persone modificano un messaggio che hanno inviato, e Bragnan risponde di nuovo da lì. La prima versione della conversazione rimane, e le frecce sotto il messaggio vanno dall'una all'altra. Disattivato, nessun messaggio può più essere modificato; le versioni già presenti possono ancora essere lette.",
-        "value_on": "Attivo: le persone modificano i messaggi che hanno inviato",
+        "about": "Le persone modificano un messaggio che hanno inviato, oppure lo rilanciano così com'era, e Bragnan risponde di nuovo da lì. La prima versione della conversazione resta, e le frecce sotto il messaggio vanno dall'una all'altra. Disattivato, nessun messaggio può più essere modificato, e uno rilanciato dall'inizio viene inviato una seconda volta; le versioni già presenti possono comunque essere lette.",
+        "value_on": "Attivo: le persone modificano i messaggi che hanno inviato, oppure li rilanciano",
         "value_off": "Disattivo: un messaggio rimane come inviato"
       },
       "feature_thoughts": {
@@ -15525,6 +15599,12 @@
         "value_on": "Attivo: gli amministratori del server possono aprirne uno",
         "value_off": "Disattivo: nessuno può aprirne uno"
       },
+      "feature_fast": {
+        "name": "Modalità veloce",
+        "about": "Le persone possono scegliere una risposta veloce per una richiesta, con meno ricerche e meno verifiche. Quando una richiesta richiede molto tempo, Bragnan propone di rispondere subito con ciò che ha trovato.",
+        "value_on": "Attiva: le persone la scelgono per una richiesta",
+        "value_off": "Disattivata: non può essere scelta"
+      },
       "feature_accept_all": {
         "name": "Accetta tutto",
         "about": "Le persone possono fermare le domande in una conversazione: l'assistente agisce quindi senza chiedere loro prima. Chiede comunque prima di pagare, eliminare una voce della cassaforte o modificare le impostazioni dell'istanza, e quando una pagina cerca di manipolarlo.",
@@ -15540,6 +15620,16 @@
         "minutes_60": "Dopo 1 ora",
         "minutes_240": "Dopo 4 ore",
         "minutes_480": "Dopo 8 ore"
+      },
+      "dictation": {
+        "name": "Dettatura per tutti",
+        "about": "Cosa trascrive ciò che le persone dicono quando dettano o inviano un messaggio vocale, a meno che non abbiano scelto altro in Il mio Bragnan, Voce.",
+        "by": "Trascritto da",
+        "by_device": "Il browser o il telefono di ciascuna persona",
+        "by_server": "Questo server",
+        "by_provider": "Un fornitore condiviso",
+        "provider": "Fornitore",
+        "model": "Modello"
       }
     },
     "amounts": {
@@ -15937,7 +16027,7 @@
     },
     "quick": {
       "name": "Rapido",
-      "chip": "Risposta rapida",
+      "chip": "Poco ragionamento",
       "about": "Risponde con poco o nessun pensiero. Più veloce ed economico; meno sicuro su una domanda difficile."
     },
     "deep": {
@@ -16878,6 +16968,12 @@
     "options": "Opzioni per questo messaggio",
     "whole": "Vedi il messaggio completo",
     "yours": "La tua richiesta",
+    "again": {
+      "name": "Rilancia",
+      "anew": "Rilancia dall'inizio",
+      "goesOn": "La stessa richiesta prosegue con ciò che aveva già trovato. Nulla viene inviato una seconda volta.",
+      "about": "Rispondo allo stesso messaggio dall'inizio. Questa risposta resta: le frecce sotto il tuo messaggio vanno dall'una all'altra. Costa quanto una nuova richiesta."
+    },
     "edit": "Modifica",
     "editing": "Stai modificando un messaggio",
     "editLeave": "Lascia com’era",
@@ -17424,7 +17520,8 @@
     "askedOff": "Richiesta di disattivazione",
     "askedOffInfo": "Hai chiesto di disattivarlo {when}. Ti verrà comunicato non appena un amministratore risponderà.",
     "whyOff": "Perché dovrebbe essere disattivato?",
-    "sentOff": "Richiesta di disattivazione: {name}. Riceverai la risposta."
+    "sentOff": "Richiesta di disattivazione: {name}. Riceverai la risposta.",
+    "askAdministrators": "Chiedi agli amministratori"
   },
   "tips": {
     "kept": {
@@ -17449,7 +17546,8 @@
     },
     "slow": {
       "look": "Apre l'elenco di ciò su cui sta lavorando il server, con la memoria e i processori in uso.",
-      "tell": "Gli amministratori vengono avvisati che una delle tue richieste sta impiegando molto tempo, con il tuo nome. Non vedono cosa hai chiesto."
+      "tell": "Gli amministratori vengono avvisati che una delle tue richieste sta impiegando molto tempo, con il tuo nome. Non vedono cosa hai chiesto.",
+      "fast": "Nulla di quanto trovato finora va perso. Bragnan conclude il passaggio in corso, poi scrive la sua risposta, meno completa rispetto a lasciarlo finire."
     },
     "siteWay": "Ciò che Bragnan legge sul web può poi uscire da quest'altra connessione quando un sito lo rifiuta. Puoi cambiarlo in Il mio Bragnan, Vie d'uscita.",
     "goOn": "Dice a Bragnan che è fatto, così che riprenda la tua richiesta.",
@@ -17871,6 +17969,18 @@
         "name": "Al lavoro",
         "about": "Le tue attività, una nota, ciò che ti attende e le tue automazioni."
       }
+    },
+    "wish": {
+      "ask": "Chiedi a Bragnan di crearla",
+      "about": "Di' cosa vuoi vedere sulla pagina: il tuo assistente sceglie i widget e li organizza. Puoi cambiare tutto in seguito.",
+      "example": "Una pagina per il mio giardino: cosa fare questa settimana, il meteo e la lista delle mie piante",
+      "ideas": {
+        "week": "La mia settimana: calendario, attività e meteo",
+        "project": "Un progetto: i suoi passaggi, una tabella e le mie note",
+        "news": "Ogni mattina: i miei messaggi, la mia giornata e cosa mi aspetta"
+      },
+      "send": "Prepara la richiesta",
+      "request": "Crea una pagina per me: {wish}"
     },
     "kinds": {
       "answer": {
@@ -18538,5 +18648,22 @@
       "where": "Le foto e i file vanno nella cartella in cui si trova il terminale, e il loro percorso viene scritto sulla riga di comando. Nessun altro file viene sostituito."
     },
     "press": "Premi qui per aprire un terminale"
+  },
+  "fast": {
+    "title": "Modalità veloce",
+    "hint": "Una risposta entro circa {$fastMinutes} minuti: meno ricerche e meno verifiche.",
+    "now": "Bragnan risponde appena può, con ciò che ha trovato finora.",
+    "about": "Bragnan fa meno ricerche, verifica meno e risponde entro circa {$fastMinutes} minuti. Dice cosa non ha verificato.",
+    "remove": "Prenditi il tempo che serve",
+    "offAbout": "Bragnan cerca e verifica quanto serve alla richiesta.",
+    "late": {
+      "said": "Bragnan sta lavorando a questa richiesta da {minutes, plural, one {# minuto} other {# minuti}}. In modalità veloce, risponde ora con ciò che ha trovato e dice cosa non ha verificato.",
+      "do": "Rispondi in modalità veloce"
+    }
+  },
+  "marks": {
+    "label": "Con cosa lavora questa richiesta",
+    "byBragnan": "Ricerca approfondita, attivata da Bragnan",
+    "reason": "Bragnan l'ha attivata per questo motivo: {reason}"
   }
 }

@@ -426,6 +426,23 @@ pub async fn accept_all(client: &mut Client, id: &str, on: bool) -> Result<()> {
     Ok(())
 }
 
+/// Asks a request at work for a quick answer, or not any more. `false`: it is over.
+pub async fn fast(client: &mut Client, id: &str, on: bool) -> Result<bool> {
+    let path = format!("/api/v1/runs/{}", part(id));
+    let run = client.get(&path).await?;
+    if ["succeeded", "failed", "cancelled"].contains(&text(&run, "status")) {
+        return Ok(false);
+    }
+    client
+        .call(
+            Method::PATCH,
+            &format!("{path}/limits"),
+            Some(&json!({ "fast": on })),
+        )
+        .await?;
+    Ok(true)
+}
+
 /// Marks a request in progress as urgent, or not any more.
 pub async fn urgent(client: &mut Client, said: &str, urgent: bool, out: Out) -> Result<()> {
     let id = request(client, Some(said)).await?;
@@ -445,16 +462,19 @@ pub async fn urgent(client: &mut Client, said: &str, urgent: bool, out: Out) -> 
     Ok(())
 }
 
-/// Takes a request that failed up again: the same one, with what it had found.
-pub async fn retry(client: &mut Client, id: &str) -> Result<()> {
-    client
+/// Launches a request again: the same one, with what it had found, when it failed or was stopped; from the beginning
+/// when it was answered, or with `anew`. The request to follow: a new one when it is from the beginning.
+pub async fn retry(client: &mut Client, id: &str, anew: bool) -> Result<String> {
+    let path = format!("/api/v1/runs/{}", part(id));
+    let anew = anew || text(&client.get(&path).await?, "status") == "succeeded";
+    let run = client
         .call(
             Method::POST,
-            &format!("/api/v1/runs/{}/retry", part(id)),
-            Some(&json!({})),
+            &format!("{path}/retry"),
+            Some(&json!({ "anew": anew })),
         )
         .await?;
-    Ok(())
+    Ok(text(&run, "id").to_owned())
 }
 
 /// Deletes a request with its answer, once the person has read which one it is.

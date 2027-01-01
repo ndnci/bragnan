@@ -59,6 +59,28 @@ pub struct RunLimits {
     pub minutes: Option<u32>,
 }
 
+impl RunLimits {
+    /// The most of a quick request (ADR-0286): it answers with what it has then, and never waits there.
+    pub const FAST_TURNS: u32 = 8;
+    pub const FAST_ACTIONS: u32 = 20;
+    pub const FAST_MINUTES: u32 = 3;
+
+    /// Those of a quick request, which never has more than these.
+    pub fn fast(self) -> Self {
+        Self {
+            turns: self.turns.min(Self::FAST_TURNS),
+            actions: self.actions.min(Self::FAST_ACTIONS),
+            tokens: self.tokens,
+            helpers: 0,
+            helpers_at_once: self.helpers_at_once,
+            minutes: Some(
+                self.minutes
+                    .map_or(Self::FAST_MINUTES, |m| m.min(Self::FAST_MINUTES)),
+            ),
+        }
+    }
+}
+
 /// The limits of the instance: for an ordinary request and for a deep research.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct RequestLimits {
@@ -258,6 +280,59 @@ pub enum Filing {
     Off,
 }
 
+/// What writes down what people say (ADR-0287), for who chose nothing in My Bragnan.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Dictation {
+    /// `BRAGNAN_DICTATION`: `device`, `server` or `provider`.
+    pub by: DictationBy,
+    /// `BRAGNAN_DICTATION_PROVIDER`: a provider shared with everyone.
+    pub provider: Option<uuid::Uuid>,
+    /// `BRAGNAN_DICTATION_MODEL`: one of its models, or of the voice service; the usual one when empty.
+    pub model: Option<String>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum DictationBy {
+    /// The browser or the phone of each person.
+    #[default]
+    Device,
+    /// The voice service of the instance.
+    Server,
+    /// A provider, which is paid.
+    Provider,
+}
+
+impl Dictation {
+    pub const BY: &'static [&'static str] = &["device", "server", "provider"];
+
+    fn read(get: impl Fn(&str) -> Option<String>) -> Result<Self, ConfigError> {
+        let text = |key: &str| get(key).map(|v| v.trim().to_owned()).filter(|v| !v.is_empty());
+        let by = match text("BRAGNAN_DICTATION").as_deref() {
+            None | Some("device") => DictationBy::Device,
+            Some("server") => DictationBy::Server,
+            Some("provider") => DictationBy::Provider,
+            Some(_) => {
+                return Err(ConfigError::Invalid {
+                    key: "BRAGNAN_DICTATION",
+                    reason: format!("must be one of {}", Self::BY.join(", ")),
+                });
+            }
+        };
+        let provider = text("BRAGNAN_DICTATION_PROVIDER")
+            .map(|v| v.parse())
+            .transpose()
+            .map_err(|_| ConfigError::Invalid {
+                key: "BRAGNAN_DICTATION_PROVIDER",
+                reason: "must be the identifier of a provider".into(),
+            })?;
+        Ok(Self {
+            by,
+            provider: provider.filter(|_| by == DictationBy::Provider),
+            model: text("BRAGNAN_DICTATION_MODEL").filter(|_| by != DictationBy::Device),
+        })
+    }
+}
+
 impl Filing {
     pub fn parse(s: &str) -> Option<Self> {
         match s.trim() {
@@ -453,6 +528,8 @@ pub struct Config {
     pub private_listed: bool,
     /// Whether people may have their devices listen for a phrase (`BRAGNAN_WAKE_PHRASE`, `on` or `off`).
     pub wake_phrase: bool,
+    /// What writes down what people say, for who chose nothing (ADR-0287).
+    pub dictation: Dictation,
     /// The features with a switch of their own that are on (`BRAGNAN_FEATURE_*`, `on` or `off`, ADR-0157).
     pub features: crate::features::On,
     /// Whether people may choose how much a request thinks (`BRAGNAN_THINKING_CHOICE`, `on` or `off`).
@@ -1829,6 +1906,7 @@ impl Config {
                 });
             }
         };
+        let dictation = Dictation::read(&get)?;
         let wake_phrase = match get("BRAGNAN_WAKE_PHRASE").as_deref().map(str::trim) {
             None | Some("" | "on") => true,
             Some("off") => false,
@@ -2232,6 +2310,7 @@ impl Config {
             private_hours,
             private_listed,
             wake_phrase,
+            dictation,
             features,
             thinking_choice,
             video_sites,

@@ -115,6 +115,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | The most the memory of each person spends by itself in a day, in hundredths of the currency (`1` to `10000`, `0` for no limit; `20` by default) | `BRAGNAN_MEMORY_DAILY` |
 | Hours a private conversation stays after its last message (`1`, `24`, `168` or `720`; `24` by default) | `BRAGNAN_PRIVATE_HOURS` |
 | Private conversations in the list beside the sphere until they are deleted (`on` or `off`; `on` by default) | `BRAGNAN_PRIVATE_LISTED` |
+| What writes down what people say when they dictate or send a voice message, for who chose nothing: each person's `device` (the default), this `server` or a `provider`; the identifier of a provider shared with everyone; the model ([Voice](voice.md#for-everyone)) | `BRAGNAN_DICTATION`, `BRAGNAN_DICTATION_PROVIDER`, `BRAGNAN_DICTATION_MODEL` |
 | Whether people may have their devices listen for a phrase that wakes Bragnan (`on` or `off`; `on` by default) | `BRAGNAN_WAKE_PHRASE` |
 | Requests of the same person tell each other what they find, wait for one another and hand work over, and so do the helpers of a request (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_REQUESTS_TOGETHER` |
 | Programs made for a model talk to Bragnan ([Bragnan in other programs](openai-address.md)) (`on` or `off`; `off` by default) | `BRAGNAN_FEATURE_OPENAI_API` |
@@ -138,6 +139,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | What the model thinks at each step of a request, shown while it works and kept in the details of the answer, when its provider gives it ([Answers](../guide/answers.md#while-it-works)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_THOUGHTS` |
 | A request can check its answer before it gives it: what was asked becomes a few points, and what does not hold is corrected ([Answers](../guide/answers.md#check-before-answering)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_SELF_CHECK` |
 | In a conversation where the person turns it on, Bragnan stops asking before it acts, but for a few things such as paying ([Accept everything](../guide/accept-everything.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_ACCEPT_ALL` |
+| A request can be asked for a fast answer, before it leaves or while it works, with fewer searches and less checked; offered after ten minutes of work ([Fast mode](../guide/fast-mode.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_FAST` |
 | Under an answer or a message, a better way to go on: longer thinking, other models, a deep research, an automation of what is asked again and again, going first ([Advice](../guide/features.md#advice)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_ADVICE` |
 | The same message answered by several models, side by side ([Comparing models](../guide/models.md#comparing-models)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_COMPARE_MODELS` |
 | Word, Excel and PowerPoint files written by Bragnan ([Files](../guide/features.md#files)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_OFFICE_FILES` |

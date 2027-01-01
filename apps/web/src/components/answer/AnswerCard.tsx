@@ -12,6 +12,7 @@ import {
   IconFileSearch,
   IconHandClick,
   IconListDetails,
+  IconRefresh,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useEffectEvent, useId, useRef, useState, type ReactNode } from "react";
@@ -27,7 +28,9 @@ import { useFormOpen } from "../FormModal";
 import { GoalLine } from "../goals/GoalLine";
 import { TopicNav, TopicStep } from "../requests/TopicNav";
 import { RunSteps } from "../run/RunSteps";
+import { Explained } from "../Explain";
 import { Asked } from "../thread/Asked";
+import type { Again } from "../thread/MessageMenu";
 import { CopyAnswer } from "./CopyAnswer";
 import { Waiting } from "../thread/PastExchange";
 
@@ -61,6 +64,8 @@ export function AnswerCard({
   onTopicRequest,
   sent,
   foot,
+  again,
+  asking = false,
   children,
 }: {
   runId: string;
@@ -92,9 +97,14 @@ export function AnswerCard({
   sent: ReactNode;
   /** Under what is written, once it is over. */
   foot?: ReactNode;
+  /** Launches the request again. */
+  again?: Again;
+  /** Something is being sent: nothing else is for now. */
+  asking?: boolean;
   children: ReactNode;
 }) {
   const t = useTranslations("answer");
+  const tm = useTranslations("message.again");
   const [stepsOpen, setStepsOpen] = useStepsOpen();
   const stepsId = useId();
   // The live view of the browser or a form opens over the window: Escape closes it first.
@@ -138,6 +148,22 @@ export function AnswerCard({
   const actions = (
     <div className="flex shrink-0 items-center gap-0.5">
       {done && text && <CopyAnswer runId={runId} text={text} name={question} sheet={sheet} />}
+      {done && again && (again.goesOn || again.anew) && (
+        <Explained info={tm(again.goesOn ? "goesOn" : "about")}>
+          <ActionIcon
+            variant="subtle"
+            color="gray"
+            size={32}
+            radius="md"
+            aria-label={tm("name")}
+            loading={asking}
+            onClick={() => again.launch(!again.goesOn)}
+            data-testid="launch-again"
+          >
+            <IconRefresh size={18} stroke={1.7} aria-hidden="true" />
+          </ActionIcon>
+        </Explained>
+      )}
       {hasSteps && (
         <Tooltip label={t(stepsOpen ? "hideSteps" : "showSteps")}>
           <ActionIcon
@@ -232,7 +258,13 @@ export function AnswerCard({
         <div ref={sheet} className="answer-sheet">
           {full && (
             <>
-              <Asked runId={runId} question={question} busy={!done && !reading} handedBy={handedBy} />
+              <Asked
+                runId={runId}
+                question={question}
+                busy={!done && !reading}
+                handedBy={handedBy}
+                again={again}
+              />
               {sent}
             </>
           )}

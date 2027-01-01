@@ -110,6 +110,7 @@ pub const CATALOG: &[Setting] = &[
     setting("usual_thinking", "agent", "usual.thinking", "How much every new request of the person thinks before it answers, unless they choose otherwise for it. auto: as the model does by itself. quick: less, at once. deep: more, slower, and it costs more.", Kind::Choice { values: &USUAL_THINKING }),
     setting("usual_research", "agent", "usual.research", "Every new request of the person is a deep research, unless they take it away for one of them: many more steps and sources, much slower and much dearer, even for a small question. Say so before you turn it on.", TOGGLE),
     setting("usual_check", "agent", "usual.check", "Every new request of the person checks its answer against what was asked before it gives it, unless they take it away for one of them. It takes longer and costs a little more.", TOGGLE),
+    setting("usual_fast", "agent", "usual.fast", "Every new request of the person gives a quick answer, unless they take it away for one of them: no deep research, no helper, a few searches at most, and an answer with what it has after a few minutes. Less is checked.", TOGGLE),
     setting("usual_accept_all", "agent", "usual.accept", "In every new conversation, you stop asking before you act, but for a few things such as paying. It changes what you may do without the person: only they choose it, on its screen.", SCREEN),
     setting("usual_limits", "agent", "usual.limits", "The budget and the time every new request of the person has, unless they give one another.", SCREEN),
     setting("urgent", "agent", "urgent.setting.label", "Which of the person's other requests stop while one they marked as urgent works; they go on by themselves after it. all: every one of them. needed: as few as it takes for the urgent one to start at once. off: no request can be marked as urgent.", Kind::Choice { values: &URGENT }),
@@ -179,7 +180,7 @@ pub const CATALOG: &[Setting] = &[
     setting("code_on_performance", "providers", "modelChoice.admin.code", "Administrators: when Bragnan writes code, it moves to the performance profile's models if there are some (on by default; never for a chosen model or private mode).", SCREEN),
     setting("limits_for_everyone", "limits", "settings.tabs.limits", "Administrators: spending limits on everyone, model prices, currency.", SCREEN),
     setting("local_models", "localModels", "settings.tabs.localModels", "Administrators: AI models that run on this server: install the part that runs them, find, download, set and remove models.", SCREEN),
-    setting("voice_models", "voices", "settings.tabs.voices", "Administrators: speech models installed on this server.", SCREEN),
+    setting("voice_models", "voices", "settings.tabs.voices", "Administrators: what writes down what people say for everyone, the models of this server that write speech down, its voices that read aloud, and the one that tells voices apart.", SCREEN),
     setting("memory_search", "memory", "settings.tabs.memory", "Administrators: the model that searches memory by meaning.", SCREEN),
     setting("file_storage", "locations", "settings.tabs.locations", "Administrators: where files are stored.", SCREEN),
     setting("outgoing_email", "outgoing", "settings.tabs.outgoing", "Administrators: the email account (SMTP) this server sends notifications from.", SCREEN),
@@ -319,6 +320,7 @@ impl Snapshot {
             "usual_thinking" => json!(u.preferences.usual_thinking),
             "usual_research" => json!(u.preferences.usual_research),
             "usual_check" => json!(u.preferences.usual_check),
+            "usual_fast" => json!(u.preferences.usual_fast),
             "urgent" => json!(u.preferences.urgent),
             "requests_together" => json!(u.preferences.together),
             "helpers_talk" => json!(u.preferences.helpers_talk),
@@ -550,6 +552,7 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
         | "usual_thinking"
         | "usual_research"
         | "usual_check"
+        | "usual_fast"
         | "urgent"
         | "requests_together"
         | "helpers_talk"
@@ -697,6 +700,12 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "usual_check" => {
                     u.preferences = Some(PreferencesUpdate {
                         usual_check: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "usual_fast" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        usual_fast: Some(on),
                         ..PreferencesUpdate::default()
                     });
                 }

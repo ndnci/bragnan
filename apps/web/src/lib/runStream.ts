@@ -668,6 +668,8 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         went_on_most?: number;
       };
       const research = (["person", "agent", "never"] as const).find((r) => r === p.research) ?? null;
+      // Its marks above the question, and the switch of the message box.
+      void qc.invalidateQueries({ queryKey: requestQuery(runId).queryKey });
       setView((v) => ({
         ...v,
         limits: {
@@ -805,7 +807,8 @@ export function useRunStream(runId: string, { fresh = false, quiet = false } = {
         pauseRequested: phase === "running" ? (p.pause_requested ?? v.pauseRequested) : false,
         givesWay: givesWay(p),
         handedBy: handedBy(p) ?? v.handedBy,
-        cancelRequested: p.cancel_requested ?? v.cancelRequested,
+        // It stopped: taken up again, nothing asks it to stop any more.
+        cancelRequested: !terminal.has(phase) && (p.cancel_requested ?? v.cancelRequested),
       }));
       if (phase === "paused") setPresence(now.stopped?.limit ? "waitingConfirmation" : "idle");
       if (phase === "waiting_user") setPresence("waitingConfirmation");

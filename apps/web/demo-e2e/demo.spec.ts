@@ -780,8 +780,11 @@ test("each screen has its address: reloading, going back and sharing it come to 
   await expect(dialog.getByRole("tab", { name: "Voice" })).toHaveAttribute("aria-selected", "true");
 
   // A button that leads to another screen: a way back appears, and the browser's own does the same.
-  await dialog.getByRole("button", { name: "Voice models of this server" }).click();
-  await expect(dialog.getByRole("tab", { name: "Voice models" })).toHaveAttribute("aria-selected", "true");
+  await dialog.getByRole("button", { name: "For everyone", exact: true }).click();
+  await expect(dialog.getByRole("tab", { name: "Voice", exact: true })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
   expect(path()).toBe("/admin/voices/");
   await openSection(dialog, "Domains");
   expect(path()).toBe("/admin/domains/");
@@ -789,7 +792,10 @@ test("each screen has its address: reloading, going back and sharing it come to 
   await expect(dialog.getByRole("tab", { name: "Voice" })).toHaveAttribute("aria-selected", "true");
   expect(path()).toBe("/account/voice/");
   await page.goForward();
-  await expect(dialog.getByRole("tab", { name: "Voice models" })).toHaveAttribute("aria-selected", "true");
+  await expect(dialog.getByRole("tab", { name: "Voice", exact: true })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
   await page.goBack();
   expect(path()).toBe("/account/voice/");
 

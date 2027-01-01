@@ -7,7 +7,7 @@
 //! tests and proxies move (the addresses of services).
 
 use bragnan_core::access::Capability;
-use bragnan_core::config::AutoMode;
+use bragnan_core::config::{AutoMode, Dictation};
 use bragnan_core::{accents, features, layouts};
 use serde::Serialize;
 
@@ -1036,6 +1036,7 @@ pub const UNITS: &[Unit] = &[
         "feature_self_check",
         &[switch("BRAGNAN_FEATURE_SELF_CHECK", "on")],
     ),
+    feature("feature_fast", &[switch("BRAGNAN_FEATURE_FAST", "on")]),
     feature(
         "feature_accept_all",
         &[switch("BRAGNAN_FEATURE_ACCEPT_ALL", "on")],
@@ -1209,6 +1210,18 @@ pub const UNITS: &[Unit] = &[
         "wake_phrase",
         Group::Models,
         &[field("value", "BRAGNAN_WAKE_PHRASE", Kind::Choice(&["on", "off"])).or("on")],
+    ),
+    // What writes down what people say, for who chose nothing (ADR-0287).
+    alone(
+        "dictation",
+        Group::Models,
+        &[
+            field("by", "BRAGNAN_DICTATION", Kind::Choice(Dictation::BY)).or("device"),
+            field("provider", "BRAGNAN_DICTATION_PROVIDER", Kind::Text)
+                .required()
+                .when("by", &["provider"]),
+            field("model", "BRAGNAN_DICTATION_MODEL", Kind::Text).when("by", &["server", "provider"]),
+        ],
     ),
     // What one request may use before it waits for the person (ADR-0098).
     alone(
@@ -1751,8 +1764,8 @@ mod tests {
                 // Its screen asks for the password by itself when it must.
                 // Without a key: Signal, whose phone is linked there with a code to scan; Gotify, whose
                 // address is where people's notifications go; the service of places, which is told what people
-                // look for; whether this installation is counted, and
-                // whether the browser hides that a program drives it, which are answered where they
+                // look for; what writes down speech, which decides who hears everyone; whether this
+                // installation is counted, and whether the browser hides that a program drives it, which are answered where they
                 // are explained. A feature that opens a way in, or lets something out, is read about first.
                 Accept::Screen => assert!(
                     secret
@@ -1761,6 +1774,7 @@ mod tests {
                             "signal",
                             "gotify",
                             "places",
+                            "dictation",
                             "install_count",
                             "browser_camouflage"
                         ]

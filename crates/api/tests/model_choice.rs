@@ -688,3 +688,105 @@ async fn an_administrator_can_turn_off_accepting_everything() {
     let (s, _) = bob.send("PUT", &uri, json!({ "accept_all": false })).await;
     assert_eq!(s, StatusCode::OK);
 }
+
+#[tokio::test]
+async fn a_request_is_launched_again_without_its_message_being_sent_twice() {
+    let (db, ada, bob, _, _) = instance().await;
+    let (_, v) = bob.ask(json!({})).await;
+    let first = v["run"]["id"].clone();
+    let uri = format!("/runs/{}/retry", first.as_str().unwrap());
+    // Not while it works, whichever way.
+    for anew in [false, true] {
+        let (s, v) = bob.send("POST", &uri, json!({ "anew": anew })).await;
+        assert_eq!(s, StatusCode::CONFLICT, "{v}");
+    }
+    settle(&db).await;
+    let (s, _) = ada.send("POST", &uri, json!({ "anew": true })).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    // It was stopped: the same request goes on.
+    let (s, v) = bob.send("POST", &uri, json!({})).await;
+    assert_eq!(
+        (s, &v["id"], &v["status"]),
+        (StatusCode::OK, &first, &json!("queued")),
+        "{v}"
+    );
+    settle(&db).await;
+    // From the beginning, it is another one.
+    let (s, now) = bob.send("POST", &uri, json!({ "anew": true })).await;
+    assert_eq!(s, StatusCode::OK, "{now}");
+    assert_ne!(now["id"], first);
+    assert_eq!(now["status"], "queued", "{now}");
+    settle(&db).await;
+
+    // With what the person gave it: a goal is one again, once the first is over.
+    let (s, v) = bob.ask(json!({ "goal": true })).await;
+    assert_eq!((s, &v["run"]["goal"]), (StatusCode::CREATED, &json!(true)), "{v}");
+    settle(&db).await;
+    let uri = format!("/runs/{}/retry", v["run"]["id"].as_str().unwrap());
+    let (s, v) = bob.send("POST", &uri, json!({ "anew": true })).await;
+    assert_eq!((s, field(&v)), (StatusCode::CONFLICT, ("goal", "goal_under_way")));
+    sqlx::query("UPDATE goals SET state = 'stopped'")
+        .execute(db.system())
+        .await
+        .unwrap();
+    let (s, v) = bob.send("POST", &uri, json!({ "anew": true })).await;
+    assert_eq!((s, &v["goal"]), (StatusCode::OK, &json!(true)), "{v}");
+}
+
+#[tokio::test]
+async fn a_request_is_not_answered_anew_where_messages_have_no_versions() {
+    let (db, _, bob, _, _) = instance_with(&[("BRAGNAN_FEATURE_EDIT_MESSAGES", "off")]).await;
+    let (_, v) = bob.ask(json!({})).await;
+    settle(&db).await;
+    let uri = format!("/runs/{}/retry", v["run"]["id"].as_str().unwrap());
+    let (s, v) = bob.send("POST", &uri, json!({ "anew": true })).await;
+    assert_eq!(
+        (s, field(&v)),
+        (StatusCode::UNPROCESSABLE_ENTITY, ("anew", "feature_off"))
+    );
+}
+
+#[tokio::test]
+async fn a_fast_answer_is_asked_before_or_during_a_request() {
+    let (db, ada, bob, _, _) = instance().await;
+    let (_, v) = bob.ask(json!({ "fast": true })).await;
+    assert_eq!(v["run"]["fast"], true, "{v}");
+    settle(&db).await;
+
+    // The longer work goes first when both are asked.
+    let (_, v) = bob.ask(json!({ "fast": true, "research": true })).await;
+    assert_eq!(
+        (&v["run"]["fast"], &v["run"]["research"]),
+        (&json!(false), &json!("person")),
+        "{v}"
+    );
+
+    // Asked of a request at work, by its person alone: its deep research is over.
+    let uri = format!("/runs/{}/limits", v["run"]["id"].as_str().unwrap());
+    let (s, _) = ada.send("PATCH", &uri, json!({ "fast": true })).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    let (s, v) = bob.send("PATCH", &uri, json!({ "fast": true })).await;
+    assert_eq!(
+        (s, &v["fast"], &v["research"]),
+        (StatusCode::OK, &json!(true), &json!(null)),
+        "{v}"
+    );
+    let (s, v) = bob.send("PATCH", &uri, json!({ "fast": false })).await;
+    assert_eq!((s, &v["fast"]), (StatusCode::OK, &json!(false)), "{v}");
+}
+
+#[tokio::test]
+async fn an_administrator_can_turn_off_fast_answers() {
+    let (_, _, bob, _, _) = instance_with(&[("BRAGNAN_FEATURE_FAST", "off")]).await;
+    let refused = (StatusCode::UNPROCESSABLE_ENTITY, ("fast", "feature_off"));
+    let (s, v) = bob.ask(json!({ "fast": true })).await;
+    assert_eq!((s, field(&v)), refused);
+    let (s, v) = bob.ask(json!({})).await;
+    assert_eq!(s, StatusCode::CREATED);
+    let uri = format!("/runs/{}/limits", v["run"]["id"].as_str().unwrap());
+    let (s, v) = bob.send("PATCH", &uri, json!({ "fast": true })).await;
+    assert_eq!((s, field(&v)), refused);
+    // Taking the time it needs is never refused.
+    let (s, _) = bob.send("PATCH", &uri, json!({ "fast": false })).await;
+    assert_eq!(s, StatusCode::OK);
+}

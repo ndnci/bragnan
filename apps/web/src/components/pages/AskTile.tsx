@@ -11,9 +11,11 @@ import { NO_OPTIONS } from "@bragnan/client/requestLimits";
 import { Projection } from "@bragnan/presence/projection";
 import { can } from "@/lib/access";
 import { useAccepting } from "@/lib/accepting";
-import { requestQuery, useAgentReady, useCancelRun, useMe, useRetryRun, useSteerRun } from "@/lib/api";
+import { useHurrying } from "@/lib/hurrying";
+import { requestQuery, useAgentReady, useCancelRun, useMe, useSteerRun } from "@/lib/api";
 import { useTopic } from "@/lib/board";
-import { forgetOne } from "@/lib/runsOver";
+import { useLaunchAgain } from "@/lib/launchAgain";
+import { useCanEdit } from "@/lib/versions";
 import { useUi, type ShownRequest } from "@/lib/store";
 import { useUsual } from "@/lib/usual";
 import { useSaysFailure, useSend } from "@/lib/useSend";
@@ -43,7 +45,8 @@ export function AskTile({ id }: { id: string }) {
   const fail = useSaysFailure();
   const cancel = useCancelRun();
   const steer = useSteerRun();
-  const retry = useRetryRun();
+  const { launch, launching } = useLaunchAgain();
+  const canEdit = useCanEdit();
   const openRequest = useUi((s) => s.openRequest);
   const awaits = useUi((s) => s.awaits);
   const [run, setRun] = useSessionStorage<ShownRequest | null>({
@@ -72,21 +75,18 @@ export function AskTile({ id }: { id: string }) {
     },
   });
 
-  /** A failed request is taken up where it stopped; an answer that is there is asked again, with its files. */
-  const again = async (failed: boolean) => {
+  /** One that failed or was stopped goes on; one that was answered is answered from the beginning, with its files. */
+  const again = async (anew: boolean) => {
     if (!run) return;
-    if (failed) {
-      retry.mutate(
-        { id: run.id },
-        {
-          onSuccess: () => {
-            forgetOne(run.id);
-            setTries((n) => n + 1);
-            setRunning(true);
-          },
-          onError: fail,
-        },
-      );
+    if (!anew || canEdit) {
+      const now = await launch(run.id, anew);
+      if (!now) return;
+      if (now.same) setTries((n) => n + 1);
+      else {
+        setRun(now.request);
+        setFresh(now.request.id);
+      }
+      setRunning(true);
       return;
     }
     try {
@@ -103,6 +103,7 @@ export function AskTile({ id }: { id: string }) {
   const [usual] = useUsual();
   const ask: Ask = (text, given) => void send(text, [], false, { ...usual, ...given });
   const accepting = useAccepting(run);
+  const hurrying = useHurrying(run?.id ?? null, running);
   const allowed = can(role, "ask");
   const lends = can(role, "models");
   // Who may connect no model at all is told to ask for one.
@@ -167,8 +168,8 @@ export function AskTile({ id }: { id: string }) {
               onPhase={onPhase}
               onReading={nothing}
               onAsk={ask}
-              onRetry={(failed) => void again(failed)}
-              asking={sending || retry.isPending}
+              onRetry={(anew) => void again(anew)}
+              asking={sending || launching}
               onTopicRequest={(r, full) =>
                 openRequest({ id: r.run_id, question: r.question, conversationId: r.conversation_id }, full)
               }
@@ -193,6 +194,7 @@ export function AskTile({ id }: { id: string }) {
         unavailable={allowed ? undefined : tc("roleOff")}
         onTopic={run !== null}
         accepting={accepting}
+        hurrying={hurrying}
         busy={(run !== null && running) || sending || uploading !== null}
         awaited={run !== null && awaits === run.id}
         onSend={(text, files, newTopic, options, edits) =>

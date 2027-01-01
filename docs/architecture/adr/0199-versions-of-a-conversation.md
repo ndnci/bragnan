@@ -1,6 +1,6 @@
 # ADR-0199: Versions of a conversation
 
-- Status: Accepted (2026-12-26)
+- Status: Accepted (2026-12-26), completed on 2026-12-31 (launching a message again as it was)
 - Completes: ADR-0094 (the cards of the requests), ADR-0116 (topics by themselves)
 - Uses: ADR-0157 (features and their switches)
 
@@ -34,6 +34,17 @@ stopped first: two answers to the same message would act twice.
 The topic of the message and its privacy are kept. Its files and its limits too, unless the request says that it is whole (`as_sent`): the
 composers of the web and of the phone showed them, and what the person took away stays away. The terminal only sends words. The switch is `edit_messages`, on by default: nothing leaves the server that
 would not have left it with a new message. Turned off, no message can be changed, and the versions that exist can still be read.
+
+**A message is launched again as it was**, without anybody writing "go on" or sending it a second time (2026-12-31). `POST /runs/{id}/retry` has two ways:
+
+- *Where it was*: a request that failed or that the person stopped is the same one again. It keeps the results it had, reads that an action was
+  interrupted when one was, and writes its answer whole. What it had begun to write goes. An action nobody knows the end of is not done again
+  by itself: the model is told to look first.
+- *From the beginning* (`anew`): the same message, its files and its limits, as another version. This is the only way for a request that was
+  answered, since it has nothing to go on with. It needs `edit_messages`; without it, the apps send the message a second time, as they did before.
+
+The web, the phone, the terminal (`bragnan requests retry`) and the chat apps (`/retry`) choose the way from how the request ended, and
+the menu of the message offers both when both are possible.
 
 ## Not done
 

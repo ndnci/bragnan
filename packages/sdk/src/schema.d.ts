@@ -10236,8 +10236,8 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Takes up again a request that failed: the same one, with what it had already found. Nothing is added to
-         *     its conversation.
+         * Launches a request again. One that failed or was stopped goes on with what it had already found: the same request.
+         *     With `anew`, its message gets another answer from the beginning. Either way the message is in its conversation once.
          */
         post: operations["retryRun"];
         delete?: never;
@@ -16546,6 +16546,12 @@ export interface components {
              */
             edits?: string | null;
             /**
+             * @description The person wants a quick answer (ADR-0286): no deep research, no helper, no check of the answer, a few searches at most. After a
+             *     few minutes it answers with what it has, and says what it did not check; it never waits at a limit of the instance. Without effect
+             *     with `research` or `goal`. Refused with `feature_off` (field `fast`) when an administrator turned it off.
+             */
+            fast?: boolean;
+            /**
              * @description The message is a goal (ADR-0193): this request is its first turn, and others follow by themselves in the conversation until it is
              *     reached, ten at most. A conflict (field `goal`) says why it cannot be: `goal_under_way`, `goals_full`, `goal_private`,
              *     `contains_secret`. Refused with `feature_off` when an administrator turned goals off.
@@ -17203,6 +17209,15 @@ export interface components {
             /** @description `person`, `project`, `topic`, `organization`, `place`, `document`, `event` or `thing`. */
             kind?: string | null;
             name: string;
+        };
+        EveryoneDto: {
+            mode: components["schemas"]["VoiceMode"];
+            model?: string | null;
+            /**
+             * Format: uuid
+             * @description The provider, when one writes it down.
+             */
+            provider_id?: string | null;
         };
         Export: {
             contexts: components["schemas"]["ExportContext"][];
@@ -18967,6 +18982,12 @@ export interface components {
              *     its own.
              */
             budget_micros?: number | null;
+            /**
+             * @description A quick answer from now on (ADR-0286), or not any more. Turned on, a deep research ends, a request that waits at a limit of the
+             *     instance goes on, and one that worked long enough answers at once with what it has. Refused with `feature_off` (field `fast`)
+             *     when an administrator turned it off.
+             */
+            fast?: boolean | null;
             /** @description The limits of the instance once more (steps, actions, tokens, helpers, time). */
             more?: boolean;
             /** @description Deep research on, or off (the assistant then does not turn it on again). */
@@ -19114,6 +19135,11 @@ export interface components {
             languages: string[];
             license: string;
             name: string;
+            /**
+             * Format: int32
+             * @description The memory it takes while it works, in megabytes; given back when nobody asks for it any more.
+             */
+            ram_mb?: number | null;
             receiving?: components["schemas"]["Receiving"] | null;
             /**
              * Format: int64
@@ -22040,6 +22066,8 @@ export interface components {
             usual_budget_micros: number;
             /** @description It checks its answer before it gives it. */
             usual_check: boolean;
+            /** @description It gives a quick answer (ADR-0286). */
+            usual_fast: boolean;
             /**
              * Format: int32
              * @description How long it may work, in minutes; 0: no limit of its own.
@@ -23141,8 +23169,14 @@ export interface components {
             /** @description Your password, when the sign-in is not recent (`needs_password`). */
             password?: string | null;
         };
-        /** @description How a request that failed is tried again. */
+        /** @description How a request is launched again. */
         RetryRequest: {
+            /**
+             * @description From the beginning, for one that is over however it ended: the same message, with its files and its limits, gets
+             *     another answer, a version beside the first one (ADR-0199). The request in the response is then a new one. Refused with
+             *     `feature_off` (field `anew`) when an administrator turned versions off.
+             */
+            anew?: boolean;
             model?: components["schemas"]["ChosenModelRequest"] | null;
             /**
              * Format: uuid
@@ -23427,11 +23461,15 @@ export interface components {
             created_at: string;
             error_code?: string | null;
             error_message?: string | null;
+            /** @description The person wants a quick answer (ADR-0286). */
+            fast: boolean;
             /** @description What came with what was asked, as it is shown there: files that were deleted since are told as such. */
             files?: components["schemas"]["SentFileDto"][] | null;
             /** Format: date-time */
             finished_at?: string | null;
             gives_way_to?: components["schemas"]["OtherRequestDto"] | null;
+            /** @description The person gave a goal with it (ADR-0193): this request is its first turn. */
+            goal: boolean;
             handed_by?: components["schemas"]["OtherRequestDto"] | null;
             /** Format: uuid */
             id: string;
@@ -26299,6 +26337,8 @@ export interface components {
             usual_budget_micros?: number | null;
             /** @description It checks its answer before it gives it. */
             usual_check?: boolean | null;
+            /** @description It gives a quick answer (ADR-0286). */
+            usual_fast?: boolean | null;
             /**
              * Format: int32
              * @description How long it may work, in minutes; 0: no limit of its own.
@@ -26778,12 +26818,18 @@ export interface components {
         /** @enum {string} */
         VoiceMode: "system" | "local" | "provider";
         VoiceSettings: {
+            /** @description What the administrators chose for everyone writes down what they say (ADR-0287). */
+            as_instance?: boolean;
             /** @description After an answer is read, listen again (opt-in; needs `speak_replies`). */
             conversation: boolean;
+            /**
+             * @description What writes down what they say. When `as_instance`, it is what the administrators chose, and what is sent here
+             *     with it changes nothing.
+             */
             mode: components["schemas"]["VoiceMode"];
             /**
              * Format: uuid
-             * @description Provider mode: the provider used both ways.
+             * @description Provider mode: the provider that writes it down.
              */
             provider_id?: string | null;
             /**
@@ -26791,18 +26837,24 @@ export interface components {
              * @description Speaking rate, 0.5 to 2.
              */
             rate: number;
+            speak_mode?: components["schemas"]["VoiceMode"] | null;
+            /**
+             * Format: uuid
+             * @description The provider that reads them aloud, when a provider does.
+             */
+            speak_provider_id?: string | null;
             /** @description Read the assistant's answers aloud. */
             speak_replies: boolean;
-            /** @description Provider mode: models for transcription and speech (the provider's usual ones when empty). */
+            /** @description The model that writes it down (the usual one when empty). */
             stt_model?: string | null;
+            /** @description Its model (the usual one when empty). */
             tts_model?: string | null;
-            /**
-             * @description The voice's name in this mode (the mode's default, a female voice when there is one, when
-             *     empty).
-             */
+            /** @description The name of the voice that reads (the default one, a female voice when there is one, when empty). */
             voice?: string | null;
         };
         VoiceSettingsDto: components["schemas"]["VoiceSettings"] & {
+            /** @description What writes down what is said for who chose nothing, as the administrators decided (ADR-0287). */
+            everyone: components["schemas"]["EveryoneDto"];
             /** @description Whether the instance's voice service is set up (the `local` mode). */
             local_available: boolean;
             /**
@@ -58739,6 +58791,13 @@ export interface operations {
             query?: {
                 /** @description The language spoken (ISO 639-1, such as `en` or `fr`); detected when absent. */
                 language?: string | null;
+                /** @description How many seconds it lasts, as the app measured it: what a provider asks for is counted with it. */
+                seconds?: number | null;
+                /**
+                 * @description The recording goes on: its words so far, to be shown while the person speaks. Only with the voice of the
+                 *     instance (a provider would be paid twice), and `429` when it works for somebody else.
+                 */
+                preview?: boolean;
             };
             header?: never;
             path?: never;

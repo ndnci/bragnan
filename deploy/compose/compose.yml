@@ -66,6 +66,7 @@ x-server-env: &server-env
   BRAGNAN_FEATURE_EDIT_MESSAGES: ${BRAGNAN_FEATURE_EDIT_MESSAGES:-}
   BRAGNAN_FEATURE_THOUGHTS: ${BRAGNAN_FEATURE_THOUGHTS:-}
   BRAGNAN_FEATURE_SELF_CHECK: ${BRAGNAN_FEATURE_SELF_CHECK:-}
+  BRAGNAN_FEATURE_FAST: ${BRAGNAN_FEATURE_FAST:-}
   BRAGNAN_FEATURE_ACCEPT_ALL: ${BRAGNAN_FEATURE_ACCEPT_ALL:-}
   BRAGNAN_FEATURE_ADVICE: ${BRAGNAN_FEATURE_ADVICE:-}
   BRAGNAN_FEATURE_COMPARE_MODELS: ${BRAGNAN_FEATURE_COMPARE_MODELS:-}
@@ -611,7 +612,7 @@ services:
       start_period: 10s
       retries: 3
     networks: [internal]
-    # Whisper small needs about 1.2 GB; tiny and base, and the voices, much less.
+    # A ceiling, not what it takes: about 75 MB while nobody speaks. Parakeet needs about 1.2 GB while it writes, as Whisper small.
     mem_limit: ${BRAGNAN_VOICE_MEMORY:-2g}
     cpus: ${BRAGNAN_VOICE_CPUS:-2}
     pids_limit: 128

@@ -15,6 +15,7 @@ import {
   optionsOf,
   sameOptions,
   usualOptions,
+  withOption,
   type RequestOptions,
 } from "@bragnan/client/requestLimits";
 import { urgentRule, type Urgent } from "@bragnan/client/urgent";
@@ -22,6 +23,7 @@ import type { Session } from "@bragnan/client";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { useCallback, useMemo, useState } from "react";
 import type { Accepting } from "@/accepting";
+import type { Hurrying } from "@/hurrying";
 import { uploadFile, type PhoneFile } from "@/attach";
 import { usePreferences } from "@/layout";
 import { useApi, useApp } from "@/state";
@@ -79,10 +81,11 @@ export function useUsual(): RequestOptions {
   const research = useMay("deep_research");
   const check = useFeature("self_check");
   const acceptAll = useFeature("accept_all");
+  const fast = useFeature("fast");
   const thinking = choice?.thinking?.allowed !== false;
   return useMemo(
-    () => usualOptions(said, { thinking, research, check, acceptAll }),
-    [said, thinking, research, check, acceptAll],
+    () => usualOptions(said, { thinking, research, check, acceptAll, fast }),
+    [said, thinking, research, check, acceptAll, fast],
   );
 }
 
@@ -105,6 +108,28 @@ export function useAccepts(message: Message, onChange: Change, accepting: Accept
     on: offered && message.options.acceptAll,
     shared: false,
     set: (on) => onChange((m) => ({ ...m, options: { ...m.options, acceptAll: on } })),
+  };
+}
+
+/** Whether a quick answer is given (ADR-0286), and what changes it. */
+export interface Hurries {
+  /** An administrator left it on. */
+  offered: boolean;
+  on: boolean;
+  /** It is for the request at work, which answers with what it has. */
+  now: boolean;
+  set: (on: boolean) => void;
+}
+
+/** The request at work, at once; or the message being written. */
+export function useHurries(message: Message, onChange: Change, hurrying: Hurrying | null): Hurries {
+  const offered = useFeature("fast");
+  if (hurrying && !message.edits) return { offered, on: hurrying.on, now: true, set: hurrying.set };
+  return {
+    offered,
+    on: offered && message.options.fast,
+    now: false,
+    set: (fast) => onChange((m) => ({ ...m, options: withOption(m.options, { fast }) })),
   };
 }
 

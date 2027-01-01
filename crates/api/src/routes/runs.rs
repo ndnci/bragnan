@@ -106,6 +106,11 @@ pub struct CreateRunRequest {
     /// say where it is. Refused with `feature_off` (field `check`) when an administrator turned it off.
     #[serde(default)]
     pub check: bool,
+    /// The person wants a quick answer (ADR-0286): no deep research, no helper, no check of the answer, a few searches at most. After a
+    /// few minutes it answers with what it has, and says what it did not check; it never waits at a limit of the instance. Without effect
+    /// with `research` or `goal`. Refused with `feature_off` (field `fast`) when an administrator turned it off.
+    #[serde(default)]
+    pub fast: bool,
     /// The message is a goal (ADR-0193): this request is its first turn, and others follow by themselves in the conversation until it is
     /// reached, ten at most. A conflict (field `goal`) says why it cannot be: `goal_under_way`, `goals_full`, `goal_private`,
     /// `contains_secret`. Refused with `feature_off` when an administrator turned goals off.
@@ -205,6 +210,10 @@ pub struct RunDto {
     pub urgent: bool,
     /// It checks its answer before it gives it (ADR-0237).
     pub check: bool,
+    /// The person wants a quick answer (ADR-0286).
+    pub fast: bool,
+    /// The person gave a goal with it (ADR-0193): this request is its first turn.
+    pub goal: bool,
     /// What the assistant does in its conversation is accepted beforehand (ADR-0283). `null` where it cannot be: others write there.
     pub accept_all: Option<bool>,
     /// What it proposed the person (ADR-0230): `think`, `compare`, `research`, `automate`, `check` or `goal` under its answer, or `urgent`: their
@@ -319,6 +328,8 @@ impl From<Run> for RunDto {
             thinking_unheard: r.thinking_unheard,
             urgent: r.urgent,
             check: r.self_check,
+            fast: r.fast,
+            goal: r.goal,
             accept_all: r.space_id.is_none().then_some(r.accept_all),
             advice: r.advice,
             gives_way_to: r.gives_way_to.map(|id| OtherRequestDto {
@@ -454,6 +465,9 @@ pub async fn create(
     if req.check && !state.cfg.features.has(bragnan_agent::self_check::FEATURE) {
         return Err(Error::field("check", "feature_off").into());
     }
+    if req.fast && !state.cfg.features.has(runs::FAST_FEATURE) {
+        return Err(Error::field("fast", "feature_off").into());
+    }
     if req.accept_all == Some(true) && !state.cfg.features.has(accept_all::FEATURE) {
         return Err(Error::field("accept_all", "feature_off").into());
     }
@@ -480,6 +494,7 @@ pub async fn create(
         thinking: req.thinking.map(Into::into),
         urgent: req.urgent,
         self_check: req.check,
+        fast: req.fast,
         accept_all: req.accept_all,
         handed: None,
         budget_micros: req.budget_micros,
@@ -697,17 +712,22 @@ pub async fn set_accept_all(
     Ok(Json(run.into()))
 }
 
-/// How a request that failed is tried again.
+/// How a request is launched again.
 #[derive(Deserialize, ToSchema, Default)]
 pub struct RetryRequest {
+    /// From the beginning, for one that is over however it ended: the same message, with its files and its limits, gets
+    /// another answer, a version beside the first one (ADR-0199). The request in the response is then a new one. Refused with
+    /// `feature_off` (field `anew`) when an administrator turned versions off.
+    #[serde(default)]
+    pub anew: bool,
     /// The model for this try; without it, the person's kept choice or the settings.
     pub model: Option<ChosenModelRequest>,
     /// The space the person is working in, whose setting says whether a model may be chosen.
     pub workspace_id: Option<Uuid>,
 }
 
-/// Takes up again a request that failed: the same one, with what it had already found. Nothing is added to
-/// its conversation.
+/// Launches a request again. One that failed or was stopped goes on with what it had already found: the same request.
+/// With `anew`, its message gets another answer from the beginning. Either way the message is in its conversation once.
 #[utoipa::path(post, operation_id = "retryRun", path = "/api/v1/runs/{id}/retry", tag = "runs", params(("id" = Uuid, Path)),
     request_body = RetryRequest,
     responses((status = 200, body = RunDto), (status = 404, body = Problem), (status = 409, body = Problem),
@@ -719,7 +739,15 @@ pub async fn retry(
     Json(req): Json<RetryRequest>,
 ) -> ApiResult<Json<RunDto>> {
     let model = req.model.map(|m| (m.provider_id, m.model));
-    let run = runs::retry(&state.db, ctx.scope(), id, model, req.workspace_id).await?;
+    if req.anew && !state.cfg.features.has(versions::FEATURE) {
+        return Err(Error::field("anew", "feature_off").into());
+    }
+    let run = if req.anew {
+        let goals = state.cfg.features.has(goals::FEATURE);
+        runs::ask_anew(&state.db, ctx.scope(), id, model, req.workspace_id, goals).await?
+    } else {
+        runs::retry(&state.db, ctx.scope(), id, model, req.workspace_id).await?
+    };
     Ok(Json(run.into()))
 }
 
@@ -750,6 +778,10 @@ pub struct LimitsRequest {
     pub time_limit_min: Option<Option<i32>>,
     /// Deep research on, or off (the assistant then does not turn it on again).
     pub research: Option<bool>,
+    /// A quick answer from now on (ADR-0286), or not any more. Turned on, a deep research ends, a request that waits at a limit of the
+    /// instance goes on, and one that worked long enough answers at once with what it has. Refused with `feature_off` (field `fast`)
+    /// when an administrator turned it off.
+    pub fast: Option<bool>,
     /// The limits of the instance once more (steps, actions, tokens, helpers, time).
     #[serde(default)]
     pub more: bool,
@@ -776,10 +808,14 @@ pub async fn set_limits(
     Path(id): Path<Uuid>,
     Json(req): Json<LimitsRequest>,
 ) -> ApiResult<Json<RunDto>> {
+    if req.fast == Some(true) && !state.cfg.features.has(runs::FAST_FEATURE) {
+        return Err(Error::field("fast", "feature_off").into());
+    }
     let change = runs::LimitsChange {
         budget_micros: req.budget_micros,
         time_limit_min: req.time_limit_min,
         research: req.research,
+        fast: req.fast,
         more: req.more,
     };
     Ok(Json(

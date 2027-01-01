@@ -5,6 +5,7 @@ import * as Clipboard from "expo-clipboard";
 import Svg, { Path } from "react-native-svg";
 import { useRouter } from "expo-router";
 import { useTranslations } from "use-intl";
+import { isTerminal, type RunView } from "@bragnan/client/run";
 import type { OtherRequest } from "@bragnan/client/urgent";
 import { unwrap } from "@bragnan/sdk";
 import { useLayout } from "@/layout";
@@ -14,8 +15,9 @@ import { Sheet } from "../Sheet";
 import { mix, overSky, useTheme } from "../theme";
 import { CompareModels } from "./CompareModels";
 import { FirstNote } from "./FirstNote";
+import { Marks } from "./Marks";
 import { MessageVersions, type Versions } from "./MessageVersions";
-import { MessageMenu } from "./MessageMenu";
+import { MessageMenu, type Again } from "./MessageMenu";
 import { Text } from "@/ui/Text";
 
 /** How far the tail goes out of the bubble. */
@@ -70,8 +72,9 @@ const CUT = 300;
 /** What was asked, with the menu of what can be done with it, which pressing the message for a moment opens too. */
 export function Asked({
   id,
-  busy,
+  view,
   onDeleted,
+  again,
   onEdit,
   edited = false,
   onCompared,
@@ -81,10 +84,12 @@ export function Asked({
 }: {
   /** The request. */
   id: string;
-  /** It is not over. */
-  busy: boolean;
+  /** How it goes; null until it is known. */
+  view: RunView | null;
   /** The request is no more: something else takes its place. The conversation hears of it by itself (`useDeleted`). */
   onDeleted?: () => void;
+  /** Launches the request again; none while nothing is known of how it ended. */
+  again?: Again;
   /** Takes it back where messages are written, to change it. */
   onEdit?: () => void;
   /** It is being changed there. */
@@ -104,6 +109,7 @@ export function Asked({
   const [comparing, setComparing] = useState(false);
   const theme = useTheme();
   const api = useApi();
+  const busy = !view || !isTerminal(view.phase);
   /** The mark of the menu says for a moment that it is copied. */
   const [copied, setCopied] = useState(false);
   useEffect(() => {
@@ -137,6 +143,7 @@ export function Asked({
   return (
     <>
       {handedBy && <HandedBy by={handedBy} />}
+      <Marks id={id} view={view} />
       <View style={[styles.sent, (versions?.all.length ?? 0) > 1 && styles.sentOver]}>
         <View style={styles.under}>
           {versions && <MessageVersions id={id} {...versions} />}
@@ -176,6 +183,7 @@ export function Asked({
           busy={busy}
           onWhole={cut ? () => void show() : undefined}
           onCopy={() => void copy()}
+          again={again}
           onEdit={onEdit}
           onCompare={onCompared && (() => setComparing(true))}
           onDeleted={onDeleted}

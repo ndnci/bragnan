@@ -9,6 +9,7 @@ import { useFailure } from "../failure";
 import { Actions, Button, Field, Note, Notice, Screen } from "../kit";
 import { mix, useTheme } from "../theme";
 import { Text } from "../Text";
+import { AskForPage } from "./AskForPage";
 import { ColourChoice, Miniature, Symbol, useTone } from "./looks";
 import { PictureFields } from "./PictureFields";
 import { SYMBOLS } from "./symbols";
@@ -61,6 +62,7 @@ export function PageForm({
   };
   return (
     <Screen>
+      {!known && <AskForPage />}
       {!known && (
         <View style={styles.starts} accessibilityRole="radiogroup" accessibilityLabel={t("starts.title")}>
           <Text style={[styles.label, { color: theme.text }]}>{t("starts.title")}</Text>
