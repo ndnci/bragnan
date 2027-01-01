@@ -379,6 +379,7 @@ export function TableFields({ label, config, onChange }: Part & { label?: string
   return (
     <>
       <Pick
+        titled
         label={label ?? t("table")}
         options={[
           ...(label ? [{ value: "", label: t("tableNone") }] : []),
@@ -394,6 +395,7 @@ export function TableFields({ label, config, onChange }: Part & { label?: string
       {tables.data?.length === 0 && <Note>{t("noTable")}</Note>}
       {views.length > 0 && (
         <Pick
+          titled
           label={t("view")}
           options={[
             { value: "", label: t("viewAll") },

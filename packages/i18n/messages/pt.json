@@ -4704,7 +4704,8 @@
       "lacks": {
         "choice": "Adicione uma coluna com opções ou uma caixa de seleção: os cartões são ordenados por ela.",
         "date": "Adicione uma coluna com uma data: ela indica o dia de cada linha.",
-        "part": "Adicione uma coluna com opções, uma data ou um texto: as linhas são contadas por ela."
+        "part": "Adicione uma coluna com opções, uma data ou um texto: as linhas são contadas por ela.",
+        "numbers": "Uma nuvem de pontos precisa de duas colunas de números."
       },
       "laneBy": "Uma coluna para cada",
       "dayBy": "Dia de cada linha",
@@ -4720,9 +4721,46 @@
       "chartOf": "{what}, por {by}",
       "shape": "Desenhado como",
       "shapes": {
-        "bars": "Barras",
-        "line": "Linha",
-        "pie": "Fatias"
+        "bars": {
+          "name": "Barras",
+          "about": "Compara quantidades."
+        },
+        "stacked": {
+          "name": "Barras empilhadas",
+          "about": "Compara totais e do que cada um é feito."
+        },
+        "line": {
+          "name": "Linha",
+          "about": "Como algo muda com o tempo."
+        },
+        "area": {
+          "name": "Área",
+          "about": "Uma linha, preenchida: como um total cresce."
+        },
+        "pie": {
+          "name": "Circular",
+          "about": "A parte de cada um no todo."
+        },
+        "donut": {
+          "name": "Anel",
+          "about": "A parte de cada um, com o total no meio."
+        },
+        "radar": {
+          "name": "Radar",
+          "about": "O perfil de várias coisas, nos mesmos eixos."
+        },
+        "funnel": {
+          "name": "Funil",
+          "about": "O que resta em cada etapa."
+        },
+        "heatmap": {
+          "name": "Mapa de calor",
+          "about": "Duas colunas cruzadas: quanto mais forte a cor, maior a quantidade."
+        },
+        "scatter": {
+          "name": "Nuvem de pontos",
+          "about": "Um ponto para cada linha, entre dois números."
+        }
       },
       "period": "Período",
       "periods": {
@@ -4735,7 +4773,13 @@
       "noRowThatDay": "Nenhuma linha neste dia.",
       "noCard": "Nenhum cartão aqui.",
       "addIn": "Adicionar uma linha em {name}",
-      "someOnly": "As primeiras {count, number} linhas de {total, number} são exibidas aqui: um filtro ou uma pesquisa mostra as outras."
+      "someOnly": "As primeiras {count, number} linhas de {total, number} são exibidas aqui: um filtro ou uma pesquisa mostra as outras.",
+      "chartOfSplit": "{what}, por {by} e por {split}",
+      "others": "Todos os outros",
+      "splitBy": "Dividir por",
+      "noSplit": "Nada",
+      "across": "Eixo horizontal",
+      "up": "Eixo vertical"
     },
     "pins": {
       "title": "As suas tabelas no ecrã inicial",
@@ -15182,7 +15226,7 @@
       },
       "feature_outside_media": {
         "name": "Vídeos e sons de outros sites",
-        "about": "Um link para YouTube, Vimeo, Dailymotion, SoundCloud ou Spotify é reproduzido dentro da resposta. Nada é solicitado ao site antes de a pessoa pressionar “Reproduzir aqui”; em seguida, ele recebe o endereço da pessoa. O PeerTube também funciona, nos servidores nomeados em Rede e confiança.",
+        "about": "Um link para YouTube, Vimeo, Dailymotion, SoundCloud ou Spotify é reproduzido dentro da resposta, quando a pessoa prime “Reproduzir aqui”: até então, nada é pedido ao site. Numa página, um vídeo ou um som que alguém adicionou é mostrado na hora, e o site dele recebe o endereço da pessoa. O PeerTube também funciona, nos servidores indicados em Rede e confiança.",
         "value_on": "Ativado: esse link tem um botão “Reproduzir aqui”",
         "value_off": "Desativado: esse link permanece como link"
       },
@@ -15640,6 +15684,12 @@
         "about": "Os membros de um espaço partilhado escrevem ao Bragnan na mesma conversa, e todos leem o que ele responde. Depois, trabalha com os ficheiros, as tarefas e as tabelas do espaço, nunca com a memória, os e-mails ou o calendário de ninguém. Cada pedido conta nos limites de quem o faz.",
         "value_on": "Ativado: um pedido pode ser escrito para um espaço inteiro",
         "value_off": "Desativado: cada pedido é lido apenas por quem o faz, e as conversas já existentes não são mostradas"
+      },
+      "feature_page_embeds": {
+        "name": "Sites e código nas páginas",
+        "about": "Uma página pode conter outro site, ou HTML que alguém escreveu ou colou. Ambos ficam num quadro que não consegue ler nem a conta nem este Bragnan. Os sites recebem o endereço de todos os que abrem a página. O que o próprio Bragnan adiciona espera até que uma pessoa o mostre.",
+        "value_on": "Ligado: as páginas têm os widgets “Site” e “HTML”",
+        "value_off": "Desligado: esses widgets não são oferecidos, e os que já existem não mostram nada"
       }
     },
     "amounts": {
@@ -17815,7 +17865,10 @@
       "dataWhere": "Mostra apenas as linhas da tabela que correspondem aos dados desta página, como as de uma cidade. Quando os dados mudam, as linhas também mudam. A própria tabela mantém todas as suas linhas.",
       "seeMe": "O navegador pede primeiro a sua posição. Ela fica neste dispositivo e acompanha-o enquanto esta página estiver aberta.",
       "buttonNew": "Adiciona um botão a este widget: abre uma página, altera dados, pergunta ao Bragnan ou executa uma automação quando é premido.",
-      "stepNew": "Adiciona uma linha para escrever o que acontece, com o seu dia, a sua hora e uma nota."
+      "stepNew": "Adiciona uma linha para escrever o que acontece, com o seu dia, a sua hora e uma nota.",
+      "siteShow": "O site é lido cada vez que alguém abre esta página, e recebe o endereço da pessoa. Pode remover o widget a qualquer momento.",
+      "htmlAlone": "O código fica como está agora: não carrega nada de outro lugar. As definições dele podem mudar isso mais tarde.",
+      "htmlOutside": "O código pode carregar imagens, scripts e figuras de outros sites, por uma ligação segura. Ainda assim, não consegue ler a sua conta."
     },
     "tryWebhook": "Inicia a automação como se o serviço tivesse acabado de chamar. O que ela faz é real: uma mensagem é enviada, um pedido tem o seu custo.",
     "letSignIn": "Encerra esta espera: a próxima tentativa é aceita imediatamente. A contagem recomeça do zero.",
@@ -18052,7 +18105,7 @@
       },
       "chart": {
         "name": "Gráfico",
-        "about": "As linhas de uma tabela contadas ou somadas, como barras, uma linha ou fatias, sempre atualizadas."
+        "about": "As linhas de uma tabela contadas ou somadas: barras, linhas, percentagens, um radar, um mapa de calor e muito mais, sempre atualizadas."
       },
       "values": {
         "name": "Dados",
@@ -18168,7 +18221,15 @@
       },
       "media": {
         "name": "Vídeo ou música",
-        "about": "Um dos seus ficheiros, ou um vídeo, uma música ou uma playlist do YouTube, Spotify, SoundCloud e outros, pronto para tocar."
+        "about": "Um dos seus ficheiros, ou um vídeo, uma música ou uma playlist do YouTube, Spotify, SoundCloud e outros, ali para ser reproduzido."
+      },
+      "site": {
+        "name": "Site",
+        "about": "A página de outro site, mostrada dentro da sua página: um mapa, um formulário, um painel, um calendário."
+      },
+      "html": {
+        "name": "HTML",
+        "about": "O seu próprio código, ou o código que um site fornece para colar: um contador, um distintivo, uma pequena ferramenta. É executado separadamente da sua conta."
       },
       "spending": {
         "name": "Gastos",
@@ -18717,12 +18778,41 @@
       "url": "Endereço do vídeo ou da música",
       "urlAbout": "Estes tocam na página: {sites}. Qualquer outro site é mostrado como um link.",
       "noPlayer": "Este endereço não tem player aqui. A página mostra um link que o abre.",
+      "seen": "O player de {name} é mostrado de imediato. {name} recebe o endereço de todos os que abrem esta página.",
       "off": "Este Bragnan não reproduz vídeos e músicas de outros sites. A página mostra um link que os abre.",
       "own": "Vídeo ou som",
       "choose": "Escolher um vídeo ou um som",
       "none": "Nenhum vídeo ou som corresponde.",
       "upload": "Carregar um vídeo ou um som",
       "gone": "Este ficheiro já não está lá, ou não pode ser reproduzido aqui."
+    },
+    "site": {
+      "url": "Endereço do site",
+      "urlAbout": "Ou o código que ele fornece para o mostrar noutro lugar, geralmente em “Partilhar” ou “Incorporar”: o endereço é extraído dele.",
+      "before": "O site é mostrado num quadro próprio: ele nunca vê a sua conta. Recebe o endereço de todos os que abrem esta página.",
+      "refuses": "{site} não permite que outras páginas o mostrem, por isso este widget ficaria vazio. O widget “Atalhos” abre-o com um clique.",
+      "plain": "{site} não tem ligação segura (https), e o seu navegador recusa-se a mostrá-lo nesta página.",
+      "here": "Este é o endereço deste Bragnan, que nunca é mostrado dentro de si próprio. Outro widget mostra o que procura.",
+      "plays": "{name} tem um player próprio no widget “Vídeo ou música”.",
+      "toMedia": "Usar esse widget",
+      "waits": "Bragnan colocou este site aqui. Veja o endereço dele: nada é pedido a {site} até que o mostre, e então ele recebe o endereço de todos os que abrirem esta página.",
+      "waitsOther": "Bragnan colocou este site aqui. Nada é pedido a {site} até que alguém que possa alterar esta página o mostre.",
+      "show": "Mostrar este site",
+      "off": "Um administrador desativou os sites e o código nas páginas."
+    },
+    "html": {
+      "code": "Código",
+      "codeAbout": "HTML, com os seus estilos e os seus scripts. Não pode ler a sua conta, nem o restante da página, nem este Bragnan.",
+      "long": "Este código é demasiado longo para um widget.",
+      "outside": "Permitir que alcance outros sites",
+      "outsideAbout": "Necessário quando o código carrega algo de outro sítio: uma imagem, um script, dados em direto. Esses sites recebem então o endereço de todos os que abrirem esta página.",
+      "names": "Este código nomeia outros sites. Até que permita que os alcance, uma parte dele pode ficar vazia.",
+      "onlyFrame": "Este código só mostra {site}. O widget “Site” faz isso melhor: ele avisa quando um site se recusa a ser mostrado.",
+      "toSite": "Usar o widget “Site”",
+      "asks": "Este código nomeia outros sites. Pode alcançá-los? Eles recebem então o endereço de todos os que abrirem esta página.",
+      "yes": "Permitir",
+      "no": "Manter isolado",
+      "preview": "Pré-visualizar"
     },
     "lines": {
       "about": "Uma por linha.",

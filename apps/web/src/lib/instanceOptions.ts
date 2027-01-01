@@ -102,6 +102,7 @@ export const OPTION_CARDS = {
     "feature_compare_models",
     "feature_office_files",
     "feature_outside_media",
+    "feature_page_embeds",
     "feature_link_previews",
     "feature_import_assistant",
     "feature_tables",

@@ -1040,8 +1040,10 @@ enum PageCmd {
         /// file=<id> or link="News https://example.com" (one for each); data=guests,start for what widgets share, and
         /// where=City:destination for the rows of a table that match it; for a map, city= once for each place and way=walk;
         /// for a timeline, step="2027-07-14 09:30 Train to Porto" once for each, or table=, when= for its column with the day, what= and
-        /// note=, calendar=yes for your events, and coming=yes for only what is to come; for a chart, table=, chart=bars, line or pie,
-        /// by= for its column, period=month and measure=sum:Price; for a video or a sound, file=<id> or url=https://…;
+        /// note=, calendar=yes for your events, and coming=yes for only what is to come; for a chart, table=, chart= (bars, stacked,
+        /// line, area, pie, donut, radar, funnel, heatmap or scatter), by= for its column, split= for a second one, period=month and
+        /// measure=sum:Price, and against= for the numbers across of a scatter; for a video or a sound, file=<id> or url=https://…;
+        /// for a site, url=; for code of your own, html=widget.html and outside=yes to let it reach other sites;
         /// for a checklist or a poll, item= once for each line; for an album, folder=<id>; for buttons,
         /// button="Name=page:Trip", run:, ask: or data:guests+1; title= and colour= for its looks
         #[arg(long, value_name = "WHAT=VALUE")]

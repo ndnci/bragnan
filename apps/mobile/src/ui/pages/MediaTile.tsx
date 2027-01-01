@@ -1,21 +1,21 @@
 /** A video or a sound on a page (ADR-0288): one of the files, or its page on another site, as on the web. */
-import { useState } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { useEffect, useEffectEvent, useState } from "react";
+import { Linking, Pressable, StyleSheet, View } from "react-native";
 import { useEvent } from "expo";
 import { useVideoPlayer, VideoView, type VideoSource } from "expo-video";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
-import { PLAYERS } from "@bragnan/client/media";
+import { PLAYERS, waiting } from "@bragnan/client/media";
 import { siteAddress, type TileConfig } from "@bragnan/client/pages";
+import { siteOf } from "@bragnan/client/views";
 import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
-import { Media, usePlayer } from "../answer/Media";
-import { InCard } from "../answer/parts";
+import { PlayerPage, usePlayer } from "../answer/Media";
 import { Icon } from "../icons";
 import { Button, Field, Note, Notice } from "../kit";
 import { Segments } from "../Segments";
 import { SkeletonRows } from "../Skeleton";
-import { mix, useTheme } from "../theme";
+import { useTheme } from "../theme";
 import { Text } from "../Text";
 import { FileField, type Part } from "./fields";
 
@@ -29,56 +29,72 @@ export function MediaTile({
   tone: string;
 }) {
   if (config.file_id) return <Own key={config.file_id} id={config.file_id} tone={tone} />;
-  if (!config.url) return null;
+  return config.url ? <Elsewhere key={config.url} url={config.url} title={title} /> : null;
+}
+
+/** The player of the other site, there at once: whoever put it on the page chose it (ADR-0295). It waits to be pressed. */
+function Elsewhere({ url, title }: { url: string; title: string | null }) {
+  const t = useTranslations("views.media");
+  const theme = useTheme();
+  const player = usePlayer(url);
+  const name = player?.name ?? siteOf(url);
   return (
-    <InCard value>
-      {/* The widget says its title already. */}
-      <Media url={config.url} title={title ? "" : undefined} />
-    </InCard>
+    <View style={styles.field}>
+      {player ? (
+        <PlayerPage player={waiting(player)} />
+      ) : (
+        // The widget says its title already.
+        !title && <Text style={[styles.name, { color: theme.text }]}>{t("link", { name })}</Text>
+      )}
+      <Button
+        small
+        kind="neutral"
+        label={t("open", { name })}
+        onPress={() => void Linking.openURL(url).catch(() => undefined)}
+      />
+    </View>
   );
 }
 
-/** One of the files. Nothing of it is read before the person presses: a video is large. */
+/** One of the files, ready to play. */
 function Own({ id, tone }: { id: string; tone: string }) {
   const t = useTranslations("shared.pages.media");
-  const tm = useTranslations("views.media");
-  const theme = useTheme();
   const api = useApi();
   const { instance, session } = useApp();
   const file = useQuery({
     queryKey: ["file", instance?.id, id, "name"],
     queryFn: () => unwrap(api.GET("/api/v1/files/{id}", { params: { path: { id } } })),
   });
-  // The access of this phone is in what is asked, never in the address.
-  const open = useMutation({
-    mutationFn: async (): Promise<VideoSource> => ({
+  // The access of this phone is in what is asked, never in the address, and never kept.
+  const open = useQuery({
+    queryKey: ["file", instance?.id, id, "played"],
+    enabled: !!session,
+    staleTime: Infinity,
+    gcTime: 0,
+    queryFn: async () => ({
       uri: `${session!.instance.url}/api/v1/files/${encodeURIComponent(id)}/content`,
       headers: { authorization: `Bearer ${await session!.accessToken()}` },
     }),
   });
-  if (file.isError) return <Note>{t("gone")}</Note>;
-  if (!file.data) return <SkeletonRows />;
+  // The access lasts a few minutes: what is played later asks for another one, once.
+  const [again, setAgain] = useState(false);
+  const lost = () => {
+    if (again) return;
+    setAgain(true);
+    void open.refetch();
+  };
+  if (file.isError || open.isError) return <Note>{t("gone")}</Note>;
+  if (!file.data || (session && !open.data)) return <SkeletonRows />;
   const { name, mime } = file.data;
-  const video = mime.startsWith("video/");
-  if (open.data) return <Playing source={open.data} name={name} video={video} tone={tone} />;
   return (
-    <View style={styles.rest}>
-      <View style={[styles.mark, { backgroundColor: mix(tone, theme.surface, 0.14) }]}>
-        <Icon name={video ? "movie" : "music"} color={tone} size={30} />
-      </View>
-      <Text numberOfLines={2} style={[styles.name, { color: theme.text }]}>
-        {name}
-      </Text>
-      {open.isError && <Notice>{t("gone")}</Notice>}
-      <Button
-        small
-        icon="resume"
-        label={tm("play")}
-        disabled={!session}
-        busy={open.isPending}
-        onPress={() => open.mutate()}
-      />
-    </View>
+    <Playing
+      key={open.dataUpdatedAt}
+      source={open.data ?? null}
+      name={name}
+      video={mime.startsWith("video/")}
+      tone={tone}
+      onLost={lost}
+    />
   );
 }
 
@@ -87,18 +103,25 @@ function Playing({
   name,
   video,
   tone,
+  onLost,
 }: {
   source: VideoSource;
   name: string;
   video: boolean;
   tone: string;
+  onLost: () => void;
 }) {
   const t = useTranslations("shared.pages.media");
   const player = useVideoPlayer(source, (p) => {
     p.timeUpdateEventInterval = 1;
-    p.play();
+    // Only its beginning is read before somebody presses: a video is large.
+    p.bufferOptions = { preferredForwardBufferDuration: 2 };
   });
   const { status } = useEvent(player, "statusChange", { status: player.status });
+  const failed = useEffectEvent(onLost);
+  useEffect(() => {
+    if (status === "error") failed();
+  }, [status]);
   if (status === "error") return <Note>{t("gone")}</Note>;
   return video ? (
     <VideoView
@@ -214,7 +237,7 @@ export function MediaFields({ config, onChange }: Part) {
           <Note>{t("urlAbout", { sites: format.list(PLAYERS) })}</Note>
           {/* While it is typed, only what can no longer become an address is said to be wrong. */}
           {/\s/.test(url.trim()) && !address && <Notice>{tt("linkWrong")}</Notice>}
-          {address && !plays && <Note>{t("noPlayer")}</Note>}
+          {address && <Note>{plays ? t("seen", { name: plays.name }) : t("noPlayer")}</Note>}
         </View>
       ) : (
         <FileField
@@ -236,7 +259,6 @@ export function MediaFields({ config, onChange }: Part) {
 const styles = StyleSheet.create({
   field: { gap: 6 },
   grow: { flex: 1, gap: 6 },
-  rest: { alignItems: "center", gap: 10, paddingVertical: 10 },
   mark: { width: 56, height: 56, borderRadius: 18, alignItems: "center", justifyContent: "center" },
   name: { fontSize: 15, lineHeight: 21, fontWeight: "600" },
   video: { width: "100%", aspectRatio: 16 / 9, borderRadius: 12, backgroundColor: "#000" },

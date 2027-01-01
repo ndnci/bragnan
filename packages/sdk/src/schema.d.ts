@@ -5625,6 +5625,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/framing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Whether a site lets a page of this instance show it. Only what it answers about that is read. */
+        get: operations["getFraming"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/github": {
         parameters: {
             query?: never;
@@ -17953,6 +17970,13 @@ export interface components {
             /** @description The title of its topic. */
             title?: string | null;
         };
+        Framing: {
+            /**
+             * @description False: the site refuses. Missing: it did not answer the server, which reads neither a network at home nor an address
+             *     without HTTPS.
+             */
+            allowed?: boolean | null;
+        };
         /** @description The person's connection as they see it. */
         GithubAccount: {
             login: string;
@@ -25599,6 +25623,16 @@ export interface components {
              */
             total: number;
         };
+        /** @description What is in a group and has one value of the second column. */
+        TablePart: {
+            /** Format: int64 */
+            count: number;
+            measures: (number | null)[];
+            /** @description Its value in the second column, as in a group. */
+            split?: string | null;
+            /** @description The value of its group. */
+            value?: string | null;
+        };
         /** @enum {string} */
         TablePeriod: "day" | "week" | "month" | "year";
         TablePin: {
@@ -25727,6 +25761,10 @@ export interface components {
             labels: {
                 [key: string]: string;
             };
+            /** @description Only when a second column was asked; a part without any row is not there. */
+            parts?: components["schemas"]["TablePart"][];
+            /** @description Only when points were asked: the rows that have both numbers, the newest first when there are too many. */
+            points?: number[][];
             /** @description All the rows found. */
             total: components["schemas"]["TableGroup"];
         };
@@ -25735,6 +25773,10 @@ export interface components {
             group_by?: string | null;
             measures?: components["schemas"]["TableMeasureOf"][];
             period?: components["schemas"]["TablePeriod"] | null;
+            /** @description Two columns of numbers: each row is a point, the first across and the second up. */
+            points?: string[] | null;
+            /** @description Each group again, one part per value of this second column: what is stacked, or compared side by side. */
+            split_by?: string | null;
         };
         TableView: {
             config: components["schemas"]["TableViewConfig"];
@@ -25748,7 +25790,12 @@ export interface components {
         /** @description What a view shows. The columns are named by their key; the app leaves out those that are gone. */
         TableViewConfig: {
             /**
-             * @description `bars`, `line` or `pie`.
+             * @description For `scatter`: the numbers across; those up are what is measured.
+             * @default null
+             */
+            against: string | null;
+            /**
+             * @description How a chart is drawn, one of `CHARTS`; without it, `bars`.
              * @default null
              */
             chart: string | null;
@@ -25781,6 +25828,11 @@ export interface components {
             period: components["schemas"]["TablePeriod"] | null;
             /** @default [] */
             sort: components["schemas"]["TableSort"][];
+            /**
+             * @description The second column of a chart: what is stacked, or compared side by side.
+             * @default null
+             */
+            split_by: string | null;
             /**
              * @description Widths of the columns, in pixels.
              * @default {}
@@ -42000,6 +42052,44 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Folder"];
+                };
+            };
+        };
+    };
+    getFraming: {
+        parameters: {
+            query: {
+                /** @description The address of the site. */
+                url: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Framing"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
         };

@@ -85,6 +85,7 @@ function People({ page }: { page: Page }) {
       {candidates.length > 0 ? (
         <>
           <Pick
+            titled
             label={t("with")}
             options={candidates.map((c) => ({
               value: idOf(c),
@@ -95,6 +96,7 @@ function People({ page }: { page: Page }) {
             onChange={([one]) => setWho(one ?? null)}
           />
           <Pick
+            titled
             label={t("right")}
             options={rights}
             chosen={[right]}
@@ -304,6 +306,7 @@ function WebSettings({
       {domains.length > 0 ? (
         <>
           <Pick
+            titled
             label={t("domain")}
             options={[
               { value: ORDINARY, label: t("ordinary"), note: t("ordinaryHint") },

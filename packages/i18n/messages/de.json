@@ -4704,7 +4704,8 @@
       "lacks": {
         "choice": "Füge eine Spalte mit Auswahlmöglichkeiten oder ein Kontrollkästchen hinzu: Die Karten werden danach sortiert.",
         "date": "Füge eine Spalte mit einem Datum hinzu: sie gibt den Tag jeder Zeile an.",
-        "part": "Füge eine Spalte mit Auswahlmöglichkeiten, einem Datum oder einem Text hinzu: Die Zeilen werden danach gezählt."
+        "part": "Füge eine Spalte mit Auswahlmöglichkeiten, einem Datum oder einem Text hinzu: Die Zeilen werden danach gezählt.",
+        "numbers": "Eine Punktwolke braucht zwei Zahlenspalten."
       },
       "laneBy": "Eine Spalte für jede",
       "dayBy": "Tag jeder Zeile",
@@ -4720,9 +4721,46 @@
       "chartOf": "{what}, nach {by}",
       "shape": "Dargestellt als",
       "shapes": {
-        "bars": "Balken",
-        "line": "Linie",
-        "pie": "Anteile"
+        "bars": {
+          "name": "Balken",
+          "about": "Vergleicht Mengen."
+        },
+        "stacked": {
+          "name": "Gestapelte Balken",
+          "about": "Vergleicht Summen und woraus sie jeweils bestehen."
+        },
+        "line": {
+          "name": "Linie",
+          "about": "Wie sich etwas mit der Zeit verändert."
+        },
+        "area": {
+          "name": "Fläche",
+          "about": "Eine gefüllte Linie: wie eine Summe wächst."
+        },
+        "pie": {
+          "name": "Kreis",
+          "about": "Der Anteil jedes Einzelnen am Ganzen."
+        },
+        "donut": {
+          "name": "Donut",
+          "about": "Der Anteil jedes Einzelnen, mit der Summe in der Mitte."
+        },
+        "radar": {
+          "name": "Radar",
+          "about": "Das Profil mehrerer Dinge auf denselben Achsen."
+        },
+        "funnel": {
+          "name": "Trichter",
+          "about": "Was bei jedem Schritt übrig bleibt."
+        },
+        "heatmap": {
+          "name": "Heatmap",
+          "about": "Zwei Spalten gekreuzt: Je stärker die Farbe, desto größer die Menge."
+        },
+        "scatter": {
+          "name": "Punktwolke",
+          "about": "Ein Punkt für jede Zeile, zwischen zwei Zahlen."
+        }
       },
       "period": "Zeitraum",
       "periods": {
@@ -4735,7 +4773,13 @@
       "noRowThatDay": "Keine Zeile an diesem Tag.",
       "noCard": "Keine Karte hier.",
       "addIn": "Zeile in {name} hinzufügen",
-      "someOnly": "Die ersten {count, number} Zeilen von {total, number} werden hier angezeigt: Ein Filter oder eine Suche zeigt die anderen."
+      "someOnly": "Die ersten {count, number} Zeilen von {total, number} werden hier angezeigt: Ein Filter oder eine Suche zeigt die anderen.",
+      "chartOfSplit": "{what}, nach {by} und nach {split}",
+      "others": "Alle anderen",
+      "splitBy": "Aufgeteilt nach",
+      "noSplit": "Nichts",
+      "across": "Horizontale Achse",
+      "up": "Vertikale Achse"
     },
     "pins": {
       "title": "Deine Tabellen auf dem Startbildschirm",
@@ -15182,7 +15226,7 @@
       },
       "feature_outside_media": {
         "name": "Videos und Audios von anderen Seiten",
-        "about": "Ein Link zu YouTube, Vimeo, Dailymotion, SoundCloud oder Spotify wird innerhalb der Antwort abgespielt. Die Seite wird vor dem Drücken von „Hier abspielen“ um nichts gebeten; sie erhält dann deine Adresse. PeerTube funktioniert ebenfalls, auf den unter Netzwerk und Vertrauen genannten Servern.",
+        "about": "Ein Link zu YouTube, Vimeo, Dailymotion, SoundCloud oder Spotify wird in der Antwort abgespielt, sobald die Person auf „Hier abspielen“ drückt: Bis dahin wird die Website um nichts gebeten. Auf einer Seite wird ein Video oder ein Ton, den jemand hinzugefügt hat, sofort angezeigt, und die Website erhält die Adresse der Person. PeerTube funktioniert ebenfalls, auf den unter „Netzwerk und Vertrauen“ genannten Servern.",
         "value_on": "Ein: Ein solcher Link hat einen „Hier abspielen“-Button",
         "value_off": "Aus: Ein solcher Link bleibt ein Link"
       },
@@ -15640,6 +15684,12 @@
         "about": "Die Mitglieder eines geteilten Bereichs schreiben in derselben Unterhaltung an Bragnan, und alle lesen, was es antwortet. Es arbeitet dann mit den Dateien, den Aufgaben und den Tabellen des Bereichs, niemals mit dem Gedächtnis, den E-Mails oder dem Kalender von jemandem. Jede Anfrage zählt in den Grenzen desjenigen, der sie stellt.",
         "value_on": "Ein: Eine Anfrage kann für einen ganzen Bereich geschrieben werden",
         "value_off": "Aus: Jede Anfrage wird nur von dem gelesen, der sie stellt, und die bereits vorhandenen Unterhaltungen werden nicht angezeigt"
+      },
+      "feature_page_embeds": {
+        "name": "Websites und Code auf Seiten",
+        "about": "Eine Seite kann eine andere Website oder HTML enthalten, das jemand geschrieben oder eingefügt hat. Beides befindet sich in einem Rahmen, der weder das Konto noch dieses Bragnan lesen kann. Die Websites erhalten die Adresse aller, die die Seite öffnen. Was Bragnan selbst hinzufügt, wartet, bis eine Person es anzeigt.",
+        "value_on": "An: Seiten haben die Widgets „Website“ und „HTML“",
+        "value_off": "Aus: Diese Widgets werden nicht angeboten, und bereits vorhandene zeigen nichts an"
       }
     },
     "amounts": {
@@ -17815,7 +17865,10 @@
       "dataWhere": "Zeigt nur die Zeilen der Tabelle an, die zu den Daten dieser Seite gehören, etwa die einer Stadt. Wenn sich die Daten ändern, ändern sich auch die Zeilen. Die Tabelle selbst behält alle ihre Zeilen.",
       "seeMe": "Der Browser fragt zuerst nach deinem Standort. Er bleibt auf diesem Gerät und folgt dir, solange diese Seite geöffnet ist.",
       "buttonNew": "Fügt diesem Widget eine Schaltfläche hinzu: Beim Drücken öffnet sie eine Seite, ändert Daten, fragt Bragnan oder führt eine Automatisierung aus.",
-      "stepNew": "Fügt eine Zeile hinzu, um festzuhalten, was passiert, mit Tag, Uhrzeit und einer Notiz."
+      "stepNew": "Fügt eine Zeile hinzu, um festzuhalten, was passiert, mit Tag, Uhrzeit und einer Notiz.",
+      "siteShow": "Die Website wird jedes Mal gelesen, wenn jemand diese Seite öffnet, und erhält die Adresse der Person. Du kannst das Widget jederzeit entfernen.",
+      "htmlAlone": "Der Code bleibt so, wie er jetzt ist: Er lädt nichts von anderswo. Seine Einstellungen können dies später ändern.",
+      "htmlOutside": "Der Code kann Bilder, Skripte und Zahlen von anderen Websites über eine sichere Verbindung laden. Er kann dein Konto weiterhin nicht lesen."
     },
     "tryWebhook": "Startet die Automatisierung, als hätte der Dienst gerade aufgerufen. Was sie tut, ist echt: Eine Nachricht wird gesendet, eine Anfrage kostet ihren Preis.",
     "letSignIn": "Beendet dieses Warten: Der nächste Versuch wird sofort angenommen. Die Zählung beginnt wieder bei null.",
@@ -18052,7 +18105,7 @@
       },
       "chart": {
         "name": "Diagramm",
-        "about": "Die Zeilen einer Tabelle gezählt oder summiert, als Balken, Linie oder Anteile, immer aktuell."
+        "about": "Die Zeilen einer Tabelle gezählt oder summiert: Balken, Linien, Anteile, ein Radar, eine Heatmap und mehr, immer aktuell."
       },
       "values": {
         "name": "Daten",
@@ -18168,7 +18221,15 @@
       },
       "media": {
         "name": "Video oder Musik",
-        "about": "Eine deiner Dateien oder ein Video, ein Lied oder eine Playlist von YouTube, Spotify, SoundCloud und anderen, bereit zum Abspielen."
+        "about": "Eine deiner Dateien oder ein Video, ein Lied oder eine Playlist von YouTube, Spotify, SoundCloud und anderen, zum Abspielen bereit."
+      },
+      "site": {
+        "name": "Website",
+        "about": "Die Seite einer anderen Website, innerhalb deiner Seite angezeigt: eine Karte, ein Formular, ein Dashboard, ein Kalender."
+      },
+      "html": {
+        "name": "HTML",
+        "about": "Dein eigener Code oder der Code, den eine Website zum Einfügen bereitstellt: ein Zähler, ein Abzeichen, ein kleines Werkzeug. Er läuft getrennt von deinem Konto."
       },
       "spending": {
         "name": "Ausgaben",
@@ -18717,12 +18778,41 @@
       "url": "Adresse des Videos oder der Musik",
       "urlAbout": "Diese werden auf der Seite abgespielt: {sites}. Jede andere Website wird als Link angezeigt.",
       "noPlayer": "Diese Adresse hat hier keinen Player. Die Seite zeigt einen Link, der sie öffnet.",
+      "seen": "Der Player von {name} wird sofort angezeigt. {name} erhält die Adresse aller, die diese Seite öffnen.",
       "off": "Dieses Bragnan spielt keine Videos und keine Musik anderer Websites ab. Die Seite zeigt einen Link, der sie öffnet.",
       "own": "Video oder Ton",
       "choose": "Ein Video oder einen Ton auswählen",
       "none": "Kein Video oder Ton passt.",
       "upload": "Ein Video oder einen Ton hochladen",
       "gone": "Diese Datei ist nicht mehr vorhanden oder kann hier nicht abgespielt werden."
+    },
+    "site": {
+      "url": "Adresse der Website",
+      "urlAbout": "Oder der Code, den sie bereitstellt, um sie anderswo anzuzeigen, oft unter „Teilen“ oder „Einbetten“: Die Adresse wird daraus entnommen.",
+      "before": "Die Website wird in einem eigenen Rahmen angezeigt: Sie sieht dein Konto nie. Sie erhält die Adresse aller, die diese Seite öffnen.",
+      "refuses": "{site} erlaubt anderen Seiten nicht, sie anzuzeigen, daher bliebe dieses Widget leer. Das Widget „Verknüpfungen“ öffnet sie mit einem Klick.",
+      "plain": "{site} hat keine sichere Verbindung (https), und dein Browser weigert sich, sie auf dieser Seite anzuzeigen.",
+      "here": "Dies ist die Adresse dieses Bragnan, das nie in sich selbst angezeigt wird. Ein anderes Widget zeigt, wonach du suchst.",
+      "plays": "{name} hat einen eigenen Player im Widget „Video oder Musik“.",
+      "toMedia": "Dieses Widget verwenden",
+      "waits": "Bragnan hat diese Seite hierher gestellt. Sieh dir ihre Adresse an: {site} wird nichts abverlangt, bis du sie zeigst, und dann erhält sie die Adresse aller, die diese Seite öffnen.",
+      "waitsOther": "Bragnan hat diese Seite hierher gestellt. {site} wird nichts abverlangt, bis jemand, der diese Seite ändern kann, sie zeigt.",
+      "show": "Diese Website zeigen",
+      "off": "Ein Administrator hat Websites und Code auf Seiten ausgeschaltet."
+    },
+    "html": {
+      "code": "Code",
+      "codeAbout": "HTML mit seinen Stilen und Skripten. Es kann weder dein Konto noch den Rest der Seite noch dieses Bragnan lesen.",
+      "long": "Dieser Code ist zu lang für ein Widget.",
+      "outside": "Ihn andere Websites erreichen lassen",
+      "outsideAbout": "Erforderlich, wenn der Code etwas von anderswo lädt: ein Bild, ein Skript, Live-Zahlen. Diese Websites erhalten dann die Adresse aller, die diese Seite öffnen.",
+      "names": "Dieser Code nennt andere Websites. Bis du ihn sie erreichen lässt, kann ein Teil davon leer bleiben.",
+      "onlyFrame": "Dieser Code zeigt nur {site}. Das Widget „Website“ macht das besser: Es sagt, wenn eine Website sich weigert, gezeigt zu werden.",
+      "toSite": "Das Widget „Website“ verwenden",
+      "asks": "Dieser Code nennt andere Websites. Darf er sie erreichen? Sie erhalten dann die Adresse aller, die diese Seite öffnen.",
+      "yes": "Ihn lassen",
+      "no": "Ihn allein lassen",
+      "preview": "Vorschau"
     },
     "lines": {
       "about": "Eine pro Zeile.",

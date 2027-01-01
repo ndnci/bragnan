@@ -540,6 +540,7 @@ use crate::{error, routes};
         routes::local_models::model_settings,
         routes::local_models::set_model_settings,
         routes::local_models::set_settings,
+        routes::framing::get,
         routes::weather::get,
         routes::weather::places,
         routes::places::find,

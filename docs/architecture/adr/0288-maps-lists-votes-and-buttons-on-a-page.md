@@ -2,6 +2,7 @@
 
 - Status: Accepted (2026-12-31)
 - Completes: ADR-0260 (pages people arrange), ADR-0285 (data that widgets share)
+- Amended by: [ADR-0295](0295-sites-and-code-on-pages.md): a player is shown at once, and a chart is of ten kinds
 - Uses: ADR-0280 (maps with streets and real places), ADR-0270 (pages shown to others), ADR-0180 (players of other sites)
 
 ## Context

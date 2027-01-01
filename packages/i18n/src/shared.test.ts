@@ -396,7 +396,7 @@ function shared() {
               menu: (web.options.units as Record<string, Texts>).feature_pages!.name,
               ...only(
                 web.pages,
-                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts wish first kinds agenda inbox automations phone files file mail birthdays goals month weather countdown timer image spending health bank server terminal share public behind emptySeen settings data map timeline chart media lines checklist poll buttons album",
+                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts wish first kinds agenda inbox automations phone files file mail birthdays goals month weather countdown timer image spending health bank server terminal share public behind emptySeen settings data map timeline chart media lines checklist poll buttons album site html",
               ),
               // What the page of an app on the web says too.
               web: only(
@@ -447,9 +447,9 @@ function shared() {
               looks: {
                 ...only(
                   web.tables.looks,
-                  "by measure count measureOf chartOf shape shapes period periods nothingToDraw",
+                  "by measure count measureOf chartOf chartOfSplit others shape shapes splitBy noSplit across up period periods nothingToDraw",
                 ),
-                lacks: only(web.tables.looks.lacks as Texts, "part"),
+                lacks: only(web.tables.looks.lacks as Texts, "part numbers"),
               },
             },
             copies: only(

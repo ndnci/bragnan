@@ -50,6 +50,8 @@ export const TILE_KINDS = [
   "timer",
   "image",
   "media",
+  "site",
+  "html",
   "spending",
   "health",
   "bank",
@@ -139,8 +141,12 @@ export interface TileConfig extends ChartLooks {
   /** Of a timer. */
   minutes?: number;
   file_id?: string;
-  /** Of a video or a sound that is not one of the files: its page on the site that plays it. */
+  /** Of a video or a sound that is not one of the files: its page on the site that plays it. The address of a site. */
   url?: string;
+  /** Code somebody wrote or pasted. */
+  html?: string;
+  /** A person let it reach other sites (ADR-0295): a site is not shown before that. */
+  outside?: boolean;
   /** Data that widgets share, by name (`values.ts`): what a widget of data shows, and what the formulas of an answer follow. */
   values?: string[];
   follows?: string[];
@@ -199,6 +205,8 @@ export interface TileButton {
 export const MOST_ITEMS = 100;
 export const MOST_OPTIONS = 20;
 export const ITEM_WORDS = 200;
+/** The code of one widget, in bytes (`MAX_CODE` of `crates/pages/src/kinds.rs`). */
+export const MOST_CODE = 60_000;
 /** Buttons of one widget at most (`MAX_BUTTONS`). */
 export const MOST_BUTTONS = 12;
 /** How a way is gone, as in the maps of an answer. */

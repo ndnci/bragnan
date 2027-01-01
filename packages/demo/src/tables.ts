@@ -365,17 +365,16 @@ export class DemoTables {
         return m.measure === "average" ? sum / numbers.length : sum;
       }),
     });
-    const by = this.column(k, text(asked.group_by));
-    const groups = new Map<string | null, Row[]>();
-    if (by) {
+    const start = (v: string) =>
+      asked.period === "day"
+        ? v.slice(0, 10)
+        : `${v.slice(0, asked.period === "year" ? 4 : 7)}${asked.period === "year" ? "-01" : ""}-01`;
+    /** The rows, by what they have in this column. */
+    const grouped = (by: Item, of: Row[]) => {
+      const groups = new Map<string | null, Row[]>();
       const dated = by.kind === "date" || by.kind === "date_time";
-      const choices = items(isItem(by.options) ? by.options.choices : []);
-      for (const c of choices) groups.set(text(c.id), []);
-      const start = (v: string) =>
-        asked.period === "day"
-          ? v.slice(0, 10)
-          : `${v.slice(0, asked.period === "year" ? 4 : 7)}${asked.period === "year" ? "-01" : ""}-01`;
-      for (const row of rows) {
+      for (const c of items(isItem(by.options) ? by.options.choices : [])) groups.set(text(c.id), []);
+      for (const row of of) {
         const cell = row.cells[text(by.key)];
         const values = empty(cell) ? [null] : (Array.isArray(cell) ? cell : [cell]).map((v) => text(v));
         for (const v of values) {
@@ -383,10 +382,26 @@ export class DemoTables {
           groups.set(value, [...(groups.get(value) ?? []), row]);
         }
       }
-    }
+      return [...groups].filter(([, some]) => some.length > 0);
+    };
+    const by = this.column(k, text(asked.group_by));
+    const split = this.column(k, text(asked.split_by));
+    const groups = by ? grouped(by, rows) : [];
+    const two = (Array.isArray(asked.points) ? asked.points : []).map((c) =>
+      text(this.column(k, text(c))?.key),
+    );
     return {
       total: group(null, rows),
-      groups: [...groups].filter(([, of]) => of.length > 0).map(([value, of]) => group(value, of)),
+      groups: groups.map(([value, of]) => group(value, of)),
+      parts: split
+        ? groups.flatMap(([value, of]) =>
+            grouped(split, of).map(([other, some]) => ({ ...group(value, some), split: other })),
+          )
+        : [],
+      points:
+        two.length === 2
+          ? rows.map((r) => two.map((c) => r.cells[c])).filter((p) => p.every((n) => typeof n === "number"))
+          : [],
       labels: {},
     };
   }

@@ -7,6 +7,7 @@ import { utc } from "@bragnan/client/calendar";
 import type { TileConfig } from "@bragnan/client/pages";
 import {
   CHART_SHAPES,
+  canDraw,
   chartAsked,
   chartOf,
   chosenField,
@@ -16,7 +17,11 @@ import {
   partFields,
   PERIODS,
   periodOf,
+  pointFields,
   shapeOf,
+  splitFields,
+  splitOf,
+  splits,
   type ChartLooks,
   type ChartShape,
   type Period,
@@ -27,7 +32,6 @@ import { useApi, useApp } from "@/state";
 import { Chart } from "../answer/Chart";
 import { Note, Notice } from "../kit";
 import { Pick } from "../Pick";
-import { Segments } from "../Segments";
 import { SkeletonRows } from "../Skeleton";
 import { useWords, type Field, type Labels } from "../tables/cells";
 import { useTheme } from "../theme";
@@ -79,7 +83,7 @@ export function ChartTile({ id, config }: { id: string; config: TileConfig }) {
   const { filter } = (table.data?.views.find((v) => v.id === config.view_id)?.config ?? {}) as {
     filter?: Schemas["TableFilter"];
   };
-  const asked = chartAsked(config, fields);
+  const asked = chartAsked(config, fields) ?? null;
   const body = {
     conditions: filter?.conditions ?? [],
     any: filter?.any ?? false,
@@ -88,13 +92,13 @@ export function ChartTile({ id, config }: { id: string; config: TileConfig }) {
   };
   const summary = useQuery({
     queryKey: ["tables", instance?.id, id, "summary", body],
-    enabled: !!asked.group_by && !!also,
+    enabled: !!asked && !!also,
     refetchInterval: LIVE_REREAD_MS,
     queryFn: () => unwrap(api.POST("/api/v1/tables/{id}/summary", { params: { path: { id } }, body })),
   });
   if (table.isError) return <Failed error={table.error} />;
   if (!table.data) return <SkeletonRows />;
-  if (!asked.group_by) return <Notice>{t("lacks.part")}</Notice>;
+  if (!asked) return <Notice>{t(shapeOf(config) === "scatter" ? "lacks.numbers" : "lacks.part")}</Notice>;
   // Without what the rows are compared with, all of them would be counted.
   if (!also) return <Note>{td("tableWaits")}</Note>;
   if (summary.isError && !summary.data) return <Failed error={summary.error} />;
@@ -113,11 +117,13 @@ function Drawn({
 }) {
   const t = useTranslations("shared.tables.looks");
   const nameOf = usePartName(summary.labels);
-  const chart = chartOf(fields, looks, summary.groups, {
+  const chart = chartOf(fields, looks, summary, {
     count: t("count"),
     measured: (measure, field) => t(`measureOf.${measure}`, { field }),
     title: (what, by) => t("chartOf", { what, by }),
+    split: (what, by, split) => t("chartOfSplit", { what, by, split }),
     part: nameOf,
+    others: t("others"),
   });
   return chart ? <Chart {...chart} /> : <Note>{t("nothingToDraw")}</Note>;
 }
@@ -126,7 +132,7 @@ function Drawn({
 export function ChartFields({ config, onChange }: Part) {
   const theme = useTheme();
   const table = useTable(config.table_id).data;
-  const { chart, group_by, period, measure, where } = config;
+  const { chart, group_by, split_by, against, period, measure, where } = config;
   return (
     <>
       <TableFields
@@ -136,17 +142,22 @@ export function ChartFields({ config, onChange }: Part) {
           if (now.table_id !== config.table_id) return onChange({ ...now, chart });
           const view = now.view_id !== config.view_id && table?.views.find((v) => v.id === now.view_id);
           // A view that is a chart already says how it is drawn.
-          const looks = view && view.kind === "chart" ? view.config : { chart, group_by, period, measure };
+          const looks =
+            view && view.kind === "chart"
+              ? view.config
+              : { chart, group_by, split_by, against, period, measure };
           onChange({
             ...now,
             chart: looks.chart ?? undefined,
             group_by: looks.group_by ?? undefined,
+            split_by: looks.split_by ?? undefined,
+            against: looks.against ?? undefined,
             period: looks.period ?? undefined,
             measure: looks.measure ?? undefined,
           });
         }}
       />
-      {table && partFields(table.fields).length > 0 && (
+      {table && canDraw(table.fields) && (
         <>
           <Choices fields={table.fields} config={config} onChange={onChange} />
           <WhereField
@@ -169,19 +180,58 @@ function Choices({ fields, config, onChange }: Part & { fields: readonly Field[]
   const t = useTranslations("shared.tables.looks");
   const by = chosenField(partFields(fields), config.group_by);
   const measured = measureOf(config, fields);
+  const shape = shapeOf(config);
+  const numbers = numberFields(fields);
+  const second = splitFields(config, fields);
+  const split = splitOf(config, fields);
+  const two = pointFields(config, fields);
+  const columns = (all: readonly Field[]) => all.map((f) => ({ value: f.key, label: f.name }));
+  const drawn = (
+    <Pick
+      titled
+      label={t("shape")}
+      options={CHART_SHAPES.map((value: ChartShape) => {
+        const off = value === "scatter" && numbers.length < 2;
+        return {
+          value,
+          label: t(`shapes.${value}.name`),
+          note: t(off ? "lacks.numbers" : `shapes.${value}.about`),
+          disabled: off,
+        };
+      })}
+      chosen={[shape]}
+      onChange={([chart]) => chart && onChange({ ...config, chart })}
+    />
+  );
+  if (shape === "scatter")
+    return (
+      <>
+        {drawn}
+        <Pick
+          titled
+          label={t("across")}
+          options={columns(numbers)}
+          chosen={two ? [two[0].key] : []}
+          onChange={([key]) => key && onChange({ ...config, against: key })}
+        />
+        <Pick
+          titled
+          label={t("up")}
+          options={columns(numbers)}
+          chosen={two ? [two[1].key] : []}
+          onChange={([field]) => field && onChange({ ...config, measure: { field, measure: "sum" } })}
+        />
+      </>
+    );
   return (
     <>
-      <Segments
-        label={t("shape")}
-        value={shapeOf(config)}
-        options={CHART_SHAPES.map((value: ChartShape) => ({ value, label: t(`shapes.${value}`) }))}
-        onChange={(chart) => onChange({ ...config, chart })}
-      />
+      {drawn}
       <Pick
+        titled
         label={t("measure")}
         options={[
           { value: "", label: t("count") },
-          ...numberFields(fields).flatMap((f) =>
+          ...numbers.flatMap((f) =>
             MEASURES.map((m) => ({ value: `${m}:${f.key}`, label: t(`measureOf.${m}`, { field: f.name }) })),
           ),
         ]}
@@ -195,13 +245,32 @@ function Choices({ fields, config, onChange }: Part & { fields: readonly Field[]
         }}
       />
       <Pick
+        titled
         label={t("by")}
-        options={partFields(fields).map((f) => ({ value: f.key, label: f.name }))}
+        options={columns(partFields(fields))}
         chosen={by ? [by.key] : []}
-        onChange={([key]) => key && onChange({ ...config, group_by: key })}
+        // The two columns are never the same one.
+        onChange={([key]) =>
+          key &&
+          onChange({
+            ...config,
+            group_by: key,
+            split_by: key === config.split_by ? undefined : config.split_by,
+          })
+        }
       />
-      {by && isDay(by) && (
+      {splits(shape) && second.length > 0 && (
         <Pick
+          titled
+          label={t("splitBy")}
+          options={[{ value: "", label: t("noSplit") }, ...columns(second)]}
+          chosen={[split?.key ?? ""]}
+          onChange={([key]) => onChange({ ...config, split_by: key || undefined })}
+        />
+      )}
+      {[by, split].some((f) => f && isDay(f)) && (
+        <Pick
+          titled
           label={t("period")}
           options={PERIODS.map((value) => ({ value, label: t(`periods.${value}`) }))}
           chosen={[periodOf(config)]}

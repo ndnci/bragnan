@@ -370,7 +370,8 @@ accept_all|on|||Accept everything|In a conversation where the person turns it on
 advice|on|||Advice under an answer|When it would help, Bragnan proposes to think longer, to ask other models, to start a deep research, or to let an urgent request go first; the person decides
 compare_models|on|||Comparing models|Several models answer the same message side by side, with what each one cost, and the person keeps one answer
 office_files|on|||Word, Excel and PowerPoint files|Bragnan writes them in Files, without the sandbox
-outside_media|on|||Videos and sounds of other sites|A YouTube, Vimeo, Dailymotion, SoundCloud or Spotify link plays inside the answer, after a click
+outside_media|on|||Videos and sounds of other sites|A YouTube, Vimeo, Dailymotion, SoundCloud or Spotify link plays inside the answer, after a click, and on a page
+page_embeds|on|||Sites and code on pages|A page shows another site, or runs code that is pasted, in a frame kept apart from the rest
 link_previews|on|||Previews of links|A link in an answer shows the title, the picture and the icon of its page, read by the server
 import_assistant|on|||Moving in with the help of the assistant|Bragnan looks at what comes from the old assistant, over SSH too, and finishes the work
 tables|on|||Tables|Databases people make for what they follow, that Bragnan fills, finds and counts

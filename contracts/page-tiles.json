@@ -263,6 +263,20 @@
       "once": false
     },
     {
+      "id": "site",
+      "w": 6,
+      "h": 8,
+      "least": [3, 3],
+      "once": false
+    },
+    {
+      "id": "html",
+      "w": 4,
+      "h": 6,
+      "least": [2, 2],
+      "once": false
+    },
+    {
       "id": "spending",
       "w": 4,
       "h": 4,

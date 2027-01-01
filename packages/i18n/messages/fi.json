@@ -4704,7 +4704,8 @@
       "lacks": {
         "choice": "Lisää sarake, jossa on valintoja, tai valintaruutu: kortit lajitellaan sen mukaan.",
         "date": "Lisää sarake, jossa on päivämäärä: se kertoo kunkin rivin päivän.",
-        "part": "Lisää sarake, jossa on valintoja, päivämäärä tai teksti: rivit lasketaan sen mukaan."
+        "part": "Lisää sarake, jossa on valintoja, päivämäärä tai teksti: rivit lasketaan sen mukaan.",
+        "numbers": "Pistepilvi tarvitsee kaksi numerosaraketta."
       },
       "laneBy": "Yksi sarake kutakin kohti",
       "dayBy": "Kunkin rivin päivä",
@@ -4720,9 +4721,46 @@
       "chartOf": "{what}, {by}:n mukaan",
       "shape": "Piirrettynä",
       "shapes": {
-        "bars": "Pylväät",
-        "line": "Viiva",
-        "pie": "Osuudet"
+        "bars": {
+          "name": "Pylväät",
+          "about": "Vertaa määriä."
+        },
+        "stacked": {
+          "name": "Pinotut pylväät",
+          "about": "Vertaa kokonaismääriä ja sitä, mistä kukin koostuu."
+        },
+        "line": {
+          "name": "Viiva",
+          "about": "Miten jokin muuttuu ajan myötä."
+        },
+        "area": {
+          "name": "Alue",
+          "about": "Täytetty viiva: miten kokonaismäärä kasvaa."
+        },
+        "pie": {
+          "name": "Piirakka",
+          "about": "Kunkin osuus kokonaisuudesta."
+        },
+        "donut": {
+          "name": "Donitsi",
+          "about": "Kunkin osuus, kokonaismäärä keskellä."
+        },
+        "radar": {
+          "name": "Tutka",
+          "about": "Useiden asioiden profiili samoilla akseleilla."
+        },
+        "funnel": {
+          "name": "Suppilo",
+          "about": "Mitä kussakin vaiheessa on jäljellä."
+        },
+        "heatmap": {
+          "name": "Lämpökartta",
+          "about": "Kaksi saraketta ristissä: mitä voimakkaampi väri, sitä suurempi määrä."
+        },
+        "scatter": {
+          "name": "Pistepilvi",
+          "about": "Yksi piste kutakin riviä kohden kahden luvun välillä."
+        }
       },
       "period": "Ajanjakso",
       "periods": {
@@ -4735,7 +4773,13 @@
       "noRowThatDay": "Ei rivejä tänä päivänä.",
       "noCard": "Ei korttia täällä.",
       "addIn": "Lisää rivi kohteeseen {name}",
-      "someOnly": "Ensimmäiset {count, number} riviä {total, number}:stä näytetään täällä: suodatin tai haku näyttää muut."
+      "someOnly": "Ensimmäiset {count, number} riviä {total, number}:stä näytetään täällä: suodatin tai haku näyttää muut.",
+      "chartOfSplit": "{what}, {by} mukaan ja {split} mukaan",
+      "others": "Kaikki muut",
+      "splitBy": "Jaettuna",
+      "noSplit": "Ei mitään",
+      "across": "Vaaka-akseli",
+      "up": "Pystyakseli"
     },
     "pins": {
       "title": "Taulukkosi kotisivulla",
@@ -15182,7 +15226,7 @@
       },
       "feature_outside_media": {
         "name": "Muiden sivustojen videot ja äänet",
-        "about": "Linkki YouTubeen, Vimeoon, Dailymotioniin, SoundCloudiin tai Spotifyhin toistetaan vastauksen sisällä. Sivustolta ei kysytä mitään ennen kuin henkilö painaa ”Toista tästä”; se saa silloin tietää osoitteesi. PeerTube toimii myös palvelimilla, jotka on nimetty kohdassa Verkko ja luottamus.",
+        "about": "Linkki YouTubeen, Vimeoon, Dailymotioniin, SoundCloudiin tai Spotifyyn toistuu vastauksen sisällä, kun henkilö painaa ”Toista tässä”: siihen asti sivustolta ei pyydetä mitään. Sivulla jonkun lisäämä video tai ääni näytetään heti, ja sen sivusto saa hänen osoitteensa. PeerTube toimii myös palvelimilla, jotka on nimetty kohdassa Verkko ja luottamus.",
         "value_on": "Päällä: tällaisessa linkissä on ”Toista tästä” -painike",
         "value_off": "Pois: tällainen linkki pysyy linkkinä"
       },
@@ -15640,6 +15684,12 @@
         "about": "Jaetun tilan jäsenet kirjoittavat Bragnanille samassa keskustelussa, ja kaikki lukevat sen vastaukset. Se toimii silloin tilan tiedostoilla, tehtävillä ja taulukoilla, ei koskaan kenenkään muistilla, sähköposteilla tai kalenterilla. Jokainen pyyntö lasketaan sen pyytäjän rajoihin.",
         "value_on": "Päällä: pyyntö voidaan kirjoittaa koko tilalle",
         "value_off": "Pois: jokaisen pyynnön lukee vain sen esittäjä, eikä jo olemassa olevia keskusteluja näytetä"
+      },
+      "feature_page_embeds": {
+        "name": "Sivustot ja koodi sivuilla",
+        "about": "Sivu voi sisältää toisen sivuston tai jonkun kirjoittamaa tai liittämää HTML:ää. Molemmat ovat kehyksessä, joka ei voi lukea tiliä eikä tätä Bragnania. Sivustot saavat kaikkien sivun avaavien osoitteen. Se, mitä Bragnan itse lisää, odottaa, kunnes henkilö näyttää sen.",
+        "value_on": "Päällä: sivuilla on ”Sivusto”- ja ”HTML”-widgetit",
+        "value_off": "Pois: näitä widgettejä ei tarjota, eivätkä jo olemassa olevat näytä mitään"
       }
     },
     "amounts": {
@@ -17815,7 +17865,10 @@
       "dataWhere": "Näyttää vain taulukon rivit, jotka liittyvät tämän sivun tietoihin, kuten yhden kaupungin rivit. Kun tiedot muuttuvat, myös rivit muuttuvat. Taulukko itse säilyttää kaikki rivinsä.",
       "seeMe": "Selain kysyy ensin sijaintiasi. Se pysyy tällä laitteella ja seuraa sinua, kun tämä sivu on auki.",
       "buttonNew": "Lisää painikkeen tähän widgetiin: se avaa sivun, muuttaa dataa, kysyy Bragnanilta tai suorittaa automaation, kun sitä painetaan.",
-      "stepNew": "Lisää rivin, johon voit kirjoittaa mitä tapahtuu, sekä sen päivän, kellonajan ja muistiinpanon."
+      "stepNew": "Lisää rivin, johon voit kirjoittaa mitä tapahtuu, sekä sen päivän, kellonajan ja muistiinpanon.",
+      "siteShow": "Sivusto luetaan aina, kun joku avaa tämän sivun, ja se saa hänen osoitteensa. Voit poistaa widgetin milloin tahansa.",
+      "htmlAlone": "Koodi pysyy sellaisena kuin se nyt on: se ei lataa mitään muualta. Sen asetukset voivat muuttaa tätä myöhemmin.",
+      "htmlOutside": "Koodi voi ladata kuvia, skriptejä ja lukuja muilta sivustoilta suojatun yhteyden kautta. Se ei silti voi lukea tiliäsi."
     },
     "tryWebhook": "Käynnistää automaation ikään kuin palvelu olisi juuri kutsunut. Se, mitä se tekee, on todellista: viesti lähetetään, pyyntö maksaa hintansa.",
     "letSignIn": "Lopettaa tämän odotuksen: seuraava yritys hyväksytään heti. Laskenta alkaa uudelleen nollasta.",
@@ -18052,7 +18105,7 @@
       },
       "chart": {
         "name": "Kaavio",
-        "about": "Taulukon rivit laskettuina tai summattuina palkkeina, viivana tai osuuksina, aina ajan tasalla."
+        "about": "Taulukon rivit laskettuina tai summattuina: palkkeja, viivoja, osuuksia, tutka, lämpökartta ja paljon muuta, aina ajan tasalla."
       },
       "values": {
         "name": "Tiedot",
@@ -18168,7 +18221,15 @@
       },
       "media": {
         "name": "Video tai musiikki",
-        "about": "Yksi tiedostoistasi tai video, kappale tai soittolista YouTubesta, Spotifysta, SoundCloudista ja muista, valmiina toistettavaksi."
+        "about": "Yksi tiedostoistasi tai video, kappale tai soittolista YouTubesta, Spotifysta, SoundCloudista ja muista, toistettavaksi."
+      },
+      "site": {
+        "name": "Sivusto",
+        "about": "Toisen sivuston sivu, näytettynä sivullasi: kartta, lomake, koontinäyttö, kalenteri."
+      },
+      "html": {
+        "name": "HTML",
+        "about": "Oma koodisi tai sivuston antama liitettävä koodi: laskuri, merkki, pieni työkalu. Se toimii erillään tilistäsi."
       },
       "spending": {
         "name": "Kulut",
@@ -18717,12 +18778,41 @@
       "url": "Videon tai musiikin osoite",
       "urlAbout": "Nämä toistuvat sivulla: {sites}. Muut sivustot näytetään linkkinä.",
       "noPlayer": "Tällä osoitteella ei ole soitinta täällä. Sivu näyttää linkin, joka avaa sen.",
+      "seen": "{name}-soitin näytetään heti. {name} saa kaikkien tämän sivun avaavien osoitteen.",
       "off": "Tämä Bragnan ei toista muiden sivustojen videoita ja musiikkia. Sivu näyttää linkin, joka avaa sen.",
       "own": "Video tai ääni",
       "choose": "Valitse video tai ääni",
       "none": "Mikään video tai ääni ei vastaa.",
       "upload": "Lataa video tai ääni",
       "gone": "Tämä tiedosto ei ole enää siellä tai sitä ei voi toistaa täällä."
+    },
+    "site": {
+      "url": "Sivuston osoite",
+      "urlAbout": "Tai koodi, jonka se antaa näyttääkseen sen muualla, usein kohdassa ”Jaa” tai ”Upota”: osoite otetaan siitä.",
+      "before": "Sivusto näytetään omassa kehyksessään: se ei koskaan näe tiliäsi. Se saa kaikkien tämän sivun avaavien osoitteen.",
+      "refuses": "{site} ei anna muiden sivujen näyttää itseään, joten tämä widget jäisi tyhjäksi. ”Pikavalinnat”-widget avaa sen yhdellä napsautuksella.",
+      "plain": "{site}-sivustolla ei ole suojattua yhteyttä (https), ja selaimesi kieltäytyy näyttämästä sitä tällä sivulla.",
+      "here": "Tämä on tämän Bragnanin osoite, jota ei koskaan näytetä sen sisällä. Toinen widget näyttää sen, mitä etsit.",
+      "plays": "{name}-palvelulla on oma soitin ”Video tai musiikki” -widgetissä.",
+      "toMedia": "Käytä sitä widgettiä",
+      "waits": "Bragnan laittoi tämän sivuston tänne. Katso sen osoitetta: sivustolta {site} ei pyydetä mitään ennen kuin näytät sen, ja sitten se saa kaikkien tämän sivun avaavien osoitteen.",
+      "waitsOther": "Bragnan laittoi tämän sivuston tänne. Sivustolta {site} ei pyydetä mitään ennen kuin joku, joka voi muuttaa tätä sivua, näyttää sen.",
+      "show": "Näytä tämä sivusto",
+      "off": "Ylläpitäjä on poistanut sivustot ja koodin sivuilta käytöstä."
+    },
+    "html": {
+      "code": "Koodi",
+      "codeAbout": "HTML, tyyleineen ja skripteineen. Se ei voi lukea tiliäsi, eikä sivun muuta osaa, eikä tätä Bragnania.",
+      "long": "Tämä koodi on liian pitkä widgetille.",
+      "outside": "Anna sen ottaa yhteyttä muihin sivustoihin",
+      "outsideAbout": "Tarvitaan, kun koodi lataa jotain muualta: kuvan, skriptin, reaaliaikaisia lukuja. Ne sivustot saavat silloin kaikkien tämän sivun avaavien osoitteen.",
+      "names": "Tämä koodi nimeää muita sivustoja. Ennen kuin annat sen ottaa niihin yhteyttä, osa siitä voi jäädä tyhjäksi.",
+      "onlyFrame": "Tämä koodi näyttää vain sivuston {site}. ”Verkkosivusto”-widget tekee sen paremmin: se kertoo, kun sivusto kieltäytyy tulemasta näytetyksi.",
+      "toSite": "Käytä ”Verkkosivusto”-widgetiä",
+      "asks": "Tämä koodi nimeää muita sivustoja. Saako se ottaa niihin yhteyttä? Ne saavat silloin kaikkien tämän sivun avaavien osoitteen.",
+      "yes": "Anna sen",
+      "no": "Pidä se erillään",
+      "preview": "Esikatselu"
     },
     "lines": {
       "about": "Yksi riviä kohden.",

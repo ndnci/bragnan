@@ -337,7 +337,7 @@ const KINDS: &[(&str, &str)] = &[
     (
         "chart",
         "a chart of the rows of a table (`table`): how many there are, or what a column adds up to (`measure`), for each value of \
-         another one (`group_by`)",
+         another one (`group_by`), and of a second one (`split_by`); or two columns of numbers, one against the other (`scatter`)",
     ),
     (
         "values",
@@ -401,6 +401,17 @@ const KINDS: &[(&str, &str)] = &[
         "a video or a sound to play: one of the user's files (`file_id`), or its page on YouTube, Vimeo, Dailymotion, Spotify, \
          SoundCloud or PeerTube (`url`): one the user gave or that you found, never an address from memory",
     ),
+    (
+        "site",
+        "the page of another site (`url`), shown in a frame: one the user gave or that you found. It is shown once the user presses \
+         Show it on the page: tell them",
+    ),
+    (
+        "html",
+        "a small page of your own making (`html`): a game, a converter, a drawing that moves. One document with its styles and its \
+         scripts inside. It runs apart, without the data of the user, and reaches no other site: no address, no library to load. \
+         Use it only when no other widget does it",
+    ),
     ("spending", "what the models cost this month"),
     ("health", "the health data of the last days"),
     ("bank", "the balance of the accounts"),
@@ -440,7 +451,8 @@ fn shows() -> Map<String, Value> {
         "day": { "type": "string", "description": "For countdown: 2027-07-14" },
         "minutes": { "type": "integer", "minimum": 1, "maximum": 1440, "description": "For timer" },
         "file_id": { "type": "string", "description": "For image, file and media: the id of the file" },
-        "url": { "type": "string", "maxLength": 2000, "description": "For media: the page of the video or the sound" },
+        "url": { "type": "string", "maxLength": 2000, "description": "For media: the page of the video or the sound; for site: its address" },
+        "html": { "type": "string", "maxLength": 60000, "description": "For html: all its code" },
         "values": { "type": "array", "maxItems": 40, "items": { "type": "string" }, "description": "For values: the names of the data it shows" },
         "follows": { "type": "array", "maxItems": 40, "items": { "type": "string" }, "description": "For answer: the names of the data that its formulas and its controls follow, `{= guests * 30 | EUR}`" },
         "where": {
@@ -485,9 +497,11 @@ fn shows() -> Map<String, Value> {
         "note_field": { "type": "string", "description": "For timeline with a table: a column with a word about it" },
         "coming": { "type": "boolean", "description": "For timeline: only what is still to come" },
         "calendar": { "type": "boolean", "description": "For timeline: the events of the calendar too. Each person who opens the page sees their own" },
-        "chart": { "type": "string", "enum": ["bars", "line", "pie"], "description": "For chart: how it is drawn; pie is for shares of a whole" },
+        "chart": { "type": "string", "enum": bragnan_tables::views::CHARTS, "description": "For chart: how it is drawn. pie and donut: shares of a whole; stacked and heatmap need `split_by`; scatter needs `against` and `measure`" },
         "group_by": { "type": "string", "description": "For chart: the column the rows are put together by: a choice, a date, a person or a text" },
         "period": { "type": "string", "enum": ["day", "week", "month", "year"], "description": "For chart by a date" },
+        "split_by": { "type": "string", "description": "For chart drawn as bars, stacked, line, area, radar or heatmap: a second column, which makes one series per value" },
+        "against": { "type": "string", "description": "For scatter: the column of numbers across; the one of `measure` goes up" },
         "measure": {
             "type": "object", "description": "For chart: what is measured of a column of numbers; without it, how many rows",
             "properties": { "field": { "type": "string", "description": "A column" }, "measure": { "type": "string", "enum": ["sum", "average", "least", "most"] } },
@@ -657,8 +671,11 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
         "coming",
         "calendar",
         "url",
+        "html",
         "chart",
         "group_by",
+        "split_by",
+        "against",
         "period",
         "measure",
         "way",
@@ -682,6 +699,13 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
             config.remove(shared);
         }
     }
+    // A person let what was there reach other sites, and nothing else: what the assistant writes may come from a page it read.
+    if ["url", "html"]
+        .iter()
+        .any(|key| config.get(*key) != before.get(*key))
+    {
+        config.remove("outside");
+    }
     // Other words are no longer those of the request they came from.
     if config.get("text") != before.get("text") {
         config.remove("run_id");
@@ -704,6 +728,8 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
                 "note_field",
                 "where",
                 "group_by",
+                "split_by",
+                "against",
                 "measure",
             ] {
                 if c.get(key).is_none_or(Value::is_null) {

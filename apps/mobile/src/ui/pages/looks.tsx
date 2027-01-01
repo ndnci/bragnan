@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ACCENTS, accentOn } from "@bragnan/client/accents";
 import { COLUMNS, type Place } from "@bragnan/client/grid";
 import { configOf, firstWords, isTileKind, type TileKind } from "@bragnan/client/pages";
+import { siteOf } from "@bragnan/client/views";
 import type { PictureLooks } from "@bragnan/client/pagePicture";
 import { cityOf } from "@bragnan/client/timeZone";
 import { placeOf } from "@bragnan/client/values";
@@ -52,7 +53,9 @@ export const TILE_ICONS: Record<TileKind, IconName> = {
   countdown: "hourglass",
   timer: "stopwatch",
   image: "picture",
-  media: "movie",
+  media: "play",
+  site: "web",
+  html: "code",
   spending: "budget",
   health: "heartbeat",
   bank: "bank",
@@ -149,6 +152,7 @@ export function useTileName() {
     if (app) return localized(app.name as Record<string, string>, locale);
     const words = firstWords(fill.plain(config.text ?? ""), 40);
     if (words) return words;
+    if (tile.kind === "site" && config.url) return siteOf(config.url);
     // One value alone is called by its own name.
     if (config.values?.length === 1) {
       const label = values.find((v) => v.name === config.values?.[0])?.label;

@@ -27,6 +27,11 @@ const platforms = (contract.players as Platform[]).map((p) => ({
   rules: p.rules.map((r) => ({ ...r, link: new RegExp(r.link) })),
 }));
 
+const plays = new RegExp(contract.plays);
+
+/** The address of a player that is shown before anybody presses: it waits, and plays once they do (ADR-0295). */
+export const waiting = (player: Player): Player => ({ ...player, frame: player.frame.replace(plays, "") });
+
 /** The names of the sites that play here, for people. */
 export const PLAYERS: readonly string[] = platforms.map((p) => p.name);
 

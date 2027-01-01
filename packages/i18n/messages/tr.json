@@ -4704,7 +4704,8 @@
       "lacks": {
         "choice": "Seçenekler içeren bir sütun veya işaretlenecek bir kutu ekleyin: kartlar buna göre sıralanır.",
         "date": "Tarih içeren bir sütun ekleyin: her satırın gününü belirtir.",
-        "part": "Seçenekler, tarih veya metin içeren bir sütun ekleyin: satırlar buna göre sayılır."
+        "part": "Seçenekler, tarih veya metin içeren bir sütun ekleyin: satırlar buna göre sayılır.",
+        "numbers": "Bir nokta bulutu için iki sayı sütunu gerekir."
       },
       "laneBy": "Her biri için bir sütun",
       "dayBy": "Her satırın günü",
@@ -4720,9 +4721,46 @@
       "chartOf": "{what}, {by} ile",
       "shape": "Çizim şekli",
       "shapes": {
-        "bars": "Çubuklar",
-        "line": "Çizgi",
-        "pie": "Paylar"
+        "bars": {
+          "name": "Çubuklar",
+          "about": "Miktarları karşılaştırır."
+        },
+        "stacked": {
+          "name": "Yığılmış çubuklar",
+          "about": "Toplamları ve her birinin nelerden oluştuğunu karşılaştırır."
+        },
+        "line": {
+          "name": "Çizgi",
+          "about": "Bir şeyin zamanla nasıl değiştiği."
+        },
+        "area": {
+          "name": "Alan",
+          "about": "Doldurulmuş bir çizgi: bir toplamın nasıl büyüdüğü."
+        },
+        "pie": {
+          "name": "Pasta",
+          "about": "Her birinin bütün içindeki payı."
+        },
+        "donut": {
+          "name": "Halka",
+          "about": "Her birinin payı, toplam ortada."
+        },
+        "radar": {
+          "name": "Radar",
+          "about": "Birkaç şeyin profili, aynı eksenlerde."
+        },
+        "funnel": {
+          "name": "Huni",
+          "about": "Her adımda geriye kalan."
+        },
+        "heatmap": {
+          "name": "Isı haritası",
+          "about": "İki sütun çaprazlanır: renk ne kadar güçlüyse miktar o kadar büyüktür."
+        },
+        "scatter": {
+          "name": "Nokta bulutu",
+          "about": "Her satır için iki sayı arasında bir nokta."
+        }
       },
       "period": "Dönem",
       "periods": {
@@ -4735,7 +4773,13 @@
       "noRowThatDay": "Bu günde satır yok.",
       "noCard": "Burada kart yok.",
       "addIn": "{name} içine satır ekle",
-      "someOnly": "Burada {total, number} satırdan ilk {count, number} satır gösteriliyor: diğerlerini bir filtre veya arama gösterir."
+      "someOnly": "Burada {total, number} satırdan ilk {count, number} satır gösteriliyor: diğerlerini bir filtre veya arama gösterir.",
+      "chartOfSplit": "{what}, {by} ve {split} bazında",
+      "others": "Diğerlerinin tümü",
+      "splitBy": "Bölme ölçütü",
+      "noSplit": "Hiçbiri",
+      "across": "Yatay eksen",
+      "up": "Dikey eksen"
     },
     "pins": {
       "title": "Ana ekrandaki tablolarınız",
@@ -15182,7 +15226,7 @@
       },
       "feature_outside_media": {
         "name": "Diğer sitelerin videoları ve sesleri",
-        "about": "YouTube, Vimeo, Dailymotion, SoundCloud veya Spotify'a bir bağlantı, yanıtın içinde oynar. Kişi “Burada oynat” düğmesine basmadan önce siteden hiçbir şey istenmez; ardından adresini alır. PeerTube da, Ağ ve güven bölümünde adlandırılan sunucularda çalışır.",
+        "about": "YouTube, Vimeo, Dailymotion, SoundCloud veya Spotify bağlantısı, kişi “Burada oynat”a bastığında yanıtın içinde oynatılır: o ana kadar siteden hiçbir şey istenmez. Bir sayfada, birinin eklediği video veya ses hemen gösterilir ve sitesi kişinin adresini alır. PeerTube da çalışır; Ağ ve güven bölümünde adı geçen sunucularda.",
         "value_on": "Açık: böyle bir bağlantının “Burada oynat” düğmesi vardır.",
         "value_off": "Kapalı: böyle bir bağlantı bağlantı olarak kalır."
       },
@@ -15640,6 +15684,12 @@
         "about": "Paylaşılan bir alanın üyeleri Bragnan'a aynı konuşmada yazar ve hepsi Bragnan'ın yanıtladıklarını okur. Bragnan o zaman alanın dosyaları, görevleri ve tablolarıyla çalışır; asla kimsenin belleği, e-postaları veya takvimiyle çalışmaz. Her istek, onu soranın sınırlarına sayılır.",
         "value_on": "Açık: bir alanın tamamı için istek yazılabilir",
         "value_off": "Kapalı: her istek yalnızca onu soran tarafından okunur ve oradaki konuşmalar gösterilmez"
+      },
+      "feature_page_embeds": {
+        "name": "Sayfalardaki siteler ve kod",
+        "about": "Bir sayfa başka bir siteyi ya da birinin yazdığı veya yapıştırdığı HTML'i barındırabilir. İkisi de ne hesabı ne de bu Bragnan'ı okuyabilen bir çerçevededir. Siteler, sayfayı açan herkesin adresini alır. Bragnan'ın kendisinin eklediği şeyler, bir kişi gösterene kadar bekler.",
+        "value_on": "Açık: sayfalarda “Web sitesi” ve “HTML” bileşenleri bulunur",
+        "value_off": "Kapalı: bu bileşenler sunulmaz ve zaten var olanlar hiçbir şey göstermez"
       }
     },
     "amounts": {
@@ -17815,7 +17865,10 @@
       "dataWhere": "Yalnızca bu sayfanın verilerine karşılık gelen tablo satırlarını gösterir; örneğin tek bir kasabanın satırları gibi. Veriler değiştiğinde satırlar da değişir. Tablonun kendisi tüm satırlarını korur.",
       "seeMe": "Tarayıcı önce konumunuzu ister. Konum bu cihazda kalır ve bu sayfa açık olduğu sürece sizi takip eder.",
       "buttonNew": "Bu widget'a bir düğme ekler: basıldığında bir sayfa açar, verileri değiştirir, Bragnan'a sorar veya bir otomasyon çalıştırır.",
-      "stepNew": "Ne olduğunu yazmak için günü, saati ve notuyla birlikte bir satır ekler."
+      "stepNew": "Ne olduğunu yazmak için günü, saati ve notuyla birlikte bir satır ekler.",
+      "siteShow": "Site, biri bu sayfayı her açtığında okunur ve o kişinin adresini alır. Bileşeni istediğiniz zaman kaldırabilirsiniz.",
+      "htmlAlone": "Kod şu anki haliyle kalır: başka bir yerden hiçbir şey yüklemez. Ayarları bunu sonradan değiştirebilir.",
+      "htmlOutside": "Kod, başka sitelerden güvenli bir bağlantı üzerinden resim, betik ve sayı yükleyebilir. Yine de hesabınızı okuyamaz."
     },
     "tryWebhook": "Otomasyonu, hizmet yeni çağırmış gibi başlatır. Yaptığı şey gerçektir: bir mesaj gönderilir, bir isteğin bir bedeli vardır.",
     "letSignIn": "Bu beklemeyi sonlandırır: bir sonraki deneme hemen kabul edilir. Sayım sıfırdan yeniden başlar.",
@@ -18052,7 +18105,7 @@
       },
       "chart": {
         "name": "Grafik",
-        "about": "Bir tablonun satırları sayılır veya toplanır; çubuklar, çizgi veya paylar olarak, her zaman güncel."
+        "about": "Bir tablonun satırlarının sayılması veya toplanması: çubuklar, çizgiler, paylar, radar, ısı haritası ve daha fazlası, her zaman güncel."
       },
       "values": {
         "name": "Veri",
@@ -18168,7 +18221,15 @@
       },
       "media": {
         "name": "Video veya müzik",
-        "about": "Dosyalarınızdan biri ya da YouTube, Spotify, SoundCloud ve diğerlerinden bir video, şarkı veya çalma listesi, oynatılmaya hazır."
+        "about": "Dosyalarınızdan biri ya da YouTube, Spotify, SoundCloud ve diğerlerinden bir video, şarkı veya çalma listesi, oynatılmak üzere."
+      },
+      "site": {
+        "name": "Web sitesi",
+        "about": "Başka bir sitenin sayfası, sizin sayfanızın içinde gösterilir: bir harita, bir form, bir gösterge paneli, bir takvim."
+      },
+      "html": {
+        "name": "HTML",
+        "about": "Kendi kodunuz ya da bir sitenin yapıştırmanız için verdiği kod: bir sayaç, bir rozet, küçük bir araç. Hesabınızdan ayrı çalışır."
       },
       "spending": {
         "name": "Harcama",
@@ -18717,12 +18778,41 @@
       "url": "Videonun veya müziğin adresi",
       "urlAbout": "Bunlar sayfada oynatılır: {sites}. Diğer tüm siteler bağlantı olarak gösterilir.",
       "noPlayer": "Bu adresin burada oynatıcısı yok. Sayfa, onu açan bir bağlantı gösterir.",
+      "seen": "{name} oynatıcısı hemen gösterilir. {name}, bu sayfayı açan herkesin adresini alır.",
       "off": "Bu Bragnan, diğer sitelerin videolarını ve müziklerini oynatmaz. Sayfa, onu açan bir bağlantı gösterir.",
       "own": "Video veya ses",
       "choose": "Bir video veya ses seçin",
       "none": "Eşleşen video veya ses yok.",
       "upload": "Bir video veya ses yükleyin",
       "gone": "Bu dosya artık orada değil veya burada oynatılamıyor."
+    },
+    "site": {
+      "url": "Sitenin adresi",
+      "urlAbout": "Ya da başka bir yerde göstermek için verdiği kod, genellikle “Paylaş” veya “Göm” altında: adres ondan alınır.",
+      "before": "Site kendi çerçevesinde gösterilir: hesabınızı asla görmez. Bu sayfayı açan herkesin adresini alır.",
+      "refuses": "{site} başka sayfaların kendisini göstermesine izin vermez, bu yüzden bu bileşen boş kalır. “Kısayollar” bileşeni onu tek tıkla açar.",
+      "plain": "{site} güvenli bir bağlantıya (https) sahip değil ve tarayıcınız onu bu sayfada göstermeyi reddediyor.",
+      "here": "Bu, bu Bragnan'ın adresidir ve kendi içinde asla gösterilmez. Başka bir bileşen aradığınızı gösterir.",
+      "plays": "{name} için “Video veya müzik” bileşeninde kendi oynatıcısı var.",
+      "toMedia": "O bileşeni kullanın",
+      "waits": "Bragnan bu siteyi buraya koydu. Adresine bakın: siz göstermeden {site}'den hiçbir şey istenmez; siz gösterdikten sonra ise bu sayfayı açan herkesin adresini alır.",
+      "waitsOther": "Bragnan bu siteyi buraya koydu. Bu sayfayı değiştirebilecek biri onu göstermeden {site}'den hiçbir şey istenmez.",
+      "show": "Bu siteyi gösterin",
+      "off": "Bir yönetici sayfalardaki siteleri ve kodu kapattı."
+    },
+    "html": {
+      "code": "Kod",
+      "codeAbout": "HTML, stilleri ve betikleriyle birlikte. Hesabınızı, sayfanın geri kalanını veya bu Bragnan'ı okuyamaz.",
+      "long": "Bu kod bir bileşen için çok uzun.",
+      "outside": "Diğer sitelere erişmesine izin verin",
+      "outsideAbout": "Kod başka bir yerden bir şey yüklediğinde gerekir: bir resim, bir betik, canlı rakamlar. Bu siteler ardından bu sayfayı açan herkesin adresini alır.",
+      "names": "Bu kod diğer sitelerin adını veriyor. Onlara erişmesine izin verene kadar bir kısmı boş kalabilir.",
+      "onlyFrame": "Bu kod yalnızca {site} sitesini gösteriyor. “Web Sitesi” bileşeni bunu daha iyi yapar: bir sitenin gösterilmeyi reddettiğini söyler.",
+      "toSite": "“Web Sitesi” bileşenini kullanın",
+      "asks": "Bu kod diğer sitelerin adını veriyor. Onlara erişebilir mi? Ardından bu sayfayı açan herkesin adresini alırlar.",
+      "yes": "İzin verin",
+      "no": "Yalnız bırakın",
+      "preview": "Önizleme"
     },
     "lines": {
       "about": "Her satıra bir tane.",

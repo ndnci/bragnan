@@ -2,6 +2,8 @@
 
 Status: Accepted · Date: 2026-12-26 · Amends [ADR-0093](0093-views-of-an-answer.md) · Follows [ADR-0157](0157-what-is-on-or-off.md)
 
+> Amended by [ADR-0295](0295-sites-and-code-on-pages.md): on a page, the player is there at once; an answer keeps its click.
+
 ## Context
 An answer often names a video or a track. Until now it was a link: people left the conversation to watch it. A player
 in the page is what they expect, but it is also a page of someone else inside ours, and showing one tells its owner who

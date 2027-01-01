@@ -4704,7 +4704,8 @@
       "lacks": {
         "choice": "Lägg till en kolumn med val, eller en kryssruta: korten sorteras efter den.",
         "date": "Lägg till en kolumn med ett datum: den anger dagen för varje rad.",
-        "part": "Lägg till en kolumn med val, ett datum eller en text: raderna räknas efter den."
+        "part": "Lägg till en kolumn med val, ett datum eller en text: raderna räknas efter den.",
+        "numbers": "Ett moln av punkter behöver två kolumner med tal."
       },
       "laneBy": "En kolumn för varje",
       "dayBy": "Dag för varje rad",
@@ -4720,9 +4721,46 @@
       "chartOf": "{what}, efter {by}",
       "shape": "Ritad som",
       "shapes": {
-        "bars": "Staplar",
-        "line": "Linje",
-        "pie": "Andelar"
+        "bars": {
+          "name": "Staplar",
+          "about": "Jämför mängder."
+        },
+        "stacked": {
+          "name": "Staplade staplar",
+          "about": "Jämför summor och vad varje summa består av."
+        },
+        "line": {
+          "name": "Linje",
+          "about": "Hur något förändras över tid."
+        },
+        "area": {
+          "name": "Yta",
+          "about": "En linje, fylld: hur en summa växer."
+        },
+        "pie": {
+          "name": "Cirkel",
+          "about": "Andelen av varje i helheten."
+        },
+        "donut": {
+          "name": "Munk",
+          "about": "Andelen av varje, med summan i mitten."
+        },
+        "radar": {
+          "name": "Radar",
+          "about": "Profilen för flera saker, på samma axlar."
+        },
+        "funnel": {
+          "name": "Tratt",
+          "about": "Vad som återstår vid varje steg."
+        },
+        "heatmap": {
+          "name": "Värmekarta",
+          "about": "Två kolumner korsade: ju starkare färg, desto större mängd."
+        },
+        "scatter": {
+          "name": "Moln av punkter",
+          "about": "En punkt för varje rad, mellan två tal."
+        }
       },
       "period": "Period",
       "periods": {
@@ -4735,7 +4773,13 @@
       "noRowThatDay": "Ingen rad denna dag.",
       "noCard": "Inget kort här.",
       "addIn": "Lägg till en rad i {name}",
-      "someOnly": "De första {count, number} raderna av {total, number} visas här: ett filter eller en sökning visar de andra."
+      "someOnly": "De första {count, number} raderna av {total, number} visas här: ett filter eller en sökning visar de andra.",
+      "chartOfSplit": "{what}, efter {by} och efter {split}",
+      "others": "Alla övriga",
+      "splitBy": "Dela efter",
+      "noSplit": "Inget",
+      "across": "Horisontell axel",
+      "up": "Vertikal axel"
     },
     "pins": {
       "title": "Dina tabeller på hemskärmen",
@@ -15182,7 +15226,7 @@
       },
       "feature_outside_media": {
         "name": "Videor och ljud från andra webbplatser",
-        "about": "En länk till YouTube, Vimeo, Dailymotion, SoundCloud eller Spotify spelas upp i svaret. Webbplatsen tillfrågas inte om något innan personen trycker på ”Spela här”; den får då deras adress. PeerTube fungerar också, på servrarna som anges under Nätverk och förtroende.",
+        "about": "En länk till YouTube, Vimeo, Dailymotion, SoundCloud eller Spotify spelas upp i svaret när personen trycker på ”Spela här”: fram till dess begärs inget från webbplatsen. På en sida visas en video eller ett ljud som någon har lagt till direkt, och dess webbplats får personens adress. PeerTube fungerar också, på de servrar som anges i Nätverk och förtroende.",
         "value_on": "På: en sådan länk har en ”Spela här”-knapp",
         "value_off": "Av: en sådan länk förblir en länk"
       },
@@ -15640,6 +15684,12 @@
         "about": "Medlemmarna i ett delat utrymme skriver till Bragnan i samma konversation, och alla läser vad den svarar. Den arbetar då med filerna, uppgifterna och tabellerna i utrymmet, aldrig med minnet, e-postmeddelandena eller kalendern hos någon. Varje förfrågan räknas i gränserna för den som ställer den.",
         "value_on": "På: en förfrågan kan skrivas för ett helt utrymme",
         "value_off": "Av: varje förfrågan läses bara av den som ställer den, och konversationerna som redan finns visas inte"
+      },
+      "feature_page_embeds": {
+        "name": "Webbplatser och kod på sidor",
+        "about": "En sida kan innehålla en annan webbplats, eller HTML som någon har skrivit eller klistrat in. Båda ligger i en ram som varken kan läsa kontot eller denna Bragnan. Webbplatserna får adressen till alla som öppnar sidan. Det som Bragnan själv lägger till väntar tills en person visar det.",
+        "value_on": "På: sidor har widgetarna ”Webbplats” och ”HTML”",
+        "value_off": "Av: dessa widgetar erbjuds inte, och de som redan finns visar inget"
       }
     },
     "amounts": {
@@ -17815,7 +17865,10 @@
       "dataWhere": "Visar endast de rader i tabellen som hör ihop med data på den här sidan, till exempel de från en stad. När data ändras ändras raderna också. Själva tabellen behåller alla sina rader.",
       "seeMe": "Webbläsaren frågar först efter din position. Den stannar på den här enheten och följer dig medan den här sidan är öppen.",
       "buttonNew": "Lägger till en knapp i den här widgeten: den öppnar en sida, ändrar data, frågar Bragnan eller kör en automatisering när den trycks ned.",
-      "stepNew": "Lägger till en rad för att skriva vad som händer, med dess dag, tid och en anteckning."
+      "stepNew": "Lägger till en rad för att skriva vad som händer, med dess dag, tid och en anteckning.",
+      "siteShow": "Webbplatsen läses varje gång någon öppnar denna sida, och får personens adress. Du kan ta bort widgeten när som helst.",
+      "htmlAlone": "Koden förblir som den är nu: den laddar inget från annat håll. Dess inställningar kan ändra detta senare.",
+      "htmlOutside": "Koden kan ladda bilder, skript och siffror från andra webbplatser, över en säker anslutning. Den kan fortfarande inte läsa ditt konto."
     },
     "tryWebhook": "Startar automatiseringen som om tjänsten just hade anropat. Det den gör är på riktigt: ett meddelande skickas, en förfrågan kostar sitt pris.",
     "letSignIn": "Avslutar denna väntan: nästa försök godtas direkt. Räknaren börjar om från noll.",
@@ -18052,7 +18105,7 @@
       },
       "chart": {
         "name": "Diagram",
-        "about": "Tabellens rader räknade eller summerade, som staplar, en linje eller andelar, alltid uppdaterade."
+        "about": "Tabellens rader räknade eller summerade: staplar, linjer, andelar, ett radardiagram, en värmekarta och mer, alltid uppdaterade."
       },
       "values": {
         "name": "Data",
@@ -18168,7 +18221,15 @@
       },
       "media": {
         "name": "Video eller musik",
-        "about": "En av dina filer, eller en video, en låt eller en spellista från YouTube, Spotify, SoundCloud och andra, redo att spelas."
+        "about": "En av dina filer, eller en video, en låt eller en spellista från YouTube, Spotify, SoundCloud och andra, som finns där för att spelas upp."
+      },
+      "site": {
+        "name": "Webbplats",
+        "about": "Sidan på en annan webbplats, visad inuti din sida: en karta, ett formulär, en instrumentpanel, en kalender."
+      },
+      "html": {
+        "name": "HTML",
+        "about": "Din egen kod, eller koden som en webbplats ger för att klistra in: en räknare, en märkesbild, ett litet verktyg. Den körs åtskild från ditt konto."
       },
       "spending": {
         "name": "Utgifter",
@@ -18717,12 +18778,41 @@
       "url": "Adressen till videon eller musiken",
       "urlAbout": "Dessa spelas på sidan: {sites}. Alla andra webbplatser visas som en länk.",
       "noPlayer": "Den här adressen har ingen spelare här. Sidan visar en länk som öppnar den.",
+      "seen": "Spelaren för {name} visas direkt. {name} får adressen till alla som öppnar denna sida.",
       "off": "Den här Bragnan spelar inte videor och musik från andra webbplatser. Sidan visar en länk som öppnar den.",
       "own": "Video eller ljud",
       "choose": "Välj en video eller ett ljud",
       "none": "Ingen video eller ljud matchar.",
       "upload": "Ladda upp en video eller ett ljud",
       "gone": "Den här filen finns inte längre, eller kan inte spelas här."
+    },
+    "site": {
+      "url": "Webbplatsens adress",
+      "urlAbout": "Eller koden som den ger för att visa den någon annanstans, ofta under ”Dela” eller ”Bädda in”: adressen tas från den.",
+      "before": "Webbplatsen visas i en egen ram: den ser aldrig ditt konto. Den får adressen till alla som öppnar denna sida.",
+      "refuses": "{site} låter inte andra sidor visa den, så denna widget skulle förbli tom. Widgeten ”Genvägar” öppnar den med ett klick.",
+      "plain": "{site} har ingen säker anslutning (https), och din webbläsare vägrar visa den på denna sida.",
+      "here": "Detta är adressen till denna Bragnan, som aldrig visas inuti sig själv. En annan widget visar det du söker.",
+      "plays": "{name} har en egen spelare i widgeten ”Video eller musik”.",
+      "toMedia": "Använd den widgeten",
+      "waits": "Bragnan lade den här webbplatsen här. Titta på dess adress: {site} tillfrågas inte om något förrän du visar den, och tar sedan emot adressen till alla som öppnar den här sidan.",
+      "waitsOther": "Bragnan lade den här webbplatsen här. {site} tillfrågas inte om något förrän någon som kan ändra den här sidan visar den.",
+      "show": "Visa den här webbplatsen",
+      "off": "En administratör stängde av webbplatser och kod på sidor."
+    },
+    "html": {
+      "code": "Kod",
+      "codeAbout": "HTML, med dess stilar och skript. Den kan varken läsa ditt konto, resten av sidan eller den här Bragnan.",
+      "long": "Den här koden är för lång för en widget.",
+      "outside": "Låt den nå andra webbplatser",
+      "outsideAbout": "Behövs när koden laddar något från annat håll: en bild, ett skript, siffror i realtid. De webbplatserna tar då emot adressen till alla som öppnar den här sidan.",
+      "names": "Den här koden namnger andra webbplatser. Tills du låter den nå dem kan en del av den förbli tom.",
+      "onlyFrame": "Den här koden visar bara {site}. Widgeten ”Webbplats” gör det bättre: den säger till när en webbplats vägrar att visas.",
+      "toSite": "Använd widgeten ”Webbplats”",
+      "asks": "Den här koden namnger andra webbplatser. Får den nå dem? De tar då emot adressen till alla som öppnar den här sidan.",
+      "yes": "Låt den",
+      "no": "Håll den för sig själv",
+      "preview": "Förhandsvisning"
     },
     "lines": {
       "about": "En per rad.",

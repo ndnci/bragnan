@@ -7,6 +7,7 @@ import {
   plotBars,
   plotLines,
   plotPoints,
+  onTwoLines,
   radar,
   slices,
   sparkline,
@@ -28,6 +29,11 @@ describe("the numbers along an axis", () => {
     expect(ticks(-12, 30)[0]).toBeLessThanOrEqual(-12);
     expect(ticks(5, 5)).toEqual([0, 2, 4, 6].slice(0, ticks(5, 5).length));
     expect(ticks(0, 0)).toContain(1);
+    // Two rows and a half do not exist.
+    expect(ticks(0, 2)).toEqual([0, 0.5, 1, 1.5, 2]);
+    expect(ticks(0, 2, 4, true)).toEqual([0, 1, 2]);
+    expect(ticks(0, 10, 4, true)).toEqual([0, 5, 10]);
+    expect(ticks(0, 97, 4, true)).toEqual([0, 25, 50, 75, 100]);
   });
 
   it("are short, unless that makes two of them the same", () => {
@@ -153,5 +159,16 @@ describe("the part of the world a map shows", () => {
     const shade = shades([{ value: 1 }, { value: 5 }]);
     expect(shade(5)).toBeGreaterThan(shade(1));
     expect(shade(undefined)).toBe(0.7);
+  });
+});
+
+describe("the names around a radar", () => {
+  it("are on two lines at most, and never longer than their place", () => {
+    expect(onTwoLines("Old Town Inc")).toEqual(["Old Town Inc"]);
+    expect(onTwoLines("Zinc and Company")).toEqual(["Zinc and", "Company"]);
+    expect(onTwoLines("Riverside Nursery")).toEqual(["Riverside", "Nursery"]);
+    expect(onTwoLines("The long name of a company")).toEqual(["The long", "name of a c…"]);
+    expect(onTwoLines("Straightforward")[0]).toHaveLength(12);
+    expect(onTwoLines("")).toEqual([""]);
   });
 });
