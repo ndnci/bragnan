@@ -8001,9 +8001,9 @@
   },
   "installCount": {
     "ask": "Bu kurulum sayılsın mı?",
-    "why": "Bragnan'ın onu kullanan olduğunu bilmesinin bir yolu yok. Kabul ederseniz, bu sunucu haftada bir kez orada olduğunu ve hangi sürümü çalıştırdığını söyler. Bu, onu yapanlara devam etmeye değip değmediğini ve hangi eski sürümlerin hala düzeltilmesi gerektiğini bildirir.",
+    "why": "Bragnan'ın kimsenin onu kullandığını bilmesinin hiçbir yolu yok. Kabul ederseniz, bu sunucu haftada bir kez ve her güncellemeden sonra orada olduğunu ve hangi sürümü çalıştırdığını bildirir. Bu, onu yapan kişilere devam etmeye değip değmeyeceğini ve kaç kurulumun hâlâ düzeltme gerektiren bir sürümü çalıştırdığını söyleyen şeydir.",
     "sends": "Gönderdiği tek şey bu:",
-    "to": "{address} adresine, haftada bir kez.",
+    "to": "{address} adresine, haftada bir kez ve her güncellemeden sonra.",
     "nothingElse": "Sayı sadece bunun için rastgele seçildi. Sizinle, sunucunuzla veya yaptıklarınızla ilgili hiçbir şey; alıcı hiçbir adres tutmaz.",
     "yes": "Evet, say",
     "no": "Hayır",
@@ -8016,7 +8016,7 @@
       "refused": "Son seferde kabul edilmedi. Ertesi gün tekrar denendi."
     },
     "notHere": "Burada mümkün değil: bu yapının gönderecek yeri yok veya bu örneği sizin için başkası çalıştırıyor. Hiçbir şey gönderilmiyor.",
-    "proof": "Kanıt, sunucunuzun haftada bir kez, birkaç saniye yaptığı küçük bir hesaplamadır: sayıyı şişirmeyi pahalı hâle getirir."
+    "proof": "Kanıt, sunucunuzun her mesaj için birkaç saniye içinde yaptığı küçük bir hesaplamadır: sahte sayımları pahalı hale getirir."
   },
   "apps": {
     "installed": {
@@ -15136,7 +15136,7 @@
         "about": "Böylece Bragnan'ı yapanlar kaç kurulum olduğunu ve hangi sürümlerin hala çalıştığını bilir.",
         "value": "Bu kurulumu say",
         "value_on": "Sayıldı",
-        "value_onHint": "Haftada bir kez, rastgele bir sayı ve sürüm.",
+        "value_onHint": "Haftada bir kez ve her güncellemeden sonra, rastgele bir sayı ve sürüm.",
         "value_off": "Sayılmadı",
         "value_offHint": "Hiçbir şey gönderilmiyor."
       },

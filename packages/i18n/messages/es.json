@@ -8001,9 +8001,9 @@
   },
   "installCount": {
     "ask": "¿Puede contarse esta instalación?",
-    "why": "Bragnan no tiene forma de saber si alguien lo usa. Si estás de acuerdo, este servidor informa una vez por semana que está ahí y qué versión ejecuta. Eso es lo que les dice a quienes lo crean si vale la pena continuar y qué versiones antiguas aún necesitan correcciones.",
+    "why": "Bragnan no tiene forma de saber si alguien lo usa. Si estás de acuerdo, este servidor informa una vez por semana, y después de cada actualización, que está presente y qué versión ejecuta. Eso es lo que les dice a quienes lo crean si vale la pena continuar, y cuántas instalaciones siguen ejecutando una versión que necesita una corrección.",
     "sends": "Esto es todo lo que envía:",
-    "to": "A {address}, una vez por semana.",
+    "to": "A {address}, una vez por semana y después de cada actualización.",
     "nothingElse": "El número se eligió al azar solo para esto. Nada sobre ti, tu servidor o lo que haces; el receptor no guarda ninguna dirección.",
     "yes": "Sí, cuéntalo",
     "no": "No",
@@ -8016,7 +8016,7 @@
       "refused": "La última vez no fue aceptado. Se intentó de nuevo al día siguiente."
     },
     "notHere": "No es posible aquí: esta compilación no tiene a dónde enviarlo, o alguien más ejecuta esta instancia por ti. No se envía nada.",
-    "proof": "La prueba es un pequeño cálculo que tu servidor hace una vez a la semana, durante unos segundos: así, falsear el recuento sale caro."
+    "proof": "La prueba es un pequeño cálculo que tu servidor realiza para cada mensaje, en unos segundos: hace que los recuentos falsos resulten costosos."
   },
   "apps": {
     "installed": {
@@ -15136,7 +15136,7 @@
         "about": "Para que quienes crean Bragnan sepan cuántas instalaciones hay y qué versiones siguen funcionando.",
         "value": "Contar esta instalación",
         "value_on": "Contado",
-        "value_onHint": "Una vez por semana, un número aleatorio y la versión.",
+        "value_onHint": "Una vez por semana y después de cada actualización, un número aleatorio y la versión.",
         "value_off": "No contado",
         "value_offHint": "No se envía nada."
       },

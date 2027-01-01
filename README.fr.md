@@ -1,4 +1,4 @@
-<!-- from ebd69c544405 -->
+<!-- from 78ccfac3fa72 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -58,9 +58,7 @@ Bragnan est un assistant que vous hébergez vous-même. Il retient ce qui compte
 fichiers, tâches, agenda et e-mail, et demande avant toute action ayant un effet à l’extérieur. Il tourne
 sur un serveur Linux avec Docker, conserve vos données dans votre PostgreSQL et vos volumes, et dialogue
 avec les fournisseurs de modèles que vous connectez : ceux hébergés avec vos propres clés, ou Ollama sur votre propre
-matériel. Il n’envoie rien sur vous ou ce que vous faites à ses créateurs. Si vous acceptez quand il le demande, il
-leur indique une fois par semaine qu’une installation supplémentaire existe : [un nombre aléatoire et sa
-version](docs/operations/install-count.md), rien d’autre.
+matériel. Il n’envoie rien sur vous ou ce que vous faites à ses créateurs. Si vous acceptez lorsqu’il vous le demande, il leur indique une fois par semaine, et après chaque mise à jour, qu’il existe une installation de plus : [un nombre aléatoire et sa version](docs/operations/install-count.md), rien d’autre.
 
 <!-- from a767f3b6ffd7 -->
 ## Voyez-le en 30 secondes

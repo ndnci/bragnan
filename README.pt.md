@@ -1,4 +1,4 @@
-<!-- from ebd69c544405 -->
+<!-- from 78ccfac3fa72 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -58,9 +58,9 @@ O Bragnan é um assistente que aloja em sua casa. Lembra-se do que é importante
 ficheiros, tarefas, calendário e correio, e pergunta antes de fazer algo que tenha efeito lá fora. Corre
 num servidor Linux com Docker, guarda os seus dados no seu PostgreSQL e nos seus volumes, e fala
 com os fornecedores de modelo que ligar: os alojados com as suas próprias chaves, ou o Ollama no seu próprio
-hardware. Não envia nada sobre si ou sobre o que faz às pessoas que o criam. Se concordar quando pergunta, diz-lhes
-uma vez por semana que existe mais uma instalação: [um número aleatório e a sua
-versão](docs/operations/install-count.md), nada mais.
+hardware. Não envia nada sobre si ou sobre o que faz às pessoas que o criam. Se concordar quando este perguntar,
+comunica-lhes uma vez por semana, e após cada atualização, que existe mais uma instalação: [um número aleatório e a respetiva
+versão](docs/operations/install-count.md), mais nada.
 
 <!-- from a767f3b6ffd7 -->
 ## Veja em 30 segundos

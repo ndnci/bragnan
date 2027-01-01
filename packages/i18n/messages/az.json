@@ -8001,9 +8001,9 @@
   },
   "installCount": {
     "ask": "Bu quraşdırma hesablana bilərmi?",
-    "why": "Bragnan'ın kiminsə onu istifadə etdiyini bilməsinin heç bir yolu yoxdur. Razı olsanız, bu server həftədə bir dəfə onun mövcud olduğunu və hansı versiyanı işlətdiyini bildirir. Bu, onu yaradanlara davam etməyə dəyər olub-olmadığını və hansı köhnə versiyaların hələ də düzəlişlərə ehtiyacı olduğunu söyləyir.",
+    "why": "Bragnan heç bir şəkildə kiminsə ondan istifadə etdiyini bilə bilməz. Əgər razılaşsanız, bu server həftədə bir dəfə və hər yeniləmədən sonra onun mövcud olduğunu və hansı versiyanı işlətdiyini bildirir. Bu, onu hazırlayanlara davam etməyə dəyər olub-olmadığını və neçə quraşdırmanın hələ də düzəlişə ehtiyacı olan versiyanı işlətdiyini göstərir.",
     "sends": "Yalnız bunu göndərir:",
-    "to": "{address} ünvanına, həftədə bir dəfə.",
+    "to": "{address} ünvanına, həftədə bir dəfə və hər yeniləmədən sonra.",
     "nothingElse": "Nömrə yalnız bunun üçün təsadüfi olaraq çəkildi. Sizin, serveriniz və ya etdikləriniz haqqında heç bir məlumat yox; qəbul edən heç bir ünvan saxlamır.",
     "yes": "Bəli, hesablayın",
     "no": "Xeyr",
@@ -8016,7 +8016,7 @@
       "refused": "Sonuncu dəfə qəbul edilmədi. Növbəti gün yenidən cəhd edildi."
     },
     "notHere": "Burada mümkün deyil: bu versiyanın göndərmək üçün yeri yoxdur və ya kimsə bu nümunəni sizin üçün idarə edir. Heç nə göndərilmir.",
-    "proof": "Sübut serverinizin həftədə bir dəfə, bir neçə saniyəyə etdiyi kiçik hesablamadır: sayı saxtalaşdırmaq baha başa gəlir."
+    "proof": "Sübut serverinizin hər mesaj üçün bir neçə saniyə ərzində etdiyi kiçik bir hesablamadır: bu, yanlış saymaları baha başa gətirir."
   },
   "apps": {
     "installed": {
@@ -15136,7 +15136,7 @@
         "about": "Bragnan'ı yaradanların neçə quraşdırma olduğunu və hansı versiyaların hələ də işlədiyini bilmələri üçün.",
         "value": "Bu quraşdırmanı hesablayın",
         "value_on": "Hesablanmış",
-        "value_onHint": "Həftədə bir dəfə, təsadüfi nömrə və versiya.",
+        "value_onHint": "Həftədə bir dəfə və hər yeniləmədən sonra təsadüfi bir ədəd və versiya.",
         "value_off": "Hesablanmamış",
         "value_offHint": "Heç nə göndərilmir."
       },

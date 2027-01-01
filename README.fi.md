@@ -1,4 +1,4 @@
-<!-- from ebd69c544405 -->
+<!-- from 78ccfac3fa72 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -58,9 +58,7 @@ Bragnan on avustaja, jonka isännöit itse. Se muistaa, mikä sinulle on tärke�
 tiedostojesi, tehtäviesi, kalenterisi ja sähköpostisi kanssa, ja kysyy ennen kuin tekee mitään, jolla on vaikutusta ulkopuolelle. Se toimii
 yhdellä Linux-palvelimella Dockerin avulla, säilyttää tietosi PostgreSQL-tietokannassasi ja volumeissasi, ja keskustelee
 mallintarjoajien kanssa, joihin yhdistät: isännöityihin omilla avaimillasi tai Ollamaan omalla
-laitteistollasi. Se ei lähetä mitään sinusta tai tekemisistäsi sen tekijöille. Jos hyväksyt, kun se kysyy, se
-kertoo heille kerran viikossa, että yksi asennus lisää on olemassa: [satunnainen numero ja sen
-versio](docs/operations/install-count.md), ei muuta.
+laitteistollasi. Se ei lähetä mitään sinusta tai tekemisistäsi sen tekijöille. Jos suostut, kun se kysyy, se kertoo heille kerran viikossa ja jokaisen päivityksen jälkeen, että on yksi asennus lisää: [satunnainen numero ja sen versio](docs/operations/install-count.md), ei mitään muuta.
 
 <!-- from a767f3b6ffd7 -->
 ## Katso se 30 sekunnissa

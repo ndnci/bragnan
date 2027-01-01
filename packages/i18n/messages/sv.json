@@ -8001,9 +8001,9 @@
   },
   "installCount": {
     "ask": "Får denna installation räknas?",
-    "why": "Bragnan har inget sätt att veta att någon använder det. Om du godkänner, säger denna server en gång i veckan att den finns där, och vilken version den kör. Det är vad som berättar för de som gör det om det är värt att fortsätta, och vilka gamla versioner som fortfarande behöver rättningar.",
+    "why": "Bragnan har inget sätt att veta att någon använder den. Om du samtycker meddelar den här servern en gång i veckan, och efter varje uppdatering, att den finns och vilken version den kör. Det är det som talar om för dem som skapar den huruvida det är värt att fortsätta, och hur många installationer som fortfarande kör en version som behöver en rättelse.",
     "sends": "Detta är allt den skickar:",
-    "to": "Till {address}, en gång i veckan.",
+    "to": "Till {address}, en gång i veckan och efter varje uppdatering.",
     "nothingElse": "Numret drogs slumpmässigt endast för detta. Ingenting om dig, din server eller vad du gör; mottagaren sparar ingen adress.",
     "yes": "Ja, räkna det",
     "no": "Nej",
@@ -8016,7 +8016,7 @@
       "refused": "Förra gången accepterades det inte. Försökte igen nästa dag."
     },
     "notHere": "Inte möjligt här: denna byggnad har ingenstans att skicka det, eller så kör någon annan denna instans åt dig. Ingenting skickas.",
-    "proof": "Beviset är en liten beräkning som din server gör en gång i veckan, under några sekunder: det gör falska räkningar dyra."
+    "proof": "Beviset är en liten beräkning som din server gör för varje meddelande, på några sekunder: den gör falska räkningar dyra."
   },
   "apps": {
     "installed": {
@@ -15136,7 +15136,7 @@
         "about": "Så att de som gör Bragnan vet hur många installationer det finns, och vilka versioner som fortfarande körs.",
         "value": "Räkna denna installation",
         "value_on": "Räknad",
-        "value_onHint": "En gång i veckan, ett slumpmässigt nummer och versionen.",
+        "value_onHint": "En gång i veckan och efter varje uppdatering, ett slumpmässigt nummer och versionen.",
         "value_off": "Inte räknad",
         "value_offHint": "Ingenting skickas."
       },

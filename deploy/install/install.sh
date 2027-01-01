@@ -240,8 +240,9 @@ Search in memories and files (docs/operations/local-embeddings.md)
   --no-memory-search    do not ask: search uses words only until a model is installed in Bragnan
 
 The count of installations (docs/operations/install-count.md)
-  --count               once a week, send a random number and the version to the people who make
-                        Bragnan, so that they know how many installations there are; nothing else.
+  --count               once a week and after each update, send a random number and the version to the
+                        people who make Bragnan, so that they know how many installations there are and
+                        which versions still run; nothing else.
                         A first install does it by default, and asks when there is a terminal
   --no-count            send nothing. Both can be changed in Administration, Updates
 
@@ -2598,8 +2599,8 @@ memory_search() { # fresh: 1 on a first install, which may ask
   info "the model of memory search is downloaded in the background after the first account"
 }
 
-# The count of installations (ADR-0125): a random number made for it only and the version, once a week. The
-# answer is where Administration, Updates starts from. An installation that was never asked sends nothing.
+# The count of installations (ADR-0125): a random number made for it only and the version, once a week and
+# after each update. The answer is where Administration, Updates starts from. An installation that was never asked sends nothing.
 count_installs() { # fresh: 1 on a first install, which may ask
   case "$COUNT" in
     1) env_put BRAGNAN_INSTALL_COUNT on ;;
@@ -2608,9 +2609,9 @@ count_installs() { # fresh: 1 on a first install, which may ask
       # Already answered, or an update: nobody is counted without having been told.
       if [ "$1" = 0 ] || [ -n "$(env_get BRAGNAN_INSTALL_COUNT)" ]; then return 0; fi
       if [ "$YES" = 1 ] || can_ask; then step "The count of installations"; else return 0; fi
-      say "  Once a week, Bragnan can send two things to the people who make it: a random number made for this"
-      say "  only, and its version. They learn how many installations there are and which versions still run;"
-      say "  nothing about you, this server or what you do, and they keep no address."
+      say "  Once a week and after each update, Bragnan can send two things to the people who make it:"
+      say "  a random number made for this only, and its version. They learn how many installations there are"
+      say "  and which versions still run; nothing about you, this server or what you do, and they keep no address."
       if confirm_yes "  Count this one?"; then env_put BRAGNAN_INSTALL_COUNT on; else env_put BRAGNAN_INSTALL_COUNT off; fi
       ;;
   esac

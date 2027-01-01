@@ -8001,9 +8001,9 @@
   },
   "installCount": {
     "ask": "Lasketaanko tämä asennus?",
-    "why": "Bragnanilla ei ole keinoa tietää, käyttääkö sitä kukaan. Jos hyväksyt, tämä palvelin kertoo kerran viikossa, että se on olemassa ja mitä versiota se käyttää. Se kertoo tekijöille, onko jatkaminen kannattavaa ja mitkä vanhat versiot tarvitsevat vielä korjauksia.",
+    "why": "Bragnanilla ei ole mitään keinoa tietää, käyttääkö sitä kukaan. Jos suostut, tämä palvelin ilmoittaa kerran viikossa ja jokaisen päivityksen jälkeen, että se on olemassa ja mitä versiota se ajaa. Juuri tämä kertoo tekijöille, kannattaako jatkaa ja kuinka moni asennus ajaa yhä versiota, joka tarvitsee korjauksen.",
     "sends": "Tämä on kaikki, mitä se lähettää:",
-    "to": "Kohteeseen {address}, kerran viikossa.",
+    "to": "Osoitteeseen {address}, kerran viikossa ja jokaisen päivityksen jälkeen.",
     "nothingElse": "Numero arvottiin satunnaisesti vain tätä varten. Mitään tietoa sinusta, palvelimestasi tai tekemisistäsi ei lähetetä; vastaanottaja ei säilytä mitään osoitetta.",
     "yes": "Kyllä, laske se",
     "no": "Ei",
@@ -8016,7 +8016,7 @@
       "refused": "Viime kerralla sitä ei hyväksytty. Yritettiin uudelleen seuraavana päivänä."
     },
     "notHere": "Ei mahdollista täällä: tällä versiolla ei ole mihin lähettää, tai joku muu ylläpitää tätä instanssia puolestasi. Mitään ei lähetetä.",
-    "proof": "Todiste on pieni laskutoimitus, jonka palvelimesi tekee kerran viikossa muutaman sekunnin ajan: se tekee luvun väärentämisestä kallista."
+    "proof": "Todisteena on pieni laskutoimitus, jonka palvelimesi tekee jokaiselle viestille muutamassa sekunnissa: se tekee vääristä laskennoista kalliita."
   },
   "apps": {
     "installed": {
@@ -15136,7 +15136,7 @@
         "about": "Jotta Bragnanin tekijät tietävät, kuinka monta asennusta on olemassa ja mitkä versiot ovat vielä käytössä.",
         "value": "Laske tämä asennus",
         "value_on": "Laskettu",
-        "value_onHint": "Kerran viikossa satunnaisluku ja versio.",
+        "value_onHint": "Kerran viikossa ja jokaisen päivityksen jälkeen satunnainen luku ja versio.",
         "value_off": "Ei laskettu",
         "value_offHint": "Mitään ei lähetetä."
       },

@@ -8001,9 +8001,9 @@
   },
   "installCount": {
     "ask": "Pode esta instalação ser contada?",
-    "why": "O Bragnan não tem como saber se alguém o utiliza. Se concordar, este servidor informa uma vez por semana que ele existe e qual versão está a executar. É assim que os criadores sabem se vale a pena continuar e quais versões antigas ainda precisam de correções.",
+    "why": "O Bragnan não tem como saber que alguém o utiliza. Se concordar, este servidor informa uma vez por semana, e após cada atualização, que está presente e qual versão executa. É isso que indica às pessoas que o desenvolvem se vale a pena continuar e quantas instalações ainda executam uma versão que precisa de correção.",
     "sends": "Isto é tudo o que é enviado:",
-    "to": "Para {address}, uma vez por semana.",
+    "to": "Para {address}, uma vez por semana e após cada atualização.",
     "nothingElse": "O número foi sorteado aleatoriamente apenas para isso. Nada sobre si, o seu servidor ou o que faz; o destinatário não guarda nenhum endereço.",
     "yes": "Sim, conte-a",
     "no": "Não",
@@ -8016,7 +8016,7 @@
       "refused": "Da última vez, não foi aceite. Tentou novamente no dia seguinte."
     },
     "notHere": "Não é possível aqui: esta compilação não tem para onde enviar, ou outra pessoa executa esta instância por si. Nada é enviado.",
-    "proof": "A prova é um pequeno cálculo que o seu servidor faz uma vez por semana, por alguns segundos: torna contagens falsas caras."
+    "proof": "A prova é um pequeno cálculo que o seu servidor faz para cada mensagem, em poucos segundos: torna as contagens falsas dispendiosas."
   },
   "apps": {
     "installed": {
@@ -15136,7 +15136,7 @@
         "about": "Para que os desenvolvedores do Bragnan saibam quantas instalações existem e quais versões ainda estão em execução.",
         "value": "Contar esta instalação",
         "value_on": "Contada",
-        "value_onHint": "Uma vez por semana, um número aleatório e a versão.",
+        "value_onHint": "Uma vez por semana e após cada atualização, um número aleatório e a versão.",
         "value_off": "Não contada",
         "value_offHint": "Nada é enviado."
       },

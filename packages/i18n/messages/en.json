@@ -8001,9 +8001,9 @@
   },
   "installCount": {
     "ask": "May this installation be counted?",
-    "why": "Bragnan has no way to know that anyone uses it. If you agree, this server says once a week that it is there, and which version it runs. That is what tells the people who make it whether it is worth going on, and which old versions still need corrections.",
+    "why": "Bragnan has no way to know that anyone uses it. If you agree, this server says once a week, and after each update, that it is there and which version it runs. That is what tells the people who make it whether it is worth going on, and how many installations still run a version that needs a correction.",
     "sends": "This is all it sends:",
-    "to": "To {address}, once a week.",
+    "to": "To {address}, once a week and after each update.",
     "nothingElse": "The number was drawn at random for this only. Nothing about you, your server or what you do; the receiver keeps no address.",
     "yes": "Yes, count it",
     "no": "No",
@@ -8016,7 +8016,7 @@
       "refused": "The last time, it was not accepted. Tried again the next day."
     },
     "notHere": "Not possible here: this build has nowhere to send it, or someone else runs this instance for you. Nothing is sent.",
-    "proof": "The proof is a small calculation your server does once a week, for a few seconds: it makes false counts expensive."
+    "proof": "The proof is a small calculation your server does for each message, in a few seconds: it makes false counts expensive."
   },
   "apps": {
     "installed": {
@@ -15136,7 +15136,7 @@
         "about": "So that the people who make Bragnan know how many installations there are, and which versions still run.",
         "value": "Count this installation",
         "value_on": "Counted",
-        "value_onHint": "Once a week, a random number and the version.",
+        "value_onHint": "Once a week and after each update, a random number and the version.",
         "value_off": "Not counted",
         "value_offHint": "Nothing is sent."
       },

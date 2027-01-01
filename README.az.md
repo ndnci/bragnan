@@ -1,4 +1,4 @@
-<!-- from ebd69c544405 -->
+<!-- from 78ccfac3fa72 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -59,9 +59,7 @@ tapşırıqlarınız, təqviminiz və poçtunuzla işləyir və xaricdə hər ha
 iş görməzdən əvvəl sizdən icazə istəyir. Docker ilə bir Linux serverində işləyir, məlumatlarınızı
 PostgreSQL verilənlər bazanızda və həcmlərinizdə saxlayır, qoşduğunuz model təminatçıları ilə
 əlaqə qurur: öz açarlarınızla ev sahibliyi edilənlər və ya öz avadanlığınızda Ollama. Sizin
-və ya etdikləriniz haqqında heç nəyi onu hazırlayanlara göndərmir. Əgər soruşduqda razılaşsanız,
-həftədə bir dəfə onlara daha bir quraşdırmanın mövcud olduğunu bildirir: [təsadüfi bir nömrə və
-onun versiyası](docs/operations/install-count.md), başqa heç nə.
+və ya etdikləriniz haqqında heç nəyi onu hazırlayanlara göndərmir. O soruşanda razılıq versəniz, həftədə bir dəfə və hər yeniləmədən sonra onlara daha bir quraşdırmanın mövcud olduğunu bildirir: [təsadüfi bir ədəd və onun versiyası](docs/operations/install-count.md), başqa heç nə.
 
 <!-- from a767f3b6ffd7 -->
 ## 30 saniyədə baxın

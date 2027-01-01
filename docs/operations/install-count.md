@@ -5,7 +5,7 @@ your installation be counted. It is asked, never assumed, and it can be turned o
 
 ## What is sent
 
-Once a week, this and nothing else:
+Once a week, and within the hour after an update, this and nothing else:
 
 ```json
 { "id": "3f0c1c52-8a55-4b7e-9d43-0a4f5f0f9c11", "version": "0.10.0", "week": "2026-W52", "proof": 2718281 }
@@ -13,9 +13,10 @@ Once a week, this and nothing else:
 
 - **`id`** is drawn at random for this only. It is not the instance's own identifier, it is made from nothing about your
   server, and it appears nowhere else.
-- **`version`** is the version of Bragnan that runs.
+- **`version`** is the version of Bragnan that runs. It is sent again when it changes, under the same number: when a version has a
+  security hole, the people who correct it know how many installations still run it.
 - **`week`** is the week the message is for.
-- **`proof`** is what a small calculation found for these three values: a few seconds of one processor, once a week. It says nothing
+- **`proof`** is what a small calculation found for these three values: a few seconds of one processor, for each message. It says nothing
   about your server. It makes it expensive to invent thousands of installations, since each of them needs its own, every week.
 
 Nothing about you, your accounts, your settings, your models or what you do. The request is an ordinary HTTPS request

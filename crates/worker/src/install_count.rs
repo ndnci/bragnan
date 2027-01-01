@@ -1,5 +1,5 @@
-//! The count of installations (ADR-0125): once a week, a random number made for this only and the version
-//! that runs, to the people who make Bragnan, with a proof that costs a few seconds of calculation. Only
+//! The count of installations (ADR-0125): once a week, and when the version changed, a random number made
+//! for this only and the version that runs, to the people who make Bragnan, with a proof that costs a few seconds of calculation. Only
 //! where an administrator said yes.
 
 use bragnan_core::config::{Config, InstallCount};
@@ -13,7 +13,8 @@ use uuid::Uuid;
 
 pub const COUNT_KIND: &str = "installs.count";
 
-/// Between two messages.
+/// Between two messages of one version. Another version is said at once: when one has a security hole, the
+/// people who correct it see how many still run it.
 pub const EVERY: Duration = Duration::days(7);
 /// After one that did not arrive.
 pub const AGAIN: Duration = Duration::days(1);
@@ -44,7 +45,7 @@ impl Count {
             // Another number from now on: what was sent under the old one is nobody's any more.
             sqlx::query(
                 "UPDATE install_count SET id = gen_random_uuid(), sent_at = NULL, tried_at = NULL, failed = NULL,
-                        week = NULL, proof = NULL
+                        week = NULL, proof = NULL, sent_version = NULL, tried_version = NULL
                   WHERE tried_at IS NOT NULL",
             )
             .execute(db.system())
@@ -55,12 +56,15 @@ impl Count {
         let Some(url) = &self.0.url else { return Ok(false) };
         // Written before the sending: two workers never send at once.
         let id: Option<Uuid> = sqlx::query_scalar(
-            "UPDATE install_count SET tried_at = $1
-              WHERE (tried_at IS NULL OR tried_at <= $2) AND (sent_at IS NULL OR sent_at <= $3) RETURNING id",
+            "UPDATE install_count SET tried_at = $1, tried_version = $4
+              WHERE (tried_at IS NULL OR tried_at <= $2 OR tried_version IS DISTINCT FROM $4)
+                AND (sent_at IS NULL OR sent_at <= $3 OR sent_version IS DISTINCT FROM $4)
+              RETURNING id",
         )
         .bind(now)
         .bind(now - AGAIN)
         .bind(now - EVERY)
+        .bind(VERSION)
         .fetch_optional(db.system())
         .await
         .map_err(db_err)?;
@@ -79,12 +83,13 @@ impl Count {
         let failed = send(url, &message).await.err();
         sqlx::query(
             "UPDATE install_count SET failed = $1, sent_at = CASE WHEN $1 IS NULL THEN $2 ELSE sent_at END,
-                    week = $3, proof = $4",
+                    sent_version = CASE WHEN $1 IS NULL THEN $5 ELSE sent_version END, week = $3, proof = $4",
         )
         .bind(failed)
         .bind(now)
         .bind(&week)
         .bind(i64::try_from(proof).unwrap_or(i64::MAX))
+        .bind(VERSION)
         .execute(db.system())
         .await
         .map_err(db_err)?;
