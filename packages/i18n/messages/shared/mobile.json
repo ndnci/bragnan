@@ -3018,6 +3018,10 @@
         "terminal": {
           "name": "Terminal",
           "about": "Type commands on the server. For those who run this Bragnan, with a code each time."
+        },
+        "devices": {
+          "name": "Connected home",
+          "about": "The lights, the shutters, the heating and the sensors of your Home Assistant, with their buttons."
         }
       },
       "agenda": {
@@ -3716,7 +3720,12 @@
         "travel": "Travel",
         "trip": "Trip to Porto",
         "weekend": "What will the weather be this weekend?",
-        "what": "What"
+        "what": "What",
+        "lamp": "Living room lamp",
+        "heating": "Heating",
+        "shutter": "Bedroom shutter",
+        "frontDoor": "Front door",
+        "evening": "Quiet evening"
       },
       "when": {
         "all": "All of them",
@@ -3831,6 +3840,96 @@
         "emptyRead": "Nothing was said here yet.",
         "notIn": "You are not in this space, so its conversations are not shown to you.",
         "off": "The conversations of spaces are not available on this instance."
+      },
+      "devices": {
+        "which": "Home",
+        "whichChoose": "Choose a home",
+        "devices": "Devices",
+        "devicesAbout": "Lights, sockets, shutters, locks, heating, scenes, sensors: in the order you choose them. They are commanded only when you press.",
+        "devicesChoose": "Choose devices",
+        "devicesNone": "Home Assistant has no device of this name.",
+        "none": "Connect your Home Assistant first: its address and a key that you make in your profile there. The key stays in your vault.",
+        "connect": "Connect Home Assistant",
+        "notYours": "These are the devices of somebody else’s home: only the person who connected it sees them.",
+        "readOnly": "Your connection to Home Assistant only reads: nothing can be commanded from here.",
+        "readOnlyFields": "Your connection to Home Assistant only reads. To command your devices from a page, let it change things, in your APIs.",
+        "allow": "Let it change things",
+        "gone": "{count, plural, one {Home Assistant no longer has this device:} other {Home Assistant no longer has these devices:}}",
+        "notDone": "{name} did not do it.",
+        "code": "It asks for a code: use Home Assistant",
+        "now": "{degrees} now",
+        "again": "Try again",
+        "againAbout": "Asks your Home Assistant at once.",
+        "level": "Level of {name}",
+        "warmer": "{name}: warmer",
+        "colder": "{name}: colder",
+        "turnOn": "Turn on",
+        "turnOff": "Turn off",
+        "does": {
+          "on": "Turn on {name}",
+          "off": "Turn off {name}",
+          "open": "Open {name}",
+          "close": "Close {name}",
+          "stop": "Stop {name}",
+          "lock": "Lock {name}",
+          "unlock": "Unlock {name}",
+          "run": "Start {name}",
+          "play": "Play on {name}",
+          "pause": "Pause {name}"
+        },
+        "states": {
+          "on": "On",
+          "off": "Off",
+          "open": "Open",
+          "closed": "Closed",
+          "opening": "Opening…",
+          "closing": "Closing…",
+          "locked": "Locked",
+          "unlocked": "Unlocked",
+          "locking": "Locking…",
+          "unlocking": "Unlocking…",
+          "jammed": "Jammed",
+          "detected": "Detected",
+          "clear": "Nothing detected",
+          "low": "Low",
+          "normal": "Normal",
+          "connected": "Connected",
+          "disconnected": "Disconnected",
+          "wet": "Wet",
+          "dry": "Dry",
+          "home": "At home",
+          "away": "Away",
+          "playing": "Playing",
+          "paused": "Paused",
+          "idle": "Idle",
+          "buffering": "Loading…",
+          "heat": "Heating",
+          "cool": "Cooling",
+          "heat_cool": "Heating and cooling",
+          "auto": "Automatic",
+          "drying": "Drying the air",
+          "fan_only": "Fan only",
+          "running": "Running",
+          "unavailable": "Does not answer",
+          "unknown": "Unknown"
+        },
+        "kinds": {
+          "light": "Lights",
+          "switch": "Sockets and switches",
+          "fan": "Fans",
+          "humidifier": "Humidifiers",
+          "cover": "Shutters, blinds and garage doors",
+          "valve": "Valves",
+          "lock": "Locks",
+          "climate": "Heating and air conditioning",
+          "media_player": "Music and televisions",
+          "scene": "Scenes",
+          "script": "Scripts",
+          "button": "Buttons",
+          "sensor": "Sensors",
+          "binary_sensor": "Sensors with two states",
+          "person": "People"
+        }
       },
       "web": {
         "put": "Put on the web",
@@ -4065,6 +4164,16 @@
           "title": "Take “{name}” off the web?",
           "what": "Its address stops working for everyone. If you put the page on the web again, it gets another address.",
           "do": "Take off the web"
+        },
+        "deviceUnlock": {
+          "title": "Unlock “{name}”?",
+          "what": "The lock opens now. Whoever is at the door can come in.",
+          "do": "Unlock"
+        },
+        "deviceOpen": {
+          "title": "Open “{name}”?",
+          "what": "It opens now, and stays open until somebody closes it.",
+          "do": "Open"
         }
       }
     },
@@ -7523,6 +7632,10 @@
         "terminal": {
           "name": "Terminal",
           "about": "Tapez des commandes sur le serveur. Pour ceux qui gèrent ce Bragnan, avec un code à chaque fois."
+        },
+        "devices": {
+          "name": "Maison connectée",
+          "about": "Les lumières, les volets, le chauffage et les capteurs de votre Home Assistant, avec leurs boutons."
         }
       },
       "agenda": {
@@ -8221,7 +8334,12 @@
         "travel": "Voyage",
         "trip": "Voyage à Porto",
         "weekend": "Quel temps fera-t-il ce week-end ?",
-        "what": "Quoi"
+        "what": "Quoi",
+        "lamp": "Lampe du salon",
+        "heating": "Chauffage",
+        "shutter": "Volet de la chambre",
+        "frontDoor": "Porte d’entrée",
+        "evening": "Soirée calme"
       },
       "when": {
         "all": "Toutes",
@@ -8336,6 +8454,96 @@
         "emptyRead": "Rien n’a encore été dit ici.",
         "notIn": "Vous n’êtes pas dans cet espace, ses conversations ne vous sont donc pas affichées.",
         "off": "Les conversations des espaces ne sont pas disponibles sur cette instance."
+      },
+      "devices": {
+        "which": "Maison",
+        "whichChoose": "Choisir une maison",
+        "devices": "Appareils",
+        "devicesAbout": "Lumières, prises, volets, serrures, chauffage, scènes, capteurs : dans l’ordre que vous choisissez. Ils ne sont commandés que lorsque vous appuyez.",
+        "devicesChoose": "Choisir des appareils",
+        "devicesNone": "Home Assistant n’a aucun appareil de ce nom.",
+        "none": "Connectez d’abord votre Home Assistant : son adresse, et une clé que vous y créez dans votre profil. La clé reste dans votre coffre.",
+        "connect": "Connecter Home Assistant",
+        "notYours": "Ce sont les appareils de la maison de quelqu’un d’autre : seule la personne qui l’a connectée les voit.",
+        "readOnly": "Votre connexion à Home Assistant est en lecture seule : rien ne peut être commandé d’ici.",
+        "readOnlyFields": "Votre connexion à Home Assistant est en lecture seule. Pour commander vos appareils depuis une page, autorisez-la à faire des changements, dans vos API.",
+        "allow": "L’autoriser à faire des changements",
+        "gone": "{count, plural, one {Home Assistant n’a plus cet appareil :} other {Home Assistant n’a plus ces appareils :}}",
+        "notDone": "{name} ne l’a pas fait.",
+        "code": "Il demande un code : utilisez Home Assistant",
+        "now": "{degrees} maintenant",
+        "again": "Réessayer",
+        "againAbout": "Interroge votre Home Assistant immédiatement.",
+        "level": "Niveau de {name}",
+        "warmer": "{name} : plus chaud",
+        "colder": "{name} : plus froid",
+        "turnOn": "Allumer",
+        "turnOff": "Éteindre",
+        "does": {
+          "on": "Allumer {name}",
+          "off": "Éteindre {name}",
+          "open": "Ouvrir {name}",
+          "close": "Fermer {name}",
+          "stop": "Arrêter {name}",
+          "lock": "Verrouiller {name}",
+          "unlock": "Déverrouiller {name}",
+          "run": "Démarrer {name}",
+          "play": "Lire sur {name}",
+          "pause": "Mettre {name} en pause"
+        },
+        "states": {
+          "on": "Allumé",
+          "off": "Éteint",
+          "open": "Ouvert",
+          "closed": "Fermé",
+          "opening": "Ouverture…",
+          "closing": "Fermeture…",
+          "locked": "Verrouillé",
+          "unlocked": "Déverrouillé",
+          "locking": "Verrouillage…",
+          "unlocking": "Déverrouillage…",
+          "jammed": "Bloqué",
+          "detected": "Détecté",
+          "clear": "Rien de détecté",
+          "low": "Faible",
+          "normal": "Normal",
+          "connected": "Connecté",
+          "disconnected": "Déconnecté",
+          "wet": "Humide",
+          "dry": "Sec",
+          "home": "À la maison",
+          "away": "Absent",
+          "playing": "Lecture en cours",
+          "paused": "En pause",
+          "idle": "Inactif",
+          "buffering": "Chargement…",
+          "heat": "Chauffage",
+          "cool": "Refroidissement",
+          "heat_cool": "Chauffage et refroidissement",
+          "auto": "Automatique",
+          "drying": "Déshumidification",
+          "fan_only": "Ventilation seule",
+          "running": "En cours",
+          "unavailable": "Ne répond pas",
+          "unknown": "Inconnu"
+        },
+        "kinds": {
+          "light": "Éclairages",
+          "switch": "Prises et interrupteurs",
+          "fan": "Ventilateurs",
+          "humidifier": "Humidificateurs",
+          "cover": "Volets, stores et portes de garage",
+          "valve": "Vannes",
+          "lock": "Serrures",
+          "climate": "Chauffage et climatisation",
+          "media_player": "Musique et téléviseurs",
+          "scene": "Scènes",
+          "script": "Scripts",
+          "button": "Boutons",
+          "sensor": "Capteurs",
+          "binary_sensor": "Capteurs à deux états",
+          "person": "Personnes"
+        }
       },
       "web": {
         "put": "Mettre en ligne",
@@ -8570,6 +8778,16 @@
           "title": "Retirer « {name} » du web ?",
           "what": "Son adresse cesse de fonctionner pour tout le monde. Si vous remettez la page sur le web, elle recevra une autre adresse.",
           "do": "Retirer du web"
+        },
+        "deviceUnlock": {
+          "title": "Déverrouiller « {name} » ?",
+          "what": "La serrure s’ouvre maintenant. Quiconque est à la porte peut entrer.",
+          "do": "Déverrouiller"
+        },
+        "deviceOpen": {
+          "title": "Ouvrir « {name} » ?",
+          "what": "Cela s’ouvre maintenant et reste ouvert jusqu’à ce que quelqu’un le ferme.",
+          "do": "Ouvrir"
         }
       }
     },
@@ -12028,6 +12246,10 @@
         "terminal": {
           "name": "Terminal",
           "about": "Escribe comandos en el servidor. Para quienes ejecutan este Bragnan, con un código cada vez."
+        },
+        "devices": {
+          "name": "Casa conectada",
+          "about": "Las luces, las persianas, la calefacción y los sensores de tu Home Assistant, con sus botones."
         }
       },
       "agenda": {
@@ -12726,7 +12948,12 @@
         "travel": "Viaje",
         "trip": "Viaje a Oporto",
         "weekend": "¿Qué tiempo hará este fin de semana?",
-        "what": "Qué"
+        "what": "Qué",
+        "lamp": "Lámpara del salón",
+        "heating": "Calefacción",
+        "shutter": "Persiana del dormitorio",
+        "frontDoor": "Puerta principal",
+        "evening": "Noche tranquila"
       },
       "when": {
         "all": "Todas",
@@ -12841,6 +13068,96 @@
         "emptyRead": "Aquí aún no se ha dicho nada.",
         "notIn": "No estás en este espacio, así que no se te muestran sus conversaciones.",
         "off": "Las conversaciones de los espacios no están disponibles en esta instancia."
+      },
+      "devices": {
+        "which": "Casa",
+        "whichChoose": "Elegir una casa",
+        "devices": "Dispositivos",
+        "devicesAbout": "Luces, enchufes, persianas, cerraduras, calefacción, escenas, sensores: en el orden que elijas. Solo se controlan cuando pulsas.",
+        "devicesChoose": "Elegir dispositivos",
+        "devicesNone": "Home Assistant no tiene ningún dispositivo con este nombre.",
+        "none": "Conecta primero tu Home Assistant: su dirección y una clave que crees en tu perfil allí. La clave permanece en tu bóveda.",
+        "connect": "Conectar Home Assistant",
+        "notYours": "Estos son los dispositivos de la casa de otra persona: solo los ve quien la conectó.",
+        "readOnly": "Tu conexión a Home Assistant solo lee: no se puede controlar nada desde aquí.",
+        "readOnlyFields": "Tu conexión a Home Assistant solo lee. Para controlar tus dispositivos desde una página, permite que cambie cosas, en tus APIs.",
+        "allow": "Permitir que cambie cosas",
+        "gone": "{count, plural, one {Home Assistant ya no tiene este dispositivo:} other {Home Assistant ya no tiene estos dispositivos:}}",
+        "notDone": "{name} no lo hizo.",
+        "code": "Pide un código: usar Home Assistant",
+        "now": "{degrees} ahora",
+        "again": "Intentar de nuevo",
+        "againAbout": "Pregunta a tu Home Assistant de inmediato.",
+        "level": "Nivel de {name}",
+        "warmer": "{name}: más calor",
+        "colder": "{name}: menos calor",
+        "turnOn": "Encender",
+        "turnOff": "Apagar",
+        "does": {
+          "on": "Encender {name}",
+          "off": "Apagar {name}",
+          "open": "Abrir {name}",
+          "close": "Cerrar {name}",
+          "stop": "Detener {name}",
+          "lock": "Bloquear {name}",
+          "unlock": "Desbloquear {name}",
+          "run": "Iniciar {name}",
+          "play": "Reproducir en {name}",
+          "pause": "Pausar {name}"
+        },
+        "states": {
+          "on": "Encendido",
+          "off": "Apagado",
+          "open": "Abierto",
+          "closed": "Cerrado",
+          "opening": "Abriendo…",
+          "closing": "Cerrando…",
+          "locked": "Bloqueado",
+          "unlocked": "Desbloqueado",
+          "locking": "Bloqueando…",
+          "unlocking": "Desbloqueando…",
+          "jammed": "Atascado",
+          "detected": "Detectado",
+          "clear": "Nada detectado",
+          "low": "Bajo",
+          "normal": "Normal",
+          "connected": "Conectado",
+          "disconnected": "Desconectado",
+          "wet": "Mojado",
+          "dry": "Seco",
+          "home": "En casa",
+          "away": "Fuera",
+          "playing": "Reproduciendo",
+          "paused": "En pausa",
+          "idle": "Inactivo",
+          "buffering": "Cargando…",
+          "heat": "Calentando",
+          "cool": "Enfriando",
+          "heat_cool": "Calefacción y refrigeración",
+          "auto": "Automático",
+          "drying": "Secando el aire",
+          "fan_only": "Solo ventilador",
+          "running": "En funcionamiento",
+          "unavailable": "No responde",
+          "unknown": "Desconocido"
+        },
+        "kinds": {
+          "light": "Luces",
+          "switch": "Enchufes e interruptores",
+          "fan": "Ventiladores",
+          "humidifier": "Humidificadores",
+          "cover": "Persianas, estores y puertas de garaje",
+          "valve": "Válvulas",
+          "lock": "Cerraduras",
+          "climate": "Calefacción y aire acondicionado",
+          "media_player": "Música y televisores",
+          "scene": "Escenas",
+          "script": "Scripts",
+          "button": "Botones",
+          "sensor": "Sensores",
+          "binary_sensor": "Sensores con dos estados",
+          "person": "Personas"
+        }
       },
       "web": {
         "put": "Publicar en la web",
@@ -13075,6 +13392,16 @@
           "title": "¿Quitar «{name}» de la web?",
           "what": "Su dirección deja de funcionar para todos. Si vuelves a poner la página en la web, obtiene otra dirección.",
           "do": "Quitar de la web"
+        },
+        "deviceUnlock": {
+          "title": "¿Desbloquear «{name}»?",
+          "what": "La cerradura se abre ahora. Quien esté en la puerta puede entrar.",
+          "do": "Desbloquear"
+        },
+        "deviceOpen": {
+          "title": "¿Abrir «{name}»?",
+          "what": "Se abre ahora y permanece abierto hasta que alguien lo cierre.",
+          "do": "Abrir"
         }
       }
     },
@@ -16533,6 +16860,10 @@
         "terminal": {
           "name": "Terminale",
           "about": "Digita comandi sul server. Per chi gestisce questo Bragnan, con un codice ogni volta."
+        },
+        "devices": {
+          "name": "Casa connessa",
+          "about": "Le luci, le tapparelle, il riscaldamento e i sensori del tuo Home Assistant, con i loro pulsanti."
         }
       },
       "agenda": {
@@ -17231,7 +17562,12 @@
         "travel": "Viaggio",
         "trip": "Viaggio a Porto",
         "weekend": "Che tempo farà questo fine settimana?",
-        "what": "Cosa"
+        "what": "Cosa",
+        "lamp": "Lampada del soggiorno",
+        "heating": "Riscaldamento",
+        "shutter": "Tapparella della camera",
+        "frontDoor": "Porta d'ingresso",
+        "evening": "Serata tranquilla"
       },
       "when": {
         "all": "Tutte",
@@ -17346,6 +17682,96 @@
         "emptyRead": "Qui non è stato ancora detto nulla.",
         "notIn": "Non fai parte di questo spazio, quindi le sue conversazioni non ti vengono mostrate.",
         "off": "Le conversazioni degli spazi non sono disponibili su questa istanza."
+      },
+      "devices": {
+        "which": "Casa",
+        "whichChoose": "Scegli una casa",
+        "devices": "Dispositivi",
+        "devicesAbout": "Luci, prese, tapparelle, serrature, riscaldamento, scene, sensori: nell'ordine che scegli tu. Vengono comandati solo quando premi.",
+        "devicesChoose": "Scegli i dispositivi",
+        "devicesNone": "Home Assistant non ha alcun dispositivo con questo nome.",
+        "none": "Collega prima il tuo Home Assistant: il suo indirizzo e una chiave che crei nel tuo profilo lì. La chiave resta nella tua cassaforte.",
+        "connect": "Collega Home Assistant",
+        "notYours": "Questi sono i dispositivi della casa di qualcun altro: solo chi l'ha collegata li vede.",
+        "readOnly": "La tua connessione a Home Assistant è solo in lettura: da qui non si può comandare nulla.",
+        "readOnlyFields": "La tua connessione a Home Assistant è solo in lettura. Per comandare i tuoi dispositivi da una pagina, consentile di modificare le cose, nelle tue API.",
+        "allow": "Consentile di modificare le cose",
+        "gone": "{count, plural, one {Home Assistant non ha più questo dispositivo:} other {Home Assistant non ha più questi dispositivi:}}",
+        "notDone": "{name} non l'ha fatto.",
+        "code": "Chiede un codice: usa Home Assistant",
+        "now": "{degrees} ora",
+        "again": "Riprova",
+        "againAbout": "Interroga subito il tuo Home Assistant.",
+        "level": "Livello di {name}",
+        "warmer": "{name}: più caldo",
+        "colder": "{name}: più freddo",
+        "turnOn": "Accendi",
+        "turnOff": "Spegni",
+        "does": {
+          "on": "Accendi {name}",
+          "off": "Spegni {name}",
+          "open": "Apri {name}",
+          "close": "Chiudi {name}",
+          "stop": "Ferma {name}",
+          "lock": "Blocca {name}",
+          "unlock": "Sblocca {name}",
+          "run": "Avvia {name}",
+          "play": "Riproduci su {name}",
+          "pause": "Metti in pausa {name}"
+        },
+        "states": {
+          "on": "Acceso",
+          "off": "Spento",
+          "open": "Aperto",
+          "closed": "Chiuso",
+          "opening": "Apertura…",
+          "closing": "Chiusura…",
+          "locked": "Bloccato",
+          "unlocked": "Sbloccato",
+          "locking": "Bloccaggio…",
+          "unlocking": "Sbloccaggio…",
+          "jammed": "Inceppato",
+          "detected": "Rilevato",
+          "clear": "Nessun rilevamento",
+          "low": "Basso",
+          "normal": "Normale",
+          "connected": "Connesso",
+          "disconnected": "Disconnesso",
+          "wet": "Bagnato",
+          "dry": "Asciutto",
+          "home": "A casa",
+          "away": "Fuori casa",
+          "playing": "In riproduzione",
+          "paused": "In pausa",
+          "idle": "Inattivo",
+          "buffering": "Caricamento…",
+          "heat": "Riscaldamento",
+          "cool": "Raffreddamento",
+          "heat_cool": "Riscaldamento e raffreddamento",
+          "auto": "Automatico",
+          "drying": "Deumidificazione",
+          "fan_only": "Solo ventola",
+          "running": "In funzione",
+          "unavailable": "Non risponde",
+          "unknown": "Sconosciuto"
+        },
+        "kinds": {
+          "light": "Luci",
+          "switch": "Prese e interruttori",
+          "fan": "Ventilatori",
+          "humidifier": "Umidificatori",
+          "cover": "Tapparelle, persiane e porte da garage",
+          "valve": "Valvole",
+          "lock": "Serrature",
+          "climate": "Riscaldamento e aria condizionata",
+          "media_player": "Musica e televisori",
+          "scene": "Scene",
+          "script": "Script",
+          "button": "Pulsanti",
+          "sensor": "Sensori",
+          "binary_sensor": "Sensori a due stati",
+          "person": "Persone"
+        }
       },
       "web": {
         "put": "Metti sul web",
@@ -17580,6 +18006,16 @@
           "title": "Togliere «{name}» dal web?",
           "what": "Il suo indirizzo smette di funzionare per tutti. Se metti di nuovo la pagina sul web, riceverà un altro indirizzo.",
           "do": "Togli dal web"
+        },
+        "deviceUnlock": {
+          "title": "Sbloccare «{name}»?",
+          "what": "La serratura si apre ora. Chiunque sia alla porta può entrare.",
+          "do": "Sblocca"
+        },
+        "deviceOpen": {
+          "title": "Aprire «{name}»?",
+          "what": "Si apre ora e resta aperto finché qualcuno non lo chiude.",
+          "do": "Apri"
         }
       }
     },
@@ -21038,6 +21474,10 @@
         "terminal": {
           "name": "Terminal",
           "about": "Befehle auf dem Server eingeben. Für die, die dieses Bragnan betreiben, jedes Mal mit einem Code."
+        },
+        "devices": {
+          "name": "Vernetztes Zuhause",
+          "about": "Die Lichter, die Rollläden, die Heizung und die Sensoren deines Home Assistant, mit ihren Schaltflächen."
         }
       },
       "agenda": {
@@ -21736,7 +22176,12 @@
         "travel": "Reisen",
         "trip": "Reise nach Porto",
         "weekend": "Wie wird das Wetter dieses Wochenende?",
-        "what": "Was"
+        "what": "Was",
+        "lamp": "Wohnzimmerlampe",
+        "heating": "Heizung",
+        "shutter": "Schlafzimmerrollladen",
+        "frontDoor": "Haustür",
+        "evening": "Ruhiger Abend"
       },
       "when": {
         "all": "Alle",
@@ -21851,6 +22296,96 @@
         "emptyRead": "Hier wurde noch nichts gesagt.",
         "notIn": "Du bist nicht in diesem Raum, daher werden dir seine Unterhaltungen nicht angezeigt.",
         "off": "Die Unterhaltungen von Räumen sind auf dieser Instanz nicht verfügbar."
+      },
+      "devices": {
+        "which": "Zuhause",
+        "whichChoose": "Ein Zuhause wählen",
+        "devices": "Geräte",
+        "devicesAbout": "Lichter, Steckdosen, Rollläden, Schlösser, Heizung, Szenen, Sensoren: in der Reihenfolge, die du wählst. Sie werden nur bedient, wenn du drückst.",
+        "devicesChoose": "Geräte wählen",
+        "devicesNone": "Home Assistant hat kein Gerät mit diesem Namen.",
+        "none": "Verbinde zuerst deinen Home Assistant: seine Adresse und einen Schlüssel, den du dort in deinem Profil erstellst. Der Schlüssel bleibt in deinem Tresor.",
+        "connect": "Home Assistant verbinden",
+        "notYours": "Das sind die Geräte eines fremden Zuhauses: Nur die Person, die es verbunden hat, sieht sie.",
+        "readOnly": "Deine Verbindung zu Home Assistant liest nur: Von hier aus kann nichts bedient werden.",
+        "readOnlyFields": "Deine Verbindung zu Home Assistant liest nur. Damit du deine Geräte von einer Seite aus bedienen kannst, erlaube ihr in deinen APIs, Dinge zu ändern.",
+        "allow": "Änderungen erlauben",
+        "gone": "{count, plural, one {Home Assistant hat dieses Gerät nicht mehr:} other {Home Assistant hat diese Geräte nicht mehr:}}",
+        "notDone": "{name} hat es nicht ausgeführt.",
+        "code": "Es verlangt einen Code: Verwende Home Assistant",
+        "now": "{degrees} jetzt",
+        "again": "Erneut versuchen",
+        "againAbout": "Fragt deinen Home Assistant sofort.",
+        "level": "Stufe von {name}",
+        "warmer": "{name}: wärmer",
+        "colder": "{name}: kälter",
+        "turnOn": "Einschalten",
+        "turnOff": "Ausschalten",
+        "does": {
+          "on": "{name} einschalten",
+          "off": "{name} ausschalten",
+          "open": "{name} öffnen",
+          "close": "{name} schließen",
+          "stop": "{name} stoppen",
+          "lock": "{name} verriegeln",
+          "unlock": "{name} entsperren",
+          "run": "{name} starten",
+          "play": "Auf {name} abspielen",
+          "pause": "{name} pausieren"
+        },
+        "states": {
+          "on": "Ein",
+          "off": "Aus",
+          "open": "Offen",
+          "closed": "Geschlossen",
+          "opening": "Öffnet…",
+          "closing": "Schließt…",
+          "locked": "Verriegelt",
+          "unlocked": "Entriegelt",
+          "locking": "Wird verriegelt…",
+          "unlocking": "Wird entriegelt…",
+          "jammed": "Blockiert",
+          "detected": "Erkannt",
+          "clear": "Nichts erkannt",
+          "low": "Niedrig",
+          "normal": "Normal",
+          "connected": "Verbunden",
+          "disconnected": "Getrennt",
+          "wet": "Nass",
+          "dry": "Trocken",
+          "home": "Zuhause",
+          "away": "Abwesend",
+          "playing": "Wiedergabe",
+          "paused": "Pausiert",
+          "idle": "Leerlauf",
+          "buffering": "Lädt…",
+          "heat": "Heizt",
+          "cool": "Kühlt",
+          "heat_cool": "Heizen und Kühlen",
+          "auto": "Automatisch",
+          "drying": "Luftentfeuchtung",
+          "fan_only": "Nur Lüfter",
+          "running": "Läuft",
+          "unavailable": "Antwortet nicht",
+          "unknown": "Unbekannt"
+        },
+        "kinds": {
+          "light": "Lampen",
+          "switch": "Steckdosen und Schalter",
+          "fan": "Ventilatoren",
+          "humidifier": "Luftbefeuchter",
+          "cover": "Rollläden, Jalousien und Garagentore",
+          "valve": "Ventile",
+          "lock": "Schlösser",
+          "climate": "Heizung und Klimaanlage",
+          "media_player": "Musik und Fernseher",
+          "scene": "Szenen",
+          "script": "Skripte",
+          "button": "Tasten",
+          "sensor": "Sensoren",
+          "binary_sensor": "Sensoren mit zwei Zuständen",
+          "person": "Personen"
+        }
       },
       "web": {
         "put": "Ins Netz stellen",
@@ -22085,6 +22620,16 @@
           "title": "„{name}“ aus dem Web nehmen?",
           "what": "Ihre Adresse funktioniert für niemanden mehr. Wenn du die Seite wieder ins Web stellst, erhält sie eine andere Adresse.",
           "do": "Aus dem Web nehmen"
+        },
+        "deviceUnlock": {
+          "title": "„{name}“ entsperren?",
+          "what": "Das Schloss öffnet sich jetzt. Wer an der Tür steht, kann hereinkommen.",
+          "do": "Entsperren"
+        },
+        "deviceOpen": {
+          "title": "„{name}“ öffnen?",
+          "what": "Es öffnet sich jetzt und bleibt offen, bis jemand es schließt.",
+          "do": "Öffnen"
         }
       }
     },
@@ -25543,6 +26088,10 @@
         "terminal": {
           "name": "Terminal",
           "about": "Typ opdrachten op de server. Voor wie deze Bragnan draait, met elke keer een code."
+        },
+        "devices": {
+          "name": "Verbonden huis",
+          "about": "De lampen, de rolluiken, de verwarming en de sensoren van je Home Assistant, met hun knoppen."
         }
       },
       "agenda": {
@@ -26241,7 +26790,12 @@
         "travel": "Reizen",
         "trip": "Reis naar Porto",
         "weekend": "Hoe wordt het weer dit weekend?",
-        "what": "Wat"
+        "what": "Wat",
+        "lamp": "Woonkamerlamp",
+        "heating": "Verwarming",
+        "shutter": "Slaapkamerrolluik",
+        "frontDoor": "Voordeur",
+        "evening": "Rustige avond"
       },
       "when": {
         "all": "Allemaal",
@@ -26356,6 +26910,96 @@
         "emptyRead": "Er is hier nog niets gezegd.",
         "notIn": "Je zit niet in deze ruimte, dus de gesprekken worden niet aan je getoond.",
         "off": "De gesprekken van ruimtes zijn niet beschikbaar op deze instantie."
+      },
+      "devices": {
+        "which": "Huis",
+        "whichChoose": "Een huis kiezen",
+        "devices": "Apparaten",
+        "devicesAbout": "Lampen, stopcontacten, rolluiken, sloten, verwarming, scènes, sensoren: in de volgorde die jij kiest. Ze worden alleen bediend wanneer je drukt.",
+        "devicesChoose": "Apparaten kiezen",
+        "devicesNone": "Home Assistant heeft geen apparaat met deze naam.",
+        "none": "Verbind eerst je Home Assistant: het adres en een sleutel die je in je profiel daar maakt. De sleutel blijft in je kluis.",
+        "connect": "Home Assistant verbinden",
+        "notYours": "Dit zijn de apparaten van het huis van iemand anders: alleen de persoon die het heeft verbonden, ziet ze.",
+        "readOnly": "Je verbinding met Home Assistant leest alleen: er kan vanaf hier niets worden bediend.",
+        "readOnlyFields": "Je verbinding met Home Assistant leest alleen. Om je apparaten vanaf een pagina te bedienen, laat het dingen wijzigen in je API's.",
+        "allow": "Toestaan dat het dingen wijzigt",
+        "gone": "{count, plural, one {Home Assistant heeft dit apparaat niet meer:} other {Home Assistant heeft deze apparaten niet meer:}}",
+        "notDone": "{name} heeft het niet gedaan.",
+        "code": "Het vraagt om een code: gebruik Home Assistant",
+        "now": "{degrees} nu",
+        "again": "Opnieuw proberen",
+        "againAbout": "Vraagt het direct aan je Home Assistant.",
+        "level": "Niveau van {name}",
+        "warmer": "{name}: warmer",
+        "colder": "{name}: kouder",
+        "turnOn": "Inschakelen",
+        "turnOff": "Uitschakelen",
+        "does": {
+          "on": "{name} inschakelen",
+          "off": "{name} uitschakelen",
+          "open": "{name} openen",
+          "close": "{name} sluiten",
+          "stop": "{name} stoppen",
+          "lock": "{name} vergrendelen",
+          "unlock": "{name} ontgrendelen",
+          "run": "{name} starten",
+          "play": "Afspelen op {name}",
+          "pause": "{name} pauzeren"
+        },
+        "states": {
+          "on": "Aan",
+          "off": "Uit",
+          "open": "Open",
+          "closed": "Gesloten",
+          "opening": "Openen…",
+          "closing": "Sluiten…",
+          "locked": "Vergrendeld",
+          "unlocked": "Ontgrendeld",
+          "locking": "Vergrendelen…",
+          "unlocking": "Ontgrendelen…",
+          "jammed": "Vastgelopen",
+          "detected": "Gedetecteerd",
+          "clear": "Niets gedetecteerd",
+          "low": "Laag",
+          "normal": "Normaal",
+          "connected": "Verbonden",
+          "disconnected": "Niet verbonden",
+          "wet": "Nat",
+          "dry": "Droog",
+          "home": "Thuis",
+          "away": "Afwezig",
+          "playing": "Speelt",
+          "paused": "Gepauzeerd",
+          "idle": "Inactief",
+          "buffering": "Laden…",
+          "heat": "Verwarmen",
+          "cool": "Koelen",
+          "heat_cool": "Verwarmen en koelen",
+          "auto": "Automatisch",
+          "drying": "Lucht drogen",
+          "fan_only": "Alleen ventilator",
+          "running": "Actief",
+          "unavailable": "Reageert niet",
+          "unknown": "Onbekend"
+        },
+        "kinds": {
+          "light": "Lampen",
+          "switch": "Stopcontacten en schakelaars",
+          "fan": "Ventilatoren",
+          "humidifier": "Luchtbevochtigers",
+          "cover": "Rolluiken, jaloezieën en garagedeuren",
+          "valve": "Kleppen",
+          "lock": "Sloten",
+          "climate": "Verwarming en airconditioning",
+          "media_player": "Muziek en televisies",
+          "scene": "Scènes",
+          "script": "Scripts",
+          "button": "Knoppen",
+          "sensor": "Sensoren",
+          "binary_sensor": "Sensoren met twee toestanden",
+          "person": "Mensen"
+        }
       },
       "web": {
         "put": "Op het web zetten",
@@ -26590,6 +27234,16 @@
           "title": "“{name}” van het web halen?",
           "what": "Het adres werkt voor niemand meer. Als je de pagina weer op het web zet, krijgt hij een ander adres.",
           "do": "Van het web halen"
+        },
+        "deviceUnlock": {
+          "title": "“{name}” ontgrendelen?",
+          "what": "Het slot gaat nu open. Wie aan de deur staat, kan binnenkomen.",
+          "do": "Ontgrendelen"
+        },
+        "deviceOpen": {
+          "title": "“{name}” openen?",
+          "what": "Het gaat nu open en blijft open tot iemand het sluit.",
+          "do": "Openen"
         }
       }
     },
@@ -30048,6 +30702,10 @@
         "terminal": {
           "name": "Terminal",
           "about": "Escreva comandos no servidor. Para quem gere este Bragnan, com um código de cada vez."
+        },
+        "devices": {
+          "name": "Casa ligada",
+          "about": "As luzes, as persianas, o aquecimento e os sensores do seu Home Assistant, com os respetivos botões."
         }
       },
       "agenda": {
@@ -30746,7 +31404,12 @@
         "travel": "Viagem",
         "trip": "Viagem ao Porto",
         "weekend": "Como estará o tempo este fim de semana?",
-        "what": "O quê"
+        "what": "O quê",
+        "lamp": "Candeeiro da sala",
+        "heating": "Aquecimento",
+        "shutter": "Persiana do quarto",
+        "frontDoor": "Porta da frente",
+        "evening": "Noite tranquila"
       },
       "when": {
         "all": "Todas",
@@ -30861,6 +31524,96 @@
         "emptyRead": "Nada foi dito aqui ainda.",
         "notIn": "Não está neste espaço, por isso não lhe são mostradas as conversas desse espaço.",
         "off": "As conversas dos espaços não estão disponíveis nesta instância."
+      },
+      "devices": {
+        "which": "Casa",
+        "whichChoose": "Escolher uma casa",
+        "devices": "Dispositivos",
+        "devicesAbout": "Luzes, tomadas, persianas, fechaduras, aquecimento, cenas, sensores: pela ordem que escolher. Só são comandados quando carrega.",
+        "devicesChoose": "Escolher dispositivos",
+        "devicesNone": "O Home Assistant não tem nenhum dispositivo com este nome.",
+        "none": "Ligue primeiro o seu Home Assistant: o endereço e uma chave que cria no seu perfil no Home Assistant. A chave fica no seu cofre.",
+        "connect": "Ligar o Home Assistant",
+        "notYours": "Estes são os dispositivos da casa de outra pessoa: só quem a ligou os vê.",
+        "readOnly": "A sua ligação ao Home Assistant só lê: nada pode ser comandado a partir daqui.",
+        "readOnlyFields": "A sua ligação ao Home Assistant só lê. Para comandar os seus dispositivos a partir de uma página, permita que altere coisas, nas suas APIs.",
+        "allow": "Permitir que altere coisas",
+        "gone": "{count, plural, one {O Home Assistant já não tem este dispositivo:} other {O Home Assistant já não tem estes dispositivos:}}",
+        "notDone": "{name} não o fez.",
+        "code": "Pede um código: use o Home Assistant",
+        "now": "{degrees} agora",
+        "again": "Tentar novamente",
+        "againAbout": "Pergunta ao seu Home Assistant de imediato.",
+        "level": "Nível de {name}",
+        "warmer": "{name}: mais quente",
+        "colder": "{name}: mais frio",
+        "turnOn": "Ligar",
+        "turnOff": "Desligar",
+        "does": {
+          "on": "Ligar {name}",
+          "off": "Desligar {name}",
+          "open": "Abrir {name}",
+          "close": "Fechar {name}",
+          "stop": "Parar {name}",
+          "lock": "Trancar {name}",
+          "unlock": "Destrancar {name}",
+          "run": "Iniciar {name}",
+          "play": "Reproduzir em {name}",
+          "pause": "Pausar {name}"
+        },
+        "states": {
+          "on": "Ligado",
+          "off": "Desligado",
+          "open": "Aberto",
+          "closed": "Fechado",
+          "opening": "A abrir…",
+          "closing": "A fechar…",
+          "locked": "Trancado",
+          "unlocked": "Destrancado",
+          "locking": "A trancar…",
+          "unlocking": "A destrancar…",
+          "jammed": "Encravado",
+          "detected": "Detetado",
+          "clear": "Nada detetado",
+          "low": "Baixo",
+          "normal": "Normal",
+          "connected": "Ligado",
+          "disconnected": "Desligado",
+          "wet": "Molhado",
+          "dry": "Seco",
+          "home": "Em casa",
+          "away": "Fora de casa",
+          "playing": "A reproduzir",
+          "paused": "Em pausa",
+          "idle": "Inativo",
+          "buffering": "A carregar…",
+          "heat": "A aquecer",
+          "cool": "A arrefecer",
+          "heat_cool": "Aquecimento e arrefecimento",
+          "auto": "Automático",
+          "drying": "A secar o ar",
+          "fan_only": "Apenas ventoinha",
+          "running": "Em funcionamento",
+          "unavailable": "Não responde",
+          "unknown": "Desconhecido"
+        },
+        "kinds": {
+          "light": "Luzes",
+          "switch": "Tomadas e interruptores",
+          "fan": "Ventoinhas",
+          "humidifier": "Humidificadores",
+          "cover": "Estores, persianas e portas de garagem",
+          "valve": "Válvulas",
+          "lock": "Fechaduras",
+          "climate": "Aquecimento e ar condicionado",
+          "media_player": "Música e televisões",
+          "scene": "Cenas",
+          "script": "Scripts",
+          "button": "Botões",
+          "sensor": "Sensores",
+          "binary_sensor": "Sensores com dois estados",
+          "person": "Pessoas"
+        }
       },
       "web": {
         "put": "Colocar na web",
@@ -31095,6 +31848,16 @@
           "title": "Tirar “{name}” da web?",
           "what": "O seu endereço deixa de funcionar para todos. Se colocar a página na web novamente, recebe outro endereço.",
           "do": "Tirar da web"
+        },
+        "deviceUnlock": {
+          "title": "Desbloquear “{name}”?",
+          "what": "A fechadura abre agora. Quem estiver à porta pode entrar.",
+          "do": "Desbloquear"
+        },
+        "deviceOpen": {
+          "title": "Abrir “{name}”?",
+          "what": "Abre agora e fica aberto até alguém o fechar.",
+          "do": "Abrir"
         }
       }
     },
@@ -34553,6 +35316,10 @@
         "terminal": {
           "name": "Terminal",
           "about": "Skriv kommandon på servern. För de som kör den här Bragnan, med en kod varje gång."
+        },
+        "devices": {
+          "name": "Anslutet hem",
+          "about": "Lamporna, persiennerna, värmen och sensorerna i din Home Assistant, med deras knappar."
         }
       },
       "agenda": {
@@ -35251,7 +36018,12 @@
         "travel": "Resa",
         "trip": "Resa till Porto",
         "weekend": "Hur blir vädret i helgen?",
-        "what": "Vad"
+        "what": "Vad",
+        "lamp": "Vardagsrumslampa",
+        "heating": "Värme",
+        "shutter": "Sovrumsrullgardin",
+        "frontDoor": "Ytterdörr",
+        "evening": "Lugn kväll"
       },
       "when": {
         "all": "Alla",
@@ -35366,6 +36138,96 @@
         "emptyRead": "Inget har sagts här än.",
         "notIn": "Du är inte i det här utrymmet, så dess konversationer visas inte för dig.",
         "off": "Konversationer i utrymmen är inte tillgängliga på den här instansen."
+      },
+      "devices": {
+        "which": "Hem",
+        "whichChoose": "Välj ett hem",
+        "devices": "Enheter",
+        "devicesAbout": "Lampor, uttag, persienner, lås, värme, scener, sensorer: i den ordning du väljer dem. De styrs bara när du trycker.",
+        "devicesChoose": "Välj enheter",
+        "devicesNone": "Home Assistant har ingen enhet med detta namn.",
+        "none": "Anslut din Home Assistant först: dess adress och en nyckel som du skapar i din profil där. Nyckeln stannar i ditt valv.",
+        "connect": "Anslut Home Assistant",
+        "notYours": "Detta är enheterna i någon annans hem: bara den som anslöt det ser dem.",
+        "readOnly": "Din anslutning till Home Assistant är bara läsbar: inget kan styras härifrån.",
+        "readOnlyFields": "Din anslutning till Home Assistant är bara läsbar. För att styra dina enheter från en sida, låt den ändra saker, i dina API:er.",
+        "allow": "Låt den ändra saker",
+        "gone": "{count, plural, one {Home Assistant har inte längre denna enhet:} other {Home Assistant har inte längre dessa enheter:}}",
+        "notDone": "{name} gjorde det inte.",
+        "code": "Den begär en kod: använd Home Assistant",
+        "now": "{degrees} nu",
+        "again": "Försök igen",
+        "againAbout": "Frågar din Home Assistant direkt.",
+        "level": "Nivå för {name}",
+        "warmer": "{name}: varmare",
+        "colder": "{name}: kallare",
+        "turnOn": "Slå på",
+        "turnOff": "Stäng av",
+        "does": {
+          "on": "Slå på {name}",
+          "off": "Stäng av {name}",
+          "open": "Öppna {name}",
+          "close": "Stäng {name}",
+          "stop": "Stoppa {name}",
+          "lock": "Lås {name}",
+          "unlock": "Lås upp {name}",
+          "run": "Starta {name}",
+          "play": "Spela på {name}",
+          "pause": "Pausa {name}"
+        },
+        "states": {
+          "on": "På",
+          "off": "Av",
+          "open": "Öppen",
+          "closed": "Stängd",
+          "opening": "Öppnar…",
+          "closing": "Stänger…",
+          "locked": "Låst",
+          "unlocked": "Olåst",
+          "locking": "Låser…",
+          "unlocking": "Låser upp…",
+          "jammed": "Fastnat",
+          "detected": "Upptäckt",
+          "clear": "Inget upptäckt",
+          "low": "Låg",
+          "normal": "Normal",
+          "connected": "Ansluten",
+          "disconnected": "Frånkopplad",
+          "wet": "Blöt",
+          "dry": "Torr",
+          "home": "Hemma",
+          "away": "Borta",
+          "playing": "Spelar",
+          "paused": "Pausad",
+          "idle": "Viloläge",
+          "buffering": "Laddar…",
+          "heat": "Värmer",
+          "cool": "Kyler",
+          "heat_cool": "Värmer och kyler",
+          "auto": "Automatisk",
+          "drying": "Torkar luften",
+          "fan_only": "Endast fläkt",
+          "running": "Igång",
+          "unavailable": "Svarar inte",
+          "unknown": "Okänd"
+        },
+        "kinds": {
+          "light": "Belysning",
+          "switch": "Uttag och strömbrytare",
+          "fan": "Fläktar",
+          "humidifier": "Luftfuktare",
+          "cover": "Persienner, rullgardiner och garageportar",
+          "valve": "Ventiler",
+          "lock": "Lås",
+          "climate": "Värme och luftkonditionering",
+          "media_player": "Musik och tv-apparater",
+          "scene": "Scener",
+          "script": "Skript",
+          "button": "Knappar",
+          "sensor": "Sensorer",
+          "binary_sensor": "Sensorer med två tillstånd",
+          "person": "Personer"
+        }
       },
       "web": {
         "put": "Lägg upp på webben",
@@ -35600,6 +36462,16 @@
           "title": "Ta bort ”{name}” från webben?",
           "what": "Dess adress slutar fungera för alla. Om du lägger sidan på webben igen får den en annan adress.",
           "do": "Ta bort från webben"
+        },
+        "deviceUnlock": {
+          "title": "Lås upp ”{name}”?",
+          "what": "Låset öppnas nu. Den som står vid dörren kan komma in.",
+          "do": "Lås upp"
+        },
+        "deviceOpen": {
+          "title": "Öppna ”{name}”?",
+          "what": "Det öppnas nu och förblir öppet tills någon stänger det.",
+          "do": "Öppna"
         }
       }
     },
@@ -39058,6 +39930,10 @@
         "terminal": {
           "name": "Terminal",
           "about": "Skriv kommandoer på serveren. For dem, der driver denne Bragnan, med en kode hver gang."
+        },
+        "devices": {
+          "name": "Tilknyttet hjem",
+          "about": "Lysene, skodderne, varmen og sensorerne i din Home Assistant, med deres knapper."
         }
       },
       "agenda": {
@@ -39756,7 +40632,12 @@
         "travel": "Rejse",
         "trip": "Tur til Porto",
         "weekend": "Hvordan bliver vejret i weekenden?",
-        "what": "Hvad"
+        "what": "Hvad",
+        "lamp": "Stuelampe",
+        "heating": "Varme",
+        "shutter": "Soveværelsesskodde",
+        "frontDoor": "Hoveddør",
+        "evening": "Rolig aften"
       },
       "when": {
         "all": "Alle",
@@ -39871,6 +40752,96 @@
         "emptyRead": "Der er ikke sagt noget her endnu.",
         "notIn": "Du er ikke i dette rum, så dets samtaler vises ikke for dig.",
         "off": "Samtaler i rum er ikke tilgængelige på denne instans."
+      },
+      "devices": {
+        "which": "Hjem",
+        "whichChoose": "Vælg et hjem",
+        "devices": "Enheder",
+        "devicesAbout": "Lys, stikkontakter, skodder, låse, varme, scener, sensorer: i den rækkefølge, du vælger dem. De styres kun, når du trykker.",
+        "devicesChoose": "Vælg enheder",
+        "devicesNone": "Home Assistant har ingen enhed med dette navn.",
+        "none": "Forbind din Home Assistant først: dens adresse og en nøgle, som du opretter i din profil der. Nøglen bliver i din boks.",
+        "connect": "Forbind Home Assistant",
+        "notYours": "Dette er enhederne i en andens hjem: kun den person, der har forbundet det, ser dem.",
+        "readOnly": "Din forbindelse til Home Assistant læser kun: intet kan styres herfra.",
+        "readOnlyFields": "Din forbindelse til Home Assistant læser kun. For at styre dine enheder fra en side skal du give den lov til at ændre ting, i dine API'er.",
+        "allow": "Giv den lov til at ændre ting",
+        "gone": "{count, plural, one {Home Assistant har ikke længere denne enhed:} other {Home Assistant har ikke længere disse enheder:}}",
+        "notDone": "{name} gjorde det ikke.",
+        "code": "Den beder om en kode: brug Home Assistant",
+        "now": "{degrees} nu",
+        "again": "Prøv igen",
+        "againAbout": "Spørger din Home Assistant med det samme.",
+        "level": "Niveau for {name}",
+        "warmer": "{name}: varmere",
+        "colder": "{name}: koldere",
+        "turnOn": "Tænd",
+        "turnOff": "Sluk",
+        "does": {
+          "on": "Tænd {name}",
+          "off": "Sluk {name}",
+          "open": "Åbn {name}",
+          "close": "Luk {name}",
+          "stop": "Stop {name}",
+          "lock": "Lås {name}",
+          "unlock": "Lås {name} op",
+          "run": "Start {name}",
+          "play": "Afspil på {name}",
+          "pause": "Sæt {name} på pause"
+        },
+        "states": {
+          "on": "Tændt",
+          "off": "Slukket",
+          "open": "Åben",
+          "closed": "Lukket",
+          "opening": "Åbner…",
+          "closing": "Lukker…",
+          "locked": "Låst",
+          "unlocked": "Ulåst",
+          "locking": "Låser…",
+          "unlocking": "Låser op…",
+          "jammed": "Blokeret",
+          "detected": "Registreret",
+          "clear": "Intet registreret",
+          "low": "Lav",
+          "normal": "Normal",
+          "connected": "Tilknyttet",
+          "disconnected": "Afbrudt",
+          "wet": "Våd",
+          "dry": "Tør",
+          "home": "Hjemme",
+          "away": "Ude",
+          "playing": "Afspiller",
+          "paused": "Sat på pause",
+          "idle": "Inaktiv",
+          "buffering": "Indlæser…",
+          "heat": "Opvarmning",
+          "cool": "Nedkøling",
+          "heat_cool": "Opvarmning og nedkøling",
+          "auto": "Automatisk",
+          "drying": "Tørrer luften",
+          "fan_only": "Kun ventilator",
+          "running": "Kører",
+          "unavailable": "Svarer ikke",
+          "unknown": "Ukendt"
+        },
+        "kinds": {
+          "light": "Lys",
+          "switch": "Stikkontakter og afbrydere",
+          "fan": "Ventilatorer",
+          "humidifier": "Luftfugtere",
+          "cover": "Skodder, persienner og garageporte",
+          "valve": "Ventiler",
+          "lock": "Låse",
+          "climate": "Opvarmning og aircondition",
+          "media_player": "Musik og fjernsyn",
+          "scene": "Scener",
+          "script": "Scripts",
+          "button": "Knapper",
+          "sensor": "Sensorer",
+          "binary_sensor": "Sensorer med to tilstande",
+          "person": "Personer"
+        }
       },
       "web": {
         "put": "Læg på nettet",
@@ -40105,6 +41076,16 @@
           "title": "Tag “{name}” af nettet?",
           "what": "Dens adresse holder op med at virke for alle. Hvis du lægger siden på nettet igen, får den en anden adresse.",
           "do": "Tag af nettet"
+        },
+        "deviceUnlock": {
+          "title": "Lås “{name}” op?",
+          "what": "Låsen åbner nu. Den, der står ved døren, kan komme ind.",
+          "do": "Lås op"
+        },
+        "deviceOpen": {
+          "title": "Åbn “{name}”?",
+          "what": "Det åbner nu og forbliver åbent, indtil nogen lukker det.",
+          "do": "Åbn"
         }
       }
     },
@@ -43563,6 +44544,10 @@
         "terminal": {
           "name": "Terminal",
           "about": "Skriv kommandoer på serveren. For dem som driver denne Bragnan, med en kode hver gang."
+        },
+        "devices": {
+          "name": "Tilkoblet hjem",
+          "about": "Lysene, persiennene, varmen og sensorene i din Home Assistant, med knappene deres."
         }
       },
       "agenda": {
@@ -44261,7 +45246,12 @@
         "travel": "Reise",
         "trip": "Tur til Porto",
         "weekend": "Hvordan blir været i helgen?",
-        "what": "Hva"
+        "what": "Hva",
+        "lamp": "Stuelampe",
+        "heating": "Oppvarming",
+        "shutter": "Soveromspersienne",
+        "frontDoor": "Hoveddør",
+        "evening": "Rolig kveld"
       },
       "when": {
         "all": "Alle",
@@ -44376,6 +45366,96 @@
         "emptyRead": "Ingenting er sagt her ennå.",
         "notIn": "Du er ikke i dette rommet, så samtalene i det vises ikke for deg.",
         "off": "Samtalene i rommene er ikke tilgjengelige på denne instansen."
+      },
+      "devices": {
+        "which": "Hjem",
+        "whichChoose": "Velg et hjem",
+        "devices": "Enheter",
+        "devicesAbout": "Lys, stikkontakter, persienner, låser, oppvarming, scener, sensorer: i den rekkefølgen du velger dem. De styres bare når du trykker.",
+        "devicesChoose": "Velg enheter",
+        "devicesNone": "Home Assistant har ingen enhet med dette navnet.",
+        "none": "Koble til din Home Assistant først: adressen og en nøkkel som du lager i profilen din der. Nøkkelen blir i hvelvet ditt.",
+        "connect": "Koble til Home Assistant",
+        "notYours": "Dette er enhetene i noen andres hjem: bare personen som koblet det til, ser dem.",
+        "readOnly": "Tilkoblingen din til Home Assistant er bare lesetilgang: ingenting kan styres herfra.",
+        "readOnlyFields": "Tilkoblingen din til Home Assistant er bare lesetilgang. For å styre enhetene dine fra en side, la den endre ting i API-ene dine.",
+        "allow": "La den endre ting",
+        "gone": "{count, plural, one {Home Assistant har ikke lenger denne enheten:} other {Home Assistant har ikke lenger disse enhetene:}}",
+        "notDone": "{name} gjorde det ikke.",
+        "code": "Den ber om en kode: bruk Home Assistant",
+        "now": "{degrees} nå",
+        "again": "Prøv igjen",
+        "againAbout": "Spør din Home Assistant med en gang.",
+        "level": "Nivå for {name}",
+        "warmer": "{name}: varmere",
+        "colder": "{name}: kaldere",
+        "turnOn": "Slå på",
+        "turnOff": "Slå av",
+        "does": {
+          "on": "Slå på {name}",
+          "off": "Slå av {name}",
+          "open": "Åpne {name}",
+          "close": "Lukk {name}",
+          "stop": "Stopp {name}",
+          "lock": "Lås {name}",
+          "unlock": "Lås opp {name}",
+          "run": "Start {name}",
+          "play": "Spill av på {name}",
+          "pause": "Sett {name} på pause"
+        },
+        "states": {
+          "on": "På",
+          "off": "Av",
+          "open": "Åpen",
+          "closed": "Lukket",
+          "opening": "Åpner…",
+          "closing": "Lukker…",
+          "locked": "Låst",
+          "unlocked": "Ulåst",
+          "locking": "Låser…",
+          "unlocking": "Låser opp…",
+          "jammed": "Blokkert",
+          "detected": "Oppdaget",
+          "clear": "Ingenting oppdaget",
+          "low": "Lav",
+          "normal": "Normal",
+          "connected": "Tilkoblet",
+          "disconnected": "Frakoblet",
+          "wet": "Våt",
+          "dry": "Tørr",
+          "home": "Hjemme",
+          "away": "Borte",
+          "playing": "Spiller av",
+          "paused": "På pause",
+          "idle": "Inaktiv",
+          "buffering": "Laster…",
+          "heat": "Varmer",
+          "cool": "Kjøler",
+          "heat_cool": "Varmer og kjøler",
+          "auto": "Automatisk",
+          "drying": "Tørker luften",
+          "fan_only": "Kun vifte",
+          "running": "I gang",
+          "unavailable": "Svarer ikke",
+          "unknown": "Ukjent"
+        },
+        "kinds": {
+          "light": "Lys",
+          "switch": "Stikkontakter og brytere",
+          "fan": "Vifter",
+          "humidifier": "Luftfuktere",
+          "cover": "Persienner, rullegardiner og garasjeport",
+          "valve": "Ventiler",
+          "lock": "Låser",
+          "climate": "Oppvarming og klimaanlegg",
+          "media_player": "Musikk og TV-er",
+          "scene": "Scener",
+          "script": "Skript",
+          "button": "Knapper",
+          "sensor": "Sensorer",
+          "binary_sensor": "Sensorer med to tilstander",
+          "person": "Personer"
+        }
       },
       "web": {
         "put": "Legg ut på nettet",
@@ -44610,6 +45690,16 @@
           "title": "Ta «{name}» av nettet?",
           "what": "Adressen slutter å virke for alle. Hvis du legger siden på nettet igjen, får den en annen adresse.",
           "do": "Ta av nettet"
+        },
+        "deviceUnlock": {
+          "title": "Låse opp «{name}»?",
+          "what": "Låsen åpnes nå. Den som står ved døren, kan komme inn.",
+          "do": "Lås opp"
+        },
+        "deviceOpen": {
+          "title": "Åpne «{name}»?",
+          "what": "Den åpnes nå og forblir åpen til noen lukker den.",
+          "do": "Åpne"
         }
       }
     },
@@ -48068,6 +49158,10 @@
         "terminal": {
           "name": "Pääte",
           "about": "Kirjoita komentoja palvelimella. Niille, jotka ylläpitävät tätä Bragnania, koodilla joka kerta."
+        },
+        "devices": {
+          "name": "Yhdistetty koti",
+          "about": "Home Assistantisi valot, säleverhot, lämmitys ja anturit painikkeineen."
         }
       },
       "agenda": {
@@ -48766,7 +49860,12 @@
         "travel": "Matkustaminen",
         "trip": "Matka Portoon",
         "weekend": "Millainen sää on viikonloppuna?",
-        "what": "Mitä"
+        "what": "Mitä",
+        "lamp": "Olohuoneen lamppu",
+        "heating": "Lämmitys",
+        "shutter": "Makuuhuoneen säleverho",
+        "frontDoor": "Etovi",
+        "evening": "Rauhallinen ilta"
       },
       "when": {
         "all": "Kaikki",
@@ -48881,6 +49980,96 @@
         "emptyRead": "Täällä ei ole vielä sanottu mitään.",
         "notIn": "Et ole tässä tilassa, joten sen keskusteluja ei näytetä sinulle.",
         "off": "Tilojen keskustelut eivät ole käytettävissä tässä instanssissa."
+      },
+      "devices": {
+        "which": "Koti",
+        "whichChoose": "Valitse koti",
+        "devices": "Laitteet",
+        "devicesAbout": "Valot, pistorasiat, säleverhot, lukot, lämmitys, kohtaukset, anturit: valitsemassasi järjestyksessä. Niitä ohjataan vain, kun painat.",
+        "devicesChoose": "Valitse laitteet",
+        "devicesNone": "Home Assistantissa ei ole tämän nimistä laitetta.",
+        "none": "Yhdistä ensin Home Assistantisi: sen osoite ja avain, jonka luot profiilissasi siellä. Avain pysyy holvissasi.",
+        "connect": "Yhdistä Home Assistant",
+        "notYours": "Nämä ovat jonkun toisen kodin laitteita: vain sen yhdistänyt henkilö näkee ne.",
+        "readOnly": "Yhteytesi Home Assistantiin on vain luku -yhteys: täältä ei voi ohjata mitään.",
+        "readOnlyFields": "Yhteytesi Home Assistantiin on vain luku -yhteys. Jotta voit ohjata laitteitasi sivulta, salli sen muuttaa asioita API-rajapinnoissasi.",
+        "allow": "Salli sen muuttaa asioita",
+        "gone": "{count, plural, one {Home Assistantissa ei ole enää tätä laitetta:} other {Home Assistantissa ei ole enää näitä laitteita:}}",
+        "notDone": "{name} ei tehnyt sitä.",
+        "code": "Se pyytää koodia: käytä Home Assistantia",
+        "now": "{degrees} nyt",
+        "again": "Yritä uudelleen",
+        "againAbout": "Kysyy Home Assistantiltasi heti.",
+        "level": "{name}: taso",
+        "warmer": "{name}: lämpimämpi",
+        "colder": "{name}: kylmempi",
+        "turnOn": "Kytke päälle",
+        "turnOff": "Poista käytöstä",
+        "does": {
+          "on": "Kytke {name} päälle",
+          "off": "Poista {name} käytöstä",
+          "open": "Avaa {name}",
+          "close": "Sulje {name}",
+          "stop": "Pysäytä {name}",
+          "lock": "Lukitse {name}",
+          "unlock": "Avaa {name} lukitus",
+          "run": "Käynnistä {name}",
+          "play": "Toista laitteessa {name}",
+          "pause": "Keskeytä {name}"
+        },
+        "states": {
+          "on": "Päällä",
+          "off": "Pois",
+          "open": "Auki",
+          "closed": "Suljettu",
+          "opening": "Avautuu…",
+          "closing": "Sulkeutuu…",
+          "locked": "Lukittu",
+          "unlocked": "Lukitsematon",
+          "locking": "Lukitaan…",
+          "unlocking": "Avataan lukitusta…",
+          "jammed": "Jumissa",
+          "detected": "Havaittu",
+          "clear": "Ei havaittu mitään",
+          "low": "Matala",
+          "normal": "Normaali",
+          "connected": "Yhdistetty",
+          "disconnected": "Yhteys katkaistu",
+          "wet": "Märkä",
+          "dry": "Kuiva",
+          "home": "Kotona",
+          "away": "Poissa",
+          "playing": "Toistetaan",
+          "paused": "Keskeytetty",
+          "idle": "Valmiustilassa",
+          "buffering": "Ladataan…",
+          "heat": "Lämmitys",
+          "cool": "Jäähdytys",
+          "heat_cool": "Lämmitys ja jäähdytys",
+          "auto": "Automaattinen",
+          "drying": "Ilman kuivaus",
+          "fan_only": "Vain tuuletin",
+          "running": "Käynnissä",
+          "unavailable": "Ei vastaa",
+          "unknown": "Tuntematon"
+        },
+        "kinds": {
+          "light": "Valot",
+          "switch": "Pistorasiat ja kytkimet",
+          "fan": "Tuuletimet",
+          "humidifier": "Ilmankostuttimet",
+          "cover": "Säleverhot, kaihtimet ja autotallin ovet",
+          "valve": "Venttiilit",
+          "lock": "Lukot",
+          "climate": "Lämmitys ja ilmastointi",
+          "media_player": "Musiikki ja televisiot",
+          "scene": "Kohtaukset",
+          "script": "Skriptit",
+          "button": "Painikkeet",
+          "sensor": "Anturit",
+          "binary_sensor": "Kaksitilaiset anturit",
+          "person": "Ihmiset"
+        }
       },
       "web": {
         "put": "Laita verkkoon",
@@ -49115,6 +50304,16 @@
           "title": "Poistetaanko ”{name}” verkosta?",
           "what": "Sen osoite lakkaa toimimasta kaikille. Jos laitat sivun uudelleen verkkoon, se saa toisen osoitteen.",
           "do": "Poista verkosta"
+        },
+        "deviceUnlock": {
+          "title": "Avataanko ”{name}”?",
+          "what": "Lukko avautuu nyt. Kuka tahansa ovella oleva voi tulla sisään.",
+          "do": "Avaa lukko"
+        },
+        "deviceOpen": {
+          "title": "Avataanko ”{name}”?",
+          "what": "Se avautuu nyt ja pysyy auki, kunnes joku sulkee sen.",
+          "do": "Avaa"
         }
       }
     },
@@ -52573,6 +53772,10 @@
         "terminal": {
           "name": "终端",
           "about": "在服务器上输入命令。供运行此 Bragnan 的人员使用，每次都需要验证码。"
+        },
+        "devices": {
+          "name": "已连接的家居",
+          "about": "您 Home Assistant 中的灯、百叶窗、供暖设备和传感器，以及它们的按钮。"
         }
       },
       "agenda": {
@@ -53271,7 +54474,12 @@
         "travel": "旅行",
         "trip": "波尔图之旅",
         "weekend": "这个周末天气会怎么样？",
-        "what": "什么"
+        "what": "什么",
+        "lamp": "客厅灯",
+        "heating": "供暖",
+        "shutter": "卧室百叶窗",
+        "frontDoor": "前门",
+        "evening": "宁静夜晚"
       },
       "when": {
         "all": "全部",
@@ -53386,6 +54594,96 @@
         "emptyRead": "这里还没有人说话。",
         "notIn": "您不在这个空间中，因此不会向您显示其对话。",
         "off": "此实例上无法使用空间中的对话。"
+      },
+      "devices": {
+        "which": "家居",
+        "whichChoose": "选择家居",
+        "devices": "设备",
+        "devicesAbout": "灯、插座、百叶窗、门锁、供暖、场景、传感器：按您选择的顺序排列。仅在您按下时才会发出指令。",
+        "devicesChoose": "选择设备",
+        "devicesNone": "Home Assistant 中没有此名称的设备。",
+        "none": "请先连接您的 Home Assistant：填写其地址以及您在其个人资料中创建的密钥。密钥会保存在您的保险库中。",
+        "connect": "连接 Home Assistant",
+        "notYours": "这些是别人家中的设备：只有连接它的人才能看到。",
+        "readOnly": "您与 Home Assistant 的连接仅限读取：无法从此处发出指令。",
+        "readOnlyFields": "您与 Home Assistant 的连接仅限读取。要从页面控制您的设备，请在您的 API 中允许其更改内容。",
+        "allow": "允许其更改内容",
+        "gone": "{count, plural, one {Home Assistant 已不再拥有此设备：} other {Home Assistant 已不再拥有这些设备：}}",
+        "notDone": "{name} 未执行该操作。",
+        "code": "它要求输入代码：请使用 Home Assistant",
+        "now": "当前 {degrees}",
+        "again": "重试",
+        "againAbout": "立即询问您的 Home Assistant。",
+        "level": "{name} 的级别",
+        "warmer": "{name}：调高温度",
+        "colder": "{name}：调低温度",
+        "turnOn": "开启",
+        "turnOff": "关闭",
+        "does": {
+          "on": "开启 {name}",
+          "off": "关闭 {name}",
+          "open": "打开 {name}",
+          "close": "关闭 {name}",
+          "stop": "停止 {name}",
+          "lock": "锁定 {name}",
+          "unlock": "解锁 {name}",
+          "run": "启动 {name}",
+          "play": "在 {name} 上播放",
+          "pause": "暂停 {name}"
+        },
+        "states": {
+          "on": "开启",
+          "off": "关闭",
+          "open": "打开",
+          "closed": "已关闭",
+          "opening": "正在打开…",
+          "closing": "正在关闭…",
+          "locked": "已锁定",
+          "unlocked": "已解锁",
+          "locking": "正在锁定…",
+          "unlocking": "正在解锁…",
+          "jammed": "卡住",
+          "detected": "已检测到",
+          "clear": "未检测到任何内容",
+          "low": "低",
+          "normal": "正常",
+          "connected": "已连接",
+          "disconnected": "已断开连接",
+          "wet": "潮湿",
+          "dry": "干燥",
+          "home": "在家",
+          "away": "离家",
+          "playing": "正在播放",
+          "paused": "已暂停",
+          "idle": "空闲",
+          "buffering": "正在加载…",
+          "heat": "正在加热",
+          "cool": "正在制冷",
+          "heat_cool": "加热和制冷",
+          "auto": "自动",
+          "drying": "正在除湿",
+          "fan_only": "仅送风",
+          "running": "运行中",
+          "unavailable": "无响应",
+          "unknown": "未知"
+        },
+        "kinds": {
+          "light": "灯",
+          "switch": "插座和开关",
+          "fan": "风扇",
+          "humidifier": "加湿器",
+          "cover": "百叶窗、百叶帘和车库门",
+          "valve": "阀门",
+          "lock": "锁",
+          "climate": "供暖和空调",
+          "media_player": "音乐和电视",
+          "scene": "场景",
+          "script": "脚本",
+          "button": "按钮",
+          "sensor": "传感器",
+          "binary_sensor": "双态传感器",
+          "person": "人物"
+        }
       },
       "web": {
         "put": "发布到网上",
@@ -53620,6 +54918,16 @@
           "title": "将“{name}”从网上撤下？",
           "what": "其地址将对所有人失效。如果您再次将页面发布到网上，它会获得另一个地址。",
           "do": "从网上撤下"
+        },
+        "deviceUnlock": {
+          "title": "解锁“{name}”？",
+          "what": "门锁现在会打开。门口的人可以进来。",
+          "do": "解锁"
+        },
+        "deviceOpen": {
+          "title": "打开“{name}”？",
+          "what": "它现在会打开，并保持打开状态，直到有人将其关闭。",
+          "do": "打开"
         }
       }
     },
@@ -57078,6 +58386,10 @@
         "terminal": {
           "name": "ターミナル",
           "about": "サーバーでコマンドを入力します。このBragnanを運用する人向けで、毎回コードが必要です。"
+        },
+        "devices": {
+          "name": "スマートホーム",
+          "about": "Home Assistant の照明、シャッター、暖房、センサーと、そのボタン。"
         }
       },
       "agenda": {
@@ -57776,7 +59088,12 @@
         "travel": "旅行",
         "trip": "ポルトへの旅",
         "weekend": "今週末の天気はどうなりますか？",
-        "what": "何"
+        "what": "何",
+        "lamp": "リビングのランプ",
+        "heating": "暖房",
+        "shutter": "寝室のシャッター",
+        "frontDoor": "玄関のドア",
+        "evening": "静かな夜"
       },
       "when": {
         "all": "すべて",
@@ -57891,6 +59208,96 @@
         "emptyRead": "ここではまだ何も話されていません。",
         "notIn": "あなたはこのスペースにいないため、会話は表示されません。",
         "off": "このインスタンスではスペースの会話は利用できません。"
+      },
+      "devices": {
+        "which": "家",
+        "whichChoose": "家を選ぶ",
+        "devices": "デバイス",
+        "devicesAbout": "照明、コンセント、シャッター、ロック、暖房、シーン、センサー：選んだ順に並びます。押したときだけ操作されます。",
+        "devicesChoose": "デバイスを選ぶ",
+        "devicesNone": "Home Assistant にこの名前のデバイスはありません。",
+        "none": "まず Home Assistant を接続してください：そのアドレスと、そこでプロフィールで作成したキーが必要です。キーはあなたの保管庫に残ります。",
+        "connect": "Home Assistant を接続",
+        "notYours": "これらは他の人の家のデバイスです：接続した人だけが見ることができます。",
+        "readOnly": "Home Assistant への接続は読み取り専用です：ここからは何も操作できません。",
+        "readOnlyFields": "Home Assistant への接続は読み取り専用です。ページからデバイスを操作するには、API で変更を許可してください。",
+        "allow": "変更を許可する",
+        "gone": "{count, plural, one {Home Assistant にこのデバイスはもうありません：} other {Home Assistant にこれらのデバイスはもうありません：}}",
+        "notDone": "{name} は実行されませんでした。",
+        "code": "コードが必要です：Home Assistant を使用してください",
+        "now": "現在 {degrees}",
+        "again": "再試行",
+        "againAbout": "すぐに Home Assistant に問い合わせます。",
+        "level": "{name} のレベル",
+        "warmer": "{name}：暖かくする",
+        "colder": "{name}：冷たくする",
+        "turnOn": "オンにする",
+        "turnOff": "オフにする",
+        "does": {
+          "on": "{name} をオンにする",
+          "off": "{name} をオフにする",
+          "open": "{name} を開く",
+          "close": "{name} を閉じる",
+          "stop": "{name} を停止",
+          "lock": "{name} をロック",
+          "unlock": "{name} のロックを解除",
+          "run": "{name} を開始",
+          "play": "{name} で再生",
+          "pause": "{name} を一時停止"
+        },
+        "states": {
+          "on": "オン",
+          "off": "オフ",
+          "open": "開いています",
+          "closed": "閉じています",
+          "opening": "開いている途中…",
+          "closing": "閉じている途中…",
+          "locked": "施錠済み",
+          "unlocked": "解錠済み",
+          "locking": "施錠中…",
+          "unlocking": "解錠中…",
+          "jammed": "詰まっています",
+          "detected": "検出されました",
+          "clear": "何も検出されていません",
+          "low": "低い",
+          "normal": "正常",
+          "connected": "接続済み",
+          "disconnected": "切断されています",
+          "wet": "濡れています",
+          "dry": "乾いています",
+          "home": "在宅",
+          "away": "外出中",
+          "playing": "再生中",
+          "paused": "一時停止中",
+          "idle": "待機中",
+          "buffering": "読み込み中…",
+          "heat": "暖房中",
+          "cool": "冷房中",
+          "heat_cool": "暖房と冷房",
+          "auto": "自動",
+          "drying": "空気を乾燥させています",
+          "fan_only": "送風のみ",
+          "running": "動作中",
+          "unavailable": "応答がありません",
+          "unknown": "不明"
+        },
+        "kinds": {
+          "light": "照明",
+          "switch": "コンセントとスイッチ",
+          "fan": "扇風機",
+          "humidifier": "加湿器",
+          "cover": "シャッター、ブラインド、ガレージドア",
+          "valve": "バルブ",
+          "lock": "ロック",
+          "climate": "暖房と空調",
+          "media_player": "音楽とテレビ",
+          "scene": "シーン",
+          "script": "スクリプト",
+          "button": "ボタン",
+          "sensor": "センサー",
+          "binary_sensor": "2つの状態を持つセンサー",
+          "person": "人物"
+        }
       },
       "web": {
         "put": "ウェブに公開",
@@ -58125,6 +59532,16 @@
           "title": "「{name}」をウェブから外しますか？",
           "what": "そのアドレスは誰に対しても機能しなくなります。ページを再びウェブに公開すると、別のアドレスが付与されます。",
           "do": "ウェブから外す"
+        },
+        "deviceUnlock": {
+          "title": "「{name}」のロックを解除しますか？",
+          "what": "ロックが今解除されます。ドアの前にいる人は誰でも入ることができます。",
+          "do": "ロック解除"
+        },
+        "deviceOpen": {
+          "title": "「{name}」を開きますか？",
+          "what": "今開き、誰かが閉めるまで開いたままになります。",
+          "do": "開く"
         }
       }
     },
@@ -61583,6 +63000,10 @@
         "terminal": {
           "name": "터미널",
           "about": "서버에서 명령을 입력합니다. 이 Bragnan을 운영하는 사람을 위한 것이며, 매번 코드가 필요합니다."
+        },
+        "devices": {
+          "name": "연결된 집",
+          "about": "Home Assistant의 조명, 셔터, 난방, 센서와 그 버튼들입니다."
         }
       },
       "agenda": {
@@ -62281,7 +63702,12 @@
         "travel": "여행",
         "trip": "포르투 여행",
         "weekend": "이번 주말 날씨는 어떨까요?",
-        "what": "무엇"
+        "what": "무엇",
+        "lamp": "거실 조명",
+        "heating": "난방",
+        "shutter": "침실 셔터",
+        "frontDoor": "현관문",
+        "evening": "조용한 저녁"
       },
       "when": {
         "all": "전체",
@@ -62396,6 +63822,96 @@
         "emptyRead": "아직 여기에서 아무 말도 없었습니다.",
         "notIn": "이 스페이스에 속해 있지 않아 대화가 표시되지 않습니다.",
         "off": "이 인스턴스에서는 스페이스 대화를 사용할 수 없습니다."
+      },
+      "devices": {
+        "which": "집",
+        "whichChoose": "집 선택",
+        "devices": "기기",
+        "devicesAbout": "조명, 콘센트, 셔터, 잠금장치, 난방, 장면, 센서: 선택한 순서대로 표시됩니다. 누를 때만 명령이 전달됩니다.",
+        "devicesChoose": "기기 선택",
+        "devicesNone": "Home Assistant에 이 이름의 기기가 없습니다.",
+        "none": "먼저 Home Assistant를 연결하세요: 주소와 해당 프로필에서 생성한 키가 필요합니다. 키는 보관함에 보관됩니다.",
+        "connect": "Home Assistant 연결",
+        "notYours": "다른 사람의 집 기기입니다: 연결한 사람만 볼 수 있습니다.",
+        "readOnly": "Home Assistant 연결이 읽기 전용입니다: 여기서는 아무것도 명령할 수 없습니다.",
+        "readOnlyFields": "Home Assistant 연결이 읽기 전용입니다. 페이지에서 기기를 명령하려면 API에서 변경을 허용하세요.",
+        "allow": "변경 허용",
+        "gone": "{count, plural, one {Home Assistant에 더 이상 이 기기가 없습니다:} other {Home Assistant에 더 이상 이 기기들이 없습니다:}}",
+        "notDone": "{name}이(가) 작동하지 않았습니다.",
+        "code": "코드를 요구합니다: Home Assistant를 사용하세요",
+        "now": "현재 {degrees}",
+        "again": "다시 시도",
+        "againAbout": "즉시 Home Assistant에 요청합니다.",
+        "level": "{name} 수준",
+        "warmer": "{name}: 더 따뜻하게",
+        "colder": "{name}: 더 차갑게",
+        "turnOn": "켜기",
+        "turnOff": "끄기",
+        "does": {
+          "on": "{name} 켜기",
+          "off": "{name} 끄기",
+          "open": "{name} 열기",
+          "close": "{name} 닫기",
+          "stop": "{name} 정지",
+          "lock": "{name} 잠금",
+          "unlock": "{name} 잠금 해제",
+          "run": "{name} 시작",
+          "play": "{name}에서 재생",
+          "pause": "{name} 일시정지"
+        },
+        "states": {
+          "on": "켜짐",
+          "off": "꺼짐",
+          "open": "열림",
+          "closed": "닫힘",
+          "opening": "여는 중…",
+          "closing": "닫는 중…",
+          "locked": "잠김",
+          "unlocked": "잠금 해제됨",
+          "locking": "잠그는 중…",
+          "unlocking": "잠금 해제 중…",
+          "jammed": "걸림",
+          "detected": "감지됨",
+          "clear": "감지된 것 없음",
+          "low": "낮음",
+          "normal": "정상",
+          "connected": "연결됨",
+          "disconnected": "연결 끊김",
+          "wet": "젖음",
+          "dry": "건조",
+          "home": "집에 있음",
+          "away": "외출 중",
+          "playing": "재생 중",
+          "paused": "일시 정지됨",
+          "idle": "대기 중",
+          "buffering": "로딩 중…",
+          "heat": "난방 중",
+          "cool": "냉방 중",
+          "heat_cool": "난방 및 냉방",
+          "auto": "자동",
+          "drying": "공기 건조 중",
+          "fan_only": "팬만",
+          "running": "작동 중",
+          "unavailable": "응답 없음",
+          "unknown": "알 수 없음"
+        },
+        "kinds": {
+          "light": "조명",
+          "switch": "콘센트 및 스위치",
+          "fan": "선풍기",
+          "humidifier": "가습기",
+          "cover": "셔터, 블라인드 및 차고 문",
+          "valve": "밸브",
+          "lock": "잠금 장치",
+          "climate": "난방 및 냉방",
+          "media_player": "음악 및 텔레비전",
+          "scene": "장면",
+          "script": "스크립트",
+          "button": "버튼",
+          "sensor": "센서",
+          "binary_sensor": "두 가지 상태가 있는 센서",
+          "person": "사람"
+        }
       },
       "web": {
         "put": "웹에 올리기",
@@ -62630,6 +64146,16 @@
           "title": "“{name}”을(를) 웹에서 내리시겠습니까?",
           "what": "모든 사람에게 해당 주소가 작동하지 않게 됩니다. 페이지를 다시 웹에 게시하면 다른 주소가 부여됩니다.",
           "do": "웹에서 내리기"
+        },
+        "deviceUnlock": {
+          "title": "“{name}”을(를) 잠금 해제할까요?",
+          "what": "지금 잠금이 해제됩니다. 문 앞에 있는 사람이 들어올 수 있습니다.",
+          "do": "잠금 해제"
+        },
+        "deviceOpen": {
+          "title": "“{name}”을(를) 열까요?",
+          "what": "지금 열리며, 누군가 닫을 때까지 열린 상태로 유지됩니다.",
+          "do": "열기"
         }
       }
     },
@@ -66088,6 +67614,10 @@
         "terminal": {
           "name": "الطرفية",
           "about": "اكتب الأوامر على الخادم. لمن يشغّلون Bragnan هذا، مع رمز في كل مرة."
+        },
+        "devices": {
+          "name": "المنزل المتصل",
+          "about": "الأضواء والمصاريع والتدفئة والمستشعرات في Home Assistant الخاص بك، مع أزرارها."
         }
       },
       "agenda": {
@@ -66786,7 +68316,12 @@
         "travel": "السفر",
         "trip": "رحلة إلى بورتو",
         "weekend": "كيف سيكون الطقس في عطلة نهاية الأسبوع؟",
-        "what": "ماذا"
+        "what": "ماذا",
+        "lamp": "مصباح غرفة المعيشة",
+        "heating": "التدفئة",
+        "shutter": "مصراع غرفة النوم",
+        "frontDoor": "الباب الأمامي",
+        "evening": "أمسية هادئة"
       },
       "when": {
         "all": "كلها",
@@ -66901,6 +68436,96 @@
         "emptyRead": "لم يُقل شيء هنا بعد.",
         "notIn": "أنت لست في هذه المساحة، لذا لا تُعرض لك محادثاتها.",
         "off": "محادثات المساحات غير متاحة على هذه النسخة."
+      },
+      "devices": {
+        "which": "المنزل",
+        "whichChoose": "اختيار منزل",
+        "devices": "الأجهزة",
+        "devicesAbout": "الأضواء والمقابس والمصاريع والأقفال والتدفئة والمشاهد والمستشعرات: بالترتيب الذي تختاره. لا يتم التحكم فيها إلا عند الضغط.",
+        "devicesChoose": "اختيار الأجهزة",
+        "devicesNone": "لا يوجد في Home Assistant جهاز بهذا الاسم.",
+        "none": "اربط Home Assistant أولًا: عنوانه ومفتاحًا تنشئه في ملفك الشخصي هناك. يبقى المفتاح في خزنتك.",
+        "connect": "ربط Home Assistant",
+        "notYours": "هذه أجهزة منزل شخص آخر: لا يراها إلا من ربطه.",
+        "readOnly": "اتصالك بـ Home Assistant للقراءة فقط: لا يمكن التحكم في أي شيء من هنا.",
+        "readOnlyFields": "اتصالك بـ Home Assistant للقراءة فقط. للتحكم في أجهزتك من صفحة، اسمح له بتغيير الأشياء، في واجهات API الخاصة بك.",
+        "allow": "السماح له بتغيير الأشياء",
+        "gone": "{count, plural, one {لم يعد Home Assistant يحتوي على هذا الجهاز:} two {لم يعد Home Assistant يحتوي على هذين الجهازين:} few {لم يعد Home Assistant يحتوي على هذه الأجهزة:} many {لم يعد Home Assistant يحتوي على هذه الأجهزة:} other {لم يعد Home Assistant يحتوي على هذه الأجهزة:}}",
+        "notDone": "{name} لم يفعل ذلك.",
+        "code": "يطلب رمزًا: استخدم Home Assistant",
+        "now": "{degrees} الآن",
+        "again": "إعادة المحاولة",
+        "againAbout": "يسأل Home Assistant الخاص بك فورًا.",
+        "level": "مستوى {name}",
+        "warmer": "{name}: أدفأ",
+        "colder": "{name}: أبرد",
+        "turnOn": "تشغيل",
+        "turnOff": "إيقاف",
+        "does": {
+          "on": "تشغيل {name}",
+          "off": "إيقاف {name}",
+          "open": "فتح {name}",
+          "close": "إغلاق {name}",
+          "stop": "إيقاف {name}",
+          "lock": "قفل {name}",
+          "unlock": "فتح قفل {name}",
+          "run": "بدء {name}",
+          "play": "تشغيل على {name}",
+          "pause": "إيقاف مؤقت لـ {name}"
+        },
+        "states": {
+          "on": "مُشغّل",
+          "off": "مُطفأ",
+          "open": "مفتوح",
+          "closed": "مغلق",
+          "opening": "جارٍ الفتح…",
+          "closing": "جارٍ الإغلاق…",
+          "locked": "مقفل",
+          "unlocked": "غير مقفل",
+          "locking": "جارٍ القفل…",
+          "unlocking": "جارٍ فتح القفل…",
+          "jammed": "عالق",
+          "detected": "مكتشف",
+          "clear": "لم يتم الكشف عن شيء",
+          "low": "منخفض",
+          "normal": "عادي",
+          "connected": "متصل",
+          "disconnected": "غير متصل",
+          "wet": "رطب",
+          "dry": "جاف",
+          "home": "في المنزل",
+          "away": "خارج المنزل",
+          "playing": "قيد التشغيل",
+          "paused": "متوقف مؤقتًا",
+          "idle": "خامل",
+          "buffering": "جارٍ التحميل…",
+          "heat": "تدفئة",
+          "cool": "تبريد",
+          "heat_cool": "تدفئة وتبريد",
+          "auto": "تلقائي",
+          "drying": "تجفيف الهواء",
+          "fan_only": "مروحة فقط",
+          "running": "قيد التشغيل",
+          "unavailable": "لا يستجيب",
+          "unknown": "غير معروف"
+        },
+        "kinds": {
+          "light": "الإضاءة",
+          "switch": "المقابس والمفاتيح",
+          "fan": "المراوح",
+          "humidifier": "أجهزة الترطيب",
+          "cover": "الستائر والمصاريع وأبواب المرآب",
+          "valve": "الصمامات",
+          "lock": "الأقفال",
+          "climate": "التدفئة والتكييف",
+          "media_player": "الموسيقى وأجهزة التلفاز",
+          "scene": "المشاهد",
+          "script": "النصوص البرمجية",
+          "button": "الأزرار",
+          "sensor": "أجهزة الاستشعار",
+          "binary_sensor": "أجهزة استشعار بحالتين",
+          "person": "الأشخاص"
+        }
       },
       "web": {
         "put": "نشر على الويب",
@@ -67135,6 +68760,16 @@
           "title": "هل تريد إزالة “{name}” من الويب؟",
           "what": "يتوقف عنوانها عن العمل للجميع. إذا وضعت الصفحة على الويب مرة أخرى، فستحصل على عنوان آخر.",
           "do": "إزالة من الويب"
+        },
+        "deviceUnlock": {
+          "title": "فتح قفل “{name}”؟",
+          "what": "يُفتح القفل الآن. من يقف عند الباب يمكنه الدخول.",
+          "do": "فتح القفل"
+        },
+        "deviceOpen": {
+          "title": "فتح “{name}”؟",
+          "what": "يُفتح الآن، ويبقى مفتوحًا حتى يغلقه أحدهم.",
+          "do": "فتح"
         }
       }
     },
@@ -70593,6 +72228,10 @@
         "terminal": {
           "name": "टर्मिनल",
           "about": "सर्वर पर कमांड टाइप करें। उनके लिए जो इस Bragnan को चलाते हैं, हर बार एक कोड के साथ।"
+        },
+        "devices": {
+          "name": "कनेक्टेड घर",
+          "about": "आपके Home Assistant की लाइटें, शटर, हीटिंग और सेंसर, उनके बटनों के साथ।"
         }
       },
       "agenda": {
@@ -71291,7 +72930,12 @@
         "travel": "यात्रा",
         "trip": "पोर्टो की यात्रा",
         "weekend": "इस सप्ताहांत मौसम कैसा रहेगा?",
-        "what": "क्या"
+        "what": "क्या",
+        "lamp": "लिविंग रूम का लैंप",
+        "heating": "हीटिंग",
+        "shutter": "बेडरूम का शटर",
+        "frontDoor": "मुख्य दरवाज़ा",
+        "evening": "शांत शाम"
       },
       "when": {
         "all": "सभी",
@@ -71406,6 +73050,96 @@
         "emptyRead": "यहाँ अभी तक कुछ नहीं कहा गया।",
         "notIn": "आप इस स्पेस में नहीं हैं, इसलिए इसकी बातचीत आपको नहीं दिखाई जाती।",
         "off": "इस इंस्टेंस पर स्पेस की बातचीत उपलब्ध नहीं है।"
+      },
+      "devices": {
+        "which": "घर",
+        "whichChoose": "एक घर चुनें",
+        "devices": "डिवाइस",
+        "devicesAbout": "लाइटें, सॉकेट, शटर, ताले, हीटिंग, सीन, सेंसर: आपके चुने हुए क्रम में। इन्हें केवल तब नियंत्रित किया जाता है जब आप दबाते हैं।",
+        "devicesChoose": "डिवाइस चुनें",
+        "devicesNone": "Home Assistant में इस नाम का कोई डिवाइस नहीं है।",
+        "none": "पहले अपना Home Assistant कनेक्ट करें: उसका पता और एक कुंजी जो आप वहाँ अपनी प्रोफ़ाइल में बनाते हैं। कुंजी आपके वॉल्ट में रहती है।",
+        "connect": "Home Assistant कनेक्ट करें",
+        "notYours": "ये किसी और के घर के डिवाइस हैं: केवल वही व्यक्ति इन्हें देखता है जिसने इसे कनेक्ट किया है।",
+        "readOnly": "Home Assistant से आपका कनेक्शन केवल पढ़ता है: यहाँ से कुछ भी नियंत्रित नहीं किया जा सकता।",
+        "readOnlyFields": "Home Assistant से आपका कनेक्शन केवल पढ़ता है। किसी पेज से अपने डिवाइस नियंत्रित करने के लिए, अपने APIs में इसे बदलाव करने दें।",
+        "allow": "इसे बदलाव करने दें",
+        "gone": "{count, plural, one {Home Assistant में अब यह डिवाइस नहीं है:} other {Home Assistant में अब ये डिवाइस नहीं हैं:}}",
+        "notDone": "{name} ने ऐसा नहीं किया।",
+        "code": "यह एक कोड मांगता है: Home Assistant का उपयोग करें",
+        "now": "अभी {degrees}",
+        "again": "फिर से प्रयास करें",
+        "againAbout": "तुरंत आपके Home Assistant से पूछता है।",
+        "level": "{name} का स्तर",
+        "warmer": "{name}: अधिक गर्म",
+        "colder": "{name}: अधिक ठंडा",
+        "turnOn": "चालू करें",
+        "turnOff": "बंद करें",
+        "does": {
+          "on": "{name} चालू करें",
+          "off": "{name} बंद करें",
+          "open": "{name} खोलें",
+          "close": "{name} बंद करें",
+          "stop": "{name} रोकें",
+          "lock": "{name} लॉक करें",
+          "unlock": "{name} अनलॉक करें",
+          "run": "{name} शुरू करें",
+          "play": "{name} पर चलाएँ",
+          "pause": "{name} रोकें"
+        },
+        "states": {
+          "on": "चालू",
+          "off": "बंद",
+          "open": "खुला",
+          "closed": "बंद",
+          "opening": "खुल रहा है…",
+          "closing": "बंद हो रहा है…",
+          "locked": "लॉक है",
+          "unlocked": "अनलॉक है",
+          "locking": "लॉक हो रहा है…",
+          "unlocking": "अनलॉक हो रहा है…",
+          "jammed": "जाम है",
+          "detected": "पता चला",
+          "clear": "कुछ नहीं मिला",
+          "low": "कम",
+          "normal": "सामान्य",
+          "connected": "कनेक्टेड",
+          "disconnected": "डिस्कनेक्टेड",
+          "wet": "गीला",
+          "dry": "सूखा",
+          "home": "घर पर",
+          "away": "बाहर",
+          "playing": "चल रहा है",
+          "paused": "रुका हुआ",
+          "idle": "निष्क्रिय",
+          "buffering": "लोड हो रहा है…",
+          "heat": "हीटिंग",
+          "cool": "कूलिंग",
+          "heat_cool": "हीटिंग और कूलिंग",
+          "auto": "स्वचालित",
+          "drying": "हवा सुखा रहा है",
+          "fan_only": "केवल पंखा",
+          "running": "चल रहा है",
+          "unavailable": "जवाब नहीं दे रहा है",
+          "unknown": "अज्ञात"
+        },
+        "kinds": {
+          "light": "लाइटें",
+          "switch": "सॉकेट और स्विच",
+          "fan": "पंखे",
+          "humidifier": "ह्यूमिडिफायर",
+          "cover": "शटर, ब्लाइंड्स और गैराज के दरवाजे",
+          "valve": "वाल्व",
+          "lock": "ताले",
+          "climate": "हीटिंग और एयर कंडीशनिंग",
+          "media_player": "संगीत और टेलीविज़न",
+          "scene": "दृश्य",
+          "script": "स्क्रिप्ट",
+          "button": "बटन",
+          "sensor": "सेंसर",
+          "binary_sensor": "दो अवस्थाओं वाले सेंसर",
+          "person": "लोग"
+        }
       },
       "web": {
         "put": "वेब पर डालें",
@@ -71640,6 +73374,16 @@
           "title": "“{name}” को वेब से हटाएँ?",
           "what": "इसका पता सभी के लिए काम करना बंद कर देता है। यदि आप पृष्ठ को फिर से वेब पर रखते हैं, तो उसे दूसरा पता मिलता है।",
           "do": "वेब से हटाएँ"
+        },
+        "deviceUnlock": {
+          "title": "“{name}” अनलॉक करें?",
+          "what": "ताला अभी खुल जाएगा। दरवाज़े पर जो भी है, वह अंदर आ सकता है।",
+          "do": "अनलॉक करें"
+        },
+        "deviceOpen": {
+          "title": "“{name}” खोलें?",
+          "what": "यह अभी खुल जाएगा और तब तक खुला रहेगा जब तक कोई इसे बंद न करे।",
+          "do": "खोलें"
         }
       }
     },
@@ -75098,6 +76842,10 @@
         "terminal": {
           "name": "Terminal",
           "about": "Serverdə əmrlər yazın. Bu Bragnanı idarə edənlər üçün, hər dəfə kodla."
+        },
+        "devices": {
+          "name": "Qoşulmuş ev",
+          "about": "Home Assistant-ınızın işıqları, pərdələri, istilik sistemi və sensorları, düymələri ilə birlikdə."
         }
       },
       "agenda": {
@@ -75796,7 +77544,12 @@
         "travel": "Səyahət",
         "trip": "Portoya səfər",
         "weekend": "Bu həftə sonu hava necə olacaq?",
-        "what": "Nə"
+        "what": "Nə",
+        "lamp": "Qonaq otağı lampası",
+        "heating": "İstilik",
+        "shutter": "Yataq otağı pərdəsi",
+        "frontDoor": "Giriş qapısı",
+        "evening": "Sakit axşam"
       },
       "when": {
         "all": "Hamısı",
@@ -75911,6 +77664,96 @@
         "emptyRead": "Burada hələ heç nə deyilməyib.",
         "notIn": "Siz bu məkanda deyilsiniz, buna görə onun söhbətləri sizə göstərilmir.",
         "off": "Məkanların söhbətləri bu instansiyada mövcud deyil."
+      },
+      "devices": {
+        "which": "Ev",
+        "whichChoose": "Ev seç",
+        "devices": "Cihazlar",
+        "devicesAbout": "İşıqlar, rozetkalar, pərdələr, qıfıllar, istilik, səhnələr, sensorlar: seçdiyiniz sıra ilə. Onlar yalnız siz basdıqda idarə olunur.",
+        "devicesChoose": "Cihazları seç",
+        "devicesNone": "Home Assistant-da bu adda cihaz yoxdur.",
+        "none": "Əvvəlcə Home Assistant-ınızı qoşun: onun ünvanı və orada profilinizdə yaratdığınız açar. Açar seyfinizdə qalır.",
+        "connect": "Home Assistant-ı qoş",
+        "notYours": "Bunlar başqasının evinin cihazlarıdır: onları yalnız qoşan şəxs görür.",
+        "readOnly": "Home Assistant ilə bağlantınız yalnız oxuyur: buradan heç nə idarə oluna bilməz.",
+        "readOnlyFields": "Home Assistant ilə bağlantınız yalnız oxuyur. Cihazlarınızı səhifədən idarə etmək üçün API-lərinizdə ona dəyişiklik etməyə icazə verin.",
+        "allow": "Dəyişiklik etməyə icazə ver",
+        "gone": "{count, plural, one {Home Assistant-da artıq bu cihaz yoxdur:} other {Home Assistant-da artıq bu cihazlar yoxdur:}}",
+        "notDone": "{name} bunu etmədi.",
+        "code": "Kod tələb edir: Home Assistant-dan istifadə edin",
+        "now": "İndi {degrees}",
+        "again": "Yenidən cəhd et",
+        "againAbout": "Home Assistant-ınızdan dərhal soruşur.",
+        "level": "{name} səviyyəsi",
+        "warmer": "{name}: daha isti",
+        "colder": "{name}: daha soyuq",
+        "turnOn": "Yandır",
+        "turnOff": "Söndür",
+        "does": {
+          "on": "{name} yandır",
+          "off": "{name} söndür",
+          "open": "{name} aç",
+          "close": "{name} bağla",
+          "stop": "{name} dayandır",
+          "lock": "{name} kilidlə",
+          "unlock": "{name} kilidini aç",
+          "run": "{name} başlat",
+          "play": "{name} üzərində oxut",
+          "pause": "{name} fasilə ver"
+        },
+        "states": {
+          "on": "Yanıq",
+          "off": "Sönük",
+          "open": "Açıq",
+          "closed": "Bağlı",
+          "opening": "Açılır…",
+          "closing": "Bağlanır…",
+          "locked": "Kilidli",
+          "unlocked": "Kilidi açıq",
+          "locking": "Kilidlənir…",
+          "unlocking": "Kilidi açılır…",
+          "jammed": "İlişib",
+          "detected": "Aşkarlandı",
+          "clear": "Heç nə aşkarlanmadı",
+          "low": "Aşağı",
+          "normal": "Normal",
+          "connected": "Qoşulub",
+          "disconnected": "Qoşulmayıb",
+          "wet": "Yaş",
+          "dry": "Quru",
+          "home": "Evdə",
+          "away": "Evdən kənarda",
+          "playing": "Oxunur",
+          "paused": "Fasilə verilib",
+          "idle": "Boşda",
+          "buffering": "Yüklənir…",
+          "heat": "Qızdırılır",
+          "cool": "Soyudulur",
+          "heat_cool": "Qızdırma və soyutma",
+          "auto": "Avtomatik",
+          "drying": "Havanın qurudulması",
+          "fan_only": "Yalnız ventilyator",
+          "running": "İşləyir",
+          "unavailable": "Cavab vermir",
+          "unknown": "Naməlum"
+        },
+        "kinds": {
+          "light": "İşıqlar",
+          "switch": "Rozetkalar və açarlar",
+          "fan": "Ventilyatorlar",
+          "humidifier": "Nəmləndiricilər",
+          "cover": "Panjurlar, jalüzlər və qaraj qapıları",
+          "valve": "Vanalar",
+          "lock": "Qıfıllar",
+          "climate": "İstilik və kondisioner",
+          "media_player": "Musiqi və televizorlar",
+          "scene": "Səhnələr",
+          "script": "Skriptlər",
+          "button": "Düymələr",
+          "sensor": "Sensorlar",
+          "binary_sensor": "İki vəziyyətli sensorlar",
+          "person": "İnsanlar"
+        }
       },
       "web": {
         "put": "İnternetə qoy",
@@ -76145,6 +77988,16 @@
           "title": "“{name}” səhifəsini vebdən çıxarasınız?",
           "what": "Onun ünvanı hər kəs üçün işləməyi dayandırır. Səhifəni yenidən vebdə yerləşdirsəniz, başqa ünvan alacaq.",
           "do": "Vebdən çıxar"
+        },
+        "deviceUnlock": {
+          "title": "“{name}” qıfıldan açılsın?",
+          "what": "Qıfıl indi açılır. Qapıda kim varsa içəri girə bilər.",
+          "do": "Qıfıldan aç"
+        },
+        "deviceOpen": {
+          "title": "“{name}” açılsın?",
+          "what": "İndi açılır və kimsə bağlayana qədər açıq qalır.",
+          "do": "Aç"
         }
       }
     },
@@ -79603,6 +81456,10 @@
         "terminal": {
           "name": "Տերմինալ",
           "about": "Մուտքագրեք հրամաններ սերվերի վրա։ Նրանց համար, ովքեր աշխատեցնում են այս Bragnan-ը՝ ամեն անգամ կոդով։"
+        },
+        "devices": {
+          "name": "Միացված տուն",
+          "about": "Ձեր Home Assistant-ի լույսերը, փեղկերը, ջեռուցումը և սենսորները՝ իրենց կոճակներով։"
         }
       },
       "agenda": {
@@ -80301,7 +82158,12 @@
         "travel": "Ճանապարհորդություն",
         "trip": "Ուղևորություն դեպի Պորտո",
         "weekend": "Ինչպիսի՞ն կլինի եղանակը այս հանգստյան օրերին։",
-        "what": "Ինչ"
+        "what": "Ինչ",
+        "lamp": "Հյուրասենյակի լամպ",
+        "heating": "Ջեռուցում",
+        "shutter": "Ննջասենյակի փեղկ",
+        "frontDoor": "Մուտքի դուռ",
+        "evening": "Հանգիստ երեկո"
       },
       "when": {
         "all": "Բոլորը",
@@ -80416,6 +82278,96 @@
         "emptyRead": "Այստեղ դեռ ոչինչ չի ասվել։",
         "notIn": "Դուք այս տարածքում չեք, ուստի նրա զրույցները ձեզ չեն ցուցադրվում։",
         "off": "Տարածքների զրույցները հասանելի չեն այս ինստանսում։"
+      },
+      "devices": {
+        "which": "Տուն",
+        "whichChoose": "Ընտրեք տուն",
+        "devices": "Սարքեր",
+        "devicesAbout": "Լույսեր, վարդակներ, փեղկեր, կողպեքներ, ջեռուցում, տեսարաններ, սենսորներ՝ ձեր ընտրած հերթականությամբ։ Դրանք կառավարվում են միայն երբ դուք սեղմում եք։",
+        "devicesChoose": "Ընտրեք սարքեր",
+        "devicesNone": "Home Assistant-ը այս անունով սարք չունի։",
+        "none": "Նախ միացրեք ձեր Home Assistant-ը՝ նրա հասցեն և բանալի, որը ստեղծում եք այնտեղ ձեր պրոֆիլում։ Բանալին մնում է ձեր պահոցում։",
+        "connect": "Միացնել Home Assistant-ը",
+        "notYours": "Սրանք ուրիշի տան սարքերն են. դրանք տեսնում է միայն այն մարդը, ով միացրել է այն։",
+        "readOnly": "Ձեր կապը Home Assistant-ի հետ միայն կարդում է. այստեղից ոչինչ չի կարող կառավարվել։",
+        "readOnlyFields": "Ձեր կապը Home Assistant-ի հետ միայն կարդում է։ Էջից ձեր սարքերը կառավարելու համար թույլ տվեք նրան փոփոխել բաները՝ ձեր API-ներում։",
+        "allow": "Թույլ տալ փոփոխել բաները",
+        "gone": "{count, plural, one {Home Assistant-ը այլևս չունի այս սարքը.} other {Home Assistant-ը այլևս չունի այս սարքերը.}}",
+        "notDone": "{name}-ը չկատարեց դա։",
+        "code": "Այն պահանջում է կոդ. օգտագործեք Home Assistant-ը",
+        "now": "Հիմա {degrees}",
+        "again": "Փորձել կրկին",
+        "againAbout": "Անմիջապես հարցնում է ձեր Home Assistant-ին։",
+        "level": "{name}-ի մակարդակը",
+        "warmer": "{name}՝ ավելի տաք",
+        "colder": "{name}՝ ավելի ցուրտ",
+        "turnOn": "Միացնել",
+        "turnOff": "Անջատել",
+        "does": {
+          "on": "Միացնել {name}-ը",
+          "off": "Անջատել {name}-ը",
+          "open": "Բացել {name}-ը",
+          "close": "Փակել {name}-ը",
+          "stop": "Կանգնեցնել {name}-ը",
+          "lock": "Կողպել {name}-ը",
+          "unlock": "Բացել {name}-ի կողպեքը",
+          "run": "Սկսել {name}-ը",
+          "play": "Նվագարկել {name}-ով",
+          "pause": "Դադարեցնել {name}-ը"
+        },
+        "states": {
+          "on": "Միացված",
+          "off": "Անջատված",
+          "open": "Բաց",
+          "closed": "Փակ",
+          "opening": "Բացվում է…",
+          "closing": "Փակվում է…",
+          "locked": "Կողպված",
+          "unlocked": "Բացված",
+          "locking": "Կողպվում է…",
+          "unlocking": "Բացվում է…",
+          "jammed": "Խցանված",
+          "detected": "Հայտնաբերված",
+          "clear": "Ոչինչ չի հայտնաբերվել",
+          "low": "Ցածր",
+          "normal": "Նորմալ",
+          "connected": "Միացված",
+          "disconnected": "Անջատված",
+          "wet": "Թաց",
+          "dry": "Չոր",
+          "home": "Տանը",
+          "away": "Տնից դուրս",
+          "playing": "Նվագարկվում է",
+          "paused": "Դադարեցված",
+          "idle": "Անգործ",
+          "buffering": "Բեռնվում է…",
+          "heat": "Ջեռուցում",
+          "cool": "Սառեցում",
+          "heat_cool": "Ջեռուցում և սառեցում",
+          "auto": "Ավտոմատ",
+          "drying": "Օդի չորացում",
+          "fan_only": "Միայն օդափոխիչ",
+          "running": "Աշխատում է",
+          "unavailable": "Չի արձագանքում",
+          "unknown": "Անհայտ"
+        },
+        "kinds": {
+          "light": "Լույսեր",
+          "switch": "Վարդակներ և անջատիչներ",
+          "fan": "Օդափոխիչներ",
+          "humidifier": "Խոնավացուցիչներ",
+          "cover": "Փեղկեր, շերտավարագույրներ և ավտոտնակի դռներ",
+          "valve": "Փականներ",
+          "lock": "Կողպեքներ",
+          "climate": "Ջեռուցում և օդորակում",
+          "media_player": "Երաժշտություն և հեռուստացույցներ",
+          "scene": "Տեսարաններ",
+          "script": "Սցենարներ",
+          "button": "Կոճակներ",
+          "sensor": "Սենսորներ",
+          "binary_sensor": "Երկու վիճակ ունեցող սենսորներ",
+          "person": "Մարդիկ"
+        }
       },
       "web": {
         "put": "Տեղադրել ցանցում",
@@ -80650,6 +82602,16 @@
           "title": "Հանե՞լ «{name}»-ը վեբից։",
           "what": "Նրա հասցեն դադարում է աշխատել բոլորի համար։ Եթե նորից տեղադրեք էջը վեբում, այն կստանա այլ հասցե։",
           "do": "Հանել վեբից"
+        },
+        "deviceUnlock": {
+          "title": "Բացե՞լ «{name}»-ի կողպեքը։",
+          "what": "Կողպեքը հիմա կբացվի։ Ով դռան մոտ է, կարող է ներս մտնել։",
+          "do": "Բացել կողպեքը"
+        },
+        "deviceOpen": {
+          "title": "Բացե՞լ «{name}»-ը։",
+          "what": "Այն հիմա կբացվի և բաց կմնա, մինչև ինչ-որ մեկը փակի։",
+          "do": "Բացել"
         }
       }
     },
@@ -84108,6 +86070,10 @@
         "terminal": {
           "name": "ტერმინალი",
           "about": "აკრიფეთ ბრძანებები სერვერზე. მათთვის, ვინც ამ Bragnan-ს მართავს, ყოველ ჯერზე კოდით."
+        },
+        "devices": {
+          "name": "დაკავშირებული სახლი",
+          "about": "თქვენი Home Assistant-ის განათებები, ჟალუზები, გათბობა და სენსორები, მათი ღილაკებით."
         }
       },
       "agenda": {
@@ -84806,7 +86772,12 @@
         "travel": "მოგზაურობა",
         "trip": "მოგზაურობა პორტუში",
         "weekend": "როგორი ამინდი იქნება ამ შაბათ-კვირას?",
-        "what": "რა"
+        "what": "რა",
+        "lamp": "მისაღების ნათურა",
+        "heating": "გათბობა",
+        "shutter": "საძინებლის ჟალუზი",
+        "frontDoor": "შესასვლელი კარი",
+        "evening": "მშვიდი საღამო"
       },
       "when": {
         "all": "ყველა მათგანი",
@@ -84921,6 +86892,96 @@
         "emptyRead": "აქ ჯერ არაფერია ნათქვამი.",
         "notIn": "თქვენ ამ სივრცეში არ ხართ, ამიტომ მისი საუბრები არ გიჩვენდებათ.",
         "off": "სივრცეების საუბრები ამ ინსტანციაზე მიუწვდომელია."
+      },
+      "devices": {
+        "which": "სახლი",
+        "whichChoose": "აირჩიეთ სახლი",
+        "devices": "მოწყობილობები",
+        "devicesAbout": "განათებები, სოკეტები, ჟალუზები, საკეტები, გათბობა, სცენები, სენსორები: თქვენ მიერ არჩეული თანმიმდევრობით. მათი მართვა ხდება მხოლოდ მაშინ, როცა დააჭერთ.",
+        "devicesChoose": "აირჩიეთ მოწყობილობები",
+        "devicesNone": "Home Assistant-ს ამ სახელის მოწყობილობა არ აქვს.",
+        "none": "ჯერ დააკავშირეთ თქვენი Home Assistant: მისი მისამართი და გასაღები, რომელსაც იქ თქვენს პროფილში შექმნით. გასაღები თქვენს სეიფში რჩება.",
+        "connect": "Home Assistant-ის დაკავშირება",
+        "notYours": "ეს სხვისი სახლის მოწყობილობებია: მათ მხოლოდ ის ხედავს, ვინც დააკავშირა.",
+        "readOnly": "თქვენი კავშირი Home Assistant-თან მხოლოდ კითხულობს: აქედან ვერაფრის მართვა შეუძლებელია.",
+        "readOnlyFields": "თქვენი კავშირი Home Assistant-თან მხოლოდ კითხულობს. გვერდიდან მოწყობილობების სამართავად, ნება მიეცით მას ცვლილებების შეტანის, თქვენს API-ებში.",
+        "allow": "ნება მიეცით ცვლილებების შეტანის",
+        "gone": "{count, plural, one {Home Assistant-ს აღარ აქვს ეს მოწყობილობა:} other {Home Assistant-ს აღარ აქვს ეს მოწყობილობები:}}",
+        "notDone": "{name}-მა ეს არ გააკეთა.",
+        "code": "კოდს ითხოვს: გამოიყენეთ Home Assistant",
+        "now": "ახლა {degrees}",
+        "again": "სცადეთ ხელახლა",
+        "againAbout": "დაუყოვნებლივ ეკითხება თქვენს Home Assistant-ს.",
+        "level": "{name}-ის დონე",
+        "warmer": "{name}: უფრო თბილად",
+        "colder": "{name}: უფრო ცივად",
+        "turnOn": "ჩართვა",
+        "turnOff": "გამორთვა",
+        "does": {
+          "on": "ჩართეთ {name}",
+          "off": "გამორთეთ {name}",
+          "open": "გახსენით {name}",
+          "close": "{name}-ის დახურვა",
+          "stop": "{name}-ის გაჩერება",
+          "lock": "{name}-ის ჩაკეტვა",
+          "unlock": "{name}-ის გახსნა",
+          "run": "{name}-ის დაწყება",
+          "play": "{name}-ზე დაკვრა",
+          "pause": "{name}-ის შეჩერება"
+        },
+        "states": {
+          "on": "ჩართული",
+          "off": "გამორთული",
+          "open": "ღია",
+          "closed": "დახურული",
+          "opening": "იხსნება…",
+          "closing": "იხურება…",
+          "locked": "დაკეტილი",
+          "unlocked": "გაღებული",
+          "locking": "იკეტება…",
+          "unlocking": "იღება…",
+          "jammed": "გაჭედილი",
+          "detected": "აღმოჩენილი",
+          "clear": "არაფერი აღმოჩენილა",
+          "low": "დაბალი",
+          "normal": "ნორმალური",
+          "connected": "დაკავშირებული",
+          "disconnected": "გათიშული",
+          "wet": "სველი",
+          "dry": "მშრალი",
+          "home": "სახლში",
+          "away": "გარეთ",
+          "playing": "უკრავს",
+          "paused": "შეჩერებული",
+          "idle": "უმოქმედო",
+          "buffering": "იტვირთება…",
+          "heat": "თბება",
+          "cool": "აცივდება",
+          "heat_cool": "გათბობა და გაგრილება",
+          "auto": "ავტომატური",
+          "drying": "ჰაერის გაშრობა",
+          "fan_only": "მხოლოდ ვენტილატორი",
+          "running": "მუშაობს",
+          "unavailable": "არ პასუხობს",
+          "unknown": "უცნობი"
+        },
+        "kinds": {
+          "light": "განათება",
+          "switch": "სოკეტები და ჩამრთველები",
+          "fan": "ვენტილატორები",
+          "humidifier": "დამატენიანებლები",
+          "cover": "ჟალუზები, როლეტები და ავტოფარეხის კარები",
+          "valve": "სარქველები",
+          "lock": "საკეტები",
+          "climate": "გათბობა და კონდიცირება",
+          "media_player": "მუსიკა და ტელევიზორები",
+          "scene": "სცენები",
+          "script": "სკრიპტები",
+          "button": "ღილაკები",
+          "sensor": "სენსორები",
+          "binary_sensor": "ორი მდგომარეობის მქონე სენსორები",
+          "person": "ადამიანები"
+        }
       },
       "web": {
         "put": "ვებზე განთავსება",
@@ -85155,6 +87216,16 @@
           "title": "ამოვიღოთ „{name}“ ვებიდან?",
           "what": "მისი მისამართი ყველასთვის წყვეტს მუშაობას. თუ გვერდს კვლავ ვებზე განათავსებთ, ის სხვა მისამართს მიიღებს.",
           "do": "ვებიდან ამოღება"
+        },
+        "deviceUnlock": {
+          "title": "გავხსნათ „{name}“?",
+          "what": "საკეტი ახლა იხსნება. ვინც კართან არის, შემოვა.",
+          "do": "გახსნა"
+        },
+        "deviceOpen": {
+          "title": "გავხსნათ „{name}“?",
+          "what": "ახლა იხსნება და ღია დარჩება, სანამ ვინმე არ დახურავს.",
+          "do": "გახსნა"
         }
       }
     },
@@ -88613,6 +90684,10 @@
         "terminal": {
           "name": "Terminal",
           "about": "Sunucuda komut yazın. Bu Bragnan'ı çalıştıranlar için, her seferinde bir kodla."
+        },
+        "devices": {
+          "name": "Bağlı ev",
+          "about": "Home Assistant'ınızın ışıkları, panjurları, ısıtması ve sensörleri, düğmeleriyle birlikte."
         }
       },
       "agenda": {
@@ -89311,7 +91386,12 @@
         "travel": "Seyahat",
         "trip": "Porto gezisi",
         "weekend": "Bu hafta sonu hava nasıl olacak?",
-        "what": "Ne"
+        "what": "Ne",
+        "lamp": "Oturma odası lambası",
+        "heating": "Isıtma",
+        "shutter": "Yatak odası panjuru",
+        "frontDoor": "Ön kapı",
+        "evening": "Sakin akşam"
       },
       "when": {
         "all": "Hepsi",
@@ -89426,6 +91506,96 @@
         "emptyRead": "Burada henüz hiçbir şey söylenmedi.",
         "notIn": "Bu alanda değilsiniz, bu yüzden sohbetleri size gösterilmiyor.",
         "off": "Alanların sohbetleri bu örnekte kullanılamıyor."
+      },
+      "devices": {
+        "which": "Ev",
+        "whichChoose": "Bir ev seç",
+        "devices": "Cihazlar",
+        "devicesAbout": "Işıklar, prizler, panjurlar, kilitler, ısıtma, sahneler, sensörler: seçtiğiniz sırayla. Yalnızca bastığınızda komut verilir.",
+        "devicesChoose": "Cihazları seç",
+        "devicesNone": "Home Assistant'ta bu adda bir cihaz yok.",
+        "none": "Önce Home Assistant'ınızı bağlayın: adresi ve oradaki profilinizde oluşturduğunuz bir anahtar. Anahtar kasanızda kalır.",
+        "connect": "Home Assistant'ı bağla",
+        "notYours": "Bunlar başkasının evinin cihazları: yalnızca bağlayan kişi görür.",
+        "readOnly": "Home Assistant bağlantınız yalnızca okur: buradan hiçbir şeye komut verilemez.",
+        "readOnlyFields": "Home Assistant bağlantınız yalnızca okur. Cihazlarınıza bir sayfadan komut vermek için API'lerinizde değişiklik yapmasına izin verin.",
+        "allow": "Değişiklik yapmasına izin ver",
+        "gone": "{count, plural, one {Home Assistant'ta artık bu cihaz yok:} other {Home Assistant'ta artık bu cihazlar yok:}}",
+        "notDone": "{name} bunu yapmadı.",
+        "code": "Bir kod istiyor: Home Assistant'ı kullanın",
+        "now": "Şimdi {degrees}",
+        "again": "Tekrar dene",
+        "againAbout": "Home Assistant'ınıza hemen sorar.",
+        "level": "{name} seviyesi",
+        "warmer": "{name}: daha sıcak",
+        "colder": "{name}: daha soğuk",
+        "turnOn": "Aç",
+        "turnOff": "Kapat",
+        "does": {
+          "on": "{name} aç",
+          "off": "{name} kapat",
+          "open": "{name} aç",
+          "close": "{name} kapat",
+          "stop": "{name} durdur",
+          "lock": "{name} kilitle",
+          "unlock": "{name} kilidini aç",
+          "run": "{name} başlat",
+          "play": "{name} üzerinde oynat",
+          "pause": "{name} duraklat"
+        },
+        "states": {
+          "on": "Açık",
+          "off": "Kapalı",
+          "open": "Açık",
+          "closed": "Kapalı",
+          "opening": "Açılıyor…",
+          "closing": "Kapanıyor…",
+          "locked": "Kilitli",
+          "unlocked": "Kilidi açık",
+          "locking": "Kilitleniyor…",
+          "unlocking": "Kilit açılıyor…",
+          "jammed": "Sıkışmış",
+          "detected": "Algılandı",
+          "clear": "Hiçbir şey algılanmadı",
+          "low": "Düşük",
+          "normal": "Normal",
+          "connected": "Bağlı",
+          "disconnected": "Bağlantı kesildi",
+          "wet": "Islak",
+          "dry": "Kuru",
+          "home": "Evde",
+          "away": "Dışarıda",
+          "playing": "Oynatılıyor",
+          "paused": "Duraklatıldı",
+          "idle": "Beklemede",
+          "buffering": "Yükleniyor…",
+          "heat": "Isıtıyor",
+          "cool": "Soğutuyor",
+          "heat_cool": "Isıtma ve soğutma",
+          "auto": "Otomatik",
+          "drying": "Havayı kurutuyor",
+          "fan_only": "Yalnızca fan",
+          "running": "Çalışıyor",
+          "unavailable": "Yanıt vermiyor",
+          "unknown": "Bilinmiyor"
+        },
+        "kinds": {
+          "light": "Işıklar",
+          "switch": "Prizler ve anahtarlar",
+          "fan": "Fanlar",
+          "humidifier": "Nemlendiriciler",
+          "cover": "Panjurlar, jaluziler ve garaj kapıları",
+          "valve": "Vanalar",
+          "lock": "Kilitler",
+          "climate": "Isıtma ve klima",
+          "media_player": "Müzik ve televizyonlar",
+          "scene": "Sahneler",
+          "script": "Betikler",
+          "button": "Düğmeler",
+          "sensor": "Sensörler",
+          "binary_sensor": "İki durumlu sensörler",
+          "person": "Kişiler"
+        }
       },
       "web": {
         "put": "Web'e koy",
@@ -89660,6 +91830,16 @@
           "title": "“{name}” web'den kaldırılsın mı?",
           "what": "Adresi herkes için çalışmayı durdurur. Sayfayı yeniden web'e koyarsanız başka bir adres alır.",
           "do": "Web'den kaldır"
+        },
+        "deviceUnlock": {
+          "title": "“{name}” kilidi açılsın mı?",
+          "what": "Kapıda kim varsa içeri girebilir.",
+          "do": "Kilidi aç"
+        },
+        "deviceOpen": {
+          "title": "“{name}” açılsın mı?",
+          "what": "Şimdi açılır ve biri kapatana kadar açık kalır.",
+          "do": "Aç"
         }
       }
     },
@@ -93118,6 +95298,10 @@
         "terminal": {
           "name": "Терминал",
           "about": "Вводите команды на сервере. Для тех, кто обслуживает этот Bragnan, с кодом каждый раз."
+        },
+        "devices": {
+          "name": "Подключённый дом",
+          "about": "Свет, ставни, отопление и датчики вашего Home Assistant с их кнопками."
         }
       },
       "agenda": {
@@ -93816,7 +96000,12 @@
         "travel": "Путешествие",
         "trip": "Поездка в Порту",
         "weekend": "Какая погода будет в эти выходные?",
-        "what": "Что"
+        "what": "Что",
+        "lamp": "Лампа в гостиной",
+        "heating": "Отопление",
+        "shutter": "Ставня в спальне",
+        "frontDoor": "Входная дверь",
+        "evening": "Тихий вечер"
       },
       "when": {
         "all": "Все",
@@ -93931,6 +96120,96 @@
         "emptyRead": "Здесь ещё ничего не сказано.",
         "notIn": "Вы не состоите в этом пространстве, поэтому его беседы вам не показываются.",
         "off": "Беседы пространств недоступны на этом экземпляре."
+      },
+      "devices": {
+        "which": "Дом",
+        "whichChoose": "Выберите дом",
+        "devices": "Устройства",
+        "devicesAbout": "Свет, розетки, ставни, замки, отопление, сцены, датчики: в том порядке, который вы выберете. Они управляются только при нажатии.",
+        "devicesChoose": "Выберите устройства",
+        "devicesNone": "В Home Assistant нет устройства с таким названием.",
+        "none": "Сначала подключите ваш Home Assistant: его адрес и ключ, который вы создадите в своём профиле в Home Assistant. Ключ остаётся в вашем хранилище.",
+        "connect": "Подключить Home Assistant",
+        "notYours": "Это устройства чужого дома: их видит только тот, кто его подключил.",
+        "readOnly": "Ваше подключение к Home Assistant только для чтения: отсюда ничем нельзя управлять.",
+        "readOnlyFields": "Ваше подключение к Home Assistant только для чтения. Чтобы управлять устройствами со страницы, разрешите ему вносить изменения в ваших API.",
+        "allow": "Разрешить вносить изменения",
+        "gone": "{count, plural, one {В Home Assistant больше нет этого устройства:} few {В Home Assistant больше нет этих устройств:} many {В Home Assistant больше нет этих устройств:} other {В Home Assistant больше нет этих устройств:}}",
+        "notDone": "Действие для {name} не выполнено.",
+        "code": "Требуется код: используйте Home Assistant",
+        "now": "Сейчас {degrees}",
+        "again": "Попробовать снова",
+        "againAbout": "Сразу запрашивает ваш Home Assistant.",
+        "level": "Уровень {name}",
+        "warmer": "{name}: теплее",
+        "colder": "{name}: холоднее",
+        "turnOn": "Включить",
+        "turnOff": "Выключить",
+        "does": {
+          "on": "Включить {name}",
+          "off": "Выключить {name}",
+          "open": "Открыть {name}",
+          "close": "Закрыть {name}",
+          "stop": "Остановить {name}",
+          "lock": "Заблокировать {name}",
+          "unlock": "Разблокировать {name}",
+          "run": "Запустить {name}",
+          "play": "Воспроизвести на {name}",
+          "pause": "Приостановить {name}"
+        },
+        "states": {
+          "on": "Вкл.",
+          "off": "Выкл.",
+          "open": "Открыто",
+          "closed": "Закрыто",
+          "opening": "Открывается…",
+          "closing": "Закрывается…",
+          "locked": "Заблокировано",
+          "unlocked": "Разблокировано",
+          "locking": "Блокируется…",
+          "unlocking": "Разблокируется…",
+          "jammed": "Заклинило",
+          "detected": "Обнаружено",
+          "clear": "Ничего не обнаружено",
+          "low": "Низкий",
+          "normal": "Нормальный",
+          "connected": "Подключено",
+          "disconnected": "Отключено",
+          "wet": "Влажно",
+          "dry": "Сухо",
+          "home": "Дома",
+          "away": "Не дома",
+          "playing": "Воспроизводится",
+          "paused": "На паузе",
+          "idle": "Ожидание",
+          "buffering": "Загрузка…",
+          "heat": "Нагрев",
+          "cool": "Охлаждение",
+          "heat_cool": "Нагрев и охлаждение",
+          "auto": "Авто",
+          "drying": "Осушение воздуха",
+          "fan_only": "Только вентилятор",
+          "running": "Работает",
+          "unavailable": "Не отвечает",
+          "unknown": "Неизвестно"
+        },
+        "kinds": {
+          "light": "Освещение",
+          "switch": "Розетки и выключатели",
+          "fan": "Вентиляторы",
+          "humidifier": "Увлажнители",
+          "cover": "Ставни, жалюзи и гаражные ворота",
+          "valve": "Клапаны",
+          "lock": "Замки",
+          "climate": "Отопление и кондиционирование",
+          "media_player": "Музыка и телевизоры",
+          "scene": "Сцены",
+          "script": "Скрипты",
+          "button": "Кнопки",
+          "sensor": "Датчики",
+          "binary_sensor": "Датчики с двумя состояниями",
+          "person": "Люди"
+        }
       },
       "web": {
         "put": "Опубликовать в вебе",
@@ -94165,6 +96444,16 @@
           "title": "Убрать «{name}» из интернета?",
           "what": "Её адрес перестанет работать для всех. Если вы снова опубликуете страницу в интернете, она получит другой адрес.",
           "do": "Убрать из интернета"
+        },
+        "deviceUnlock": {
+          "title": "Разблокировать «{name}»?",
+          "what": "Замок сейчас откроется. Тот, кто у двери, сможет войти.",
+          "do": "Разблокировать"
+        },
+        "deviceOpen": {
+          "title": "Открыть «{name}»?",
+          "what": "Сейчас откроется и останется открытым, пока кто-нибудь его не закроет.",
+          "do": "Открыть"
         }
       }
     },
@@ -97623,6 +99912,10 @@
         "terminal": {
           "name": "Термінал",
           "about": "Введення команд на сервері. Для тих, хто керує цим Bragnan, щоразу з кодом."
+        },
+        "devices": {
+          "name": "Підключений дім",
+          "about": "Світло, жалюзі, опалення та датчики вашого Home Assistant разом із їхніми кнопками."
         }
       },
       "agenda": {
@@ -98321,7 +100614,12 @@
         "travel": "Подорож",
         "trip": "Поїздка до Порту",
         "weekend": "Яка буде погода цими вихідними?",
-        "what": "Що"
+        "what": "Що",
+        "lamp": "Лампа у вітальні",
+        "heating": "Опалення",
+        "shutter": "Жалюзі у спальні",
+        "frontDoor": "Вхідні двері",
+        "evening": "Тихий вечір"
       },
       "when": {
         "all": "Усі",
@@ -98436,6 +100734,96 @@
         "emptyRead": "Тут ще нічого не сказано.",
         "notIn": "Ви не в цьому просторі, тому його розмови вам не показуються.",
         "off": "Розмови в просторах недоступні на цьому екземплярі."
+      },
+      "devices": {
+        "which": "Дім",
+        "whichChoose": "Виберіть дім",
+        "devices": "Пристрої",
+        "devicesAbout": "Світло, розетки, жалюзі, замки, опалення, сцени, датчики: у тому порядку, який ви виберете. Ними керують лише тоді, коли ви натискаєте.",
+        "devicesChoose": "Виберіть пристрої",
+        "devicesNone": "У Home Assistant немає пристрою з такою назвою.",
+        "none": "Спочатку підключіть свій Home Assistant: його адресу та ключ, який ви створите у своєму профілі там. Ключ залишається у вашому сховищі.",
+        "connect": "Підключити Home Assistant",
+        "notYours": "Це пристрої чужого дому: їх бачить лише той, хто його підключив.",
+        "readOnly": "Ваше підключення до Home Assistant лише читає: звідси нічим не можна керувати.",
+        "readOnlyFields": "Ваше підключення до Home Assistant лише читає. Щоб керувати пристроями зі сторінки, дозвольте йому змінювати речі у ваших API.",
+        "allow": "Дозволити змінювати речі",
+        "gone": "{count, plural, one {Home Assistant більше не має цього пристрою:} few {Home Assistant більше не має цих пристроїв:} many {Home Assistant більше не має цих пристроїв:} other {Home Assistant більше не має цих пристроїв:}}",
+        "notDone": "Не вдалося виконати дію для {name}.",
+        "code": "Він запитує код: скористайтеся Home Assistant",
+        "now": "{degrees} зараз",
+        "again": "Спробувати ще раз",
+        "againAbout": "Одразу запитує ваш Home Assistant.",
+        "level": "Рівень {name}",
+        "warmer": "{name}: тепліше",
+        "colder": "{name}: холодніше",
+        "turnOn": "Увімкнути",
+        "turnOff": "Вимкнути",
+        "does": {
+          "on": "Увімкнути {name}",
+          "off": "Вимкнути {name}",
+          "open": "Відкрити {name}",
+          "close": "Закрити {name}",
+          "stop": "Зупинити {name}",
+          "lock": "Заблокувати {name}",
+          "unlock": "Розблокувати {name}",
+          "run": "Запустити {name}",
+          "play": "Відтворити на {name}",
+          "pause": "Призупинити {name}"
+        },
+        "states": {
+          "on": "Увімкнено",
+          "off": "Вимкнено",
+          "open": "Відкрито",
+          "closed": "Закрито",
+          "opening": "Відкривається…",
+          "closing": "Закривається…",
+          "locked": "Заблоковано",
+          "unlocked": "Розблоковано",
+          "locking": "Блокується…",
+          "unlocking": "Розблоковується…",
+          "jammed": "Заклинило",
+          "detected": "Виявлено",
+          "clear": "Нічого не виявлено",
+          "low": "Низький",
+          "normal": "Нормальний",
+          "connected": "Підключено",
+          "disconnected": "Відключено",
+          "wet": "Волого",
+          "dry": "Сухо",
+          "home": "Вдома",
+          "away": "Не вдома",
+          "playing": "Відтворюється",
+          "paused": "Призупинено",
+          "idle": "Очікування",
+          "buffering": "Завантаження…",
+          "heat": "Опалення",
+          "cool": "Охолодження",
+          "heat_cool": "Опалення та охолодження",
+          "auto": "Автоматично",
+          "drying": "Осушення повітря",
+          "fan_only": "Лише вентилятор",
+          "running": "Працює",
+          "unavailable": "Не відповідає",
+          "unknown": "Невідомо"
+        },
+        "kinds": {
+          "light": "Освітлення",
+          "switch": "Розетки та вимикачі",
+          "fan": "Вентилятори",
+          "humidifier": "Зволожувачі",
+          "cover": "Жалюзі, ролети та гаражні ворота",
+          "valve": "Клапани",
+          "lock": "Замки",
+          "climate": "Опалення та кондиціонування",
+          "media_player": "Музика та телевізори",
+          "scene": "Сцени",
+          "script": "Скрипти",
+          "button": "Кнопки",
+          "sensor": "Датчики",
+          "binary_sensor": "Датчики з двома станами",
+          "person": "Люди"
+        }
       },
       "web": {
         "put": "Опублікувати в мережі",
@@ -98670,6 +101058,16 @@
           "title": "Прибрати «{name}» з інтернету?",
           "what": "Її адреса перестане працювати для всіх. Якщо ви знову опублікуєте сторінку в інтернеті, вона отримає іншу адресу.",
           "do": "Прибрати з інтернету"
+        },
+        "deviceUnlock": {
+          "title": "Розблокувати «{name}»?",
+          "what": "Замок відкриється зараз. Той, хто за дверима, зможе увійти.",
+          "do": "Розблокувати"
+        },
+        "deviceOpen": {
+          "title": "Відкрити «{name}»?",
+          "what": "Воно відкриється зараз і залишатиметься відкритим, доки хтось його не закриє.",
+          "do": "Відкрити"
         }
       }
     },

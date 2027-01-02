@@ -266,5 +266,19 @@
     "menuAsked": "Proposez cinq dîners pour la semaine, avec des produits de saison, et la liste de ce qu’il faut acheter.",
     "menuSaid": "1. **Lundi** : soupe de poireaux et pommes de terre\n2. **Mardi** : pâtes aux petits pois et à la menthe\n3. **Mercredi** : poulet rôti, carottes nouvelles\n4. **Jeudi** : omelette aux épinards\n5. **Vendredi** : poisson au four, asperges\n\nLa liste de ce qu’il faut acheter se trouve dans les tâches de cet espace.",
     "bins": "Poubelles à sortir"
+  },
+  "home": {
+    "livingLamp": "Lampe du salon",
+    "heating": "Chauffage",
+    "frontDoor": "Porte d’entrée",
+    "shutter": "Volet de la chambre",
+    "garage": "Garage",
+    "radio": "Radio de la cuisine",
+    "garden": "Jardin",
+    "goodNight": "Bonne nuit",
+    "hallway": "Lumière du couloir",
+    "washing": "Machine à laver",
+    "window": "Fenêtre de la cuisine",
+    "power": "Puissance utilisée actuellement"
   }
 }

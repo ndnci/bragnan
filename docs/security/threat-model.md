@@ -397,6 +397,10 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   the way out of the person, without cookies; its words are plain text, its pictures are drawn again, and the true host is always shown.
 - The news of a page (ADR-0305) are read by the server, through the guard of the network, at addresses a person typed or agreed to: those that the assistant puts are asked for nothing until
   then, and wait again when it changes them, so a steered model cannot send a secret in one. What a feed says is shown as plain text, without its pictures, and is never given to the assistant.
+- The devices of a home on a page (ADR-0306) go through the connection of one person to their Home Assistant, with its key, which stays on the server: whoever else sees the page is told that they are
+  somebody else's, and the server refuses to read or to command them. Only a fixed list of actions exists, on the kinds of devices that are known, and only through a request that a person's press makes: no tool of the
+  assistant leads there, and its own way to the same API keeps asking. A connection that only reads commands nothing, a lock that wants a code is commanded in Home Assistant, unlocking or opening a door is asked first on the
+  screen, and each command is in the audit log.
 - A link to an answer (ADR-0158) opens a copy made when it was, never the account: no id, no file, nothing an API of
   the person says. Its token is after the `#` of the address, stored as a hash, and works for 90 days at most. The assistant cannot
   make one, and a private conversation has none.

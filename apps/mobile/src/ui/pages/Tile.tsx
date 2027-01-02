@@ -33,6 +33,7 @@ import { Failed, Line, LINES, styles } from "./parts";
 import { BriefTile } from "./BriefTile";
 import { ChartTile } from "./Chart";
 import { HtmlTile, SiteTile } from "./Embeds";
+import { DevicesTile } from "./DevicesTile";
 import { HabitsTile } from "./HabitsTile";
 import { MemoriesTile } from "./MemoriesTile";
 import { NewsTile } from "./NewsTile";
@@ -203,6 +204,8 @@ export function TileBody({ page, tile, tone }: { page: Page; tile: PageTile; ton
       return <BriefTile />;
     case "space":
       return <SpaceTile config={config} />;
+    case "devices":
+      return <DevicesTile config={config} tone={tone} />;
     case "news":
       return <NewsTile page={page} tile={tile} tone={tone} />;
     case "clock":

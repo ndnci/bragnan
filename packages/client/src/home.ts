@@ -1,0 +1,255 @@
+// The devices of a home on a page, for the web and the phone (ADR-0306). The server reads them in the Home Assistant that the
+// person connected (`crates/agent/src/home.rs`).
+
+import type { Schemas } from "@bragnan/sdk";
+
+export type HomeDevice = Schemas["HomeDevice"];
+export type HomeDeviceKind = Schemas["HomeDeviceKind"];
+export type HomeAction = Schemas["HomeAction"];
+export type Home = Schemas["Home"];
+
+/** Devices of one widget at most (`MAX_DEVICES` of `crates/pages/src/kinds.rs`). */
+export const MOST_DEVICES = 30;
+
+/** Home Assistant tells Bragnan nothing by itself: it is asked again while a page shows it, sooner while something moves. */
+const READ_MS = 15_000;
+const MOVING_MS = 2_000;
+/** When it did not answer. */
+const LATER_MS = 2 * 60_000;
+
+/** What a state is called, in `pages.devices.states` of the catalogs. */
+export const HOME_WORDS = [
+  "on",
+  "off",
+  "open",
+  "closed",
+  "opening",
+  "closing",
+  "locked",
+  "unlocked",
+  "locking",
+  "unlocking",
+  "jammed",
+  "detected",
+  "clear",
+  "low",
+  "normal",
+  "connected",
+  "disconnected",
+  "wet",
+  "dry",
+  "home",
+  "away",
+  "playing",
+  "paused",
+  "idle",
+  "buffering",
+  "heat",
+  "cool",
+  "heat_cool",
+  "auto",
+  "drying",
+  "fan_only",
+  "running",
+  "unavailable",
+  "unknown",
+] as const;
+export type HomeWord = (typeof HOME_WORDS)[number];
+
+/** What a sensor with two states means by them: the first is `on`. */
+const TWO_STATES: Record<string, readonly [HomeWord, HomeWord]> = {
+  door: ["open", "closed"],
+  window: ["open", "closed"],
+  garage_door: ["open", "closed"],
+  opening: ["open", "closed"],
+  lock: ["unlocked", "locked"],
+  battery: ["low", "normal"],
+  connectivity: ["connected", "disconnected"],
+  moisture: ["wet", "dry"],
+  presence: ["home", "away"],
+  motion: ["detected", "clear"],
+  moving: ["detected", "clear"],
+  occupancy: ["detected", "clear"],
+  smoke: ["detected", "clear"],
+  gas: ["detected", "clear"],
+  carbon_monoxide: ["detected", "clear"],
+  problem: ["detected", "clear"],
+  safety: ["detected", "clear"],
+  sound: ["detected", "clear"],
+  tamper: ["detected", "clear"],
+  vibration: ["detected", "clear"],
+};
+
+const isWord = (word: string): word is HomeWord => (HOME_WORDS as readonly string[]).includes(word);
+
+/** The word for its state; `null` when there is none to say: a figure, the name of a place, a scene. */
+export function wordOf(device: Pick<HomeDevice, "kind" | "state" | "class">): HomeWord | null {
+  const { kind, state } = device;
+  if (state === "unavailable") return "unavailable";
+  // The state of a scene or of a button is when it was last pressed, or nothing yet.
+  if (kind === "scene" || kind === "button") return null;
+  if (state === "unknown") return "unknown";
+  if (kind === "sensor") return null;
+  if (kind === "script") return state === "on" ? "running" : null;
+  if (kind === "person") return state === "home" ? "home" : state === "not_home" ? "away" : null;
+  if (kind === "climate" && state === "dry") return "drying";
+  if (kind === "binary_sensor" && (state === "on" || state === "off")) {
+    const pair = TWO_STATES[device.class ?? ""];
+    return pair ? pair[state === "on" ? 0 : 1] : state;
+  }
+  return isWord(state) ? state : null;
+}
+
+/** It is lit, open, running: drawn in colour. */
+export function isActive({ kind, state }: Pick<HomeDevice, "kind" | "state">): boolean {
+  switch (kind) {
+    case "sensor":
+    case "scene":
+    case "button":
+      return false;
+    case "person":
+      return state === "home";
+    case "lock":
+      return !["locked", "unavailable", "unknown"].includes(state);
+    case "media_player":
+      return state === "playing" || state === "buffering" || state === "on";
+    default:
+      return !["off", "closed", "unavailable", "unknown"].includes(state);
+  }
+}
+
+/** What pressing the device itself does; `null` when it has buttons of its own, or only says something. */
+export function pressOf(device: HomeDevice): HomeAction | null {
+  const has = (action: HomeAction) => (device.can.includes(action) ? action : null);
+  switch (device.kind) {
+    case "light":
+    case "switch":
+    case "fan":
+    case "humidifier":
+      return has(isActive(device) ? "off" : "on");
+    case "lock":
+      return has(device.state === "locked" ? "unlock" : "lock");
+    case "media_player":
+      return device.state === "playing"
+        ? has("pause")
+        : (has("play") ?? has(isActive(device) ? "off" : "on"));
+    case "scene":
+    case "script":
+    case "button":
+      return has("run");
+    default:
+      return null;
+  }
+}
+
+/** What lets somebody in: it is asked before it is done. */
+export function letsIn(
+  device: Pick<HomeDevice, "kind" | "class">,
+  action: HomeAction,
+): "unlock" | "open" | null {
+  if (action === "unlock") return "unlock";
+  const opens = device.kind === "cover" && ["garage", "door", "gate"].includes(device.class ?? "");
+  return opens && (action === "open" || action === "level") ? "open" : null;
+}
+
+/** As it will be once the press is done, until it is read again: nobody waits for a light to see its switch move. */
+export function pressed(device: HomeDevice, action: HomeAction, value?: number): HomeDevice {
+  switch (action) {
+    case "on":
+      // The mode that a heating comes back to is not known here.
+      return device.kind === "climate" ? device : { ...device, state: "on" };
+    case "off":
+      return { ...device, state: "off" };
+    case "level":
+      if (device.kind === "light" || device.kind === "fan")
+        return { ...device, level: value, state: value ? "on" : "off" };
+      return { ...device, level: value };
+    case "temperature":
+      return { ...device, target: value };
+    case "open":
+      return { ...device, state: "opening" };
+    case "close":
+      return { ...device, state: "closing" };
+    case "lock":
+      return { ...device, state: "locking" };
+    case "unlock":
+      return { ...device, state: "unlocking" };
+    case "play":
+      return { ...device, state: "playing" };
+    case "pause":
+      return { ...device, state: "paused" };
+    default:
+      return device;
+  }
+}
+
+/** What was asked, put in what was read. */
+export const withPressed = (home: Home, id: string, action: HomeAction, value?: number): Home => ({
+  ...home,
+  devices: home.devices?.map((d) => (d.id === id ? pressed(d, action, value) : d)),
+});
+
+const MOVING = ["opening", "closing", "locking", "unlocking", "buffering"];
+
+/** When it is read again, from what was read. */
+export function readAgainIn(home: Home | undefined): number {
+  if (!home || home.problem) return LATER_MS;
+  return home.devices?.some((d) => MOVING.includes(d.state)) ? MOVING_MS : READ_MS;
+}
+
+/** Between what a heating is set, and by how much. */
+export function degreesOf(device: Pick<HomeDevice, "least" | "most" | "step">) {
+  const step = device.step && device.step > 0 ? device.step : 0.5;
+  return { least: device.least ?? 5, most: device.most ?? 35, step };
+}
+
+/** One step warmer or colder, without the crumbs of a sum of decimals; `null` at the end of its range. */
+export function warmer(device: HomeDevice, by: 1 | -1): number | null {
+  const { least, most, step } = degreesOf(device);
+  if (device.target === null || device.target === undefined) return null;
+  const next = Number((device.target + by * step).toFixed(2));
+  return next < least || next > most ? null : next;
+}
+
+/** What the web and the phone say a device with: their catalogs, and the numbers and dates of their language. */
+export interface HomeSpeech {
+  state: (word: HomeWord) => string;
+  /** What it is now, beside what was asked of it. */
+  now: (degrees: string) => string;
+  /** That it asks for a code. */
+  code: () => string;
+  number: (n: number, options: { maximumFractionDigits?: number; style?: "percent" }) => string;
+  date: (at: Date) => string;
+}
+
+/** A figure is never cut from its unit at the end of a line. */
+const withUnit = (figure: string, unit: string) => `${figure}\u00a0${unit}`;
+
+export function degreesSaid(n: number, unit: string | null | undefined, { number }: HomeSpeech): string {
+  const said = number(n, { maximumFractionDigits: 1 });
+  return unit ? withUnit(said, unit) : `${said}°`;
+}
+
+function figureOf({ state, unit, class: what }: HomeDevice, speech: HomeSpeech): string {
+  const at = what === "timestamp" ? Date.parse(state) : Number.NaN;
+  if (!Number.isNaN(at)) return speech.date(new Date(at));
+  const n = state.trim() === "" ? Number.NaN : Number(state);
+  if (!Number.isFinite(n)) return state;
+  const said = speech.number(n, { maximumFractionDigits: 2 });
+  return unit ? withUnit(said, unit) : said;
+}
+
+/** What a device says now: a word, a figure with its unit, what is played. Empty for what only has a name, as a scene. */
+export function saidOf(device: HomeDevice, speech: HomeSpeech): string {
+  const word = wordOf(device);
+  const state = word && speech.state(word);
+  if (device.code) return state ? `${state} · ${speech.code()}` : speech.code();
+  if (device.kind === "climate" && typeof device.current === "number") {
+    const now = speech.now(degreesSaid(device.current, device.unit, speech));
+    return state ? `${state} · ${now}` : now;
+  }
+  if (!state) return device.kind === "sensor" || device.kind === "person" ? figureOf(device, speech) : "";
+  if (device.playing && word !== "off") return `${state} · ${device.playing}`;
+  const level = isActive(device) && device.kind !== "media_player" && device.level;
+  return level ? `${state} · ${speech.number(level / 100, { style: "percent" })}` : state;
+}

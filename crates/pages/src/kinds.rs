@@ -25,6 +25,9 @@ const MAX_ADDRESS: usize = 2000;
 const MAX_FEEDS: usize = 12;
 /// The longest address of one.
 const MAX_FEED: usize = 500;
+/// Devices of a home on one widget (`packages/client/src/home.ts`), and the longest name of one.
+const MAX_DEVICES: usize = 30;
+const MAX_DEVICE: usize = 255;
 const MAX_MINUTES: i64 = 1440;
 /// Data that one widget names, and conditions of a table that follow some (ADR-0285).
 const MAX_NAMES: usize = 40;
@@ -50,6 +53,8 @@ const SCENE: &str = "SELECT EXISTS (SELECT 1 FROM files WHERE id = $1 AND delete
 const TABLE: &str = "SELECT EXISTS (SELECT 1 FROM data_tables WHERE id = $1)";
 /// A shared space of the caller, and one of its conversations.
 const SPACE: &str = "SELECT EXISTS (SELECT 1 FROM workspaces WHERE id = $1 AND kind <> 'personal')";
+/// An API that the caller connected.
+const CONNECTION: &str = "SELECT EXISTS (SELECT 1 FROM api_connections WHERE id = $1)";
 const FOLDER: &str = "SELECT EXISTS (SELECT 1 FROM folders WHERE id = $1 AND deleted_at IS NULL)";
 
 #[derive(Debug, Deserialize)]
@@ -459,6 +464,13 @@ pub(crate) async fn checked(tx: &mut Tx, kind: &str, config: &Value) -> Result<V
                 kept.insert("outside".into(), json!(true));
             }
         }
+        // Devices of the home that the caller connected (ADR-0306): nobody else reads them, whoever sees the page.
+        "devices" => {
+            let home = id("connection_id")?.ok_or_else(|| Error::field("connection_id", "required"))?;
+            there(tx, CONNECTION, home, "connection_id").await?;
+            kept.insert("connection_id".into(), json!(home));
+            kept.insert("devices".into(), json!(devices(given)?));
+        }
         // The last conversations of a shared space, or one of them: whoever is not in the space sees none (ADR-0305).
         "space" => {
             let space = id("space_id")?.ok_or_else(|| Error::field("space_id", "required"))?;
@@ -841,6 +853,38 @@ fn feeds(given: &Map<String, Value>) -> Result<Vec<String>, Error> {
     match all.len() {
         0 => Err(Error::field("feeds", "required")),
         n if n > MAX_FEEDS => Err(Error::field("feeds", "too_many")),
+        _ => Ok(all),
+    }
+}
+
+/// The devices of a home that are shown, as Home Assistant names them (`light.kitchen`), each once.
+fn devices(given: &Map<String, Value>) -> Result<Vec<&str>, Error> {
+    let mut all: Vec<&str> = Vec::new();
+    for one in given
+        .get("devices")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+    {
+        let said = one.as_str().map_or("", str::trim);
+        let named = said.split_once('.').is_some_and(|(domain, name)| {
+            let plain = |s: &str| {
+                !s.is_empty()
+                    && s.bytes()
+                        .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_')
+            };
+            said.len() <= MAX_DEVICE && plain(domain) && plain(name)
+        });
+        if !named {
+            return Err(Error::field("devices", "invalid"));
+        }
+        if !all.contains(&said) {
+            all.push(said);
+        }
+    }
+    match all.len() {
+        0 => Err(Error::field("devices", "required")),
+        n if n > MAX_DEVICES => Err(Error::field("devices", "too_many")),
         _ => Ok(all),
     }
 }

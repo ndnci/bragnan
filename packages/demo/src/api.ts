@@ -7,6 +7,7 @@
 
 import pageTiles from "../../../contracts/page-tiles.json";
 import { around } from "./around";
+import { DemoHome } from "./home";
 import { DemoBoard } from "./board";
 import { Contract, isItem, type ApiDocument, type Item, type Operation } from "./contract";
 import { daysSince, shiftDates } from "./dates";
@@ -33,6 +34,7 @@ const FILES = "/api/v1/files";
 const TABLES = "/api/v1/tables";
 const PAGES = "/api/v1/pages";
 const VALUES = "/api/v1/values";
+const HOME = "/api/v1/home/";
 const PUBLIC_PAGES = "/api/v1/me/public-pages";
 const PAGE_DOMAINS = "/api/v1/me/page-domains";
 const VISIT = "/api/v1/shared/page";
@@ -212,6 +214,7 @@ export class DemoApi {
   private readonly tables: DemoTables;
   private readonly pages: DemoPages;
   private readonly life: DemoLife;
+  private readonly home: DemoHome;
   private readonly spaces: DemoSpaces;
   private signedIn = true;
   private readonly now: () => number;
@@ -264,6 +267,7 @@ export class DemoApi {
       options.starts,
     );
     this.life = new DemoLife(this.state);
+    this.home = new DemoHome(this.now);
     this.spaces = new DemoSpaces(this.state);
     if (options.cards) {
       this.deal();
@@ -313,6 +317,7 @@ export class DemoApi {
     if (m === "POST" && path === VISIT) return this.visit(isItem(input) ? input : {});
     if (path === PAGES || path.startsWith(`${PAGES}/`)) return this.page(m, url, isItem(input) ? input : {});
     if (this.spaces.has(m, path)) return this.thread(m, url, isItem(input) ? input : {});
+    if (path.startsWith(HOME)) return this.devices(m, url, isItem(input) ? input : {});
     if (path === VALUES || path.startsWith(`${VALUES}/`))
       return this.value(m, url, isItem(input) ? input : {});
     if (m === "GET" || m === "HEAD") return this.read(url);
@@ -393,6 +398,14 @@ export class DemoApi {
   /** Something that changes when one of these conversations does. */
   said(): string {
     return this.spaces.signature();
+  }
+
+  /** The lights, the heating and the shutters of the fictional home (ADR-0306). */
+  private devices(method: string, url: URL, input: Item): Response {
+    const answer = this.home.answer(method, url, input);
+    return answer === undefined
+      ? problem(404, "No such home.", "not_found")
+      : json(200, this.inWords(answer));
   }
 
   /** Data that the widgets of pages share (ADR-0285). */

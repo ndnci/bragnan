@@ -105,6 +105,7 @@ the widget from there. On a phone, press the eye of a widget.
 | Video or music | One of your files, or the page of a video, a song or a playlist: see [below](#a-video-or-music) |
 | 3D object | A `.glb` or `.stl` model of your files, or a scene that Bragnan made, to turn around: see [below](#a-3d-object) |
 | News | The last articles of the sites you choose, in one list: see [below](#news) |
+| Connected home | The lights, the shutters, the heating and the sensors of your Home Assistant, with their buttons: see [below](#a-connected-home) |
 | Website | The page of another site, inside yours: see [below](#a-site-or-your-own-code) |
 | HTML | Code you write, or the code a site gives to paste: see [below](#a-site-or-your-own-code) |
 | Spending | What the models cost this month, and how close your limits are |
@@ -279,6 +280,23 @@ Type the address of each site, up to 12: the home page of a newspaper or of a bl
 - **Your server reads the sites**, at most twice an hour for each, and keeps nothing for good. They do not learn who looks at your page. Their pictures are left out for the same reason.
 - **What Bragnan adds waits for you.** You can ask Bragnan for the news of some sites. It reads none of them before you look at their addresses and press **Read these sites**.
 
+### A connected home
+
+Your lights, sockets, shutters, locks, heating, music, scenes and sensors, on a page, if you have [Home Assistant](https://www.home-assistant.io/).
+
+1. In **My Bragnan → APIs**, connect **Home Assistant**: its address, and a key that you make in your profile there. The key stays in your vault.
+2. To command your devices from your pages, and not only see them, let this connection change things.
+3. On a page, add **Connected home** and choose up to 30 devices. They keep the names they have in Home Assistant, in the order you choose them.
+
+What you can do with it:
+
+- **Press a light, a socket, a lock or a scene** to use it. A slider sets how bright a light is or how far a shutter is open, and two buttons set the heating.
+- **Unlocking, and opening a garage, a door or a gate, asks you first**, every time. A lock that wants a code is commanded in Home Assistant.
+- **Nothing happens without a press.** Bragnan never commands a device by itself from a page.
+- **Only you see your home.** On a page you share, the others read that these devices are somebody else's.
+
+The widget looks at your home every few seconds while the page is open, and not at all otherwise.
+
 ### The weather
 
 It comes from [Open-Meteo](https://open-meteo.com/). Your server asks for it, never your browser nor your phone: only the city you look for,
@@ -433,6 +451,8 @@ bragnan pages put "Work" site --with "url=https://status.example.org"
 bragnan pages put "Morning" news --with feed=example.org --with feed=blog.example.com/rss
 bragnan pages put "Morning" brief
 bragnan pages put "Morning" space --with "space=Home"
+bragnan pages put "Evening" devices --with "device=Living room lamp" --with device=lock.front_door
+bragnan pages press "Evening" <widget> "Living room lamp" off    # or 40%, 20.5 degrees, open, lock…
 bragnan pages put "Work" html --with html=counter.html   # --with outside=yes lets it reach other sites
 bragnan pages put "Trip" map --with "city=Porto" --with "city=Lisbon" --with way=transit
 bragnan pages forget Guests

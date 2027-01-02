@@ -19907,6 +19907,148 @@
         }
       }
     },
+    "/api/v1/home/{id}": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "The devices of a home, as they are now.",
+        "operationId": "getHome",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The connection to Home Assistant",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "devices",
+            "in": "query",
+            "description": "The ids of the devices, separated by commas, in the order they come back. Without it, every device that can be shown.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "As they are now; why there is nothing is in `problem`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Home"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/home/{id}/command": {
+      "post": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "What a person asks of a device by pressing. Home Assistant answers once it is done.",
+        "operationId": "commandHome",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The connection to Home Assistant",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandHome"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Done, or why it was not in `problem`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Commanded"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/hooks/{id}": {
       "post": {
         "tags": [
@@ -54059,6 +54201,49 @@
           }
         }
       },
+      "CommandHome": {
+        "type": "object",
+        "required": [
+          "device",
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/HomeAction"
+          },
+          "device": {
+            "type": "string",
+            "description": "`light.kitchen`"
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "For `level`, in percent, and for `temperature`, in degrees."
+          }
+        }
+      },
+      "Commanded": {
+        "type": "object",
+        "properties": {
+          "problem": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it was not done: the codes of `LiveView`, or `read_only`."
+          },
+          "said": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What Home Assistant said of it."
+          }
+        }
+      },
       "CompanyDirectory": {
         "type": "object",
         "required": [
@@ -60339,6 +60524,178 @@
         "enum": [
           "memory",
           "chunk"
+        ]
+      },
+      "Home": {
+        "type": "object",
+        "required": [
+          "commands"
+        ],
+        "properties": {
+          "commands": {
+            "type": "boolean",
+            "description": "This connection may command, and not only read."
+          },
+          "devices": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/HomeDevice"
+            },
+            "description": "Nothing: nobody asked, or it could not be read."
+          },
+          "problem": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why there is nothing: the codes of `LiveView`, or `not_a_home`."
+          }
+        }
+      },
+      "HomeAction": {
+        "type": "string",
+        "description": "What a person can ask of a device. `level` and `temperature` come with a value.",
+        "enum": [
+          "on",
+          "off",
+          "level",
+          "open",
+          "close",
+          "stop",
+          "lock",
+          "unlock",
+          "temperature",
+          "run",
+          "play",
+          "pause"
+        ]
+      },
+      "HomeDevice": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "name",
+          "state",
+          "code",
+          "can"
+        ],
+        "properties": {
+          "can": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HomeAction"
+            },
+            "description": "What can be asked of it now."
+          },
+          "class": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What it measures or opens: `temperature`, `garage`, `motion`."
+          },
+          "code": {
+            "type": "boolean",
+            "description": "It wants a code: it is commanded in Home Assistant."
+          },
+          "current": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Of a heating: what it is now, what was asked, and between what it can be set."
+          },
+          "id": {
+            "type": "string",
+            "description": "`light.kitchen`"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/HomeDeviceKind"
+          },
+          "least": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
+          },
+          "level": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "In percent, when it has one.",
+            "minimum": 0
+          },
+          "most": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name it has in Home Assistant."
+          },
+          "playing": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What is played."
+          },
+          "state": {
+            "type": "string",
+            "description": "As Home Assistant says it: `on`, `closing`, `21.4`, `unavailable`."
+          },
+          "step": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
+          },
+          "target": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double"
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "HomeDeviceKind": {
+        "type": "string",
+        "description": "What a device is: the domain of its entity. What is not here is not shown.",
+        "enum": [
+          "light",
+          "switch",
+          "fan",
+          "humidifier",
+          "cover",
+          "valve",
+          "lock",
+          "climate",
+          "media_player",
+          "scene",
+          "script",
+          "button",
+          "sensor",
+          "binary_sensor",
+          "person"
         ]
       },
       "HostedInterval": {

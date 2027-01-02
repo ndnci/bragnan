@@ -50,6 +50,7 @@ import { ChartFields } from "./Chart";
 import { HtmlFields, SiteFields } from "./Embeds";
 import { FormFields } from "./FormTile";
 import { GaugeFields } from "./Gauges";
+import { DevicesFields } from "./DevicesTile";
 import { HabitFields } from "./HabitsTile";
 import { QrField } from "./QrTile";
 import { MediaFields } from "./MediaTile";
@@ -272,6 +273,7 @@ function Fields({
     (kind === "site" && !frameAddress(config.url ?? "")) ||
     (kind === "news" && !config.feeds?.some((f) => feedAddress(f))) ||
     (kind === "space" && !config.space_id) ||
+    (kind === "devices" && !config.devices?.length) ||
     (kind === "html" && !config.html?.trim()) ||
     (kind === "map" && !config.places?.length && !config.values?.length && !config.me) ||
     (kind === "timeline" && !timelineReady(config)) ||
@@ -412,6 +414,7 @@ function Fields({
       {kind === "media" && <MediaFields config={config} onChange={setConfig} />}
       {kind === "site" && <SiteFields config={config} onChange={setConfig} />}
       {kind === "news" && <NewsFields config={config} onChange={setConfig} />}
+      {kind === "devices" && <DevicesFields config={config} onChange={setConfig} />}
       {kind === "space" && <SpaceFields config={config} onChange={setConfig} />}
       {kind === "html" && <HtmlFields config={config} onChange={setConfig} />}
       {kind === "scene" && <SceneField config={config} onChange={setConfig} />}

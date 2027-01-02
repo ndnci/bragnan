@@ -27,7 +27,7 @@ use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
 use crate::policy::{self, Decision};
-use crate::tools::apis::{self, Caller, Unsent};
+use crate::tools::apis::{self, Caller, MAX_ANSWER, Unsent};
 
 /// Seconds an answer keeps what it read, when it does not say.
 const KEEP: i32 = 300;
@@ -247,6 +247,7 @@ impl Live<'_> {
             envelope: self.envelope,
             private: self.private,
             tunnels: self.tunnels,
+            most: MAX_ANSWER,
         }
     }
 
@@ -486,8 +487,22 @@ impl Live<'_> {
         told: &Value,
         asks: &str,
     ) -> Result<Result<Value, Problem>, Error> {
+        self.asked_up_to(c, told, asks, MAX_ANSWER).await
+    }
+
+    /// The same, for what may be longer: `most` bytes.
+    pub(crate) async fn asked_up_to(
+        &self,
+        c: &Connection,
+        told: &Value,
+        asks: &str,
+        most: usize,
+    ) -> Result<Result<Value, Problem>, Error> {
         let problem = |code: &str, words: String| Ok(Err((code.to_owned(), words)));
-        let caller = self.caller();
+        let caller = Caller {
+            most,
+            ..self.caller()
+        };
         // Boxed: the type of a request is so deep that what holds this one could not be compiled.
         let answer: BoxFuture<'_, _> = Box::pin(async {
             let target = caller.target(c)?;
@@ -517,6 +532,25 @@ impl Live<'_> {
             return problem("refused", said(&answer.body).unwrap_or_default());
         }
         Ok(Ok(value))
+    }
+
+    /// Sends what a person just asked for: why it was not done, and what the API said of it.
+    pub(crate) async fn sent(
+        &self,
+        c: &Connection,
+        told: &Value,
+    ) -> Result<Result<(), (String, Option<String>)>, Error> {
+        let caller = self.caller();
+        let answer: BoxFuture<'_, _> = Box::pin(async { caller.send(c, &caller.target(c)?, told).await });
+        Ok(match answer.await {
+            Err(why) => Err((unsent(why)?.0, None)),
+            Ok(answer) => match refused(answer.status) {
+                None => Ok(()),
+                // It answers, and could not do it.
+                Some("unreachable") if answer.status == 500 => Err(("refused".into(), said(&answer.body))),
+                Some(code) => Err((code.into(), said(&answer.body))),
+            },
+        })
     }
 
     /// Reads the API once, and fills the view with what it answered.

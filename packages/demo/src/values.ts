@@ -95,7 +95,7 @@ export class DemoValues {
 
   /** An API among those that are connected, once: that of the demo, or the one a page begins with. */
   connect(given: Item = SENSORS): string {
-    const { name, ...asked } = given;
+    const { name, allow_changes = false, ...asked } = given;
     const { body } = this.state.entries.get(`GET ${APIS}`) ?? {};
     const all = Array.isArray(body) ? body.filter(isItem) : [];
     const there = all.find((a) => isItem(a.setup) && a.setup.base_url === asked.base_url);
@@ -106,7 +106,7 @@ export class DemoValues {
       name,
       slug: fold(text(name)).replace(/[^a-z0-9]+/g, "_"),
       enabled: true,
-      allow_changes: false,
+      allow_changes,
       key_missing: false,
       operations: documented.length,
       source: "written",

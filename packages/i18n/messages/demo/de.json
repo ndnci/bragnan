@@ -266,5 +266,19 @@
     "menuAsked": "Schlage fünf Abendessen für die Woche vor, mit saisonalen Zutaten, und die Einkaufsliste.",
     "menuSaid": "1. **Montag**: Lauch-Kartoffel-Suppe\n2. **Dienstag**: Pasta mit Erbsen und Minze\n3. **Mittwoch**: Brathähnchen, junge Karotten\n4. **Donnerstag**: Spinatomelett\n5. **Freitag**: gebackener Fisch, Spargel\n\nDie Einkaufsliste befindet sich in den Aufgaben dieses Arbeitsbereichs.",
     "bins": "Mülltonnen rausstellen"
+  },
+  "home": {
+    "livingLamp": "Wohnzimmerlampe",
+    "heating": "Heizung",
+    "frontDoor": "Haustür",
+    "shutter": "Schlafzimmerrollladen",
+    "garage": "Garage",
+    "radio": "Küchenradio",
+    "garden": "Garten",
+    "goodNight": "Gute Nacht",
+    "hallway": "Flurlicht",
+    "washing": "Waschmaschine",
+    "window": "Küchenfenster",
+    "power": "Aktueller Stromverbrauch"
   }
 }

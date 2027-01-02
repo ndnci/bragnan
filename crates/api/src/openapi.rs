@@ -545,6 +545,8 @@ use crate::{error, routes};
         routes::local_models::set_settings,
         routes::framing::get,
         routes::news::get,
+        routes::home::get,
+        routes::home::command,
         routes::weather::get,
         routes::weather::places,
         routes::rates::get,

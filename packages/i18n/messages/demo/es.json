@@ -266,5 +266,19 @@
     "menuAsked": "Propón cinco cenas para la semana, con lo que está de temporada, y la lista de lo que hay que comprar.",
     "menuSaid": "1. **Lunes**: sopa de puerro y patata\n2. **Martes**: pasta con guisantes y menta\n3. **Miércoles**: pollo asado, zanahorias nuevas\n4. **Jueves**: tortilla de espinacas\n5. **Viernes**: pescado al horno, espárragos\n\nLa lista de lo que hay que comprar está en las tareas de este espacio.",
     "bins": "Cubos de basura para sacar"
+  },
+  "home": {
+    "livingLamp": "Lámpara del salón",
+    "heating": "Calefacción",
+    "frontDoor": "Puerta principal",
+    "shutter": "Persiana del dormitorio",
+    "garage": "Garaje",
+    "radio": "Radio de la cocina",
+    "garden": "Jardín",
+    "goodNight": "Buenas noches",
+    "hallway": "Luz del pasillo",
+    "washing": "Lavadora",
+    "window": "Ventana de la cocina",
+    "power": "Consumo actual"
   }
 }

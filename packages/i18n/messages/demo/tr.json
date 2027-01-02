@@ -266,5 +266,19 @@
     "menuAsked": "Mevsimindeki malzemelerle hafta için beş akşam yemeği ve alınacaklar listesi önerin.",
     "menuSaid": "1. **Pazartesi**: pırasa ve patates çorbası\n2. **Salı**: bezelye ve naneli makarna\n3. **Çarşamba**: fırında tavuk, taze havuç\n4. **Perşembe**: ıspanaklı omlet\n5. **Cuma**: fırında balık, kuşkonmaz\n\nAlınacaklar listesi bu mekânın görevlerinde.",
     "bins": "Dışarı çıkarılacak çöp kutuları"
+  },
+  "home": {
+    "livingLamp": "Salon lambası",
+    "heating": "Isıtma",
+    "frontDoor": "Ön kapı",
+    "shutter": "Yatak odası panjuru",
+    "garage": "Garaj",
+    "radio": "Mutfak radyosu",
+    "garden": "Bahçe",
+    "goodNight": "İyi geceler",
+    "hallway": "Koridor ışığı",
+    "washing": "Çamaşır makinesi",
+    "window": "Mutfak penceresi",
+    "power": "Şu an kullanılan güç"
   }
 }

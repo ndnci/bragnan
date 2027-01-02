@@ -21,6 +21,7 @@ import { AskTile } from "./AskTile";
 import { BriefTile } from "./BriefTile";
 import { ButtonsTile } from "./ButtonsTile";
 import { ChartTile } from "./ChartTile";
+import { DevicesTile } from "./DevicesTile";
 import { HtmlTile, SiteTile } from "./EmbedTiles";
 import { FormTile } from "./FormTile";
 import { HabitsTile } from "./HabitsTile";
@@ -211,6 +212,8 @@ export function TileBody({ page, tile }: { page: Page; tile: PageTile }) {
       ) : null;
     case "chart":
       return config.table_id ? <ChartTile id={config.table_id} config={config} /> : null;
+    case "devices":
+      return <DevicesTile config={config} />;
     case "news":
       return <NewsTile page={page} tile={tile} />;
     case "site":

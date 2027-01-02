@@ -3172,7 +3172,8 @@
         "not_json": "{api} respondeu com algo que não são dados.",
         "misfit": "A resposta de {api} não se adequa aqui.",
         "way_out": "A via de saída escolhida para as APIs não deixou passar nada. Verifique-a, ou desligue-a, em Vias de saída.",
-        "address_refused": "Esta API recusa o endereço do servidor. Uma via de saída pode ajudar: escolha uma para as APIs em Vias de saída."
+        "address_refused": "Esta API recusa o endereço do servidor. Uma via de saída pode ajudar: escolha uma para as APIs em Vias de saída.",
+        "not_a_home": "{api} não é um Home Assistant."
       }
     },
     "media": {
@@ -17505,6 +17506,16 @@
       "title": "Pausar “{name}”?",
       "what": "Já não responde neste espaço. {who} é avisado e é o único que o pode ativar novamente.",
       "do": "Pausar"
+    },
+    "deviceUnlock": {
+      "title": "Desbloquear “{name}”?",
+      "what": "A fechadura abre agora. Quem estiver à porta pode entrar.",
+      "do": "Desbloquear"
+    },
+    "deviceOpen": {
+      "title": "Abrir “{name}”?",
+      "what": "Abre agora e fica aberto até alguém o fechar.",
+      "do": "Abrir"
     }
   },
   "brief": {
@@ -18435,6 +18446,10 @@
       "terminal": {
         "name": "Terminal",
         "about": "Escreva comandos no servidor. Para quem gere este Bragnan, com um código de cada vez."
+      },
+      "devices": {
+        "name": "Casa ligada",
+        "about": "As luzes, as persianas, o aquecimento e os sensores do seu Home Assistant, com os respetivos botões."
       }
     },
     "groups": {
@@ -18514,7 +18529,12 @@
       "travel": "Viagem",
       "trip": "Viagem ao Porto",
       "weekend": "Como estará o tempo este fim de semana?",
-      "what": "O quê"
+      "what": "O quê",
+      "lamp": "Candeeiro da sala",
+      "heating": "Aquecimento",
+      "shutter": "Persiana do quarto",
+      "frontDoor": "Porta da frente",
+      "evening": "Noite tranquila"
     },
     "tile": {
       "add": "Adicionar um widget",
@@ -19368,6 +19388,96 @@
       "wish": "O seu pedido",
       "addPicture": "Adicionar uma imagem",
       "optional": "Opcional"
+    },
+    "devices": {
+      "which": "Casa",
+      "whichChoose": "Escolher uma casa",
+      "devices": "Dispositivos",
+      "devicesAbout": "Luzes, tomadas, persianas, fechaduras, aquecimento, cenas, sensores: pela ordem que escolher. Só são comandados quando carrega.",
+      "devicesChoose": "Escolher dispositivos",
+      "devicesNone": "O Home Assistant não tem nenhum dispositivo com este nome.",
+      "none": "Ligue primeiro o seu Home Assistant: o endereço e uma chave que cria no seu perfil no Home Assistant. A chave fica no seu cofre.",
+      "connect": "Ligar o Home Assistant",
+      "notYours": "Estes são os dispositivos da casa de outra pessoa: só quem a ligou os vê.",
+      "readOnly": "A sua ligação ao Home Assistant só lê: nada pode ser comandado a partir daqui.",
+      "readOnlyFields": "A sua ligação ao Home Assistant só lê. Para comandar os seus dispositivos a partir de uma página, permita que altere coisas, nas suas APIs.",
+      "allow": "Permitir que altere coisas",
+      "gone": "{count, plural, one {O Home Assistant já não tem este dispositivo:} other {O Home Assistant já não tem estes dispositivos:}}",
+      "notDone": "{name} não o fez.",
+      "code": "Pede um código: use o Home Assistant",
+      "now": "{degrees} agora",
+      "again": "Tentar novamente",
+      "againAbout": "Pergunta ao seu Home Assistant de imediato.",
+      "level": "Nível de {name}",
+      "warmer": "{name}: mais quente",
+      "colder": "{name}: mais frio",
+      "turnOn": "Ligar",
+      "turnOff": "Desligar",
+      "does": {
+        "on": "Ligar {name}",
+        "off": "Desligar {name}",
+        "open": "Abrir {name}",
+        "close": "Fechar {name}",
+        "stop": "Parar {name}",
+        "lock": "Trancar {name}",
+        "unlock": "Destrancar {name}",
+        "run": "Iniciar {name}",
+        "play": "Reproduzir em {name}",
+        "pause": "Pausar {name}"
+      },
+      "states": {
+        "on": "Ligado",
+        "off": "Desligado",
+        "open": "Aberto",
+        "closed": "Fechado",
+        "opening": "A abrir…",
+        "closing": "A fechar…",
+        "locked": "Trancado",
+        "unlocked": "Destrancado",
+        "locking": "A trancar…",
+        "unlocking": "A destrancar…",
+        "jammed": "Encravado",
+        "detected": "Detetado",
+        "clear": "Nada detetado",
+        "low": "Baixo",
+        "normal": "Normal",
+        "connected": "Ligado",
+        "disconnected": "Desligado",
+        "wet": "Molhado",
+        "dry": "Seco",
+        "home": "Em casa",
+        "away": "Fora de casa",
+        "playing": "A reproduzir",
+        "paused": "Em pausa",
+        "idle": "Inativo",
+        "buffering": "A carregar…",
+        "heat": "A aquecer",
+        "cool": "A arrefecer",
+        "heat_cool": "Aquecimento e arrefecimento",
+        "auto": "Automático",
+        "drying": "A secar o ar",
+        "fan_only": "Apenas ventoinha",
+        "running": "Em funcionamento",
+        "unavailable": "Não responde",
+        "unknown": "Desconhecido"
+      },
+      "kinds": {
+        "light": "Luzes",
+        "switch": "Tomadas e interruptores",
+        "fan": "Ventoinhas",
+        "humidifier": "Humidificadores",
+        "cover": "Estores, persianas e portas de garagem",
+        "valve": "Válvulas",
+        "lock": "Fechaduras",
+        "climate": "Aquecimento e ar condicionado",
+        "media_player": "Música e televisões",
+        "scene": "Cenas",
+        "script": "Scripts",
+        "button": "Botões",
+        "sensor": "Sensores",
+        "binary_sensor": "Sensores com dois estados",
+        "person": "Pessoas"
+      }
     }
   },
   "signInProtection": {

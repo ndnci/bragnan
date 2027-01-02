@@ -290,7 +290,8 @@
         "not_json": "{api} svarte med noe som ikke er data.",
         "misfit": "Det {api} svarte passer ikke her.",
         "way_out": "Internettutgangen som er valgt for API-er, slapp ingenting gjennom. Sjekk den, eller slå den av, i Internettutganger.",
-        "address_refused": "Denne API-en avviser adressen til serveren. En internettutgang kan hjelpe: velg en for API-er i Internettutganger."
+        "address_refused": "Denne API-en avviser adressen til serveren. En internettutgang kan hjelpe: velg en for API-er i Internettutganger.",
+        "not_a_home": "{api} er ikke en Home Assistant."
       }
     },
     "media": {

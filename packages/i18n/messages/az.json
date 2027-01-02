@@ -3172,7 +3172,8 @@
         "not_json": "{api} məlumat olmayan bir şeylə cavab verdi.",
         "misfit": "{api} cavabı bura uyğun gəlmir.",
         "way_out": "API-lər üçün seçilmiş internet çıxışı heç nəyi buraxmadı. Onu “İnternet çıxışları” bölməsində yoxlayın və ya söndürün.",
-        "address_refused": "Bu API serverin ünvanını rədd edir. İnternet çıxışı kömək edə bilər: “İnternet çıxışları” bölməsində API-lər üçün birini seçin."
+        "address_refused": "Bu API serverin ünvanını rədd edir. İnternet çıxışı kömək edə bilər: “İnternet çıxışları” bölməsində API-lər üçün birini seçin.",
+        "not_a_home": "{api} Home Assistant deyil."
       }
     },
     "media": {
@@ -17505,6 +17506,16 @@
       "title": "“{name}” avtomatlaşdırmasını fasiləyə salırsınız?",
       "what": "Artıq bu məkanda cavab vermir. {who} xəbərdar edilir və onu yalnız o yenidən aktivləşdirə bilər.",
       "do": "Fasilə ver"
+    },
+    "deviceUnlock": {
+      "title": "“{name}” qıfıldan açılsın?",
+      "what": "Qıfıl indi açılır. Qapıda kim varsa içəri girə bilər.",
+      "do": "Qıfıldan aç"
+    },
+    "deviceOpen": {
+      "title": "“{name}” açılsın?",
+      "what": "İndi açılır və kimsə bağlayana qədər açıq qalır.",
+      "do": "Aç"
     }
   },
   "brief": {
@@ -18435,6 +18446,10 @@
       "terminal": {
         "name": "Terminal",
         "about": "Serverdə əmrlər yazın. Bu Bragnanı idarə edənlər üçün, hər dəfə kodla."
+      },
+      "devices": {
+        "name": "Qoşulmuş ev",
+        "about": "Home Assistant-ınızın işıqları, pərdələri, istilik sistemi və sensorları, düymələri ilə birlikdə."
       }
     },
     "groups": {
@@ -18514,7 +18529,12 @@
       "travel": "Səyahət",
       "trip": "Portoya səfər",
       "weekend": "Bu həftə sonu hava necə olacaq?",
-      "what": "Nə"
+      "what": "Nə",
+      "lamp": "Qonaq otağı lampası",
+      "heating": "İstilik",
+      "shutter": "Yataq otağı pərdəsi",
+      "frontDoor": "Giriş qapısı",
+      "evening": "Sakit axşam"
     },
     "tile": {
       "add": "Vidcet əlavə et",
@@ -19368,6 +19388,96 @@
       "wish": "Sorğunuz",
       "addPicture": "Şəkil əlavə edin",
       "optional": "İstəyə bağlı"
+    },
+    "devices": {
+      "which": "Ev",
+      "whichChoose": "Ev seç",
+      "devices": "Cihazlar",
+      "devicesAbout": "İşıqlar, rozetkalar, pərdələr, qıfıllar, istilik, səhnələr, sensorlar: seçdiyiniz sıra ilə. Onlar yalnız siz basdıqda idarə olunur.",
+      "devicesChoose": "Cihazları seç",
+      "devicesNone": "Home Assistant-da bu adda cihaz yoxdur.",
+      "none": "Əvvəlcə Home Assistant-ınızı qoşun: onun ünvanı və orada profilinizdə yaratdığınız açar. Açar seyfinizdə qalır.",
+      "connect": "Home Assistant-ı qoş",
+      "notYours": "Bunlar başqasının evinin cihazlarıdır: onları yalnız qoşan şəxs görür.",
+      "readOnly": "Home Assistant ilə bağlantınız yalnız oxuyur: buradan heç nə idarə oluna bilməz.",
+      "readOnlyFields": "Home Assistant ilə bağlantınız yalnız oxuyur. Cihazlarınızı səhifədən idarə etmək üçün API-lərinizdə ona dəyişiklik etməyə icazə verin.",
+      "allow": "Dəyişiklik etməyə icazə ver",
+      "gone": "{count, plural, one {Home Assistant-da artıq bu cihaz yoxdur:} other {Home Assistant-da artıq bu cihazlar yoxdur:}}",
+      "notDone": "{name} bunu etmədi.",
+      "code": "Kod tələb edir: Home Assistant-dan istifadə edin",
+      "now": "İndi {degrees}",
+      "again": "Yenidən cəhd et",
+      "againAbout": "Home Assistant-ınızdan dərhal soruşur.",
+      "level": "{name} səviyyəsi",
+      "warmer": "{name}: daha isti",
+      "colder": "{name}: daha soyuq",
+      "turnOn": "Yandır",
+      "turnOff": "Söndür",
+      "does": {
+        "on": "{name} yandır",
+        "off": "{name} söndür",
+        "open": "{name} aç",
+        "close": "{name} bağla",
+        "stop": "{name} dayandır",
+        "lock": "{name} kilidlə",
+        "unlock": "{name} kilidini aç",
+        "run": "{name} başlat",
+        "play": "{name} üzərində oxut",
+        "pause": "{name} fasilə ver"
+      },
+      "states": {
+        "on": "Yanıq",
+        "off": "Sönük",
+        "open": "Açıq",
+        "closed": "Bağlı",
+        "opening": "Açılır…",
+        "closing": "Bağlanır…",
+        "locked": "Kilidli",
+        "unlocked": "Kilidi açıq",
+        "locking": "Kilidlənir…",
+        "unlocking": "Kilidi açılır…",
+        "jammed": "İlişib",
+        "detected": "Aşkarlandı",
+        "clear": "Heç nə aşkarlanmadı",
+        "low": "Aşağı",
+        "normal": "Normal",
+        "connected": "Qoşulub",
+        "disconnected": "Qoşulmayıb",
+        "wet": "Yaş",
+        "dry": "Quru",
+        "home": "Evdə",
+        "away": "Evdən kənarda",
+        "playing": "Oxunur",
+        "paused": "Fasilə verilib",
+        "idle": "Boşda",
+        "buffering": "Yüklənir…",
+        "heat": "Qızdırılır",
+        "cool": "Soyudulur",
+        "heat_cool": "Qızdırma və soyutma",
+        "auto": "Avtomatik",
+        "drying": "Havanın qurudulması",
+        "fan_only": "Yalnız ventilyator",
+        "running": "İşləyir",
+        "unavailable": "Cavab vermir",
+        "unknown": "Naməlum"
+      },
+      "kinds": {
+        "light": "İşıqlar",
+        "switch": "Rozetkalar və açarlar",
+        "fan": "Ventilyatorlar",
+        "humidifier": "Nəmləndiricilər",
+        "cover": "Panjurlar, jalüzlər və qaraj qapıları",
+        "valve": "Vanalar",
+        "lock": "Qıfıllar",
+        "climate": "İstilik və kondisioner",
+        "media_player": "Musiqi və televizorlar",
+        "scene": "Səhnələr",
+        "script": "Skriptlər",
+        "button": "Düymələr",
+        "sensor": "Sensorlar",
+        "binary_sensor": "İki vəziyyətli sensorlar",
+        "person": "İnsanlar"
+      }
     }
   },
   "signInProtection": {

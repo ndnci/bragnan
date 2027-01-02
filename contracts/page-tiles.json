@@ -324,6 +324,14 @@
       "once": true
     },
     {
+      "id": "devices",
+      "group": "mine",
+      "w": 6,
+      "h": 6,
+      "least": [3, 3],
+      "once": false
+    },
+    {
       "id": "news",
       "group": "web",
       "w": 5,

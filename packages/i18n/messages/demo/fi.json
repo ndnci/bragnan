@@ -266,5 +266,19 @@
     "menuAsked": "Ehdota viisi illallista viikolle sesongin tuotteista ja ostoslista.",
     "menuSaid": "1. **Maanantai**: purjo-perunasosekeitto\n2. **Tiistai**: pasta herneillä ja mintulla\n3. **Keskiviikko**: paistettu kana, uudet porkkanat\n4. **Torstai**: pinaattimunakas\n5. **Perjantai**: uunissa paistettu kala, parsa\n\nOstoslista on tämän tilan tehtävissä.",
     "bins": "Jäteastiat, jotka viedään ulos"
+  },
+  "home": {
+    "livingLamp": "Olohuoneen lamppu",
+    "heating": "Lämmitys",
+    "frontDoor": "Etovi",
+    "shutter": "Makuuhuoneen rullakaihdin",
+    "garage": "Autotalli",
+    "radio": "Keittiön radio",
+    "garden": "Puutarha",
+    "goodNight": "Hyvää yötä",
+    "hallway": "Eteisen valo",
+    "washing": "Pesukone",
+    "window": "Keittiön ikkuna",
+    "power": "Tämänhetkinen tehonkulutus"
   }
 }

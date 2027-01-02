@@ -3172,7 +3172,8 @@
         "not_json": "{api} vastasi jollakin, joka ei ole dataa.",
         "misfit": "Palvelun {api} vastaus ei sovi tähän.",
         "way_out": "API:ille valittu internet-reitti ei päästänyt mitään läpi. Tarkista se tai poista se käytöstä kohdassa Internet-reitit.",
-        "address_refused": "Tämä API torjuu palvelimen osoitteen. Internet-reitti voi auttaa: valitse API:ille sellainen kohdassa Internet-reitit."
+        "address_refused": "Tämä API torjuu palvelimen osoitteen. Internet-reitti voi auttaa: valitse API:ille sellainen kohdassa Internet-reitit.",
+        "not_a_home": "{api} ei ole Home Assistant."
       }
     },
     "media": {
@@ -17505,6 +17506,16 @@
       "title": "Keskeytetäänkö ”{name}”?",
       "what": "Se ei enää vastaa tässä tilassa. {who} saa tiedon, ja vain hän voi kytkeä sen uudelleen päälle.",
       "do": "Keskeytä"
+    },
+    "deviceUnlock": {
+      "title": "Avataanko ”{name}”?",
+      "what": "Lukko avautuu nyt. Kuka tahansa ovella oleva voi tulla sisään.",
+      "do": "Avaa lukko"
+    },
+    "deviceOpen": {
+      "title": "Avataanko ”{name}”?",
+      "what": "Se avautuu nyt ja pysyy auki, kunnes joku sulkee sen.",
+      "do": "Avaa"
     }
   },
   "brief": {
@@ -18435,6 +18446,10 @@
       "terminal": {
         "name": "Pääte",
         "about": "Kirjoita komentoja palvelimella. Niille, jotka ylläpitävät tätä Bragnania, koodilla joka kerta."
+      },
+      "devices": {
+        "name": "Yhdistetty koti",
+        "about": "Home Assistantisi valot, säleverhot, lämmitys ja anturit painikkeineen."
       }
     },
     "groups": {
@@ -18514,7 +18529,12 @@
       "travel": "Matkustaminen",
       "trip": "Matka Portoon",
       "weekend": "Millainen sää on viikonloppuna?",
-      "what": "Mitä"
+      "what": "Mitä",
+      "lamp": "Olohuoneen lamppu",
+      "heating": "Lämmitys",
+      "shutter": "Makuuhuoneen säleverho",
+      "frontDoor": "Etovi",
+      "evening": "Rauhallinen ilta"
     },
     "tile": {
       "add": "Lisää widget",
@@ -19368,6 +19388,96 @@
       "wish": "Pyyntösi",
       "addPicture": "Lisää kuva",
       "optional": "Valinnainen"
+    },
+    "devices": {
+      "which": "Koti",
+      "whichChoose": "Valitse koti",
+      "devices": "Laitteet",
+      "devicesAbout": "Valot, pistorasiat, säleverhot, lukot, lämmitys, kohtaukset, anturit: valitsemassasi järjestyksessä. Niitä ohjataan vain, kun painat.",
+      "devicesChoose": "Valitse laitteet",
+      "devicesNone": "Home Assistantissa ei ole tämän nimistä laitetta.",
+      "none": "Yhdistä ensin Home Assistantisi: sen osoite ja avain, jonka luot profiilissasi siellä. Avain pysyy holvissasi.",
+      "connect": "Yhdistä Home Assistant",
+      "notYours": "Nämä ovat jonkun toisen kodin laitteita: vain sen yhdistänyt henkilö näkee ne.",
+      "readOnly": "Yhteytesi Home Assistantiin on vain luku -yhteys: täältä ei voi ohjata mitään.",
+      "readOnlyFields": "Yhteytesi Home Assistantiin on vain luku -yhteys. Jotta voit ohjata laitteitasi sivulta, salli sen muuttaa asioita API-rajapinnoissasi.",
+      "allow": "Salli sen muuttaa asioita",
+      "gone": "{count, plural, one {Home Assistantissa ei ole enää tätä laitetta:} other {Home Assistantissa ei ole enää näitä laitteita:}}",
+      "notDone": "{name} ei tehnyt sitä.",
+      "code": "Se pyytää koodia: käytä Home Assistantia",
+      "now": "{degrees} nyt",
+      "again": "Yritä uudelleen",
+      "againAbout": "Kysyy Home Assistantiltasi heti.",
+      "level": "{name}: taso",
+      "warmer": "{name}: lämpimämpi",
+      "colder": "{name}: kylmempi",
+      "turnOn": "Kytke päälle",
+      "turnOff": "Poista käytöstä",
+      "does": {
+        "on": "Kytke {name} päälle",
+        "off": "Poista {name} käytöstä",
+        "open": "Avaa {name}",
+        "close": "Sulje {name}",
+        "stop": "Pysäytä {name}",
+        "lock": "Lukitse {name}",
+        "unlock": "Avaa {name} lukitus",
+        "run": "Käynnistä {name}",
+        "play": "Toista laitteessa {name}",
+        "pause": "Keskeytä {name}"
+      },
+      "states": {
+        "on": "Päällä",
+        "off": "Pois",
+        "open": "Auki",
+        "closed": "Suljettu",
+        "opening": "Avautuu…",
+        "closing": "Sulkeutuu…",
+        "locked": "Lukittu",
+        "unlocked": "Lukitsematon",
+        "locking": "Lukitaan…",
+        "unlocking": "Avataan lukitusta…",
+        "jammed": "Jumissa",
+        "detected": "Havaittu",
+        "clear": "Ei havaittu mitään",
+        "low": "Matala",
+        "normal": "Normaali",
+        "connected": "Yhdistetty",
+        "disconnected": "Yhteys katkaistu",
+        "wet": "Märkä",
+        "dry": "Kuiva",
+        "home": "Kotona",
+        "away": "Poissa",
+        "playing": "Toistetaan",
+        "paused": "Keskeytetty",
+        "idle": "Valmiustilassa",
+        "buffering": "Ladataan…",
+        "heat": "Lämmitys",
+        "cool": "Jäähdytys",
+        "heat_cool": "Lämmitys ja jäähdytys",
+        "auto": "Automaattinen",
+        "drying": "Ilman kuivaus",
+        "fan_only": "Vain tuuletin",
+        "running": "Käynnissä",
+        "unavailable": "Ei vastaa",
+        "unknown": "Tuntematon"
+      },
+      "kinds": {
+        "light": "Valot",
+        "switch": "Pistorasiat ja kytkimet",
+        "fan": "Tuuletimet",
+        "humidifier": "Ilmankostuttimet",
+        "cover": "Säleverhot, kaihtimet ja autotallin ovet",
+        "valve": "Venttiilit",
+        "lock": "Lukot",
+        "climate": "Lämmitys ja ilmastointi",
+        "media_player": "Musiikki ja televisiot",
+        "scene": "Kohtaukset",
+        "script": "Skriptit",
+        "button": "Painikkeet",
+        "sensor": "Anturit",
+        "binary_sensor": "Kaksitilaiset anturit",
+        "person": "Ihmiset"
+      }
     }
   },
   "signInProtection": {

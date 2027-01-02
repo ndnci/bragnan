@@ -3172,7 +3172,8 @@
         "not_json": "La réponse de {api} ne contient pas de données lisibles.",
         "misfit": "La réponse de {api} ne correspond pas à ce qui était prévu ici.",
         "way_out": "La voie de sortie choisie pour les API n’a rien laissé passer. Vérifiez-la, ou désactivez-la, dans Voies de sortie.",
-        "address_refused": "Cette API refuse l’adresse du serveur. Une voie de sortie peut aider : choisissez-en une pour les API dans Voies de sortie."
+        "address_refused": "Cette API refuse l’adresse du serveur. Une voie de sortie peut aider : choisissez-en une pour les API dans Voies de sortie.",
+        "not_a_home": "{api} n’est pas un Home Assistant."
       }
     },
     "media": {
@@ -17505,6 +17506,16 @@
       "title": "Mettre « {name} » en pause ?",
       "what": "Elle ne répond plus dans cet espace. {who} en est informé et est la seule personne à pouvoir la réactiver.",
       "do": "Mettre en pause"
+    },
+    "deviceUnlock": {
+      "title": "Déverrouiller « {name} » ?",
+      "what": "La serrure s’ouvre maintenant. Quiconque est à la porte peut entrer.",
+      "do": "Déverrouiller"
+    },
+    "deviceOpen": {
+      "title": "Ouvrir « {name} » ?",
+      "what": "Cela s’ouvre maintenant et reste ouvert jusqu’à ce que quelqu’un le ferme.",
+      "do": "Ouvrir"
     }
   },
   "brief": {
@@ -18435,6 +18446,10 @@
       "terminal": {
         "name": "Terminal",
         "about": "Tapez des commandes sur le serveur. Pour ceux qui gèrent ce Bragnan, avec un code à chaque fois."
+      },
+      "devices": {
+        "name": "Maison connectée",
+        "about": "Les lumières, les volets, le chauffage et les capteurs de votre Home Assistant, avec leurs boutons."
       }
     },
     "groups": {
@@ -18514,7 +18529,12 @@
       "travel": "Voyage",
       "trip": "Voyage à Porto",
       "weekend": "Quel temps fera-t-il ce week-end ?",
-      "what": "Quoi"
+      "what": "Quoi",
+      "lamp": "Lampe du salon",
+      "heating": "Chauffage",
+      "shutter": "Volet de la chambre",
+      "frontDoor": "Porte d’entrée",
+      "evening": "Soirée calme"
     },
     "tile": {
       "add": "Ajouter un widget",
@@ -19368,6 +19388,96 @@
       "wish": "Votre demande",
       "addPicture": "Ajouter une image",
       "optional": "Facultatif"
+    },
+    "devices": {
+      "which": "Maison",
+      "whichChoose": "Choisir une maison",
+      "devices": "Appareils",
+      "devicesAbout": "Lumières, prises, volets, serrures, chauffage, scènes, capteurs : dans l’ordre que vous choisissez. Ils ne sont commandés que lorsque vous appuyez.",
+      "devicesChoose": "Choisir des appareils",
+      "devicesNone": "Home Assistant n’a aucun appareil de ce nom.",
+      "none": "Connectez d’abord votre Home Assistant : son adresse, et une clé que vous y créez dans votre profil. La clé reste dans votre coffre.",
+      "connect": "Connecter Home Assistant",
+      "notYours": "Ce sont les appareils de la maison de quelqu’un d’autre : seule la personne qui l’a connectée les voit.",
+      "readOnly": "Votre connexion à Home Assistant est en lecture seule : rien ne peut être commandé d’ici.",
+      "readOnlyFields": "Votre connexion à Home Assistant est en lecture seule. Pour commander vos appareils depuis une page, autorisez-la à faire des changements, dans vos API.",
+      "allow": "L’autoriser à faire des changements",
+      "gone": "{count, plural, one {Home Assistant n’a plus cet appareil :} other {Home Assistant n’a plus ces appareils :}}",
+      "notDone": "{name} ne l’a pas fait.",
+      "code": "Il demande un code : utilisez Home Assistant",
+      "now": "{degrees} maintenant",
+      "again": "Réessayer",
+      "againAbout": "Interroge votre Home Assistant immédiatement.",
+      "level": "Niveau de {name}",
+      "warmer": "{name} : plus chaud",
+      "colder": "{name} : plus froid",
+      "turnOn": "Allumer",
+      "turnOff": "Éteindre",
+      "does": {
+        "on": "Allumer {name}",
+        "off": "Éteindre {name}",
+        "open": "Ouvrir {name}",
+        "close": "Fermer {name}",
+        "stop": "Arrêter {name}",
+        "lock": "Verrouiller {name}",
+        "unlock": "Déverrouiller {name}",
+        "run": "Démarrer {name}",
+        "play": "Lire sur {name}",
+        "pause": "Mettre {name} en pause"
+      },
+      "states": {
+        "on": "Allumé",
+        "off": "Éteint",
+        "open": "Ouvert",
+        "closed": "Fermé",
+        "opening": "Ouverture…",
+        "closing": "Fermeture…",
+        "locked": "Verrouillé",
+        "unlocked": "Déverrouillé",
+        "locking": "Verrouillage…",
+        "unlocking": "Déverrouillage…",
+        "jammed": "Bloqué",
+        "detected": "Détecté",
+        "clear": "Rien de détecté",
+        "low": "Faible",
+        "normal": "Normal",
+        "connected": "Connecté",
+        "disconnected": "Déconnecté",
+        "wet": "Humide",
+        "dry": "Sec",
+        "home": "À la maison",
+        "away": "Absent",
+        "playing": "Lecture en cours",
+        "paused": "En pause",
+        "idle": "Inactif",
+        "buffering": "Chargement…",
+        "heat": "Chauffage",
+        "cool": "Refroidissement",
+        "heat_cool": "Chauffage et refroidissement",
+        "auto": "Automatique",
+        "drying": "Déshumidification",
+        "fan_only": "Ventilation seule",
+        "running": "En cours",
+        "unavailable": "Ne répond pas",
+        "unknown": "Inconnu"
+      },
+      "kinds": {
+        "light": "Éclairages",
+        "switch": "Prises et interrupteurs",
+        "fan": "Ventilateurs",
+        "humidifier": "Humidificateurs",
+        "cover": "Volets, stores et portes de garage",
+        "valve": "Vannes",
+        "lock": "Serrures",
+        "climate": "Chauffage et climatisation",
+        "media_player": "Musique et téléviseurs",
+        "scene": "Scènes",
+        "script": "Scripts",
+        "button": "Boutons",
+        "sensor": "Capteurs",
+        "binary_sensor": "Capteurs à deux états",
+        "person": "Personnes"
+      }
     }
   },
   "signInProtection": {

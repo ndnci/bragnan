@@ -59,6 +59,7 @@ pub mod guidance;
 pub mod habits;
 pub mod health_data;
 pub mod helpers;
+pub mod home;
 pub mod hub;
 pub mod imports;
 pub mod interpreting;
