@@ -1,6 +1,6 @@
 /** A widget as it would be, before it is on a page (ADR-0298): the widget itself, with made-up content, as on the web. */
 import { useState, type ReactNode } from "react";
-import { Image, Modal, StyleSheet, View } from "react-native";
+import { Image, Modal, StyleSheet, View, type ImageSourcePropType } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { QueryClient, QueryClientProvider, useQueryClient, type QueryKey } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
@@ -67,6 +67,7 @@ const ANSWERS: readonly [QueryKey, (s: Samples, rest: QueryKey) => unknown][] = 
   [["files", "one"], (s, [id]) => s.files.find((f) => f.id === id)],
   [["files", "recent"], (s) => ({ ...s.listing, folders: [] })],
   [["files"], (s) => s.listing],
+  [["pages", "habits"], (s) => s.habits],
 ];
 
 /** Answers what the widgets ask with the examples, and never the server: nothing of an example is read from it, nor sent to it. */
@@ -197,6 +198,8 @@ function Drawn({ kind, samples, children }: { kind: TileKind; samples: Samples; 
           ))}
         </View>
       );
+    case "memories":
+      return <Once photo={photo} />;
     case "media":
       return (
         <View style={own.middle}>
@@ -233,6 +236,26 @@ function Drawn({ kind, samples, children }: { kind: TileKind; samples: Samples; 
   }
 }
 
+/** What was photographed on this day, two years of it. */
+function Once({ photo }: { photo: (id: string) => ImageSourcePropType | undefined }) {
+  const t = useTranslations("shared.pages.memories");
+  const theme = useTheme();
+  const year = new Date().getFullYear();
+  return (
+    <View style={own.years}>
+      {SAMPLE_PHOTOS.slice(0, 2).map((id, i) => (
+        <View key={id} style={own.field}>
+          <View style={own.year}>
+            <Text style={[own.name, { color: theme.text }]}>{t("ago", { years: 2 * i + 1 })}</Text>
+            <Note>{String(year - 2 * i - 1)}</Note>
+          </View>
+          <Image source={photo(id)} style={own.wide} />
+        </View>
+      ))}
+    </View>
+  );
+}
+
 const own = StyleSheet.create({
   whole: { flex: 1 },
   top: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 10 },
@@ -256,4 +279,7 @@ const own = StyleSheet.create({
   },
   centred: { textAlign: "center" },
   field: { gap: 8 },
+  years: { gap: 14 },
+  year: { flexDirection: "row", alignItems: "baseline", gap: 8 },
+  wide: { width: "100%", height: 130, borderRadius: 10 },
 });

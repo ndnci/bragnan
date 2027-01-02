@@ -16643,6 +16643,7 @@
       "chat_receive": "Söhbət tətbiqindən göndərilən fayllar",
       "contacts_sync": "Ünvan kitablarının oxunması",
       "domains_recheck": "Domenlərin yoxlanılması",
+      "files_dates": "Şəkillərin çəkildiyi günü oxumaq",
       "files_links": "Qeydlər arasındakı bağlantıları oxumaq",
       "files_migrate": "Faylların başqa yaddaşa köçürülməsi",
       "files_purge": "Zibil qutusunun boşaldılması",
@@ -17939,6 +17940,11 @@
       "add": "Təqviminizi, cədvəli, qeydi, tətbiqi və daha çoxunu bu səhifəyə qoyur. Göstərdiyi şey öz yerində qalır.",
       "previewFull": "Bu nümunəni pəncərə qədər böyük göstərir. Səhifənizə heç nə əlavə edilmir.",
       "previewAdd": "Bu vidceti səhifənizə qoyur. Şəhər və ya cədvəl kimi seçim lazım olduqda, əvvəlcə onu soruşur.",
+      "habitNew": "Bu vidcetə daha bir vərdiş əlavə edir. Bu pəncərənin qalan hissəsi ilə birlikdə saxlanılır.",
+      "turnDone": "Bunun edildiyini bildirir: növbə növbəti şəxsə keçir və gün saxlanılır.",
+      "turnSkip": "Növbəti şəxs bu növbəni götürür və sıra ondan davam edir.",
+      "turnSwap": "Başqası bu növbəni götürür və əvəzində öz növbəsini verir. Digərləri öz növbələrini saxlayırlar.",
+      "turnUndo": "Növbələri bu basmadan əvvəlki vəziyyətə qaytarır.",
       "askNew": "Bu vidceti başqa mövzu üçün təmizləyir. Söhbət sorğularınızda qalır.",
       "askOpen": "Bu söhbəti əsas ekranda göstərir, Bragnanın onun üçün etdiyi hər şeylə birlikdə.",
       "share": "Bu səhifəni seçdiyiniz insanlara və ya vebdə hər kəsə göstərir. Təsdiqləyənə qədər heç nə dəyişmir.",
@@ -18258,6 +18264,14 @@
         "name": "Sorğu",
         "about": "Seçimləri olan sual. Səhifəni görən hər kəs səs verə bilər."
       },
+      "habits": {
+        "name": "Vərdişlər",
+        "about": "Hər gün və ya həftənin bəzi günlərində etmək istədikləriniz. Yalnız siz işarələdiklərinizi görürsünüz."
+      },
+      "turns": {
+        "name": "Kimin növbəsi",
+        "about": "Kim nə edir, hər biri növbə ilə: hər həftə, hər ay və ya edildikdə."
+      },
       "buttons": {
         "name": "Düymələr",
         "about": "Bir basma məlumatı dəyişir, səhifə açır, avtomatlaşdırmanı işə salır və ya sual hazırlayır."
@@ -18265,6 +18279,10 @@
       "album": {
         "name": "Albom",
         "about": "Qovluqlarınızdan birinin bütün şəkilləri."
+      },
+      "memories": {
+        "name": "Bu gün",
+        "about": "Əvvəlki illərdə bu gün çəkdiyiniz şəkilləriniz."
       },
       "app": {
         "name": "Tətbiq",
@@ -19118,6 +19136,55 @@
       "votes": "{count, plural, =0 {Hələ səs yoxdur} one {# səs} other {# səs}}",
       "you": "Siz"
     },
+    "habits": {
+      "title": "Vərdişlər",
+      "about": "Bu səhifəni görən hər kəs öz günlərini işarələyir. Başqa heç kim onları görmür.",
+      "list": "Bu həftənin vərdişləri",
+      "name": "Vərdiş {n}",
+      "nameHint": "On səhifə oxuyun",
+      "often": "{n} vərdişi üçün nə qədər tez-tez",
+      "times": "{count, plural, =7 {Hər gün} one {Həftədə # gün} other {Həftədə # gün}}",
+      "remove": "{n} vərdişini sil",
+      "add": "Vərdiş əlavə et",
+      "day": "{name}, {day}",
+      "ahead": "{day} hələ gəlməyib.",
+      "count": "{times}-dən {count}",
+      "days": "{count, plural, one {# gün ardıcıl} other {# gün ardıcıl}}",
+      "weeks": "{count, plural, one {# həftə ardıcıl} other {# həftə ardıcıl}}"
+    },
+    "turns": {
+      "duty": "Görüləsi iş",
+      "dutyHint": "Zibil qablarını çıxarın",
+      "people": "Kimlər növbə ilə",
+      "peopleAbout": "Hər sətirdə bir ad, öz sırası ilə. Ən azı iki.",
+      "rhythm": "Növbə sonrakına keçir",
+      "rhythms": {
+        "day": "Bir neçə gündən sonra",
+        "week": "Bir neçə həftədən sonra",
+        "month": "Bir neçə aydan sonra",
+        "done": "Edildikdə"
+      },
+      "each": {
+        "day": "Hərəyə gün",
+        "week": "Hərəyə həftə",
+        "month": "Hərəyə ay"
+      },
+      "now": "İndi kimin növbəsi",
+      "since": "Bəri",
+      "after": "Sonra kim gəlir",
+      "from": "{day} tarixindən",
+      "until": "{day} tarixinə qədər",
+      "lastDay": "Bu axşama qədər",
+      "lastDone": "Son dəfə {day} tarixində edilib",
+      "done": "Edildi",
+      "skip": "Ötür",
+      "swap": "Dəyiş",
+      "with": "Kiminlə dəyiş",
+      "didDone": "{name} tərəfindən edildi.",
+      "didSkip": "{name} bu növbəni ötürür.",
+      "didSwap": "{name} {other} ilə dəyişdi.",
+      "undo": "Geri al"
+    },
     "buttons": {
       "title": "Düymələr",
       "name": "{n} düyməsinin adı",
@@ -19181,6 +19248,11 @@
       "none": "Bu qovluqda hələ şəkil yoxdur.",
       "more": "{total} şəkildən {shown}. Digərləri qovluqdadır.",
       "open": "“{name}” qovluğunu fayllarınızda açın"
+    },
+    "memories": {
+      "none": "Əvvəlki illərdə bu günə aid şəkil yoxdur. Şəkilləriniz çəkildiyi tarixə görə buraya qayıdır.",
+      "around": "Elə həmin günə aid heç nə yoxdur: bunlar onun ətrafındakı günlərə aiddir.",
+      "ago": "{years, plural, one {# il əvvəl} other {# il əvvəl}}"
     },
     "history": {
       "intro": "Bu səhifədə sizin və ya Bragnan tərəfindən edilən hər dəyişiklik. Şəkil səhifəni dəyişiklikdən dərhal əvvəl göstərir.",

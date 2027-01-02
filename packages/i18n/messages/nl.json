@@ -16643,6 +16643,7 @@
       "chat_receive": "Bestanden verzonden vanuit een chat-app",
       "contacts_sync": "Adresboeken lezen",
       "domains_recheck": "De domeinen controleren",
+      "files_dates": "De dag aflezen waarop foto's zijn genomen",
       "files_links": "De koppelingen tussen notities lezen",
       "files_migrate": "Bestanden naar een andere opslag verplaatsen",
       "files_purge": "De prullenbak legen",
@@ -17939,6 +17940,11 @@
       "add": "Zet je agenda, een tabel, een notitie, een app en meer op deze pagina. Wat het toont, blijft op zijn eigen plek.",
       "previewFull": "Toont dit voorbeeld zo groot als het venster. Er wordt niets aan je pagina toegevoegd.",
       "previewAdd": "Plaatst deze widget op je pagina. Wanneer er een keuze nodig is, zoals een stad of een tabel, wordt daar eerst om gevraagd.",
+      "habitNew": "Voegt nog een gewoonte toe aan deze widget. Deze wordt opgeslagen met de rest van dit venster.",
+      "turnDone": "Geeft aan dat het klaar is: de beurt gaat naar de volgende persoon en de dag wordt bewaard.",
+      "turnSkip": "De volgende persoon neemt deze beurt over en de volgorde gaat vanaf die persoon verder.",
+      "turnSwap": "Iemand anders neemt deze beurt over en geeft de eigen beurt in ruil. De anderen houden de hunne.",
+      "turnUndo": "Zet de beurten terug zoals ze waren voordat je hierop drukte.",
       "askNew": "Maakt deze widget leeg voor een ander onderwerp. Het gesprek blijft in je verzoeken.",
       "askOpen": "Toont dit gesprek op het startscherm, met alles wat Bragnan ervoor heeft gedaan.",
       "share": "Toont deze pagina aan mensen die je kiest, of aan iedereen op het web. Er verandert niets tot je bevestigt.",
@@ -18258,6 +18264,14 @@
         "name": "Peiling",
         "about": "Een vraag met keuzes. Iedereen die de pagina ziet, kan stemmen."
       },
+      "habits": {
+        "name": "Gewoonten",
+        "about": "Wat je elke dag wilt doen, of op sommige dagen van een week. Alleen jij ziet wat je hebt aangevinkt."
+      },
+      "turns": {
+        "name": "Wie is er aan de beurt",
+        "about": "Wie doet wat, om de beurt: elke week, elke maand, of zodra het klaar is."
+      },
       "buttons": {
         "name": "Knoppen",
         "about": "Eén druk verandert gegevens, opent een pagina, voert een automatisering uit of bereidt een vraag voor."
@@ -18265,6 +18279,10 @@
       "album": {
         "name": "Album",
         "about": "Alle foto's van een van je mappen."
+      },
+      "memories": {
+        "name": "Op deze dag",
+        "about": "Je foto's die op deze dag in eerdere jaren zijn genomen."
       },
       "app": {
         "name": "App",
@@ -19118,6 +19136,55 @@
       "votes": "{count, plural, =0 {Nog geen stem} one {# stem} other {# stemmen}}",
       "you": "Je"
     },
+    "habits": {
+      "title": "Gewoonten",
+      "about": "Iedereen die deze pagina ziet, vinkt zijn eigen dagen aan. Niemand anders ziet ze.",
+      "list": "Gewoonten van deze week",
+      "name": "Gewoonte {n}",
+      "nameHint": "Lees tien pagina's",
+      "often": "Hoe vaak voor gewoonte {n}",
+      "times": "{count, plural, =7 {Elke dag} one {# dag per week} other {# dagen per week}}",
+      "remove": "Gewoonte {n} verwijderen",
+      "add": "Een gewoonte toevoegen",
+      "day": "{name}, {day}",
+      "ahead": "{day} is er nog niet.",
+      "count": "{count} van {times}",
+      "days": "{count, plural, one {# dag op rij} other {# dagen op rij}}",
+      "weeks": "{count, plural, one {# week op rij} other {# weken op rij}}"
+    },
+    "turns": {
+      "duty": "Wat er te doen is",
+      "dutyHint": "De vuilnisbakken buitenzetten",
+      "people": "Wie doen er om de beurt",
+      "peopleAbout": "Eén naam per regel, in hun volgorde. Minstens twee.",
+      "rhythm": "De beurt gaat naar degene die volgt",
+      "rhythms": {
+        "day": "Na enkele dagen",
+        "week": "Na enkele weken",
+        "month": "Na enkele maanden",
+        "done": "Wanneer het klaar is"
+      },
+      "each": {
+        "day": "Dagen per persoon",
+        "week": "Weken per persoon",
+        "month": "Maanden per persoon"
+      },
+      "now": "Wie is er nu aan de beurt",
+      "since": "Sinds",
+      "after": "Wie komt daarna",
+      "from": "Vanaf {day}",
+      "until": "Tot {day}",
+      "lastDay": "Tot vanavond",
+      "lastDone": "Laatst gedaan op {day}",
+      "done": "Klaar",
+      "skip": "Overslaan",
+      "swap": "Wisselen",
+      "with": "Wisselen met",
+      "didDone": "Gedaan door {name}.",
+      "didSkip": "{name} slaat deze beurt over.",
+      "didSwap": "{name} heeft met {other} geruild.",
+      "undo": "Ongedaan maken"
+    },
     "buttons": {
       "title": "Knoppen",
       "name": "Naam van knop {n}",
@@ -19181,6 +19248,11 @@
       "none": "Nog geen afbeelding in deze map.",
       "more": "{shown} van {total} afbeeldingen. De andere staan in de map.",
       "open": "“{name}” openen in je bestanden"
+    },
+    "memories": {
+      "none": "Geen foto van deze dag in eerdere jaren. Je foto's komen hier terug op de datum waarop ze zijn gemaakt.",
+      "around": "Niets op die dag zelf: dit zijn foto's van de dagen eromheen.",
+      "ago": "{years, plural, one {# jaar geleden} other {# jaar geleden}}"
     },
     "history": {
       "intro": "Elke wijziging van deze pagina, door jou of door Bragnan. De afbeelding toont de pagina net vóór de wijziging.",

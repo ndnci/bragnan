@@ -10,6 +10,7 @@ use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Tx, db_err};
 use bragnan_identity::avatar::StoredPicture;
+use bragnan_pages::habits::Habits;
 use bragnan_pages::history::{self, Version};
 use bragnan_pages::items::ItemRequest;
 use bragnan_pages::picture::{self, PictureRequest, Stored};
@@ -160,8 +161,8 @@ pub async fn delete_tile(
 
 #[utoipa::path(patch, operation_id = "changePageItem", path = "/api/v1/pages/{id}/tiles/{tile_id}/items", tag = "pages",
     params(("id" = Uuid, Path), ("tile_id" = Uuid, Path)), request_body = ItemRequest,
-    responses((status = 200, body = Page, description = "Ticks, adds or takes away one line of a checklist, or votes in a poll"),
-        (status = 403, body = Problem), (status = 404, body = Problem), (status = 422, body = Problem)))]
+    responses((status = 200, body = Page, description = "Ticks, adds or takes away one line of a checklist, votes in a poll, says that a habit was done, or passes, exchanges or ends a turn"),
+        (status = 403, body = Problem), (status = 404, body = Problem), (status = 409, body = Problem), (status = 422, body = Problem)))]
 pub async fn change_item(
     State(state): State<AppState>,
     Authed(ctx): Authed,
@@ -172,6 +173,21 @@ pub async fn change_item(
     let page = pages::items::act(&mut tx, id, tile, &req).await?;
     commit(tx).await?;
     Ok(Json(page))
+}
+
+/// The days the caller did the habits of a widget, over a year. Nobody else's are ever given.
+#[utoipa::path(get, operation_id = "getPageHabits", path = "/api/v1/pages/{id}/tiles/{tile_id}/habits", tag = "pages",
+    params(("id" = Uuid, Path), ("tile_id" = Uuid, Path)),
+    responses((status = 200, body = Habits), (status = 403, body = Problem), (status = 404, body = Problem)))]
+pub async fn habits(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path((id, tile)): Path<(Uuid, Uuid)>,
+) -> ApiResult<Json<Habits>> {
+    let mut tx = open(&state, &ctx).await?;
+    let days = pages::habits::days(&mut tx, id, tile).await?;
+    commit(tx).await?;
+    Ok(Json(days))
 }
 
 #[derive(Deserialize, ToSchema)]

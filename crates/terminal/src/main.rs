@@ -1054,7 +1054,9 @@ enum PageCmd {
         /// line, area, pie, donut, radar, funnel, heatmap or scatter), by= for its column, split= for a second one, period=month and
         /// measure=sum:Price, and against= for the numbers across of a scatter; for a video or a sound, file=<id> or url=https://…;
         /// for a site, url=; for code of your own, html=widget.html and outside=yes to let it reach other sites;
-        /// for a checklist or a poll, item= once for each line; for an album, folder=<id>; for buttons,
+        /// for a checklist or a poll, item= once for each line; for habits, item=Read or item=Run:3 for three days of a week;
+        /// for turns, text= for what there is to do, item= once for each person, every= (day, week, month or done), each=2,
+        /// first= for whose turn it is and day= for since when; for an album, folder=<id>; for buttons,
         /// button="Name=page:Trip", run:, ask: or data:guests+1; title= and colour= for its looks
         #[arg(long, value_name = "WHAT=VALUE")]
         with: Vec<String>,
@@ -1065,7 +1067,18 @@ enum PageCmd {
         #[arg(value_name = "WIDGET")]
         tile: String,
     },
-    /// Tick a line of a checklist, or vote in a poll; --off takes it back
+    /// Say that a turn is done, pass it to the one after, or exchange it with somebody
+    Turn {
+        page: String,
+        #[arg(value_name = "WIDGET")]
+        tile: String,
+        #[arg(value_parser = ["done", "skip", "swap"])]
+        act: String,
+        /// Of swap: who takes it, and gives theirs
+        #[arg(long, required_if_eq("act", "swap"))]
+        with: Option<String>,
+    },
+    /// Tick a line of a checklist or a habit of today, or vote in a poll; --off takes it back
     Tick {
         page: String,
         #[arg(value_name = "WIDGET")]
@@ -1902,6 +1915,14 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(PageCmd::Add { name, start }) => pages::add(c, &name, start.as_deref(), out).await?,
             Some(PageCmd::Put { page, kind, with }) => pages::put(c, &page, &kind, &with, out).await?,
             Some(PageCmd::Take { page, tile }) => pages::take(c, &page, &tile, out).await?,
+            Some(PageCmd::Turn {
+                page,
+                tile,
+                act,
+                with,
+            }) => {
+                pages::turn(c, &page, &tile, &act, with.as_deref(), out).await?;
+            }
             Some(PageCmd::Tick {
                 page,
                 tile,

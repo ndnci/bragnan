@@ -405,6 +405,7 @@ journalctl
 jsqr
 jvmr
 Jxpf
+kamadak
 kdevelop
 keepclassmembers
 khoj

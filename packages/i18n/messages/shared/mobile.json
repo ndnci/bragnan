@@ -2851,6 +2851,14 @@
           "name": "Poll",
           "about": "A question with choices. Everyone who sees the page can vote."
         },
+        "habits": {
+          "name": "Habits",
+          "about": "What you want to do each day, or some days of a week. Only you see what you ticked."
+        },
+        "turns": {
+          "name": "Whose turn",
+          "about": "Who does what, each in turn: every week, every month, or once it is done."
+        },
         "buttons": {
           "name": "Buttons",
           "about": "One press changes data, opens a page, runs an automation or prepares a question."
@@ -2858,6 +2866,10 @@
         "album": {
           "name": "Album",
           "about": "All the pictures of one of your folders."
+        },
+        "memories": {
+          "name": "On this day",
+          "about": "Your pictures taken on this day in earlier years."
         },
         "app": {
           "name": "App",
@@ -3714,6 +3726,60 @@
         "addPicture": "Add a picture",
         "optional": "Optional"
       },
+      "habits": {
+        "title": "Habits",
+        "about": "Everyone who sees this page ticks their own days. Nobody else sees them.",
+        "list": "Habits of this week",
+        "name": "Habit {n}",
+        "nameHint": "Read ten pages",
+        "often": "How often for habit {n}",
+        "times": "{count, plural, =7 {Every day} one {# day a week} other {# days a week}}",
+        "remove": "Remove habit {n}",
+        "add": "Add a habit",
+        "day": "{name}, {day}",
+        "ahead": "{day} is not here yet.",
+        "count": "{count} of {times}",
+        "days": "{count, plural, one {# day in a row} other {# days in a row}}",
+        "weeks": "{count, plural, one {# week in a row} other {# weeks in a row}}"
+      },
+      "turns": {
+        "duty": "What there is to do",
+        "dutyHint": "Take out the bins",
+        "people": "Who takes turns",
+        "peopleAbout": "One name per line, in their order. Two at least.",
+        "rhythm": "The turn goes to the one after",
+        "rhythms": {
+          "day": "After some days",
+          "week": "After some weeks",
+          "month": "After some months",
+          "done": "When it is done"
+        },
+        "each": {
+          "day": "Days each",
+          "week": "Weeks each",
+          "month": "Months each"
+        },
+        "now": "Whose turn it is now",
+        "since": "Since",
+        "after": "Who comes after",
+        "from": "From {day}",
+        "until": "Until {day}",
+        "lastDay": "Until tonight",
+        "lastDone": "Last done on {day}",
+        "done": "Done",
+        "skip": "Skip",
+        "swap": "Swap",
+        "with": "Swap with",
+        "didDone": "Done by {name}.",
+        "didSkip": "{name} skips this turn.",
+        "didSwap": "{name} swapped with {other}.",
+        "undo": "Undo"
+      },
+      "memories": {
+        "none": "No picture of this day in earlier years. Your pictures come back here by the date they were taken.",
+        "around": "Nothing that very day: these are of the days around it.",
+        "ago": "{years, plural, one {# year ago} other {# years ago}}"
+      },
       "web": {
         "put": "Put on the web",
         "address": "Address of the page",
@@ -3845,6 +3911,12 @@
         "name": "Name of the page"
       },
       "arrangeInfo": "Moves, resizes, changes and removes what is on this page. Each change is saved at once.",
+      "turnInfo": {
+        "done": "Says that it is done: the turn goes to the next person, and the day is kept.",
+        "skip": "The next person takes this turn, and the order goes on from them.",
+        "swap": "Somebody else takes this turn, and gives theirs in exchange. The others keep theirs.",
+        "undo": "Puts the turns back as they were before this press."
+      },
       "measures": {
         "measureOf": {
           "sum": "{field}: total",
@@ -3866,7 +3938,7 @@
         "value_needed": "Other data is computed from this one. Change its formula first."
       },
       "cancel": "Cancel",
-      "turns": "turns {age}",
+      "age": "turns {age}",
       "goal": {
         "turn": "Turn {turn} of {turns}",
         "states": {
@@ -7226,6 +7298,14 @@
           "name": "Sondage",
           "about": "Une question avec des choix. Toutes les personnes qui voient la page peuvent voter."
         },
+        "habits": {
+          "name": "Habitudes",
+          "about": "Ce que vous voulez faire chaque jour, ou certains jours de la semaine. Vous seul voyez ce que vous avez coché."
+        },
+        "turns": {
+          "name": "À qui le tour",
+          "about": "Qui fait quoi, chacun à son tour : chaque semaine, chaque mois, ou une fois que c’est fait."
+        },
         "buttons": {
           "name": "Boutons",
           "about": "Un appui modifie des données, ouvre une page, lance une automatisation ou prépare une question."
@@ -7233,6 +7313,10 @@
         "album": {
           "name": "Album",
           "about": "Toutes les images d’un de vos dossiers."
+        },
+        "memories": {
+          "name": "Ce jour-là",
+          "about": "Vos photos prises un jour comme celui-ci, les années précédentes."
         },
         "app": {
           "name": "App",
@@ -8089,6 +8173,60 @@
         "addPicture": "Ajouter une image",
         "optional": "Facultatif"
       },
+      "habits": {
+        "title": "Habitudes",
+        "about": "Chaque personne qui voit cette page coche ses propres jours. Personne d’autre ne les voit.",
+        "list": "Habitudes de cette semaine",
+        "name": "Habitude {n}",
+        "nameHint": "Lire dix pages",
+        "often": "Fréquence de l’habitude {n}",
+        "times": "{count, plural, =7 {Chaque jour} one {# jour par semaine} other {# jours par semaine}}",
+        "remove": "Supprimer l’habitude {n}",
+        "add": "Ajouter une habitude",
+        "day": "{name}, {day}",
+        "ahead": "Le {day} n’est pas encore arrivé.",
+        "count": "{count} sur {times}",
+        "days": "{count, plural, one {# jour d’affilée} other {# jours d’affilée}}",
+        "weeks": "{count, plural, one {# semaine d’affilée} other {# semaines d’affilée}}"
+      },
+      "turns": {
+        "duty": "Ce qu’il y a à faire",
+        "dutyHint": "Sortir les poubelles",
+        "people": "Qui participe",
+        "peopleAbout": "Un nom par ligne, dans leur ordre. Au moins deux.",
+        "rhythm": "Le tour passe à la personne suivante",
+        "rhythms": {
+          "day": "Au bout de quelques jours",
+          "week": "Au bout de quelques semaines",
+          "month": "Au bout de quelques mois",
+          "done": "Quand c’est fait"
+        },
+        "each": {
+          "day": "Jours par personne",
+          "week": "Semaines par personne",
+          "month": "Mois par personne"
+        },
+        "now": "À qui le tour maintenant",
+        "since": "Depuis",
+        "after": "Qui vient après",
+        "from": "À partir du {day}",
+        "until": "Jusqu’au {day}",
+        "lastDay": "Jusqu’à ce soir",
+        "lastDone": "Fait la dernière fois le {day}",
+        "done": "C’est fait",
+        "skip": "Passer",
+        "swap": "Échanger",
+        "with": "Échanger avec",
+        "didDone": "Fait par {name}.",
+        "didSkip": "{name} passe ce tour.",
+        "didSwap": "{name} a échangé avec {other}.",
+        "undo": "Annuler"
+      },
+      "memories": {
+        "none": "Aucune photo d’un jour comme celui-ci les années précédentes. Vos photos reviennent ici à la date où elles ont été prises.",
+        "around": "Rien ce jour-là précisément : voici celles des jours alentour.",
+        "ago": "{years, plural, one {Il y a # an} other {Il y a # ans}}"
+      },
       "web": {
         "put": "Mettre en ligne",
         "address": "Adresse de la page",
@@ -8220,6 +8358,12 @@
         "name": "Nom de la page"
       },
       "arrangeInfo": "Déplacez, redimensionnez, modifiez et retirez ce qui se trouve sur cette page. Chaque changement est enregistré immédiatement.",
+      "turnInfo": {
+        "done": "Indique que c’est fait : le tour passe à la personne suivante et la date est notée.",
+        "skip": "La personne suivante prend ce tour, et l’ordre continue à partir d’elle.",
+        "swap": "Quelqu’un d’autre prend ce tour et donne le sien en échange. Les autres gardent le leur.",
+        "undo": "Remet les tours tels qu’ils étaient avant cet appui."
+      },
       "measures": {
         "measureOf": {
           "sum": "{field} : total",
@@ -8241,7 +8385,7 @@
         "value_needed": "D’autres données sont calculées à partir de celle-ci. Modifiez d’abord sa formule."
       },
       "cancel": "Annuler",
-      "turns": "aura {age} ans",
+      "age": "aura {age} ans",
       "goal": {
         "turn": "Tour {turn} sur {turns}",
         "states": {
@@ -11601,6 +11745,14 @@
           "name": "Encuesta",
           "about": "Una pregunta con opciones. Todos los que ven la página pueden votar."
         },
+        "habits": {
+          "name": "Hábitos",
+          "about": "Lo que quieres hacer cada día, o algunos días de la semana. Solo tú ves lo que has marcado."
+        },
+        "turns": {
+          "name": "A quién le toca",
+          "about": "Quién hace qué, cada uno por turnos: cada semana, cada mes o cuando esté hecho."
+        },
         "buttons": {
           "name": "Botones",
           "about": "Una pulsación cambia datos, abre una página, ejecuta una automatización o prepara una pregunta."
@@ -11608,6 +11760,10 @@
         "album": {
           "name": "Álbum",
           "about": "Todas las imágenes de una de tus carpetas."
+        },
+        "memories": {
+          "name": "Tal día como hoy",
+          "about": "Tus fotos tomadas tal día como hoy en años anteriores."
         },
         "app": {
           "name": "App",
@@ -12464,6 +12620,60 @@
         "addPicture": "Añadir una imagen",
         "optional": "Opcional"
       },
+      "habits": {
+        "title": "Hábitos",
+        "about": "Cada persona que ve esta página marca sus propios días. Nadie más los ve.",
+        "list": "Hábitos de esta semana",
+        "name": "Hábito {n}",
+        "nameHint": "Leer diez páginas",
+        "often": "Frecuencia del hábito {n}",
+        "times": "{count, plural, =7 {Todos los días} one {# día a la semana} other {# días a la semana}}",
+        "remove": "Eliminar hábito {n}",
+        "add": "Añadir un hábito",
+        "day": "{name}, {day}",
+        "ahead": "{day} aún no ha llegado.",
+        "count": "{count} de {times}",
+        "days": "{count, plural, one {# día seguido} other {# días seguidos}}",
+        "weeks": "{count, plural, one {# semana seguida} other {# semanas seguidas}}"
+      },
+      "turns": {
+        "duty": "Qué hay que hacer",
+        "dutyHint": "Sacar la basura",
+        "people": "Quién se turna",
+        "peopleAbout": "Un nombre por línea, en su orden. Al menos dos.",
+        "rhythm": "El turno pasa a la siguiente persona",
+        "rhythms": {
+          "day": "Después de unos días",
+          "week": "Después de unas semanas",
+          "month": "Después de unos meses",
+          "done": "Cuando esté hecho"
+        },
+        "each": {
+          "day": "Días por persona",
+          "week": "Semanas por persona",
+          "month": "Meses por persona"
+        },
+        "now": "A quién le toca ahora",
+        "since": "Desde",
+        "after": "Quién va después",
+        "from": "Desde {day}",
+        "until": "Hasta {day}",
+        "lastDay": "Hasta esta noche",
+        "lastDone": "Última vez hecho el {day}",
+        "done": "Hecho",
+        "skip": "Saltar",
+        "swap": "Cambiar",
+        "with": "Cambiar con",
+        "didDone": "Hecho por {name}.",
+        "didSkip": "{name} se salta este turno.",
+        "didSwap": "{name} se intercambió con {other}.",
+        "undo": "Deshacer"
+      },
+      "memories": {
+        "none": "No hay ninguna foto de este día en años anteriores. Tus fotos vuelven aquí según la fecha en que se tomaron.",
+        "around": "Nada de ese mismo día: estas son de los días cercanos.",
+        "ago": "{years, plural, one {Hace # año} other {Hace # años}}"
+      },
       "web": {
         "put": "Publicar en la web",
         "address": "Dirección de la página",
@@ -12595,6 +12805,12 @@
         "name": "Nombre de la página"
       },
       "arrangeInfo": "Mueve, cambia de tamaño, modifica y elimina lo que hay en esta página. Cada cambio se guarda al instante.",
+      "turnInfo": {
+        "done": "Indica que está hecho: el turno pasa a la siguiente persona y se conserva el día.",
+        "skip": "La siguiente persona toma este turno y el orden continúa desde ella.",
+        "swap": "Otra persona toma este turno y da el suyo a cambio. Los demás conservan los suyos.",
+        "undo": "Devuelve los turnos a como estaban antes de esta pulsación."
+      },
       "measures": {
         "measureOf": {
           "sum": "{field}: total",
@@ -12616,7 +12832,7 @@
         "value_needed": "Otros datos se calculan a partir de este. Cambia primero su fórmula."
       },
       "cancel": "Cancelar",
-      "turns": "cumple {age}",
+      "age": "cumple {age}",
       "goal": {
         "turn": "Turno {turn} de {turns}",
         "states": {
@@ -15976,6 +16192,14 @@
           "name": "Sondaggio",
           "about": "Una domanda con delle scelte. Chiunque veda la pagina può votare."
         },
+        "habits": {
+          "name": "Abitudini",
+          "about": "Cosa vuoi fare ogni giorno, o in alcuni giorni della settimana. Solo tu vedi cosa hai spuntato."
+        },
+        "turns": {
+          "name": "A chi tocca",
+          "about": "Chi fa cosa, a turno: ogni settimana, ogni mese o una volta fatto."
+        },
         "buttons": {
           "name": "Pulsanti",
           "about": "Una pressione modifica i dati, apre una pagina, esegue un'automazione o prepara una domanda."
@@ -15983,6 +16207,10 @@
         "album": {
           "name": "Album",
           "about": "Tutte le immagini di una delle tue cartelle."
+        },
+        "memories": {
+          "name": "In questo giorno",
+          "about": "Le tue foto scattate in questo giorno negli anni passati."
         },
         "app": {
           "name": "App",
@@ -16839,6 +17067,60 @@
         "addPicture": "Aggiungi un'immagine",
         "optional": "Facoltativo"
       },
+      "habits": {
+        "title": "Abitudini",
+        "about": "Chiunque veda questa pagina spunta i propri giorni. Nessun altro li vede.",
+        "list": "Abitudini di questa settimana",
+        "name": "Abitudine {n}",
+        "nameHint": "Leggi dieci pagine",
+        "often": "Quanto spesso per l'abitudine {n}",
+        "times": "{count, plural, =7 {Ogni giorno} one {# giorno a settimana} other {# giorni a settimana}}",
+        "remove": "Rimuovi abitudine {n}",
+        "add": "Aggiungi un'abitudine",
+        "day": "{name}, {day}",
+        "ahead": "{day} non è ancora qui.",
+        "count": "{count} di {times}",
+        "days": "{count, plural, one {# giorno di fila} other {# giorni di fila}}",
+        "weeks": "{count, plural, one {# settimana di fila} other {# settimane di fila}}"
+      },
+      "turns": {
+        "duty": "Cosa c'è da fare",
+        "dutyHint": "Porta fuori i rifiuti",
+        "people": "Chi fa a turno",
+        "peopleAbout": "Un nome per riga, nel loro ordine. Almeno due.",
+        "rhythm": "Il turno passa a quello dopo",
+        "rhythms": {
+          "day": "Dopo alcuni giorni",
+          "week": "Dopo alcune settimane",
+          "month": "Dopo alcuni mesi",
+          "done": "Quando è fatto"
+        },
+        "each": {
+          "day": "Giorni ciascuno",
+          "week": "Settimane ciascuno",
+          "month": "Mesi ciascuno"
+        },
+        "now": "A chi tocca ora",
+        "since": "Da",
+        "after": "Chi viene dopo",
+        "from": "Da {day}",
+        "until": "Fino a {day}",
+        "lastDay": "Fino a stasera",
+        "lastDone": "Ultima volta fatto il {day}",
+        "done": "Fatto",
+        "skip": "Salta",
+        "swap": "Scambia",
+        "with": "Scambia con",
+        "didDone": "Fatto da {name}.",
+        "didSkip": "{name} salta questo turno.",
+        "didSwap": "{name} ha scambiato il turno con {other}.",
+        "undo": "Annulla"
+      },
+      "memories": {
+        "none": "Nessuna foto di questo giorno negli anni passati. Le tue foto tornano qui in base alla data in cui sono state scattate.",
+        "around": "Niente proprio quel giorno: queste sono dei giorni vicini.",
+        "ago": "{years, plural, one {# anno fa} other {# anni fa}}"
+      },
       "web": {
         "put": "Metti sul web",
         "address": "Indirizzo della pagina",
@@ -16970,6 +17252,12 @@
         "name": "Nome della pagina"
       },
       "arrangeInfo": "Sposta, ridimensiona, modifica e rimuove ciò che è su questa pagina. Ogni modifica viene salvata subito.",
+      "turnInfo": {
+        "done": "Indica che è fatto: il turno passa alla persona successiva e il giorno viene conservato.",
+        "skip": "La persona successiva prende questo turno e l'ordine prosegue da lì.",
+        "swap": "Qualcun altro prende questo turno e dà il proprio in cambio. Gli altri mantengono i loro.",
+        "undo": "Riporta i turni a come erano prima di aver premuto."
+      },
       "measures": {
         "measureOf": {
           "sum": "{field}: totale",
@@ -16991,7 +17279,7 @@
         "value_needed": "Altri dati sono calcolati da questo. Cambia prima la sua formula."
       },
       "cancel": "Annulla",
-      "turns": "compie {age} anni",
+      "age": "compie {age} anni",
       "goal": {
         "turn": "Turno {turn} di {turns}",
         "states": {
@@ -20351,6 +20639,14 @@
           "name": "Umfrage",
           "about": "Eine Frage mit Auswahlmöglichkeiten. Alle, die die Seite sehen, können abstimmen."
         },
+        "habits": {
+          "name": "Gewohnheiten",
+          "about": "Was du jeden Tag oder an bestimmten Wochentagen tun möchtest. Nur du siehst, was du angekreuzt hast."
+        },
+        "turns": {
+          "name": "Wer ist dran",
+          "about": "Wer was der Reihe nach macht: jede Woche, jeden Monat oder sobald es erledigt ist."
+        },
         "buttons": {
           "name": "Schaltflächen",
           "about": "Ein Druck ändert Daten, öffnet eine Seite, führt eine Automatisierung aus oder bereitet eine Frage vor."
@@ -20358,6 +20654,10 @@
         "album": {
           "name": "Album",
           "about": "Alle Bilder eines deiner Ordner."
+        },
+        "memories": {
+          "name": "An diesem Tag",
+          "about": "Deine Bilder, die an diesem Tag in früheren Jahren aufgenommen wurden."
         },
         "app": {
           "name": "App",
@@ -21214,6 +21514,60 @@
         "addPicture": "Ein Bild hinzufügen",
         "optional": "Optional"
       },
+      "habits": {
+        "title": "Gewohnheiten",
+        "about": "Alle, die diese Seite sehen, kreuzen ihre eigenen Tage an. Niemand sonst sieht sie.",
+        "list": "Gewohnheiten dieser Woche",
+        "name": "Gewohnheit {n}",
+        "nameHint": "Zehn Seiten lesen",
+        "often": "Wie oft für Gewohnheit {n}",
+        "times": "{count, plural, =7 {Jeden Tag} one {# Tag pro Woche} other {# Tage pro Woche}}",
+        "remove": "Gewohnheit {n} entfernen",
+        "add": "Gewohnheit hinzufügen",
+        "day": "{name}, {day}",
+        "ahead": "{day} ist noch nicht da.",
+        "count": "{count} von {times}",
+        "days": "{count, plural, one {# Tag in Folge} other {# Tage in Folge}}",
+        "weeks": "{count, plural, one {# Woche in Folge} other {# Wochen in Folge}}"
+      },
+      "turns": {
+        "duty": "Was zu tun ist",
+        "dutyHint": "Den Müll rausbringen",
+        "people": "Wer ist abwechselnd dran",
+        "peopleAbout": "Ein Name pro Zeile, in ihrer Reihenfolge. Mindestens zwei.",
+        "rhythm": "Die Reihe geht an die Person danach",
+        "rhythms": {
+          "day": "Nach einigen Tagen",
+          "week": "Nach einigen Wochen",
+          "month": "Nach einigen Monaten",
+          "done": "Wenn es erledigt ist"
+        },
+        "each": {
+          "day": "Tage pro Person",
+          "week": "Wochen pro Person",
+          "month": "Monate pro Person"
+        },
+        "now": "Wer jetzt dran ist",
+        "since": "Seit",
+        "after": "Wer danach kommt",
+        "from": "Ab {day}",
+        "until": "Bis {day}",
+        "lastDay": "Bis heute Abend",
+        "lastDone": "Zuletzt erledigt am {day}",
+        "done": "Erledigt",
+        "skip": "Überspringen",
+        "swap": "Tauschen",
+        "with": "Tauschen mit",
+        "didDone": "Erledigt von {name}.",
+        "didSkip": "{name} setzt diesmal aus.",
+        "didSwap": "{name} hat mit {other} getauscht.",
+        "undo": "Rückgängig"
+      },
+      "memories": {
+        "none": "Kein Bild von diesem Tag aus früheren Jahren. Deine Bilder erscheinen hier wieder nach dem Datum, an dem sie aufgenommen wurden.",
+        "around": "Nichts an genau diesem Tag: Diese stammen von den Tagen davor und danach.",
+        "ago": "{years, plural, one {Vor # Jahr} other {Vor # Jahren}}"
+      },
       "web": {
         "put": "Ins Netz stellen",
         "address": "Adresse der Seite",
@@ -21345,6 +21699,12 @@
         "name": "Name der Seite"
       },
       "arrangeInfo": "Verschiebt, ändert die Größe, ändert und entfernt, was auf dieser Seite ist. Jede Änderung wird sofort gespeichert.",
+      "turnInfo": {
+        "done": "Meldet, dass es erledigt ist: Die Reihe geht an die nächste Person, und der Tag wird vermerkt.",
+        "skip": "Die nächste Person übernimmt diese Reihe, und die Reihenfolge geht von ihr aus weiter.",
+        "swap": "Jemand anderes übernimmt diese Reihe und gibt seine im Gegenzug ab. Die anderen behalten ihre.",
+        "undo": "Stellt die Reihenfolge wieder so her, wie sie vor diesem Klick war."
+      },
       "measures": {
         "measureOf": {
           "sum": "{field}: Gesamtsumme",
@@ -21366,7 +21726,7 @@
         "value_needed": "Andere Daten werden aus diesen berechnet. Ändere zuerst deren Formel."
       },
       "cancel": "Abbrechen",
-      "turns": "wird {age}",
+      "age": "wird {age}",
       "goal": {
         "turn": "Runde {turn} von {turns}",
         "states": {
@@ -24726,6 +25086,14 @@
           "name": "Peiling",
           "about": "Een vraag met keuzes. Iedereen die de pagina ziet, kan stemmen."
         },
+        "habits": {
+          "name": "Gewoonten",
+          "about": "Wat je elke dag wilt doen, of op sommige dagen van een week. Alleen jij ziet wat je hebt aangevinkt."
+        },
+        "turns": {
+          "name": "Wie is er aan de beurt",
+          "about": "Wie doet wat, om de beurt: elke week, elke maand, of zodra het klaar is."
+        },
         "buttons": {
           "name": "Knoppen",
           "about": "Eén druk verandert gegevens, opent een pagina, voert een automatisering uit of bereidt een vraag voor."
@@ -24733,6 +25101,10 @@
         "album": {
           "name": "Album",
           "about": "Alle foto's van een van je mappen."
+        },
+        "memories": {
+          "name": "Op deze dag",
+          "about": "Je foto's die op deze dag in eerdere jaren zijn genomen."
         },
         "app": {
           "name": "App",
@@ -25589,6 +25961,60 @@
         "addPicture": "Een afbeelding toevoegen",
         "optional": "Optioneel"
       },
+      "habits": {
+        "title": "Gewoonten",
+        "about": "Iedereen die deze pagina ziet, vinkt zijn eigen dagen aan. Niemand anders ziet ze.",
+        "list": "Gewoonten van deze week",
+        "name": "Gewoonte {n}",
+        "nameHint": "Lees tien pagina's",
+        "often": "Hoe vaak voor gewoonte {n}",
+        "times": "{count, plural, =7 {Elke dag} one {# dag per week} other {# dagen per week}}",
+        "remove": "Gewoonte {n} verwijderen",
+        "add": "Een gewoonte toevoegen",
+        "day": "{name}, {day}",
+        "ahead": "{day} is er nog niet.",
+        "count": "{count} van {times}",
+        "days": "{count, plural, one {# dag op rij} other {# dagen op rij}}",
+        "weeks": "{count, plural, one {# week op rij} other {# weken op rij}}"
+      },
+      "turns": {
+        "duty": "Wat er te doen is",
+        "dutyHint": "De vuilnisbakken buitenzetten",
+        "people": "Wie doen er om de beurt",
+        "peopleAbout": "Eén naam per regel, in hun volgorde. Minstens twee.",
+        "rhythm": "De beurt gaat naar degene die volgt",
+        "rhythms": {
+          "day": "Na enkele dagen",
+          "week": "Na enkele weken",
+          "month": "Na enkele maanden",
+          "done": "Wanneer het klaar is"
+        },
+        "each": {
+          "day": "Dagen per persoon",
+          "week": "Weken per persoon",
+          "month": "Maanden per persoon"
+        },
+        "now": "Wie is er nu aan de beurt",
+        "since": "Sinds",
+        "after": "Wie komt daarna",
+        "from": "Vanaf {day}",
+        "until": "Tot {day}",
+        "lastDay": "Tot vanavond",
+        "lastDone": "Laatst gedaan op {day}",
+        "done": "Klaar",
+        "skip": "Overslaan",
+        "swap": "Wisselen",
+        "with": "Wisselen met",
+        "didDone": "Gedaan door {name}.",
+        "didSkip": "{name} slaat deze beurt over.",
+        "didSwap": "{name} heeft met {other} geruild.",
+        "undo": "Ongedaan maken"
+      },
+      "memories": {
+        "none": "Geen foto van deze dag in eerdere jaren. Je foto's komen hier terug op de datum waarop ze zijn gemaakt.",
+        "around": "Niets op die dag zelf: dit zijn foto's van de dagen eromheen.",
+        "ago": "{years, plural, one {# jaar geleden} other {# jaar geleden}}"
+      },
       "web": {
         "put": "Op het web zetten",
         "address": "Adres van de pagina",
@@ -25720,6 +26146,12 @@
         "name": "Naam van de pagina"
       },
       "arrangeInfo": "Verplaatst, wijzigt de grootte van, verandert en verwijdert wat op deze pagina staat. Elke wijziging wordt direct opgeslagen.",
+      "turnInfo": {
+        "done": "Geeft aan dat het klaar is: de beurt gaat naar de volgende persoon en de dag wordt bewaard.",
+        "skip": "De volgende persoon neemt deze beurt over en de volgorde gaat vanaf die persoon verder.",
+        "swap": "Iemand anders neemt deze beurt over en geeft de eigen beurt in ruil. De anderen houden de hunne.",
+        "undo": "Zet de beurten terug zoals ze waren voordat je hierop drukte."
+      },
       "measures": {
         "measureOf": {
           "sum": "{field}: totaal",
@@ -25741,7 +26173,7 @@
         "value_needed": "Andere gegevens worden hieruit berekend. Wijzig eerst de formule ervan."
       },
       "cancel": "Annuleren",
-      "turns": "wordt {age}",
+      "age": "wordt {age}",
       "goal": {
         "turn": "Beurt {turn} van {turns}",
         "states": {
@@ -29101,6 +29533,14 @@
           "name": "Sondagem",
           "about": "Uma pergunta com opções. Todos os que veem a página podem votar."
         },
+        "habits": {
+          "name": "Hábitos",
+          "about": "O que quer fazer todos os dias, ou em alguns dias da semana. Só vê o que marcou."
+        },
+        "turns": {
+          "name": "De quem é a vez",
+          "about": "Quem faz o quê, cada um na sua vez: todas as semanas, todos os meses, ou quando estiver feito."
+        },
         "buttons": {
           "name": "Botões",
           "about": "Um toque altera dados, abre uma página, executa uma automação ou prepara uma pergunta."
@@ -29108,6 +29548,10 @@
         "album": {
           "name": "Álbum",
           "about": "Todas as imagens de uma das suas pastas."
+        },
+        "memories": {
+          "name": "Neste dia",
+          "about": "As suas fotos tiradas neste dia em anos anteriores."
         },
         "app": {
           "name": "Aplicação",
@@ -29964,6 +30408,60 @@
         "addPicture": "Adicionar uma imagem",
         "optional": "Opcional"
       },
+      "habits": {
+        "title": "Hábitos",
+        "about": "Cada pessoa que vê esta página marca os próprios dias. Ninguém mais os vê.",
+        "list": "Hábitos desta semana",
+        "name": "Hábito {n}",
+        "nameHint": "Ler dez páginas",
+        "often": "Com que frequência para o hábito {n}",
+        "times": "{count, plural, =7 {Todos os dias} one {# dia por semana} other {# dias por semana}}",
+        "remove": "Remover hábito {n}",
+        "add": "Adicionar um hábito",
+        "day": "{name}, {day}",
+        "ahead": "{day} ainda não chegou.",
+        "count": "{count} de {times}",
+        "days": "{count, plural, one {# dia seguido} other {# dias seguidos}}",
+        "weeks": "{count, plural, one {# semana seguida} other {# semanas seguidas}}"
+      },
+      "turns": {
+        "duty": "O que há para fazer",
+        "dutyHint": "Levar o lixo para fora",
+        "people": "Quem se reveza",
+        "peopleAbout": "Um nome por linha, na ordem deles. Pelo menos dois.",
+        "rhythm": "A vez passa para o seguinte",
+        "rhythms": {
+          "day": "Depois de alguns dias",
+          "week": "Depois de algumas semanas",
+          "month": "Depois de alguns meses",
+          "done": "Quando estiver feito"
+        },
+        "each": {
+          "day": "Dias por pessoa",
+          "week": "Semanas por pessoa",
+          "month": "Meses por pessoa"
+        },
+        "now": "De quem é a vez agora",
+        "since": "Desde",
+        "after": "Quem vem depois",
+        "from": "De {day}",
+        "until": "Até {day}",
+        "lastDay": "Até hoje à noite",
+        "lastDone": "Feito pela última vez em {day}",
+        "done": "Feito",
+        "skip": "Saltar",
+        "swap": "Trocar",
+        "with": "Trocar com",
+        "didDone": "Feito por {name}.",
+        "didSkip": "{name} salta esta vez.",
+        "didSwap": "{name} trocou com {other}.",
+        "undo": "Desfazer"
+      },
+      "memories": {
+        "none": "Nenhuma foto deste dia em anos anteriores. As suas fotos voltam aqui pela data em que foram tiradas.",
+        "around": "Nada exatamente nesse dia: estas são dos dias à volta.",
+        "ago": "{years, plural, one {# ano atrás} other {# anos atrás}}"
+      },
       "web": {
         "put": "Colocar na web",
         "address": "Endereço da página",
@@ -30095,6 +30593,12 @@
         "name": "Nome da página"
       },
       "arrangeInfo": "Move, redimensiona, altera e remove o que está nesta página. Cada alteração é guardada imediatamente.",
+      "turnInfo": {
+        "done": "Diz que está feito: a vez passa para a próxima pessoa, e o dia é mantido.",
+        "skip": "A próxima pessoa assume esta vez, e a ordem continua a partir dela.",
+        "swap": "Outra pessoa assume esta vez e dá a sua em troca. As demais mantêm as suas.",
+        "undo": "Devolve as vezes ao estado em que estavam antes deste toque."
+      },
       "measures": {
         "measureOf": {
           "sum": "{field}: total",
@@ -30116,7 +30620,7 @@
         "value_needed": "Outros dados são calculados a partir deste. Altere primeiro a fórmula deles."
       },
       "cancel": "Cancelar",
-      "turns": "faz {age} anos",
+      "age": "faz {age} anos",
       "goal": {
         "turn": "Turno {turn} de {turns}",
         "states": {
@@ -33476,6 +33980,14 @@
           "name": "Omröstning",
           "about": "En fråga med val. Alla som ser sidan kan rösta."
         },
+        "habits": {
+          "name": "Vanor",
+          "about": "Det du vill göra varje dag, eller vissa dagar i en vecka. Bara du ser vad du har bockat av."
+        },
+        "turns": {
+          "name": "Vems tur",
+          "about": "Vem som gör vad, var och en i tur och ordning: varje vecka, varje månad eller när det är klart."
+        },
         "buttons": {
           "name": "Knappar",
           "about": "Ett tryck ändrar data, öppnar en sida, kör en automatisering eller förbereder en fråga."
@@ -33483,6 +33995,10 @@
         "album": {
           "name": "Album",
           "about": "Alla bilder i en av dina mappar."
+        },
+        "memories": {
+          "name": "Denna dag",
+          "about": "Dina bilder tagna denna dag tidigare år."
         },
         "app": {
           "name": "App",
@@ -34339,6 +34855,60 @@
         "addPicture": "Lägg till en bild",
         "optional": "Valfritt"
       },
+      "habits": {
+        "title": "Vanor",
+        "about": "Alla som ser den här sidan bockar av sina egna dagar. Ingen annan ser dem.",
+        "list": "Den här veckans vanor",
+        "name": "Vana {n}",
+        "nameHint": "Läs tio sidor",
+        "often": "Hur ofta ska vana {n} göras?",
+        "times": "{count, plural, =7 {Varje dag} one {# dag i veckan} other {# dagar i veckan}}",
+        "remove": "Ta bort vana {n}",
+        "add": "Lägg till en vana",
+        "day": "{name}, {day}",
+        "ahead": "{day} är inte här än.",
+        "count": "{count} av {times}",
+        "days": "{count, plural, one {# dag i rad} other {# dagar i rad}}",
+        "weeks": "{count, plural, one {# vecka i rad} other {# veckor i rad}}"
+      },
+      "turns": {
+        "duty": "Vad som ska göras",
+        "dutyHint": "Ta ut soporna",
+        "people": "Vilka som turas om",
+        "peopleAbout": "Ett namn per rad, i deras ordning. Minst två.",
+        "rhythm": "Turen går till den som kommer efter",
+        "rhythms": {
+          "day": "Efter några dagar",
+          "week": "Efter några veckor",
+          "month": "Efter några månader",
+          "done": "När det är klart"
+        },
+        "each": {
+          "day": "Dagar var",
+          "week": "Veckor var",
+          "month": "Månader var"
+        },
+        "now": "Vems tur det är nu",
+        "since": "Sedan",
+        "after": "Vem som kommer efter",
+        "from": "Från {day}",
+        "until": "Till {day}",
+        "lastDay": "Till i kväll",
+        "lastDone": "Senast gjord den {day}",
+        "done": "Klar",
+        "skip": "Hoppa över",
+        "swap": "Byt",
+        "with": "Byt med",
+        "didDone": "Gjord av {name}.",
+        "didSkip": "{name} hoppar över den här turen.",
+        "didSwap": "{name} bytte med {other}.",
+        "undo": "Ångra"
+      },
+      "memories": {
+        "none": "Ingen bild från den här dagen tidigare år. Dina bilder kommer tillbaka hit utifrån datumet de togs.",
+        "around": "Inget just den dagen: dessa är från dagarna runt omkring.",
+        "ago": "{years, plural, one {# år sedan} other {# år sedan}}"
+      },
       "web": {
         "put": "Lägg upp på webben",
         "address": "Sidans adress",
@@ -34470,6 +35040,12 @@
         "name": "Sidans namn"
       },
       "arrangeInfo": "Flyttar, ändrar storlek på, ändrar och tar bort det som finns på denna sida. Varje ändring sparas direkt.",
+      "turnInfo": {
+        "done": "Säger att det är klart: turen går till nästa person och dagen behålls.",
+        "skip": "Nästa person tar den här turen och ordningen fortsätter från den personen.",
+        "swap": "Någon annan tar den här turen och ger sin i utbyte. De andra behåller sina.",
+        "undo": "Ställer tillbaka turerna som de var innan den här knapptryckningen."
+      },
       "measures": {
         "measureOf": {
           "sum": "{field}: totalt",
@@ -34491,7 +35067,7 @@
         "value_needed": "Annan data beräknas från denna. Ändra dess formel först."
       },
       "cancel": "Avbryt",
-      "turns": "blir {age}",
+      "age": "blir {age}",
       "goal": {
         "turn": "Omgång {turn} av {turns}",
         "states": {
@@ -37851,6 +38427,14 @@
           "name": "Afstemning",
           "about": "Et spørgsmål med valgmuligheder. Alle, der ser siden, kan stemme."
         },
+        "habits": {
+          "name": "Vaner",
+          "about": "Det, du vil gøre hver dag, eller nogle dage om ugen. Kun du ser, hvad du har markeret."
+        },
+        "turns": {
+          "name": "Hvis tur",
+          "about": "Hvem gør hvad, hver på skift: hver uge, hver måned eller når det er gjort."
+        },
         "buttons": {
           "name": "Knapper",
           "about": "Et tryk ændrer data, åbner en side, kører en automatisering eller forbereder et spørgsmål."
@@ -37858,6 +38442,10 @@
         "album": {
           "name": "Album",
           "about": "Alle billederne i en af dine mapper."
+        },
+        "memories": {
+          "name": "På denne dag",
+          "about": "Dine billeder taget på denne dag i tidligere år."
         },
         "app": {
           "name": "App",
@@ -38714,6 +39302,60 @@
         "addPicture": "Tilføj et billede",
         "optional": "Valgfrit"
       },
+      "habits": {
+        "title": "Vaner",
+        "about": "Alle, der ser denne side, markerer deres egne dage. Ingen andre ser dem.",
+        "list": "Denne uges vaner",
+        "name": "Vane {n}",
+        "nameHint": "Læs ti sider",
+        "often": "Hvor ofte skal vane {n} udføres?",
+        "times": "{count, plural, =7 {Hver dag} one {# dag om ugen} other {# dage om ugen}}",
+        "remove": "Fjern vane {n}",
+        "add": "Tilføj en vane",
+        "day": "{name}, {day}",
+        "ahead": "{day} er ikke her endnu.",
+        "count": "{count} af {times}",
+        "days": "{count, plural, one {# dag i træk} other {# dage i træk}}",
+        "weeks": "{count, plural, one {# uge i træk} other {# uger i træk}}"
+      },
+      "turns": {
+        "duty": "Hvad der skal gøres",
+        "dutyHint": "Tag skraldet ud",
+        "people": "Hvem skiftes",
+        "peopleAbout": "Ét navn pr. linje, i deres rækkefølge. Mindst to.",
+        "rhythm": "Turen går til den næste",
+        "rhythms": {
+          "day": "Efter nogle dage",
+          "week": "Efter nogle uger",
+          "month": "Efter nogle måneder",
+          "done": "Når det er gjort"
+        },
+        "each": {
+          "day": "Dage pr. person",
+          "week": "Uger pr. person",
+          "month": "Måneder pr. person"
+        },
+        "now": "Hvis tur det er nu",
+        "since": "Siden",
+        "after": "Hvem kommer efter",
+        "from": "Fra {day}",
+        "until": "Indtil {day}",
+        "lastDay": "Indtil i aften",
+        "lastDone": "Sidst gjort den {day}",
+        "done": "Gjort",
+        "skip": "Spring over",
+        "swap": "Byt",
+        "with": "Byt med",
+        "didDone": "Gjort af {name}.",
+        "didSkip": "{name} springer denne tur over.",
+        "didSwap": "{name} byttede med {other}.",
+        "undo": "Fortryd"
+      },
+      "memories": {
+        "none": "Intet billede fra denne dag i tidligere år. Dine billeder kommer tilbage her efter den dato, de blev taget.",
+        "around": "Intet på selve dagen: disse er fra dagene omkring den.",
+        "ago": "{years, plural, one {# år siden} other {# år siden}}"
+      },
       "web": {
         "put": "Læg på nettet",
         "address": "Sidens adresse",
@@ -38845,6 +39487,12 @@
         "name": "Navn på siden"
       },
       "arrangeInfo": "Flytter, ændrer størrelse på, ændrer og fjerner det, der er på denne side. Hver ændring gemmes med det samme.",
+      "turnInfo": {
+        "done": "Siger, at det er gjort: turen går til den næste person, og dagen gemmes.",
+        "skip": "Den næste person tager denne tur, og rækkefølgen fortsætter fra vedkommende.",
+        "swap": "En anden tager denne tur og giver sin tur i bytte. De andre beholder deres.",
+        "undo": "Sætter turene tilbage, som de var før dette tryk."
+      },
       "measures": {
         "measureOf": {
           "sum": "{field}: total",
@@ -38866,7 +39514,7 @@
         "value_needed": "Andre data beregnes ud fra dette. Ændr først dets formel."
       },
       "cancel": "Annuller",
-      "turns": "bliver {age}",
+      "age": "bliver {age}",
       "goal": {
         "turn": "Tur {turn} af {turns}",
         "states": {
@@ -42226,6 +42874,14 @@
           "name": "Avstemning",
           "about": "Et spørsmål med valg. Alle som ser siden kan stemme."
         },
+        "habits": {
+          "name": "Vaner",
+          "about": "Det du vil gjøre hver dag, eller noen dager i uken. Bare du ser hva du har krysset av."
+        },
+        "turns": {
+          "name": "Hvem sin tur",
+          "about": "Hvem som gjør hva, hver på sin tur: hver uke, hver måned, eller når det er gjort."
+        },
         "buttons": {
           "name": "Knapper",
           "about": "Ett trykk endrer data, åpner en side, kjører en automatisering eller forbereder et spørsmål."
@@ -42233,6 +42889,10 @@
         "album": {
           "name": "Album",
           "about": "Alle bildene i en av mappene dine."
+        },
+        "memories": {
+          "name": "På denne dagen",
+          "about": "Bildene dine tatt på denne dagen i tidligere år."
         },
         "app": {
           "name": "App",
@@ -43089,6 +43749,60 @@
         "addPicture": "Legg til et bilde",
         "optional": "Valgfritt"
       },
+      "habits": {
+        "title": "Vaner",
+        "about": "Alle som ser denne siden, krysser av sine egne dager. Ingen andre ser dem.",
+        "list": "Vaner denne uken",
+        "name": "Vane {n}",
+        "nameHint": "Les ti sider",
+        "often": "Hvor ofte skal vane {n} gjøres?",
+        "times": "{count, plural, =7 {Hver dag} one {# dag i uken} other {# dager i uken}}",
+        "remove": "Fjern vane {n}",
+        "add": "Legg til en vane",
+        "day": "{name}, {day}",
+        "ahead": "{day} er ikke her ennå.",
+        "count": "{count} av {times}",
+        "days": "{count, plural, one {# dag på rad} other {# dager på rad}}",
+        "weeks": "{count, plural, one {# uke på rad} other {# uker på rad}}"
+      },
+      "turns": {
+        "duty": "Hva som skal gjøres",
+        "dutyHint": "Ta ut søpla",
+        "people": "Hvem som bytter på det",
+        "peopleAbout": "Ett navn per linje, i deres rekkefølge. Minst to.",
+        "rhythm": "Turen går til den neste",
+        "rhythms": {
+          "day": "Etter noen dager",
+          "week": "Etter noen uker",
+          "month": "Etter noen måneder",
+          "done": "Når det er gjort"
+        },
+        "each": {
+          "day": "Dager hver",
+          "week": "Uker hver",
+          "month": "Måneder hver"
+        },
+        "now": "Hvem sin tur det er nå",
+        "since": "Siden",
+        "after": "Hvem kommer etter",
+        "from": "Fra {day}",
+        "until": "Til {day}",
+        "lastDay": "Til i kveld",
+        "lastDone": "Sist gjort {day}",
+        "done": "Gjort",
+        "skip": "Hopp over",
+        "swap": "Bytt",
+        "with": "Bytt med",
+        "didDone": "Gjort av {name}.",
+        "didSkip": "{name} hopper over denne runden.",
+        "didSwap": "{name} byttet med {other}.",
+        "undo": "Angre"
+      },
+      "memories": {
+        "none": "Ingen bilder av denne dagen fra tidligere år. Bildene dine kommer tilbake hit etter datoen de ble tatt.",
+        "around": "Ingenting akkurat denne dagen: disse er fra dagene rundt.",
+        "ago": "{years, plural, one {# år siden} other {# år siden}}"
+      },
       "web": {
         "put": "Legg ut på nettet",
         "address": "Adresse til siden",
@@ -43220,6 +43934,12 @@
         "name": "Navn på siden"
       },
       "arrangeInfo": "Flytter, endrer størrelse på, endrer og fjerner det som er på denne siden. Hver endring lagres med en gang.",
+      "turnInfo": {
+        "done": "Sier at det er gjort: turen går til neste person, og dagen blir beholdt.",
+        "skip": "Neste person tar denne turen, og rekkefølgen fortsetter fra vedkommende.",
+        "swap": "Noen andre tar denne turen og gir sin i bytte. De andre beholder sine.",
+        "undo": "Setter turene tilbake slik de var før dette trykket."
+      },
       "measures": {
         "measureOf": {
           "sum": "{field}: totalt",
@@ -43241,7 +43961,7 @@
         "value_needed": "Andre data beregnes fra dette. Endre formelen først."
       },
       "cancel": "Avbryt",
-      "turns": "blir {age} år",
+      "age": "blir {age} år",
       "goal": {
         "turn": "Runde {turn} av {turns}",
         "states": {
@@ -46601,6 +47321,14 @@
           "name": "Kysely",
           "about": "Kysymys, jossa on vaihtoehtoja. Kaikki, jotka näkevät sivun, voivat äänestää."
         },
+        "habits": {
+          "name": "Tavat",
+          "about": "Mitä haluat tehdä joka päivä tai joinakin viikonpäivinä. Vain sinä näet, mitä olet rastittanut."
+        },
+        "turns": {
+          "name": "Kenen vuoro",
+          "about": "Kuka tekee mitä, kukin vuorollaan: joka viikko, joka kuukausi tai kun se on tehty."
+        },
         "buttons": {
           "name": "Painikkeet",
           "about": "Yksi painallus muuttaa tietoja, avaa sivun, suorittaa automaation tai valmistelee kysymyksen."
@@ -46608,6 +47336,10 @@
         "album": {
           "name": "Albumi",
           "about": "Kaikki kuvat yhdestä kansiostasi."
+        },
+        "memories": {
+          "name": "Tänä päivänä",
+          "about": "Kuvasi, jotka on otettu tänä päivänä aiempina vuosina."
         },
         "app": {
           "name": "Sovellus",
@@ -47464,6 +48196,60 @@
         "addPicture": "Lisää kuva",
         "optional": "Valinnainen"
       },
+      "habits": {
+        "title": "Tavat",
+        "about": "Jokainen, joka näkee tämän sivun, rastittaa omat päivänsä. Kukaan muu ei näe niitä.",
+        "list": "Tämän viikon tavat",
+        "name": "Tapa {n}",
+        "nameHint": "Lue kymmenen sivua",
+        "often": "Kuinka usein tapa {n} toistuu",
+        "times": "{count, plural, =7 {Joka päivä} one {# päivä viikossa} other {# päivää viikossa}}",
+        "remove": "Poista tapa {n}",
+        "add": "Lisää tapa",
+        "day": "{name}, {day}",
+        "ahead": "{day} ei ole vielä täällä.",
+        "count": "{count} / {times}",
+        "days": "{count, plural, one {# päivä peräkkäin} other {# päivää peräkkäin}}",
+        "weeks": "{count, plural, one {# viikko peräkkäin} other {# viikkoa peräkkäin}}"
+      },
+      "turns": {
+        "duty": "Mitä on tehtävä",
+        "dutyHint": "Vie roskat",
+        "people": "Ketkä vuorottelevat",
+        "peopleAbout": "Yksi nimi per rivi, heidän järjestyksessään. Vähintään kaksi.",
+        "rhythm": "Vuoro siirtyy seuraavalle",
+        "rhythms": {
+          "day": "Joidenkin päivien jälkeen",
+          "week": "Joidenkin viikkojen jälkeen",
+          "month": "Joidenkin kuukausien jälkeen",
+          "done": "Kun se on tehty"
+        },
+        "each": {
+          "day": "Päiviä kullekin",
+          "week": "Viikkoja kullekin",
+          "month": "Kuukausia kullekin"
+        },
+        "now": "Kenen vuoro on nyt",
+        "since": "Alkaen",
+        "after": "Kuka tulee seuraavaksi",
+        "from": "Alkaen {day}",
+        "until": "{day} asti",
+        "lastDay": "Tähän iltaan asti",
+        "lastDone": "Viimeksi tehty {day}",
+        "done": "Tehty",
+        "skip": "Ohita",
+        "swap": "Vaihda",
+        "with": "Vaihda henkilön kanssa",
+        "didDone": "Tehnyt: {name}.",
+        "didSkip": "{name} ohittaa tämän vuoron.",
+        "didSwap": "{name} vaihtoi paikkaa käyttäjän {other} kanssa.",
+        "undo": "Kumoa"
+      },
+      "memories": {
+        "none": "Ei kuvaa tästä päivästä aiempina vuosina. Kuvasi palaavat tänne sen mukaan, milloin ne on otettu.",
+        "around": "Ei mitään juuri sinä päivänä: nämä ovat lähipäiviltä.",
+        "ago": "{years, plural, one {# vuosi sitten} other {# vuotta sitten}}"
+      },
       "web": {
         "put": "Laita verkkoon",
         "address": "Sivun osoite",
@@ -47595,6 +48381,12 @@
         "name": "Sivun nimi"
       },
       "arrangeInfo": "Siirtää, muuttaa kokoa, muokkaa ja poistaa tällä sivulla olevaa. Jokainen muutos tallennetaan heti.",
+      "turnInfo": {
+        "done": "Merkitsee sen tehdyksi: vuoro siirtyy seuraavalle henkilölle ja päivä säilytetään.",
+        "skip": "Seuraava henkilö ottaa tämän vuoron, ja järjestys jatkuu hänestä.",
+        "swap": "Joku muu ottaa tämän vuoron ja antaa omansa vaihdossa. Muut pitävät omansa.",
+        "undo": "Palauttaa vuorot sellaisiksi kuin ne olivat ennen tätä painallusta."
+      },
       "measures": {
         "measureOf": {
           "sum": "{field}: yhteensä",
@@ -47616,7 +48408,7 @@
         "value_needed": "Muut tiedot lasketaan tästä. Muuta ensin sen kaavaa."
       },
       "cancel": "Peruuta",
-      "turns": "täyttää {age}",
+      "age": "täyttää {age}",
       "goal": {
         "turn": "Kierros {turn}/{turns}",
         "states": {
@@ -50976,6 +51768,14 @@
           "name": "投票",
           "about": "一个带有选项的问题。看到此页面的每个人都可以投票。"
         },
+        "habits": {
+          "name": "习惯",
+          "about": "您每天或每周某些天想做的事。只有您能看到自己勾选的内容。"
+        },
+        "turns": {
+          "name": "轮到谁",
+          "about": "谁做什么，依次轮流：每周、每月，或完成后轮换。"
+        },
         "buttons": {
           "name": "按钮",
           "about": "按一下即可更改数据、打开页面、运行自动化或准备一个问题。"
@@ -50983,6 +51783,10 @@
         "album": {
           "name": "相册",
           "about": "您某个文件夹中的所有图片。"
+        },
+        "memories": {
+          "name": "历史上的今天",
+          "about": "您往年今天拍摄的照片。"
         },
         "app": {
           "name": "应用",
@@ -51839,6 +52643,60 @@
         "addPicture": "添加图片",
         "optional": "可选"
       },
+      "habits": {
+        "title": "习惯",
+        "about": "看到此页面的每个人都会勾选自己的日期。其他人看不到。",
+        "list": "本周习惯",
+        "name": "习惯 {n}",
+        "nameHint": "读十页书",
+        "often": "习惯 {n} 的频率",
+        "times": "{count, plural, =7 {每天} one {每周 # 天} other {每周 # 天}}",
+        "remove": "移除习惯 {n}",
+        "add": "添加习惯",
+        "day": "{name}，{day}",
+        "ahead": "{day} 还没到。",
+        "count": "{count}/{times}",
+        "days": "{count, plural, one {连续 # 天} other {连续 # 天}}",
+        "weeks": "{count, plural, one {连续 # 周} other {连续 # 周}}"
+      },
+      "turns": {
+        "duty": "要做的事",
+        "dutyHint": "倒垃圾",
+        "people": "谁轮流",
+        "peopleAbout": "每行一个名字，按顺序排列。至少两个。",
+        "rhythm": "轮到下一个人",
+        "rhythms": {
+          "day": "每隔几天",
+          "week": "每隔几周",
+          "month": "每隔几个月",
+          "done": "完成后"
+        },
+        "each": {
+          "day": "每人几天",
+          "week": "每人几周",
+          "month": "每人几个月"
+        },
+        "now": "现在轮到谁",
+        "since": "自",
+        "after": "接下来是谁",
+        "from": "从 {day} 起",
+        "until": "直到 {day}",
+        "lastDay": "直到今晚",
+        "lastDone": "上次完成于 {day}",
+        "done": "完成",
+        "skip": "跳过",
+        "swap": "交换",
+        "with": "与谁交换",
+        "didDone": "由 {name} 完成。",
+        "didSkip": "{name} 跳过这一次。",
+        "didSwap": "{name} 与 {other} 交换了位置。",
+        "undo": "撤销"
+      },
+      "memories": {
+        "none": "往年这一天没有照片。您的照片会按拍摄日期回到这里。",
+        "around": "当天没有照片：这些是前后几天的照片。",
+        "ago": "{years, plural, other {# 年前}}"
+      },
       "web": {
         "put": "发布到网上",
         "address": "页面地址",
@@ -51970,6 +52828,12 @@
         "name": "页面名称"
       },
       "arrangeInfo": "移动、调整大小、更改和移除此页面上的内容。每次更改都会立即保存。",
+      "turnInfo": {
+        "done": "表示已完成：轮到下一个人，当天记录保留。",
+        "skip": "下一个人接替本轮，顺序从该人继续。",
+        "swap": "由另一个人接替本轮，并把自己的轮次交换给对方。其他人的轮次保持不变。",
+        "undo": "将轮次恢复到按下此按钮之前的状态。"
+      },
       "measures": {
         "measureOf": {
           "sum": "{field}：总计",
@@ -51991,7 +52855,7 @@
         "value_needed": "其他数据由此数据计算得出。请先更改其公式。"
       },
       "cancel": "取消",
-      "turns": "满{age}岁",
+      "age": "满{age}岁",
       "goal": {
         "turn": "第 {turn} 轮 / 共 {turns} 轮",
         "states": {
@@ -55351,6 +56215,14 @@
           "name": "投票",
           "about": "選択肢のある質問。ページを見る人は誰でも投票できます。"
         },
+        "habits": {
+          "name": "習慣",
+          "about": "毎日、または週の特定の日にやりたいこと。チェックした内容は自分にしか見えません。"
+        },
+        "turns": {
+          "name": "誰の番",
+          "about": "誰が何を順番に行うか：毎週、毎月、または完了したとき。"
+        },
         "buttons": {
           "name": "ボタン",
           "about": "1回押すと、データを変更したり、ページを開いたり、自動化を実行したり、質問を準備したりします。"
@@ -55358,6 +56230,10 @@
         "album": {
           "name": "アルバム",
           "about": "あなたのフォルダの1つにあるすべての写真。"
+        },
+        "memories": {
+          "name": "この日",
+          "about": "過去の年のこの日に撮った写真。"
         },
         "app": {
           "name": "アプリ",
@@ -56214,6 +57090,60 @@
         "addPicture": "写真を追加",
         "optional": "任意"
       },
+      "habits": {
+        "title": "習慣",
+        "about": "このページを見る人はそれぞれ自分の日をチェックします。他の人には見えません。",
+        "list": "今週の習慣",
+        "name": "習慣 {n}",
+        "nameHint": "10ページ読む",
+        "often": "習慣 {n} の頻度",
+        "times": "{count, plural, =7 {毎日} other {週に#日}}",
+        "remove": "習慣 {n} を削除",
+        "add": "習慣を追加",
+        "day": "{name}、{day}",
+        "ahead": "{day} はまだ来ていません。",
+        "count": "{times} のうち {count}",
+        "days": "{count, plural, other {#日連続}}",
+        "weeks": "{count, plural, other {#週連続}}"
+      },
+      "turns": {
+        "duty": "やること",
+        "dutyHint": "ゴミを出す",
+        "people": "順番に担当する人",
+        "peopleAbout": "1行に1人、順番に。最低2人。",
+        "rhythm": "順番は次の人に移ります",
+        "rhythms": {
+          "day": "数日後",
+          "week": "数週間後",
+          "month": "数か月後",
+          "done": "完了したとき"
+        },
+        "each": {
+          "day": "担当日数",
+          "week": "担当週数",
+          "month": "担当月数"
+        },
+        "now": "現在の担当者",
+        "since": "開始日",
+        "after": "次の担当者",
+        "from": "{day} から",
+        "until": "{day} まで",
+        "lastDay": "今夜まで",
+        "lastDone": "最終完了日：{day}",
+        "done": "完了",
+        "skip": "スキップ",
+        "swap": "交換",
+        "with": "交換相手",
+        "didDone": "{name} が完了しました。",
+        "didSkip": "{name} がこの順番をスキップしました。",
+        "didSwap": "{name}が{other}と入れ替わりました。",
+        "undo": "元に戻す"
+      },
+      "memories": {
+        "none": "過去の年のこの日の写真はありません。写真は撮影日ごとにここに表示されます。",
+        "around": "その日ちょうどの写真はありません。前後の日の写真です。",
+        "ago": "{years, plural, one {#年前} other {#年前}}"
+      },
       "web": {
         "put": "ウェブに公開",
         "address": "ページのアドレス",
@@ -56345,6 +57275,12 @@
         "name": "ページ名"
       },
       "arrangeInfo": "このページ上のものを移動、サイズ変更、変更、削除します。変更はその都度保存されます。",
+      "turnInfo": {
+        "done": "完了したことを示します。順番は次の人に移り、日付は保持されます。",
+        "skip": "次の人がこの番を引き受け、そこから順番が続きます。",
+        "swap": "別の人がこの番を引き受け、代わりに自分の番を渡します。他の人の番はそのままです。",
+        "undo": "このボタンを押す前の順番に戻します。"
+      },
       "measures": {
         "measureOf": {
           "sum": "{field}: 合計",
@@ -56366,7 +57302,7 @@
         "value_needed": "他のデータがこのデータから計算されています。先にその数式を変更してください。"
       },
       "cancel": "キャンセル",
-      "turns": "{age}歳になる",
+      "age": "{age}歳になる",
       "goal": {
         "turn": "ターン {turn} / {turns}",
         "states": {
@@ -59726,6 +60662,14 @@
           "name": "투표",
           "about": "선택지가 있는 질문. 페이지를 보는 모든 사람이 투표할 수 있습니다."
         },
+        "habits": {
+          "name": "습관",
+          "about": "매일 또는 일주일 중 며칠에 하고 싶은 일. 체크한 내용은 본인만 볼 수 있습니다."
+        },
+        "turns": {
+          "name": "누구 차례",
+          "about": "누가 무엇을 번갈아 하는지: 매주, 매달, 또는 완료되면."
+        },
         "buttons": {
           "name": "버튼",
           "about": "한 번 누르면 데이터를 변경하거나, 페이지를 열거나, 자동화를 실행하거나, 질문을 준비합니다."
@@ -59733,6 +60677,10 @@
         "album": {
           "name": "앨범",
           "about": "사용자의 폴더 중 하나에 있는 모든 사진."
+        },
+        "memories": {
+          "name": "오늘의 추억",
+          "about": "예전 같은 날 찍은 사진들."
         },
         "app": {
           "name": "앱",
@@ -60589,6 +61537,60 @@
         "addPicture": "사진 추가",
         "optional": "선택 사항"
       },
+      "habits": {
+        "title": "습관",
+        "about": "이 페이지를 보는 사람은 각자 자신의 날짜를 체크합니다. 다른 사람은 볼 수 없습니다.",
+        "list": "이번 주의 습관",
+        "name": "습관 {n}",
+        "nameHint": "열 페이지 읽기",
+        "often": "습관 {n}의 빈도",
+        "times": "{count, plural, =7 {매일} one {일주일에 #일} other {일주일에 #일}}",
+        "remove": "습관 {n} 삭제",
+        "add": "습관 추가",
+        "day": "{name}, {day}",
+        "ahead": "{day}은(는) 아직 오지 않았습니다.",
+        "count": "{times} 중 {count}",
+        "days": "{count, plural, one {#일 연속} other {#일 연속}}",
+        "weeks": "{count, plural, one {#주 연속} other {#주 연속}}"
+      },
+      "turns": {
+        "duty": "할 일",
+        "dutyHint": "쓰레기 버리기",
+        "people": "번갈아 하는 사람",
+        "peopleAbout": "한 줄에 이름 하나씩, 순서대로. 최소 두 명.",
+        "rhythm": "차례는 다음 사람에게 넘어갑니다",
+        "rhythms": {
+          "day": "며칠 후",
+          "week": "몇 주 후",
+          "month": "몇 달 후",
+          "done": "완료되면"
+        },
+        "each": {
+          "day": "각자 일수",
+          "week": "각자 주수",
+          "month": "각자 개월 수"
+        },
+        "now": "지금 차례인 사람",
+        "since": "시작일",
+        "after": "다음 차례는 누구인가요?",
+        "from": "{day}부터",
+        "until": "{day}까지",
+        "lastDay": "오늘 밤까지",
+        "lastDone": "마지막 완료: {day}",
+        "done": "완료",
+        "skip": "건너뛰기",
+        "swap": "교환",
+        "with": "교환 대상",
+        "didDone": "{name}님이 완료했습니다.",
+        "didSkip": "{name}님이 이번 차례를 건너뜁니다.",
+        "didSwap": "{name}님이 {other}님과 자리를 바꿨습니다.",
+        "undo": "실행 취소"
+      },
+      "memories": {
+        "none": "이전 연도의 이 날에 찍은 사진이 없습니다. 사진은 촬영한 날짜에 맞춰 여기에 다시 나타납니다.",
+        "around": "바로 그날은 없습니다. 전후 며칠의 사진입니다.",
+        "ago": "{years, plural, one {#년 전} other {#년 전}}"
+      },
       "web": {
         "put": "웹에 올리기",
         "address": "페이지 주소",
@@ -60720,6 +61722,12 @@
         "name": "페이지 이름"
       },
       "arrangeInfo": "이 페이지에 있는 항목을 이동, 크기 조정, 변경 및 제거합니다. 각 변경 사항은 즉시 저장됩니다.",
+      "turnInfo": {
+        "done": "완료했다고 표시합니다. 차례가 다음 사람에게 넘어가고, 그 날은 기록됩니다.",
+        "skip": "다음 사람이 이번 차례를 가져가고, 순서는 그 사람부터 이어집니다.",
+        "swap": "다른 사람이 이번 차례를 가져가고, 대신 자신의 차례를 줍니다. 나머지는 그대로 유지됩니다.",
+        "undo": "이 버튼을 누르기 전의 차례로 되돌립니다."
+      },
       "measures": {
         "measureOf": {
           "sum": "{field}: 합계",
@@ -60741,7 +61749,7 @@
         "value_needed": "다른 데이터가 이 값으로부터 계산됩니다. 먼저 해당 수식을 변경하세요."
       },
       "cancel": "취소",
-      "turns": "{age}세가 됨",
+      "age": "{age}세가 됨",
       "goal": {
         "turn": "{turn} / {turns}차례",
         "states": {
@@ -64101,6 +65109,14 @@
           "name": "استطلاع",
           "about": "سؤال مع خيارات. يمكن لكل من يرى الصفحة التصويت."
         },
+        "habits": {
+          "name": "العادات",
+          "about": "ما تريد فعله كل يوم، أو في بعض أيام الأسبوع. أنت وحدك ترى ما وضعت علامة عليه."
+        },
+        "turns": {
+          "name": "دور من",
+          "about": "من يفعل ماذا، كلٌ بدوره: كل أسبوع، أو كل شهر، أو عند الانتهاء."
+        },
         "buttons": {
           "name": "أزرار",
           "about": "ضغطة واحدة تغير البيانات، أو تفتح صفحة، أو تشغل أتمتة، أو تجهز سؤالاً."
@@ -64108,6 +65124,10 @@
         "album": {
           "name": "ألبوم",
           "about": "جميع الصور في أحد مجلداتك."
+        },
+        "memories": {
+          "name": "في مثل هذا اليوم",
+          "about": "صورك الملتقطة في مثل هذا اليوم من السنوات السابقة."
         },
         "app": {
           "name": "تطبيق",
@@ -64964,6 +65984,60 @@
         "addPicture": "إضافة صورة",
         "optional": "اختياري"
       },
+      "habits": {
+        "title": "العادات",
+        "about": "كل من يرى هذه الصفحة يضع علامة على أيامه الخاصة. لا يراها أحد غيره.",
+        "list": "عادات هذا الأسبوع",
+        "name": "العادة {n}",
+        "nameHint": "اقرأ عشر صفحات",
+        "often": "كم مرة للعادة {n}",
+        "times": "{count, plural, =7 {كل يوم} one {يوم واحد في الأسبوع} two {يومان في الأسبوع} few {# أيام في الأسبوع} many {# يومًا في الأسبوع} other {# يوم في الأسبوع}}",
+        "remove": "إزالة العادة {n}",
+        "add": "إضافة عادة",
+        "day": "{name}، {day}",
+        "ahead": "{day} لم يحن بعد.",
+        "count": "{count} من {times}",
+        "days": "{count, plural, one {يوم واحد} two {يومان متتاليان} few {# أيام متتالية} many {# يومًا متتاليًا} other {# يوم متتالٍ}}",
+        "weeks": "{count, plural, one {أسبوع واحد} two {أسبوعان متتاليان} few {# أسابيع متتالية} many {# أسبوعًا متتاليًا} other {# أسبوع متتالٍ}}"
+      },
+      "turns": {
+        "duty": "ما يجب فعله",
+        "dutyHint": "أخرج القمامة",
+        "people": "من يتناوب",
+        "peopleAbout": "اسم واحد في كل سطر، بترتيبهم. اثنان على الأقل.",
+        "rhythm": "ينتقل الدور إلى التالي",
+        "rhythms": {
+          "day": "بعد بضعة أيام",
+          "week": "بعد بضعة أسابيع",
+          "month": "بعد بضعة أشهر",
+          "done": "عند الانتهاء"
+        },
+        "each": {
+          "day": "أيام لكل شخص",
+          "week": "أسابيع لكل شخص",
+          "month": "أشهر لكل شخص"
+        },
+        "now": "دور من الآن",
+        "since": "منذ",
+        "after": "من يأتي بعده",
+        "from": "من {day}",
+        "until": "حتى {day}",
+        "lastDay": "حتى الليلة",
+        "lastDone": "آخر مرة في {day}",
+        "done": "تم",
+        "skip": "تخطي",
+        "swap": "تبديل",
+        "with": "تبديل مع",
+        "didDone": "تم بواسطة {name}.",
+        "didSkip": "{name} يتخطى هذا الدور.",
+        "didSwap": "قام {name} بالتبديل مع {other}.",
+        "undo": "تراجع"
+      },
+      "memories": {
+        "none": "لا توجد صورة لهذا اليوم في السنوات السابقة. تعود صورك إلى هنا حسب تاريخ التقاطها.",
+        "around": "لا شيء في ذلك اليوم بالتحديد: هذه صور الأيام المحيطة به.",
+        "ago": "{years, plural, one {قبل سنة واحدة} two {قبل سنتين} few {قبل # سنوات} many {قبل # سنة} other {قبل # سنة}}"
+      },
       "web": {
         "put": "نشر على الويب",
         "address": "عنوان الصفحة",
@@ -65095,6 +66169,12 @@
         "name": "اسم الصفحة"
       },
       "arrangeInfo": "ينقل ما في هذه الصفحة ويغيّر حجمه ويعدّله ويحذفه. يُحفظ كل تغيير فورًا.",
+      "turnInfo": {
+        "done": "يشير إلى أن المهمة تمت: ينتقل الدور إلى الشخص التالي، ويُحتفظ باليوم.",
+        "skip": "يتولى الشخص التالي هذا الدور، ويستمر الترتيب من عنده.",
+        "swap": "يتولى شخص آخر هذا الدور، ويعطي دوره في المقابل. يحتفظ الآخرون بأدوارهم.",
+        "undo": "يعيد الأدوار كما كانت قبل هذا الضغط."
+      },
       "measures": {
         "measureOf": {
           "sum": "{field}: الإجمالي",
@@ -65116,7 +66196,7 @@
         "value_needed": "تُحسب بيانات أخرى من هذه البيانات. غيّر صيغتها أولًا."
       },
       "cancel": "إلغاء",
-      "turns": "يصبح عمره {age}",
+      "age": "يصبح عمره {age}",
       "goal": {
         "turn": "الدورة {turn} من {turns}",
         "states": {
@@ -68476,6 +69556,14 @@
           "name": "मतदान",
           "about": "विकल्पों वाला एक प्रश्न। जो भी पृष्ठ देखता है, वह मतदान कर सकता है।"
         },
+        "habits": {
+          "name": "आदतें",
+          "about": "जो आप हर दिन, या सप्ताह के कुछ दिनों में करना चाहते हैं। आपने क्या टिक किया, यह केवल आप देखते हैं।"
+        },
+        "turns": {
+          "name": "किसकी बारी",
+          "about": "कौन क्या करता है, बारी-बारी से: हर सप्ताह, हर महीने, या एक बार हो जाने पर।"
+        },
         "buttons": {
           "name": "बटन",
           "about": "एक दबाव डेटा बदलता है, पृष्ठ खोलता है, ऑटोमेशन चलाता है या प्रश्न तैयार करता है।"
@@ -68483,6 +69571,10 @@
         "album": {
           "name": "एल्बम",
           "about": "आपके किसी एक फ़ोल्डर की सभी तस्वीरें।"
+        },
+        "memories": {
+          "name": "इस दिन",
+          "about": "पिछले वर्षों में इस दिन ली गई आपकी तस्वीरें।"
         },
         "app": {
           "name": "ऐप",
@@ -69339,6 +70431,60 @@
         "addPicture": "एक तस्वीर जोड़ें",
         "optional": "वैकल्पिक"
       },
+      "habits": {
+        "title": "आदतें",
+        "about": "जो भी इस पृष्ठ को देखता है, वह अपने दिन टिक करता है। कोई और उन्हें नहीं देखता।",
+        "list": "इस सप्ताह की आदतें",
+        "name": "आदत {n}",
+        "nameHint": "दस पृष्ठ पढ़ें",
+        "often": "आदत {n} के लिए कितनी बार",
+        "times": "{count, plural, =7 {हर दिन} one {सप्ताह में # दिन} other {सप्ताह में # दिन}}",
+        "remove": "आदत {n} हटाएँ",
+        "add": "एक आदत जोड़ें",
+        "day": "{name}, {day}",
+        "ahead": "{day} अभी आया नहीं है।",
+        "count": "{times} में से {count}",
+        "days": "{count, plural, one {लगातार # दिन} other {लगातार # दिन}}",
+        "weeks": "{count, plural, one {लगातार # सप्ताह} other {लगातार # सप्ताह}}"
+      },
+      "turns": {
+        "duty": "क्या करना है",
+        "dutyHint": "कूड़ेदान बाहर निकालें",
+        "people": "कौन बारी-बारी से करता है",
+        "peopleAbout": "प्रत्येक पंक्ति में एक नाम, उनके क्रम में। कम से कम दो।",
+        "rhythm": "बारी उसके बाद वाले की ओर जाती है",
+        "rhythms": {
+          "day": "कुछ दिनों के बाद",
+          "week": "कुछ सप्ताहों के बाद",
+          "month": "कुछ महीनों के बाद",
+          "done": "जब यह हो जाए"
+        },
+        "each": {
+          "day": "प्रत्येक के दिन",
+          "week": "प्रत्येक के सप्ताह",
+          "month": "प्रत्येक के महीने"
+        },
+        "now": "अभी किसकी बारी है",
+        "since": "से",
+        "after": "उसके बाद कौन",
+        "from": "{day} से",
+        "until": "{day} तक",
+        "lastDay": "आज रात तक",
+        "lastDone": "अंतिम बार {day} को किया गया",
+        "done": "हो गया",
+        "skip": "छोड़ें",
+        "swap": "बदलें",
+        "with": "इसके साथ बदलें",
+        "didDone": "{name} द्वारा किया गया।",
+        "didSkip": "{name} इस बारी को छोड़ देता है।",
+        "didSwap": "{name} ने {other} के साथ अदला-बदली की।",
+        "undo": "पूर्ववत करें"
+      },
+      "memories": {
+        "none": "पिछले वर्षों में इस दिन की कोई तस्वीर नहीं। आपकी तस्वीरें जिस दिनांक को ली गई थीं, उसी दिनांक के अनुसार यहाँ वापस आती हैं।",
+        "around": "उसी दिन की कोई तस्वीर नहीं: ये उसके आस-पास के दिनों की हैं।",
+        "ago": "{years, plural, one {# वर्ष पहले} other {# वर्ष पहले}}"
+      },
       "web": {
         "put": "वेब पर डालें",
         "address": "पेज का पता",
@@ -69470,6 +70616,12 @@
         "name": "पेज का नाम"
       },
       "arrangeInfo": "इस पृष्ठ पर जो है उसे खिसकाता, आकार बदलता, बदलता और हटाता है। प्रत्येक परिवर्तन तुरंत सहेजा जाता है।",
+      "turnInfo": {
+        "done": "कहता है कि यह हो गया: बारी अगले व्यक्ति की ओर जाती है, और दिन सुरक्षित रहता है।",
+        "skip": "अगला व्यक्ति यह बारी लेता है, और क्रम उसी से आगे बढ़ता है।",
+        "swap": "कोई और यह बारी लेता है, और बदले में अपनी बारी देता है। बाकी अपनी बारी रखते हैं।",
+        "undo": "बारियों को इस दबाने से पहले जैसी थीं, वैसी वापस कर देता है।"
+      },
       "measures": {
         "measureOf": {
           "sum": "{field}: कुल",
@@ -69491,7 +70643,7 @@
         "value_needed": "अन्य डेटा इससे गणना किया जाता है। पहले इसका सूत्र बदलें।"
       },
       "cancel": "रद्द करें",
-      "turns": "{age} वर्ष की आयु हो जाती है",
+      "age": "{age} वर्ष की आयु हो जाती है",
       "goal": {
         "turn": "बारी {turn} / {turns}",
         "states": {
@@ -72851,6 +74003,14 @@
           "name": "Sorğu",
           "about": "Seçimləri olan sual. Səhifəni görən hər kəs səs verə bilər."
         },
+        "habits": {
+          "name": "Vərdişlər",
+          "about": "Hər gün və ya həftənin bəzi günlərində etmək istədikləriniz. Yalnız siz işarələdiklərinizi görürsünüz."
+        },
+        "turns": {
+          "name": "Kimin növbəsi",
+          "about": "Kim nə edir, hər biri növbə ilə: hər həftə, hər ay və ya edildikdə."
+        },
         "buttons": {
           "name": "Düymələr",
           "about": "Bir basma məlumatı dəyişir, səhifə açır, avtomatlaşdırmanı işə salır və ya sual hazırlayır."
@@ -72858,6 +74018,10 @@
         "album": {
           "name": "Albom",
           "about": "Qovluqlarınızdan birinin bütün şəkilləri."
+        },
+        "memories": {
+          "name": "Bu gün",
+          "about": "Əvvəlki illərdə bu gün çəkdiyiniz şəkilləriniz."
         },
         "app": {
           "name": "Tətbiq",
@@ -73714,6 +74878,60 @@
         "addPicture": "Şəkil əlavə edin",
         "optional": "İstəyə bağlı"
       },
+      "habits": {
+        "title": "Vərdişlər",
+        "about": "Bu səhifəni görən hər kəs öz günlərini işarələyir. Başqa heç kim onları görmür.",
+        "list": "Bu həftənin vərdişləri",
+        "name": "Vərdiş {n}",
+        "nameHint": "On səhifə oxuyun",
+        "often": "{n} vərdişi üçün nə qədər tez-tez",
+        "times": "{count, plural, =7 {Hər gün} one {Həftədə # gün} other {Həftədə # gün}}",
+        "remove": "{n} vərdişini sil",
+        "add": "Vərdiş əlavə et",
+        "day": "{name}, {day}",
+        "ahead": "{day} hələ gəlməyib.",
+        "count": "{times}-dən {count}",
+        "days": "{count, plural, one {# gün ardıcıl} other {# gün ardıcıl}}",
+        "weeks": "{count, plural, one {# həftə ardıcıl} other {# həftə ardıcıl}}"
+      },
+      "turns": {
+        "duty": "Görüləsi iş",
+        "dutyHint": "Zibil qablarını çıxarın",
+        "people": "Kimlər növbə ilə",
+        "peopleAbout": "Hər sətirdə bir ad, öz sırası ilə. Ən azı iki.",
+        "rhythm": "Növbə sonrakına keçir",
+        "rhythms": {
+          "day": "Bir neçə gündən sonra",
+          "week": "Bir neçə həftədən sonra",
+          "month": "Bir neçə aydan sonra",
+          "done": "Edildikdə"
+        },
+        "each": {
+          "day": "Hərəyə gün",
+          "week": "Hərəyə həftə",
+          "month": "Hərəyə ay"
+        },
+        "now": "İndi kimin növbəsi",
+        "since": "Bəri",
+        "after": "Sonra kim gəlir",
+        "from": "{day} tarixindən",
+        "until": "{day} tarixinə qədər",
+        "lastDay": "Bu axşama qədər",
+        "lastDone": "Son dəfə {day} tarixində edilib",
+        "done": "Edildi",
+        "skip": "Ötür",
+        "swap": "Dəyiş",
+        "with": "Kiminlə dəyiş",
+        "didDone": "{name} tərəfindən edildi.",
+        "didSkip": "{name} bu növbəni ötürür.",
+        "didSwap": "{name} {other} ilə dəyişdi.",
+        "undo": "Geri al"
+      },
+      "memories": {
+        "none": "Əvvəlki illərdə bu günə aid şəkil yoxdur. Şəkilləriniz çəkildiyi tarixə görə buraya qayıdır.",
+        "around": "Elə həmin günə aid heç nə yoxdur: bunlar onun ətrafındakı günlərə aiddir.",
+        "ago": "{years, plural, one {# il əvvəl} other {# il əvvəl}}"
+      },
       "web": {
         "put": "İnternetə qoy",
         "address": "Səhifənin ünvanı",
@@ -73845,6 +75063,12 @@
         "name": "Səhifənin adı"
       },
       "arrangeInfo": "Bu səhifədə olanları köçürür, ölçüsünü dəyişir, dəyişdirir və silir. Hər dəyişiklik dərhal yadda saxlanılır.",
+      "turnInfo": {
+        "done": "Bunun edildiyini bildirir: növbə növbəti şəxsə keçir və gün saxlanılır.",
+        "skip": "Növbəti şəxs bu növbəni götürür və sıra ondan davam edir.",
+        "swap": "Başqası bu növbəni götürür və əvəzində öz növbəsini verir. Digərləri öz növbələrini saxlayırlar.",
+        "undo": "Növbələri bu basmadan əvvəlki vəziyyətə qaytarır."
+      },
       "measures": {
         "measureOf": {
           "sum": "{field}: cəmi",
@@ -73866,7 +75090,7 @@
         "value_needed": "Digər məlumatlar bundan hesablanır. Əvvəlcə onun düsturunu dəyişin."
       },
       "cancel": "Ləğv et",
-      "turns": "{age} yaşı tamam olur",
+      "age": "{age} yaşı tamam olur",
       "goal": {
         "turn": "Növbə {turn} / {turns}",
         "states": {
@@ -77226,6 +78450,14 @@
           "name": "Հարցում",
           "about": "Հարց՝ տարբերակներով։ Էջը տեսնող բոլորը կարող են քվեարկել։"
         },
+        "habits": {
+          "name": "Սովորություններ",
+          "about": "Ինչ եք ուզում անել ամեն օր կամ շաբաթվա որոշ օրերին։ Միայն դուք եք տեսնում, թե ինչ եք նշել։"
+        },
+        "turns": {
+          "name": "Ում հերթն է",
+          "about": "Ով ինչ է անում հերթով՝ ամեն շաբաթ, ամեն ամիս կամ երբ կատարված է։"
+        },
         "buttons": {
           "name": "Կոճակներ",
           "about": "Մեկ սեղմումը փոխում է տվյալները, բացում է էջ, գործարկում է ավտոմատացում կամ պատրաստում է հարց։"
@@ -77233,6 +78465,10 @@
         "album": {
           "name": "Ալբոմ",
           "about": "Ձեր պանակներից մեկի բոլոր նկարները։"
+        },
+        "memories": {
+          "name": "Այս օրը",
+          "about": "Ձեր լուսանկարները, որոնք նկարահանվել են այս օրը նախորդ տարիներին։"
         },
         "app": {
           "name": "Հավելված",
@@ -78089,6 +79325,60 @@
         "addPicture": "Ավելացնել նկար",
         "optional": "Ըստ ցանկության"
       },
+      "habits": {
+        "title": "Սովորություններ",
+        "about": "Յուրաքանչյուր ոք, ով տեսնում է այս էջը, նշում է իր օրերը։ Ուրիշ ոչ ոք չի տեսնում դրանք։",
+        "list": "Այս շաբաթվա սովորությունները",
+        "name": "Սովորություն {n}",
+        "nameHint": "Կարդալ տասը էջ",
+        "often": "Որքան հաճախ՝ սովորություն {n}-ի համար",
+        "times": "{count, plural, =7 {Ամեն օր} one {Շաբաթը # օր} other {Շաբաթը # օր}}",
+        "remove": "Հեռացնել սովորություն {n}-ը",
+        "add": "Ավելացնել սովորություն",
+        "day": "{name}, {day}",
+        "ahead": "{day}-ը դեռ չի եկել։",
+        "count": "{count}՝ {times}-ից",
+        "days": "{count, plural, one {Անընդմեջ # օր} other {Անընդմեջ # օր}}",
+        "weeks": "{count, plural, one {Անընդմեջ # շաբաթ} other {Անընդմեջ # շաբաթ}}"
+      },
+      "turns": {
+        "duty": "Ինչ պետք է անել",
+        "dutyHint": "Դուրս հանել աղբամանները",
+        "people": "Ովքեր են հերթով",
+        "peopleAbout": "Մեկ անուն մեկ տողում՝ իրենց հերթականությամբ։ Առնվազն երկուսը։",
+        "rhythm": "Հերթը անցնում է հաջորդին",
+        "rhythms": {
+          "day": "Որոշ օրերից հետո",
+          "week": "Որոշ շաբաթներից հետո",
+          "month": "Որոշ ամիսներից հետո",
+          "done": "Երբ կատարված է"
+        },
+        "each": {
+          "day": "Օրեր՝ յուրաքանչյուրին",
+          "week": "Շաբաթներ՝ յուրաքանչյուրին",
+          "month": "Ամիսներ՝ յուրաքանչյուրին"
+        },
+        "now": "Ում հերթն է հիմա",
+        "since": "Սկսած",
+        "after": "Ով է հաջորդը",
+        "from": "{day}-ից",
+        "until": "Մինչև {day}",
+        "lastDay": "Մինչև այսօր երեկոյան",
+        "lastDone": "Վերջին անգամ կատարվել է {day}-ին",
+        "done": "Կատարված է",
+        "skip": "Բաց թողնել",
+        "swap": "Փոխանակել",
+        "with": "Փոխանակել հետևյալի հետ",
+        "didDone": "Կատարել է {name}-ը։",
+        "didSkip": "{name}-ը բաց է թողնում այս հերթը։",
+        "didSwap": "{name}-ը փոխանակվեց {other}-ի հետ։",
+        "undo": "Հետարկել"
+      },
+      "memories": {
+        "none": "Նախորդ տարիներին այս օրվա լուսանկար չկա։ Ձեր լուսանկարները վերադառնում են այստեղ՝ ըստ նկարահանման ամսաթվի։",
+        "around": "Հենց այդ օրը ոչինչ չկա։ Սրանք մոտակա օրերի լուսանկարներն են։",
+        "ago": "{years, plural, one {# տարի առաջ} other {# տարի առաջ}}"
+      },
       "web": {
         "put": "Տեղադրել ցանցում",
         "address": "Էջի հասցեն",
@@ -78220,6 +79510,12 @@
         "name": "Էջի անվանումը"
       },
       "arrangeInfo": "Տեղափոխում, չափափոխում, փոխում և հեռացնում է այն, ինչ կա այս էջում։ Յուրաքանչյուր փոփոխություն պահվում է անմիջապես։",
+      "turnInfo": {
+        "done": "Նշում է, որ կատարված է՝ հերթը անցնում է հաջորդ անձին, և օրը պահպանվում է։",
+        "skip": "Հաջորդ անձը վերցնում է այս հերթը, և հերթականությունը շարունակվում է նրանից։",
+        "swap": "Ուրիշ մեկը վերցնում է այս հերթը և փոխարենը տալիս իր հերթը։ Մյուսները պահում են իրենց հերթերը։",
+        "undo": "Հերթերը վերադարձնում է այն վիճակին, որում եղել են այս սեղմումից առաջ։"
+      },
       "measures": {
         "measureOf": {
           "sum": "{field}: ընդհանուր",
@@ -78241,7 +79537,7 @@
         "value_needed": "Այլ տվյալներ հաշվարկվում են այս տվյալից։ Նախ փոխեք դրա բանաձևը։"
       },
       "cancel": "Չեղարկել",
-      "turns": "դառնում է {age}",
+      "age": "դառնում է {age}",
       "goal": {
         "turn": "Հերթ {turn}-ը {turns}-ից",
         "states": {
@@ -81601,6 +82897,14 @@
           "name": "გამოკითხვა",
           "about": "კითხვა არჩევანით. გვერდის ყველა მნახველს შეუძლია ხმის მიცემა."
         },
+        "habits": {
+          "name": "ჩვევები",
+          "about": "რისი გაკეთება გსურთ ყოველ დღე ან კვირის ზოგიერთ დღეს. მხოლოდ თქვენ ხედავთ, რა მონიშნეთ."
+        },
+        "turns": {
+          "name": "ვისი რიგია",
+          "about": "ვინ რას აკეთებს რიგრიგობით: ყოველ კვირას, ყოველ თვეს ან მას შემდეგ, რაც დასრულდება."
+        },
         "buttons": {
           "name": "ღილაკები",
           "about": "ერთი დაჭერა ცვლის მონაცემებს, ხსნის გვერდს, უშვებს ავტომატიზაციას ან ამზადებს კითხვას."
@@ -81608,6 +82912,10 @@
         "album": {
           "name": "ალბომი",
           "about": "თქვენი ერთ-ერთი საქაღალდის ყველა სურათი."
+        },
+        "memories": {
+          "name": "ამ დღეს",
+          "about": "თქვენი სურათები, გადაღებული ამ დღეს წინა წლებში."
         },
         "app": {
           "name": "აპი",
@@ -82464,6 +83772,60 @@
         "addPicture": "სურათის დამატება",
         "optional": "არასავალდებულო"
       },
+      "habits": {
+        "title": "ჩვევები",
+        "about": "ყველა, ვინც ამ გვერდს ხედავს, თავის დღეებს აღნიშნავს. სხვები მათ ვერ ხედავენ.",
+        "list": "ამ კვირის ჩვევები",
+        "name": "ჩვევა {n}",
+        "nameHint": "წაიკითხეთ ათი გვერდი",
+        "often": "რამდენად ხშირად უნდა შესრულდეს ჩვევა {n}",
+        "times": "{count, plural, =7 {ყოველ დღე} one {# დღე კვირაში} other {# დღე კვირაში}}",
+        "remove": "ჩვევა {n}-ის წაშლა",
+        "add": "ჩვევის დამატება",
+        "day": "{name}, {day}",
+        "ahead": "{day} ჯერ არ დამდგარა.",
+        "count": "{count} / {times}",
+        "days": "{count, plural, one {# დღე ზედიზედ} other {# დღე ზედიზედ}}",
+        "weeks": "{count, plural, one {# კვირა ზედიზედ} other {# კვირა ზედიზედ}}"
+      },
+      "turns": {
+        "duty": "რა არის გასაკეთებელი",
+        "dutyHint": "ნაგვის გატანა",
+        "people": "ვინ იცვლება რიგრიგობით",
+        "peopleAbout": "თითო სახელი თითო ხაზზე, მათი თანმიმდევრობით. სულ მცირე ორი.",
+        "rhythm": "რიგი გადადის შემდეგზე",
+        "rhythms": {
+          "day": "რამდენიმე დღის შემდეგ",
+          "week": "რამდენიმე კვირის შემდეგ",
+          "month": "რამდენიმე თვის შემდეგ",
+          "done": "როცა დასრულდება"
+        },
+        "each": {
+          "day": "დღეები თითოეულზე",
+          "week": "კვირები თითოეულზე",
+          "month": "თვეები თითოეულზე"
+        },
+        "now": "ახლა ვისი რიგია",
+        "since": "მას შემდეგ",
+        "after": "ვინ მოდის შემდეგ",
+        "from": "{day}-დან",
+        "until": "{day}-მდე",
+        "lastDay": "დღევანდელ ღამემდე",
+        "lastDone": "ბოლოს გაკეთდა {day}-ს",
+        "done": "დასრულება",
+        "skip": "გამოტოვება",
+        "swap": "გაცვლა",
+        "with": "ვისთან გაცვლა",
+        "didDone": "გააკეთა {name}-მა.",
+        "didSkip": "{name} გამოტოვებს ამ რიგს.",
+        "didSwap": "{name} გაცვალა {other}-თან.",
+        "undo": "გაუქმება"
+      },
+      "memories": {
+        "none": "ამ დღის სურათი წინა წლებში არ არის. თქვენი სურათები აქ ბრუნდება გადაღების თარიღის მიხედვით.",
+        "around": "იმავე დღეს არაფერია: ესენი მის გარშემო არსებული დღეების სურათებია.",
+        "ago": "{years, plural, one {# წლის წინ} other {# წლის წინ}}"
+      },
       "web": {
         "put": "ვებზე განთავსება",
         "address": "გვერდის მისამართი",
@@ -82595,6 +83957,12 @@
         "name": "გვერდის სახელი"
       },
       "arrangeInfo": "ამ გვერდზე არსებულს გადაადგილებს, ზომას ცვლის, ცვლის და შლის. ყოველი ცვლილება მაშინვე ინახება.",
+      "turnInfo": {
+        "done": "ამბობს, რომ დასრულდა: რიგი შემდეგ ადამიანზე გადადის და დღე ინახება.",
+        "skip": "შემდეგი ადამიანი იღებს ამ რიგს და თანმიმდევრობა მისგან გრძელდება.",
+        "swap": "სხვა ადამიანი იღებს ამ რიგს და თავისას სანაცვლოდ აძლევს. დანარჩენები თავიანთ რიგებს ინარჩუნებენ.",
+        "undo": "რიგებს აბრუნებს იმ მდგომარეობაში, როგორიც ამ დაჭერამდე იყო."
+      },
       "measures": {
         "measureOf": {
           "sum": "{field}: ჯამი",
@@ -82616,7 +83984,7 @@
         "value_needed": "სხვა მონაცემები ამისგან გამოითვლება. ჯერ მისი ფორმულა შეცვალეთ."
       },
       "cancel": "გაუქმება",
-      "turns": "ხდება {age} წლის",
+      "age": "ხდება {age} წლის",
       "goal": {
         "turn": "ნაბიჯი {turn} {turns}-დან",
         "states": {
@@ -85976,6 +87344,14 @@
           "name": "Anket",
           "about": "Seçenekli bir soru. Sayfayı gören herkes oy verebilir."
         },
+        "habits": {
+          "name": "Alışkanlıklar",
+          "about": "Her gün ya da haftanın bazı günlerinde yapmak istedikleriniz. İşaretlediklerinizi yalnızca siz görürsünüz."
+        },
+        "turns": {
+          "name": "Kimin sırası",
+          "about": "Kim ne yapar, sırayla: her hafta, her ay ya da yapıldığında."
+        },
         "buttons": {
           "name": "Düğmeler",
           "about": "Bir basış veriyi değiştirir, bir sayfa açar, bir otomasyon çalıştırır veya bir soru hazırlar."
@@ -85983,6 +87359,10 @@
         "album": {
           "name": "Albüm",
           "about": "Klasörlerinizden birinin tüm resimleri."
+        },
+        "memories": {
+          "name": "Bu günde",
+          "about": "Önceki yıllarda bu günde çektiğiniz fotoğraflarınız."
         },
         "app": {
           "name": "Uygulama",
@@ -86839,6 +88219,60 @@
         "addPicture": "Bir resim ekleyin",
         "optional": "İsteğe bağlı"
       },
+      "habits": {
+        "title": "Alışkanlıklar",
+        "about": "Bu sayfayı gören herkes kendi günlerini işaretler. Başka kimse bunları görmez.",
+        "list": "Bu haftanın alışkanlıkları",
+        "name": "Alışkanlık {n}",
+        "nameHint": "On sayfa okumak",
+        "often": "{n}. alışkanlığın sıklığı",
+        "times": "{count, plural, =7 {Her gün} one {Haftada # gün} other {Haftada # gün}}",
+        "remove": "{n}. alışkanlığı kaldır",
+        "add": "Alışkanlık ekle",
+        "day": "{name}, {day}",
+        "ahead": "{day} henüz gelmedi.",
+        "count": "{times} üzerinden {count}",
+        "days": "{count, plural, one {Üst üste # gün} other {Üst üste # gün}}",
+        "weeks": "{count, plural, one {Üst üste # hafta} other {Üst üste # hafta}}"
+      },
+      "turns": {
+        "duty": "Yapılacak şey",
+        "dutyHint": "Çöpü dışarı çıkarmak",
+        "people": "Sırayla kimler yapar",
+        "peopleAbout": "Her satıra bir isim, sıralarına göre. En az iki tane.",
+        "rhythm": "Sıra kendisinden sonrakine geçer",
+        "rhythms": {
+          "day": "Birkaç gün sonra",
+          "week": "Birkaç hafta sonra",
+          "month": "Birkaç ay sonra",
+          "done": "Yapıldığında"
+        },
+        "each": {
+          "day": "Kişi başına gün",
+          "week": "Kişi başına hafta",
+          "month": "Kişi başına ay"
+        },
+        "now": "Şu an kimin sırası",
+        "since": "Başlangıç",
+        "after": "Sıradaki kişi",
+        "from": "{day} tarihinden itibaren",
+        "until": "{day} tarihine kadar",
+        "lastDay": "Bu geceye kadar",
+        "lastDone": "En son {day} tarihinde yapıldı",
+        "done": "Yapıldı",
+        "skip": "Atla",
+        "swap": "Değiştir",
+        "with": "Şununla değiştir",
+        "didDone": "{name} tarafından yapıldı.",
+        "didSkip": "{name} bu sırayı atlıyor.",
+        "didSwap": "{name}, {other} ile yer değiştirdi.",
+        "undo": "Geri al"
+      },
+      "memories": {
+        "none": "Önceki yıllarda bu güne ait bir resim yok. Resimleriniz çekildikleri tarihe göre burada tekrar görünür.",
+        "around": "Tam o gün hiçbir şey yok: bunlar o günün çevresindeki günlere ait.",
+        "ago": "{years, plural, one {# yıl önce} other {# yıl önce}}"
+      },
       "web": {
         "put": "Web'e koy",
         "address": "Sayfanın adresi",
@@ -86970,6 +88404,12 @@
         "name": "Sayfanın adı"
       },
       "arrangeInfo": "Bu sayfadaki öğeleri taşır, boyutlandırır, değiştirir ve kaldırır. Her değişiklik hemen kaydedilir.",
+      "turnInfo": {
+        "done": "Bunun yapıldığını söyler: sıra bir sonraki kişiye geçer ve gün korunur.",
+        "skip": "Bu sırayı bir sonraki kişi alır ve sıra ondan devam eder.",
+        "swap": "Bu sırayı başka biri alır ve karşılığında kendi sırasını verir. Diğerleri kendi sıralarını korur.",
+        "undo": "Sıraları bu basıştan önceki hallerine geri döndürür."
+      },
       "measures": {
         "measureOf": {
           "sum": "{field}: toplam",
@@ -86991,7 +88431,7 @@
         "value_needed": "Başka veriler bundan hesaplanıyor. Önce onun formülünü değiştirin."
       },
       "cancel": "İptal",
-      "turns": "{age} yaşına giriyor",
+      "age": "{age} yaşına giriyor",
       "goal": {
         "turn": "{turns} adımdan {turn}. adım",
         "states": {
@@ -90351,6 +91791,14 @@
           "name": "Опрос",
           "about": "Вопрос с вариантами. Все, кто видит страницу, могут голосовать."
         },
+        "habits": {
+          "name": "Привычки",
+          "about": "Что вы хотите делать каждый день или в некоторые дни недели. Отметки видите только вы."
+        },
+        "turns": {
+          "name": "Чья очередь",
+          "about": "Кто что делает по очереди: каждую неделю, каждый месяц или после выполнения."
+        },
         "buttons": {
           "name": "Кнопки",
           "about": "Одно нажатие меняет данные, открывает страницу, запускает автоматизацию или готовит вопрос."
@@ -90358,6 +91806,10 @@
         "album": {
           "name": "Альбом",
           "about": "Все картинки из одной из ваших папок."
+        },
+        "memories": {
+          "name": "В этот день",
+          "about": "Ваши фотографии, сделанные в этот день в прошлые годы."
         },
         "app": {
           "name": "Приложение",
@@ -91214,6 +92666,60 @@
         "addPicture": "Добавить картинку",
         "optional": "Необязательно"
       },
+      "habits": {
+        "title": "Привычки",
+        "about": "Каждый, кто видит эту страницу, отмечает свои дни. Никто другой их не видит.",
+        "list": "Привычки этой недели",
+        "name": "Привычка {n}",
+        "nameHint": "Прочитать десять страниц",
+        "often": "Как часто выполнять привычку {n}",
+        "times": "{count, plural, =7 {Каждый день} one {# день в неделю} few {# дня в неделю} many {# дней в неделю} other {# дня в неделю}}",
+        "remove": "Удалить привычку {n}",
+        "add": "Добавить привычку",
+        "day": "{name}, {day}",
+        "ahead": "{day} ещё впереди.",
+        "count": "{count} из {times}",
+        "days": "{count, plural, one {# день подряд} few {# дня подряд} many {# дней подряд} other {# дня подряд}}",
+        "weeks": "{count, plural, one {# неделя подряд} few {# недели подряд} many {# недель подряд} other {# недели подряд}}"
+      },
+      "turns": {
+        "duty": "Что нужно сделать",
+        "dutyHint": "Вынести мусор",
+        "people": "Кто ходит по очереди",
+        "peopleAbout": "По одному имени в строке, в их порядке. Не меньше двух.",
+        "rhythm": "Очередь переходит к следующему",
+        "rhythms": {
+          "day": "Через несколько дней",
+          "week": "Через несколько недель",
+          "month": "Через несколько месяцев",
+          "done": "Когда сделано"
+        },
+        "each": {
+          "day": "Дней каждому",
+          "week": "Недель каждому",
+          "month": "Месяцев каждому"
+        },
+        "now": "Чья очередь сейчас",
+        "since": "С",
+        "after": "Кто следующий",
+        "from": "С {day}",
+        "until": "До {day}",
+        "lastDay": "До сегодняшнего вечера",
+        "lastDone": "Последний раз сделано {day}",
+        "done": "Сделано",
+        "skip": "Пропустить",
+        "swap": "Поменяться",
+        "with": "Поменяться с",
+        "didDone": "Сделано: {name}.",
+        "didSkip": "{name} пропускает свою очередь.",
+        "didSwap": "{name} и {other} поменялись очередью.",
+        "undo": "Отменить"
+      },
+      "memories": {
+        "none": "Нет снимков этого дня в прошлые годы. Ваши снимки возвращаются сюда по дате, когда они были сделаны.",
+        "around": "В этот самый день ничего нет: это снимки соседних дней.",
+        "ago": "{years, plural, one {# год назад} few {# года назад} many {# лет назад} other {# года назад}}"
+      },
       "web": {
         "put": "Опубликовать в вебе",
         "address": "Адрес страницы",
@@ -91345,6 +92851,12 @@
         "name": "Название страницы"
       },
       "arrangeInfo": "Перемещает, изменяет размер, меняет и удаляет то, что находится на этой странице. Каждое изменение сохраняется сразу.",
+      "turnInfo": {
+        "done": "Отмечает, что дело сделано: очередь переходит к следующему, а день сохраняется.",
+        "skip": "Следующий человек берёт эту очередь, и порядок продолжается с него.",
+        "swap": "Кто-то другой берёт эту очередь и отдаёт свою взамен. Остальные сохраняют свои.",
+        "undo": "Возвращает очереди в состояние до этого нажатия."
+      },
       "measures": {
         "measureOf": {
           "sum": "{field}: сумма",
@@ -91366,7 +92878,7 @@
         "value_needed": "Из этих данных вычисляются другие. Сначала измените формулу этих данных."
       },
       "cancel": "Отмена",
-      "turns": "исполняется {age}",
+      "age": "исполняется {age}",
       "goal": {
         "turn": "Шаг {turn} из {turns}",
         "states": {
@@ -94726,6 +96238,14 @@
           "name": "Опитування",
           "about": "Запитання з варіантами. Кожен, хто бачить сторінку, може проголосувати."
         },
+        "habits": {
+          "name": "Звички",
+          "about": "Що ви хочете робити щодня або в деякі дні тижня. Лише ви бачите, що позначили."
+        },
+        "turns": {
+          "name": "Чия черга",
+          "about": "Хто що робить по черзі: щотижня, щомісяця або коли це зроблено."
+        },
         "buttons": {
           "name": "Кнопки",
           "about": "Одне натискання змінює дані, відкриває сторінку, запускає автоматизацію або готує запитання."
@@ -94733,6 +96253,10 @@
         "album": {
           "name": "Альбом",
           "about": "Усі зображення з однієї з ваших папок."
+        },
+        "memories": {
+          "name": "Цього дня",
+          "about": "Ваші фото, зроблені цього дня в попередні роки."
         },
         "app": {
           "name": "Застосунок",
@@ -95589,6 +97113,60 @@
         "addPicture": "Додати зображення",
         "optional": "Необов’язково"
       },
+      "habits": {
+        "title": "Звички",
+        "about": "Кожен, хто бачить цю сторінку, позначає свої дні. Ніхто інший їх не бачить.",
+        "list": "Звички цього тижня",
+        "name": "Звичка {n}",
+        "nameHint": "Прочитати десять сторінок",
+        "often": "Як часто виконувати звичку {n}",
+        "times": "{count, plural, =7 {Щодня} one {# день на тиждень} few {# дні на тиждень} many {# днів на тиждень} other {# дня на тиждень}}",
+        "remove": "Видалити звичку {n}",
+        "add": "Додати звичку",
+        "day": "{name}, {day}",
+        "ahead": "Ще не {day}.",
+        "count": "{count} з {times}",
+        "days": "{count, plural, one {# день поспіль} few {# дні поспіль} many {# днів поспіль} other {# дня поспіль}}",
+        "weeks": "{count, plural, one {# тиждень поспіль} few {# тижні поспіль} many {# тижнів поспіль} other {# тижня поспіль}}"
+      },
+      "turns": {
+        "duty": "Що потрібно зробити",
+        "dutyHint": "Винести сміття",
+        "people": "Хто чергує",
+        "peopleAbout": "Одне ім’я на рядок, у їхньому порядку. Щонайменше двоє.",
+        "rhythm": "Черга переходить до наступного",
+        "rhythms": {
+          "day": "Через кілька днів",
+          "week": "Через кілька тижнів",
+          "month": "Через кілька місяців",
+          "done": "Коли це зроблено"
+        },
+        "each": {
+          "day": "Днів кожному",
+          "week": "Тижнів кожному",
+          "month": "Місяців кожному"
+        },
+        "now": "Чия черга зараз",
+        "since": "Від",
+        "after": "Хто наступний",
+        "from": "З {day}",
+        "until": "До {day}",
+        "lastDay": "До сьогоднішнього вечора",
+        "lastDone": "Останній раз зроблено {day}",
+        "done": "Зроблено",
+        "skip": "Пропустити",
+        "swap": "Обміняти",
+        "with": "Помінятися з",
+        "didDone": "Зроблено: {name}.",
+        "didSkip": "{name} пропускає свою чергу.",
+        "didSwap": "{name} і {other} помінялися чергами.",
+        "undo": "Скасувати"
+      },
+      "memories": {
+        "none": "Немає знімка цього дня в попередні роки. Ваші знімки повертаються сюди за датою, коли їх було зроблено.",
+        "around": "Нічого саме цього дня: це знімки сусідніх днів.",
+        "ago": "{years, plural, one {# рік тому} few {# роки тому} many {# років тому} other {# року тому}}"
+      },
       "web": {
         "put": "Опублікувати в мережі",
         "address": "Адреса сторінки",
@@ -95720,6 +97298,12 @@
         "name": "Назва сторінки"
       },
       "arrangeInfo": "Переміщує, змінює розмір, змінює та видаляє те, що є на цій сторінці. Кожна зміна зберігається одразу.",
+      "turnInfo": {
+        "done": "Позначає, що це зроблено: черга переходить до наступної людини, а день зберігається.",
+        "skip": "Наступна людина бере цю чергу, і порядок продовжується від неї.",
+        "swap": "Хтось інший бере цю чергу й віддає свою натомість. Інші зберігають свої.",
+        "undo": "Повертає черги до стану, який був перед цим натисканням."
+      },
       "measures": {
         "measureOf": {
           "sum": "{field}: загальна сума",
@@ -95741,7 +97325,7 @@
         "value_needed": "Інші дані обчислюються з цього. Спершу змініть його формулу."
       },
       "cancel": "Скасувати",
-      "turns": "виповнюється {age}",
+      "age": "виповнюється {age}",
       "goal": {
         "turn": "Крок {turn} з {turns}",
         "states": {

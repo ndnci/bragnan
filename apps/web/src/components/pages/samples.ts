@@ -13,12 +13,14 @@ import {
   taskKeys,
   type FileQuery,
 } from "@/lib/api";
+import { pageKeys } from "@/lib/pages";
 import { tableKeys } from "@/lib/tables";
 import { valueKeys } from "@/lib/values";
 
 /** What each question to the server is answered in an example, by the beginning of its key. */
 const ANSWERS: readonly [QueryKey, (s: Samples, rest: QueryKey) => unknown][] = [
   [valueKeys.page(SAMPLE), (s) => s.values],
+  [pageKeys.habits(SAMPLE, SAMPLE), (s) => s.habits],
   [tableKeys.detail(SAMPLE), (s) => s.table],
   [["tables", "rows", SAMPLE], (s) => s.rows],
   [["tables", "summary", SAMPLE], (s) => s.summary],

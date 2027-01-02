@@ -37,6 +37,7 @@ pub const OPTIONAL_KINDS: &[&str] = &[
     "bank.sync",
     "contacts.sync",
     "data.copy",
+    "files.dates",
     "files.links",
     "files.migrate",
     "goals.check",

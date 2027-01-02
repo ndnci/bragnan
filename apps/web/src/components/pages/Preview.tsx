@@ -244,6 +244,8 @@ function drawnOf(kind: TileKind, samples: Samples): ReactNode {
           ))}
         </div>
       );
+    case "memories":
+      return <Once />;
     case "media":
       return <Song name={samples.files[2]!.name} />;
     case "scene":
@@ -263,6 +265,26 @@ function drawnOf(kind: TileKind, samples: Samples): ReactNode {
     default:
       return null;
   }
+}
+
+/** What was photographed on this day, two years of it. */
+function Once() {
+  const t = useTranslations("pages.memories");
+  const year = new Date().getFullYear();
+  return (
+    <div className="flex h-full flex-col gap-3">
+      {SAMPLE_PHOTOS.slice(0, 2).map((photo, i) => (
+        <section key={photo} className="flex min-h-0 flex-1 flex-col gap-1.5">
+          <h3 className="m-0 flex items-baseline gap-2 text-[13px] font-medium">
+            {t("ago", { years: 2 * i + 1 })}
+            <span className="text-xs font-normal tabular-nums text-muted">{year - 2 * i - 1}</span>
+          </h3>
+          {/* eslint-disable-next-line @next/next/no-img-element -- a file of the app, already small */}
+          <img className="min-h-0 w-full flex-1 rounded-lg object-cover" src={readyUrl(photo, true)} alt="" />
+        </section>
+      ))}
+    </div>
+  );
 }
 
 const Song = ({ name }: { name: string }) => (

@@ -16682,6 +16682,47 @@
         }
       }
     },
+    "/api/v1/files/on-this-day": {
+      "get": {
+        "tags": [
+          "files"
+        ],
+        "summary": "The pictures taken on this day of earlier years, in every space the caller is in; those of the days around it when it has none.",
+        "operationId": "listMemories",
+        "parameters": [
+          {
+            "name": "day",
+            "in": "query",
+            "description": "As the caller's device has it: `2027-01-31`.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PictureMemories"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/files/places": {
       "get": {
         "tags": [
@@ -29197,6 +29238,64 @@
         }
       }
     },
+    "/api/v1/pages/{id}/tiles/{tile_id}/habits": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "The days the caller did the habits of a widget, over a year. Nobody else's are ever given.",
+        "operationId": "getPageHabits",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "tile_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageHabits"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/pages/{id}/tiles/{tile_id}/items": {
       "patch": {
         "tags": [
@@ -29235,7 +29334,7 @@
         },
         "responses": {
           "200": {
-            "description": "Ticks, adds or takes away one line of a checklist, or votes in a poll",
+            "description": "Ticks, adds or takes away one line of a checklist, votes in a poll, says that a habit was done, or passes, exchanges or ends a turn",
             "content": {
               "application/json": {
                 "schema": {
@@ -29254,6 +29353,15 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
             "content": {
               "application/json": {
                 "schema": {
@@ -69443,6 +69551,28 @@
           }
         }
       },
+      "PageHabits": {
+        "type": "object",
+        "description": "The days the caller did each habit of a widget, the first first.",
+        "required": [
+          "days"
+        ],
+        "properties": {
+          "days": {
+            "type": "object",
+            "description": "By the name of the habit in `config`.",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "PageItemRequest": {
         "type": "object",
         "description": "One thing to do with one line: tick it (`on`), take it away (`remove`), or write a new one (`add`).",
@@ -69453,6 +69583,13 @@
               "null"
             ],
             "description": "The words of a new line, after the others."
+          },
+          "day": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Of a habit, and of turns: the day it is for, as the caller's device has it. Without it, today where they live."
           },
           "item": {
             "type": [
@@ -69469,6 +69606,20 @@
           },
           "remove": {
             "type": "boolean"
+          },
+          "turn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Of turns: `done`, `skip` (the one after takes it) or `swap` (with somebody, who gives theirs). `item` is then whose turn\nthe caller sees: it is refused when it is somebody else's by now."
+          },
+          "with": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "With whom it is exchanged."
           }
         }
       },
@@ -70955,6 +71106,44 @@
           }
         ],
         "description": "What a phone is asked. Days and times are on its own clock."
+      },
+      "PictureMemories": {
+        "type": "object",
+        "description": "What was taken on one day of earlier years.",
+        "required": [
+          "pictures",
+          "around"
+        ],
+        "properties": {
+          "around": {
+            "type": "boolean",
+            "description": "Nothing was taken that very day: these are of the days around it."
+          },
+          "pictures": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PictureMemory"
+            },
+            "description": "The last year first."
+          }
+        }
+      },
+      "PictureMemory": {
+        "type": "object",
+        "description": "A picture, and the day it was taken.",
+        "required": [
+          "file",
+          "taken_on"
+        ],
+        "properties": {
+          "file": {
+            "$ref": "#/components/schemas/FileEntry"
+          },
+          "taken_on": {
+            "type": "string",
+            "format": "date"
+          }
+        }
       },
       "Platform": {
         "type": "string",

@@ -942,6 +942,7 @@ pub fn router(state: AppState) -> Router {
             "/pages/{id}/tiles/{tile_id}/items",
             axum::routing::patch(routes::pages::change_item),
         )
+        .route("/pages/{id}/tiles/{tile_id}/habits", get(routes::pages::habits))
         .route("/pages/{id}/places", axum::routing::put(routes::pages::arrange))
         .route("/pages/{id}/versions", get(routes::pages::versions))
         .route(
@@ -1295,6 +1296,7 @@ pub fn router(state: AppState) -> Router {
         .route("/files/sorting", get(routes::files::list_sorting))
         .route("/files/sorting/{id}", post(routes::files::decide_sorting))
         .route("/files/places", get(routes::files::file_places))
+        .route("/files/on-this-day", get(routes::files::on_this_day))
         .route("/files/tidy", post(routes::files::tidy))
         .route("/files/trash/empty", post(routes::files::empty_trash))
         .route("/files/trash/uses", get(routes::files::trash_uses))

@@ -8,7 +8,7 @@ use serde::Deserialize;
 use serde_json::{Map, Value, json};
 use uuid::Uuid;
 
-use crate::{chart, items, timeline};
+use crate::{chart, habits, items, timeline, turns};
 
 /// Columns of a page on a wide screen.
 pub const COLUMNS: i32 = 12;
@@ -463,6 +463,10 @@ pub(crate) async fn checked(tx: &mut Tx, kind: &str, config: &Value) -> Result<V
                 kept.insert("many".into(), json!(true));
             }
         }
+        "habits" => {
+            kept.insert("items".into(), json!(habits::checked(given)?));
+        }
+        "turns" => kept.extend(turns::checked(given, crate::today(tx).await?)?),
         "buttons" => {
             let all = given
                 .get("buttons")

@@ -194,7 +194,7 @@ export function BirthdaysTile({ tone }: { tone: string }) {
             about={[
               p.next_birthday &&
                 format.dateTime(utc(p.next_birthday), { day: "numeric", month: "long", timeZone: "UTC" }),
-              p.age != null && tp("turns", { age: p.age + 1 }),
+              p.age != null && tp("age", { age: p.age + 1 }),
             ]
               .filter(Boolean)
               .join(" · ")}

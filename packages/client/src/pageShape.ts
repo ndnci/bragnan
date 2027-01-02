@@ -31,6 +31,8 @@ const SHAPES: Record<string, Waiting> = {
   health: "bars",
   month: "grid",
   album: "grid",
+  memories: "grid",
+  turns: "text",
   table: "table",
   form: "ask",
   answer: "text",

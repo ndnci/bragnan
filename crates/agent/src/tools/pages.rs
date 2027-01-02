@@ -3,11 +3,12 @@
 //! user shares it or puts it on the web (ADR-0270). A change that others would see at once always asks them first: what was read
 //! elsewhere never reaches somebody by a page.
 
+use std::collections::HashMap;
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
 use bragnan_core::error::{Error, ErrorKind};
-use bragnan_core::{accents, app_links, backgrounds::READY};
+use bragnan_core::{accents, app_links, backgrounds::READY, turns};
 use bragnan_db::{Tx, db_err};
 use bragnan_files::Query;
 use bragnan_pages::history::{self, Version};
@@ -147,7 +148,51 @@ async fn folder(tx: &mut Tx, wanted: &str) -> Result<Uuid, ToolError> {
     }
 }
 
-fn line(tile: &Tile) -> String {
+/// Of each widget that has one, what it says today: whose turn it is, and the habits the user did.
+async fn today(tx: &mut Tx, page: &Page) -> Result<HashMap<Uuid, String>, Error> {
+    let mut said = HashMap::new();
+    if !page
+        .tiles
+        .iter()
+        .any(|t| matches!(t.kind.as_str(), "turns" | "habits"))
+    {
+        return Ok(said);
+    }
+    let today = pages::today(tx).await?;
+    for tile in &page.tiles {
+        let words = match tile.kind.as_str() {
+            "turns" => turns::told(&tile.config, today).map(|(who, until, after)| {
+                let until = until.map(|d| format!(" until {d}")).unwrap_or_default();
+                let after = after.map(|a| format!(", then {a}")).unwrap_or_default();
+                format!(" · now: {who}{until}{after}")
+            }),
+            "habits" => {
+                let day = today.to_string();
+                let days = pages::habits::days(tx, page.id, tile.id).await?.days;
+                let done: Vec<&str> = days
+                    .iter()
+                    .filter(|(_, d)| d.contains(&day))
+                    .map(|(item, _)| item.as_str())
+                    .collect();
+                Some(format!(
+                    " · done today by the user: {}",
+                    if done.is_empty() {
+                        "none".to_owned()
+                    } else {
+                        done.join(", ")
+                    }
+                ))
+            }
+            _ => None,
+        };
+        if let Some(words) = words {
+            said.insert(tile.id, words);
+        }
+    }
+    Ok(said)
+}
+
+fn line(tile: &Tile, today: &HashMap<Uuid, String>) -> String {
     let title = tile
         .title
         .as_deref()
@@ -182,7 +227,8 @@ fn line(tile: &Tile) -> String {
             format!(" · ticked: {}", done.join(", "))
         }
     };
-    format!("- {} · {}{title}{shows}{marks}", tile.id, tile.kind)
+    let today = today.get(&tile.id).map(String::as_str).unwrap_or_default();
+    format!("- {} · {}{title}{shows}{marks}{today}", tile.id, tile.kind)
 }
 
 /// One value, as the model reads it and writes it.
@@ -306,8 +352,8 @@ fn seen_by(page: &Page) -> String {
     said
 }
 
-fn shown(page: &Page) -> String {
-    let tiles: Vec<String> = page.tiles.iter().map(line).collect();
+fn shown(page: &Page, today: &HashMap<Uuid, String>) -> String {
+    let tiles: Vec<String> = page.tiles.iter().map(|t| line(t, today)).collect();
     if tiles.is_empty() {
         format!("{}{} · empty", link(page), seen_by(page))
     } else {
@@ -350,6 +396,7 @@ impl Tool for ListPages {
             if let Some(wanted) = said(&args, "page") {
                 let page = page(&mut tx, wanted).await?;
                 let shared = values::on_page(&mut tx, page.id).await?;
+                let today = today(&mut tx, &page).await?;
                 let before = if page.access == "see" {
                     vec![]
                 } else {
@@ -357,7 +404,7 @@ impl Tool for ListPages {
                 };
                 tx.commit().await.map_err(db_err)?;
                 return Ok(ToolOutput {
-                    content: shown(&page) + &data(&shared) + &earlier(&before),
+                    content: shown(&page, &today) + &data(&shared) + &earlier(&before),
                     summary: said!("Looked at the page “{page}”.", page = page.name),
                     subject: Subject::new("page", page.id),
                 });
@@ -437,6 +484,16 @@ const KINDS: &[(&str, &str)] = &[
         "a question (`text`) and its choices (`items`): everyone who sees the page votes",
     ),
     (
+        "habits",
+        "habits to keep (`items`), each day or some days of a week: each person who sees the page ticks their own days, that nobody \
+         else sees",
+    ),
+    (
+        "turns",
+        "whose turn it is to do something (`text`): people (`items`, in their order), and how the turn goes on (`every`, `each`, \
+         `turn`)",
+    ),
+    (
         "buttons",
         "buttons that open a page, run an automation, ask you something or change data that widgets share (`buttons`)",
     ),
@@ -456,6 +513,10 @@ const KINDS: &[(&str, &str)] = &[
     ("ask", "a field to ask you something"),
     ("requests", "the last requests"),
     ("files", "the last files added or changed"),
+    (
+        "memories",
+        "the pictures of the user's files that were taken on this day in earlier years",
+    ),
     (
         "folder",
         "the explorer of the files, open on a `folder`, or on all of them; with `last`, on the folder the user left last",
@@ -520,7 +581,7 @@ fn shows() -> Map<String, Value> {
     let first = json!({
         "title": { "type": "string", "maxLength": 120 },
         "colour": { "type": "string", "enum": accents::ACCENTS },
-        "text": { "type": "string", "maxLength": 10000, "description": "For note and answer; for qr, 1000 at most" },
+        "text": { "type": "string", "maxLength": 10000, "description": "For note and answer; for qr, 1000 at most; for turns, what there is to do, 120 at most" },
         "table": { "type": "string", "maxLength": 120, "description": "For table, chart, timeline and form: its name or id" },
         "view": { "type": "string", "maxLength": 120, "description": "For table, chart and timeline: the name of one of its views, for its filters" },
         "app": { "type": "string", "maxLength": 200, "description": "For app: its id" },
@@ -615,12 +676,23 @@ fn shows() -> Map<String, Value> {
         },
         "way": { "type": "string", "enum": ["walk", "bike", "car", "transit"], "description": "For map: how one goes from a place to the next" },
         "items": {
-            "type": "array", "maxItems": 100, "description": "For checklist and poll: all the lines, in their order. Keep the `id` of those that stay, or what was ticked is lost",
+            "type": "array", "maxItems": 100, "description": "For checklist, poll, habits and turns (the people): all the lines, in their order. Keep the `id` of those that stay, or what was ticked is lost",
             "items": {
                 "type": "object",
-                "properties": { "id": { "type": "string", "maxLength": 12 }, "text": { "type": "string", "maxLength": 200 } },
+                "properties": { "id": { "type": "string", "maxLength": 12 }, "text": { "type": "string", "maxLength": 200 },
+                                "times": { "type": "integer", "minimum": 1, "maximum": 7, "description": "For habits: how many days of a week; each day without it" } },
                 "required": ["text"], "additionalProperties": false
             }
+        },
+        "every": { "type": "string", "enum": ["day", "week", "month", "done"], "description": "For turns: when it is the turn of the one after; done: once somebody says that it is done" },
+        "each": { "type": "integer", "minimum": 1, "maximum": 31, "description": "For turns: every how many days, weeks or months; 1 without it" },
+        "turn": {
+            "type": "object", "description": "For turns: whose turn it is, and since when. Without it, the first one's, from today",
+            "properties": {
+                "first": { "type": "string", "description": "Their name, or the id of their line" },
+                "from": { "type": "string", "description": "The first day of their turn: 2027-07-14" }
+            },
+            "required": ["first"], "additionalProperties": false
         },
         "many": { "type": "boolean", "description": "For poll: each person may choose several" },
         "buttons": {
@@ -672,11 +744,12 @@ static CHANGE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
     for (key, about) in [
         (
             "tick",
-            "For checklist: the ids of the lines to tick; for poll: the choices the user votes for, only when they say so",
+            "For checklist: the ids of the lines to tick; for poll: the choices the user votes for, only when they say so; for \
+             habits: those the user says they did on `on_day`",
         ),
         (
             "untick",
-            "For checklist and poll: the ids of the lines to take back",
+            "For checklist, poll and habits: the ids of the lines to take back",
         ),
     ] {
         change.insert(
@@ -684,6 +757,21 @@ static CHANGE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
             json!({ "type": "array", "maxItems": 100, "items": { "type": "string" }, "description": about }),
         );
     }
+    change.insert(
+        "on_day".into(),
+        json!({ "type": "string", "description": "For habits: the day of `tick` and `untick`, 2027-07-14; today without it" }),
+    );
+    change.insert(
+        "pass".into(),
+        json!({
+            "type": "object", "description": "For turns, only when the user says so: it is done, they pass, or they exchange with somebody",
+            "properties": {
+                "act": { "type": "string", "enum": ["done", "skip", "swap"], "description": "done: only for turns that go on when it is done; skip: the one after takes it; swap: with somebody, who gives theirs" },
+                "with": { "type": "string", "description": "For swap: the name or the id of the line of that person" }
+            },
+            "required": ["act"], "additionalProperties": false
+        }),
+    );
     change.insert(
         "id".into(),
         json!({ "type": "string", "description": "Of the widget, from list_pages" }),
@@ -806,6 +894,9 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
         "measure",
         "way",
         "items",
+        "every",
+        "each",
+        "turn",
         "many",
         "buttons",
         "last",
@@ -941,6 +1032,7 @@ impl Tool for ChangePage {
                         let one = ItemRequest {
                             item: item.as_str().map(str::to_owned),
                             on: Some(on),
+                            day: said(c, "on_day").map(str::to_owned),
                             ..ItemRequest::default()
                         };
                         now = pages::items::act(&mut tx, now.id, was.id, &one)
@@ -949,10 +1041,25 @@ impl Tool for ChangePage {
                     }
                 }
             }
+            for c in list(&args, "change") {
+                if let Some(act) = said(&c["pass"], "act") {
+                    let was = tile(&now, said(c, "id"))?;
+                    let one = ItemRequest {
+                        turn: Some(act.to_owned()),
+                        with: said(&c["pass"], "with").map(|who| person_of(was, who)),
+                        ..ItemRequest::default()
+                    };
+                    let id = was.id;
+                    now = pages::items::act(&mut tx, now.id, id, &one)
+                        .await
+                        .map_err(explained)?;
+                }
+            }
             for c in list(&args, "add") {
                 let req = wanted(&mut tx, c, None).await?;
                 now = pages::add(&mut tx, now.id, &req).await.map_err(explained)?.0;
             }
+            let today = today(&mut tx, &now).await?;
             if args["picture"]["remove"] == true {
                 now = picture::remove(&mut tx, now.id).await.map_err(explained)?;
             }
@@ -976,7 +1083,7 @@ impl Tool for ChangePage {
                 content: format!(
                     "{}. Give the user its link.\n{}{wrong}",
                     if made { "Made" } else { "Changed" },
-                    shown(&now)
+                    shown(&now, &today)
                 ),
                 summary: if made {
                     said!("Made the page “{page}”.", page = now.name)
@@ -1004,11 +1111,12 @@ async fn back(mut tx: Tx, page: &Page, version: &str) -> Result<ToolOutput, Tool
             explained(e)
         }
     })?;
+    let today = today(&mut tx, &now).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(ToolOutput {
         content: format!(
             "Put back as it was. What it was until now is a version too: `back_to` \"last\" takes this back.\n{}",
-            shown(&now)
+            shown(&now, &today)
         ),
         summary: said!("Put the page “{page}” back as it was.", page = now.name),
         subject: Subject::new("page", now.id),
@@ -1041,6 +1149,19 @@ impl ChangePage {
             .await
             .map_err(explained)
     }
+}
+
+/// The line of somebody who takes turns, said by their name; what names nobody is refused by the server.
+fn person_of(tile: &Tile, who: &str) -> String {
+    let low = who.to_lowercase();
+    tile.config["items"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .find(|p| p["text"].as_str().is_some_and(|t| t.to_lowercase() == low))
+        .and_then(|p| p["id"].as_str())
+        .unwrap_or(who)
+        .to_owned()
 }
 
 fn tile<'a>(page: &'a Page, id: Option<&str>) -> Result<&'a Tile, ToolError> {

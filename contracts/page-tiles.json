@@ -139,6 +139,22 @@
       "once": false
     },
     {
+      "id": "habits",
+      "group": "write",
+      "w": 4,
+      "h": 6,
+      "least": [3, 3],
+      "once": false
+    },
+    {
+      "id": "turns",
+      "group": "write",
+      "w": 3,
+      "h": 5,
+      "least": [2, 3],
+      "once": false
+    },
+    {
       "id": "buttons",
       "group": "write",
       "w": 4,
@@ -225,6 +241,14 @@
       "w": 4,
       "h": 5,
       "least": [3, 3],
+      "once": true
+    },
+    {
+      "id": "memories",
+      "group": "files",
+      "w": 4,
+      "h": 6,
+      "least": [2, 3],
       "once": true
     },
     {

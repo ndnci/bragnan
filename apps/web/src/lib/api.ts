@@ -3693,6 +3693,15 @@ export const filesQuery = (q: FileQuery) => ({
   queryFn: () => unwrap(api.GET("/api/v1/files", { params: { query: q } })),
 });
 
+/** The pictures taken on this day of earlier years (ADR-0304). */
+export function useMemories(day: string) {
+  return useQuery({
+    queryKey: [...fileKeys.all, "on-this-day", day] as const,
+    refetchInterval: LIVE_REREAD_MS,
+    queryFn: () => unwrap(api.GET("/api/v1/files/on-this-day", { params: { query: { day } } })),
+  });
+}
+
 export function useFiles(q: FileQuery) {
   return useQuery({ ...filesQuery(q), refetchInterval: LIVE_REREAD_MS });
 }

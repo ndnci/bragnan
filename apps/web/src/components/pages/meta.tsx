@@ -9,6 +9,7 @@ import {
   IconBuildingBank,
   IconCake,
   IconCalendar,
+  IconCalendarCheck,
   IconCalendarMonth,
   IconChartBar,
   IconChartHistogram,
@@ -35,6 +36,7 @@ import {
   IconMessageQuestion,
   IconNote,
   IconPhoto,
+  IconPhotoHeart,
   IconPlayerPlay,
   IconPuzzle,
   IconQrcode,
@@ -47,6 +49,7 @@ import {
   IconTargetArrow,
   IconTerminal2,
   IconTimelineEvent,
+  IconUsers,
   IconWorldWww,
   type Icon,
 } from "@tabler/icons-react";
@@ -74,8 +77,11 @@ export const TILE_ICONS: Record<TileKind, Icon> = {
   timeline: IconTimelineEvent,
   checklist: IconListCheck,
   poll: IconChartBar,
+  habits: IconCalendarCheck,
+  turns: IconUsers,
   buttons: IconClick,
   album: IconLibraryPhoto,
+  memories: IconPhotoHeart,
   app: IconApps,
   agenda: IconCalendar,
   tasks: IconChecklist,
@@ -172,6 +178,7 @@ export function useTileName() {
       const words = firstWords(fill.plain(config.text ?? ""), 40);
       if (words) return words;
     }
+    if (tile.kind === "turns" && config.text) return config.text;
     if (tile.kind === "site" && config.url) return siteOf(config.url);
     // One value alone is called by its own name.
     if (config.values?.length === 1) {

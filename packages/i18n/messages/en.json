@@ -16643,6 +16643,7 @@
       "chat_receive": "Files sent from a chat app",
       "contacts_sync": "Reading address books",
       "domains_recheck": "Checking the domains",
+      "files_dates": "Reading the day pictures were taken",
       "files_links": "Reading the links between notes",
       "files_migrate": "Moving files to another storage",
       "files_purge": "Emptying the trash",
@@ -17939,6 +17940,11 @@
       "add": "Puts your calendar, a table, a note, an app and more on this page. What it shows stays in its own place.",
       "previewFull": "Shows this example as large as the window. Nothing is added to your page.",
       "previewAdd": "Puts this widget on your page. When it needs a choice, such as a city or a table, it asks for it first.",
+      "habitNew": "Adds one more habit to this widget. It is saved with the rest of this window.",
+      "turnDone": "Says that it is done: the turn goes to the next person, and the day is kept.",
+      "turnSkip": "The next person takes this turn, and the order goes on from them.",
+      "turnSwap": "Somebody else takes this turn, and gives theirs in exchange. The others keep theirs.",
+      "turnUndo": "Puts the turns back as they were before this press.",
       "askNew": "Clears this widget for another subject. The conversation stays in your requests.",
       "askOpen": "Shows this conversation on the home screen, with everything Bragnan did for it.",
       "share": "Shows this page to people you choose, or to anyone on the web. Nothing changes until you confirm.",
@@ -18258,6 +18264,14 @@
         "name": "Poll",
         "about": "A question with choices. Everyone who sees the page can vote."
       },
+      "habits": {
+        "name": "Habits",
+        "about": "What you want to do each day, or some days of a week. Only you see what you ticked."
+      },
+      "turns": {
+        "name": "Whose turn",
+        "about": "Who does what, each in turn: every week, every month, or once it is done."
+      },
       "buttons": {
         "name": "Buttons",
         "about": "One press changes data, opens a page, runs an automation or prepares a question."
@@ -18265,6 +18279,10 @@
       "album": {
         "name": "Album",
         "about": "All the pictures of one of your folders."
+      },
+      "memories": {
+        "name": "On this day",
+        "about": "Your pictures taken on this day in earlier years."
       },
       "app": {
         "name": "App",
@@ -19118,6 +19136,55 @@
       "votes": "{count, plural, =0 {No vote yet} one {# vote} other {# votes}}",
       "you": "You"
     },
+    "habits": {
+      "title": "Habits",
+      "about": "Everyone who sees this page ticks their own days. Nobody else sees them.",
+      "list": "Habits of this week",
+      "name": "Habit {n}",
+      "nameHint": "Read ten pages",
+      "often": "How often for habit {n}",
+      "times": "{count, plural, =7 {Every day} one {# day a week} other {# days a week}}",
+      "remove": "Remove habit {n}",
+      "add": "Add a habit",
+      "day": "{name}, {day}",
+      "ahead": "{day} is not here yet.",
+      "count": "{count} of {times}",
+      "days": "{count, plural, one {# day in a row} other {# days in a row}}",
+      "weeks": "{count, plural, one {# week in a row} other {# weeks in a row}}"
+    },
+    "turns": {
+      "duty": "What there is to do",
+      "dutyHint": "Take out the bins",
+      "people": "Who takes turns",
+      "peopleAbout": "One name per line, in their order. Two at least.",
+      "rhythm": "The turn goes to the one after",
+      "rhythms": {
+        "day": "After some days",
+        "week": "After some weeks",
+        "month": "After some months",
+        "done": "When it is done"
+      },
+      "each": {
+        "day": "Days each",
+        "week": "Weeks each",
+        "month": "Months each"
+      },
+      "now": "Whose turn it is now",
+      "since": "Since",
+      "after": "Who comes after",
+      "from": "From {day}",
+      "until": "Until {day}",
+      "lastDay": "Until tonight",
+      "lastDone": "Last done on {day}",
+      "done": "Done",
+      "skip": "Skip",
+      "swap": "Swap",
+      "with": "Swap with",
+      "didDone": "Done by {name}.",
+      "didSkip": "{name} skips this turn.",
+      "didSwap": "{name} swapped with {other}.",
+      "undo": "Undo"
+    },
     "buttons": {
       "title": "Buttons",
       "name": "Name of button {n}",
@@ -19181,6 +19248,11 @@
       "none": "No picture in this folder yet.",
       "more": "{shown} of {total} pictures. The others are in the folder.",
       "open": "Open “{name}” in your files"
+    },
+    "memories": {
+      "none": "No picture of this day in earlier years. Your pictures come back here by the date they were taken.",
+      "around": "Nothing that very day: these are of the days around it.",
+      "ago": "{years, plural, one {# year ago} other {# years ago}}"
     },
     "history": {
       "intro": "Every change of this page, by you or by Bragnan. The picture shows the page just before it.",

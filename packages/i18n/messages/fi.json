@@ -16643,6 +16643,7 @@
       "chat_receive": "Tiedostot lähetetty chat-sovelluksesta",
       "contacts_sync": "Osoitekirjojen lukeminen",
       "domains_recheck": "Tarkistetaan verkkotunnukset",
+      "files_dates": "Luetaan päivä, jolloin kuvat otettiin",
       "files_links": "Luetaan linkkejä muistiinpanojen välillä",
       "files_migrate": "Siirretään tiedostoja toiseen tallennustilaan",
       "files_purge": "Tyhjennetään roskakori",
@@ -17939,6 +17940,11 @@
       "add": "Lisää tälle sivulle kalenterisi, taulukon, muistiinpanon, sovelluksen ja muuta. Se, mitä se näyttää, pysyy omalla paikallaan.",
       "previewFull": "Näyttää tämän esimerkin yhtä suurena kuin ikkuna. Sivullesi ei lisätä mitään.",
       "previewAdd": "Asettaa tämän widgetin sivullesi. Kun se tarvitsee valinnan, kuten kaupungin tai taulukon, se kysyy sitä ensin.",
+      "habitNew": "Lisää yhden tavan tähän widgettiin. Se tallennetaan tämän ikkunan muiden tietojen kanssa.",
+      "turnDone": "Merkitsee sen tehdyksi: vuoro siirtyy seuraavalle henkilölle ja päivä säilytetään.",
+      "turnSkip": "Seuraava henkilö ottaa tämän vuoron, ja järjestys jatkuu hänestä.",
+      "turnSwap": "Joku muu ottaa tämän vuoron ja antaa omansa vaihdossa. Muut pitävät omansa.",
+      "turnUndo": "Palauttaa vuorot sellaisiksi kuin ne olivat ennen tätä painallusta.",
       "askNew": "Tyhjentää tämän widgetin uutta aihetta varten. Keskustelu jää pyyntöihisi.",
       "askOpen": "Näyttää tämän keskustelun etusivulla, kaiken kanssa, mitä Bragnan teki sen eteen.",
       "share": "Näyttää tämän sivun valitsemillesi henkilöille tai kenelle tahansa verkossa. Mikään ei muutu ennen kuin vahvistat.",
@@ -18258,6 +18264,14 @@
         "name": "Kysely",
         "about": "Kysymys, jossa on vaihtoehtoja. Kaikki, jotka näkevät sivun, voivat äänestää."
       },
+      "habits": {
+        "name": "Tavat",
+        "about": "Mitä haluat tehdä joka päivä tai joinakin viikonpäivinä. Vain sinä näet, mitä olet rastittanut."
+      },
+      "turns": {
+        "name": "Kenen vuoro",
+        "about": "Kuka tekee mitä, kukin vuorollaan: joka viikko, joka kuukausi tai kun se on tehty."
+      },
       "buttons": {
         "name": "Painikkeet",
         "about": "Yksi painallus muuttaa tietoja, avaa sivun, suorittaa automaation tai valmistelee kysymyksen."
@@ -18265,6 +18279,10 @@
       "album": {
         "name": "Albumi",
         "about": "Kaikki kuvat yhdestä kansiostasi."
+      },
+      "memories": {
+        "name": "Tänä päivänä",
+        "about": "Kuvasi, jotka on otettu tänä päivänä aiempina vuosina."
       },
       "app": {
         "name": "Sovellus",
@@ -19118,6 +19136,55 @@
       "votes": "{count, plural, =0 {Ei vielä ääniä} one {# ääni} other {# ääntä}}",
       "you": "Sinä"
     },
+    "habits": {
+      "title": "Tavat",
+      "about": "Jokainen, joka näkee tämän sivun, rastittaa omat päivänsä. Kukaan muu ei näe niitä.",
+      "list": "Tämän viikon tavat",
+      "name": "Tapa {n}",
+      "nameHint": "Lue kymmenen sivua",
+      "often": "Kuinka usein tapa {n} toistuu",
+      "times": "{count, plural, =7 {Joka päivä} one {# päivä viikossa} other {# päivää viikossa}}",
+      "remove": "Poista tapa {n}",
+      "add": "Lisää tapa",
+      "day": "{name}, {day}",
+      "ahead": "{day} ei ole vielä täällä.",
+      "count": "{count} / {times}",
+      "days": "{count, plural, one {# päivä peräkkäin} other {# päivää peräkkäin}}",
+      "weeks": "{count, plural, one {# viikko peräkkäin} other {# viikkoa peräkkäin}}"
+    },
+    "turns": {
+      "duty": "Mitä on tehtävä",
+      "dutyHint": "Vie roskat",
+      "people": "Ketkä vuorottelevat",
+      "peopleAbout": "Yksi nimi per rivi, heidän järjestyksessään. Vähintään kaksi.",
+      "rhythm": "Vuoro siirtyy seuraavalle",
+      "rhythms": {
+        "day": "Joidenkin päivien jälkeen",
+        "week": "Joidenkin viikkojen jälkeen",
+        "month": "Joidenkin kuukausien jälkeen",
+        "done": "Kun se on tehty"
+      },
+      "each": {
+        "day": "Päiviä kullekin",
+        "week": "Viikkoja kullekin",
+        "month": "Kuukausia kullekin"
+      },
+      "now": "Kenen vuoro on nyt",
+      "since": "Alkaen",
+      "after": "Kuka tulee seuraavaksi",
+      "from": "Alkaen {day}",
+      "until": "{day} asti",
+      "lastDay": "Tähän iltaan asti",
+      "lastDone": "Viimeksi tehty {day}",
+      "done": "Tehty",
+      "skip": "Ohita",
+      "swap": "Vaihda",
+      "with": "Vaihda henkilön kanssa",
+      "didDone": "Tehnyt: {name}.",
+      "didSkip": "{name} ohittaa tämän vuoron.",
+      "didSwap": "{name} vaihtoi paikkaa käyttäjän {other} kanssa.",
+      "undo": "Kumoa"
+    },
     "buttons": {
       "title": "Painikkeet",
       "name": "Painikkeen {n} nimi",
@@ -19181,6 +19248,11 @@
       "none": "Tässä kansiossa ei ole vielä kuvaa.",
       "more": "{shown} / {total} kuvaa. Muut ovat kansiossa.",
       "open": "Avaa ”{name}” tiedostoissasi"
+    },
+    "memories": {
+      "none": "Ei kuvaa tästä päivästä aiempina vuosina. Kuvasi palaavat tänne sen mukaan, milloin ne on otettu.",
+      "around": "Ei mitään juuri sinä päivänä: nämä ovat lähipäiviltä.",
+      "ago": "{years, plural, one {# vuosi sitten} other {# vuotta sitten}}"
     },
     "history": {
       "intro": "Jokainen tämän sivun muutos, sinun tai Bragnanin tekemä. Kuva näyttää sivun juuri ennen sitä.",

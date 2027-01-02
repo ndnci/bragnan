@@ -28,6 +28,7 @@ use bragnan_files::{
     },
     places::{self, Gone, Places, Uses},
     sniff,
+    taken::Memories,
 };
 use serde::{Deserialize, Serialize};
 use time::OffsetDateTime;
@@ -264,6 +265,31 @@ pub async fn file_places(State(state): State<AppState>, Authed(ctx): Authed) -> 
     let p = places::places(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Json(p))
+}
+
+#[derive(Deserialize, IntoParams)]
+pub struct DayParam {
+    /// As the caller's device has it: `2027-01-31`.
+    #[param(value_type = String, format = Date)]
+    day: String,
+}
+
+/// The pictures taken on this day of earlier years, in every space the caller is in; those of the days around it when it has none.
+#[utoipa::path(get, operation_id = "listMemories", path = "/api/v1/files/on-this-day", tag = "files", params(DayParam),
+    responses((status = 200, body = Memories), (status = 422, body = Problem)))]
+pub async fn on_this_day(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Query(q): Query<DayParam>,
+) -> ApiResult<Json<Memories>> {
+    let day = time::Date::parse(&q.day, time::macros::format_description!("[year]-[month]-[day]"))
+        .ok()
+        .filter(|d| (1990..=2200).contains(&d.year()))
+        .ok_or_else(|| Error::field("day", "invalid"))?;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let found = files::taken::on_this_day(&mut tx, day).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(found))
 }
 
 #[derive(Serialize, ToSchema)]

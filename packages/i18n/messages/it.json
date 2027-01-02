@@ -16643,6 +16643,7 @@
       "chat_receive": "File inviati da un'app di chat",
       "contacts_sync": "Lettura delle rubriche",
       "domains_recheck": "Controllo dei domini",
+      "files_dates": "Lettura del giorno in cui sono state scattate le foto",
       "files_links": "Lettura dei collegamenti tra le note",
       "files_migrate": "Spostamento file in un altro archivio",
       "files_purge": "Svuotamento del cestino",
@@ -17939,6 +17940,11 @@
       "add": "Mette il tuo calendario, una tabella, una nota, un'app e altro su questa pagina. Ciò che mostra resta al suo posto.",
       "previewFull": "Mostra questo esempio grande quanto la finestra. Nulla viene aggiunto alla tua pagina.",
       "previewAdd": "Inserisci questo widget nella tua pagina. Quando serve una scelta, come una città o una tabella, la chiede prima.",
+      "habitNew": "Aggiunge un'altra abitudine a questo widget. Viene salvata insieme al resto di questa finestra.",
+      "turnDone": "Indica che è fatto: il turno passa alla persona successiva e il giorno viene conservato.",
+      "turnSkip": "La persona successiva prende questo turno e l'ordine prosegue da lì.",
+      "turnSwap": "Qualcun altro prende questo turno e dà il proprio in cambio. Gli altri mantengono i loro.",
+      "turnUndo": "Riporta i turni a come erano prima di aver premuto.",
       "askNew": "Svuota questo widget per un altro argomento. La conversazione resta nelle tue richieste.",
       "askOpen": "Mostra questa conversazione nella schermata iniziale, con tutto ciò che Bragnan ha fatto per essa.",
       "share": "Mostra questa pagina alle persone che scegli, o a chiunque sul web. Nulla cambia finché non confermi.",
@@ -18258,6 +18264,14 @@
         "name": "Sondaggio",
         "about": "Una domanda con delle scelte. Chiunque veda la pagina può votare."
       },
+      "habits": {
+        "name": "Abitudini",
+        "about": "Cosa vuoi fare ogni giorno, o in alcuni giorni della settimana. Solo tu vedi cosa hai spuntato."
+      },
+      "turns": {
+        "name": "A chi tocca",
+        "about": "Chi fa cosa, a turno: ogni settimana, ogni mese o una volta fatto."
+      },
       "buttons": {
         "name": "Pulsanti",
         "about": "Una pressione modifica i dati, apre una pagina, esegue un'automazione o prepara una domanda."
@@ -18265,6 +18279,10 @@
       "album": {
         "name": "Album",
         "about": "Tutte le immagini di una delle tue cartelle."
+      },
+      "memories": {
+        "name": "In questo giorno",
+        "about": "Le tue foto scattate in questo giorno negli anni passati."
       },
       "app": {
         "name": "App",
@@ -19118,6 +19136,55 @@
       "votes": "{count, plural, =0 {Ancora nessun voto} one {# voto} other {# voti}}",
       "you": "Tu"
     },
+    "habits": {
+      "title": "Abitudini",
+      "about": "Chiunque veda questa pagina spunta i propri giorni. Nessun altro li vede.",
+      "list": "Abitudini di questa settimana",
+      "name": "Abitudine {n}",
+      "nameHint": "Leggi dieci pagine",
+      "often": "Quanto spesso per l'abitudine {n}",
+      "times": "{count, plural, =7 {Ogni giorno} one {# giorno a settimana} other {# giorni a settimana}}",
+      "remove": "Rimuovi abitudine {n}",
+      "add": "Aggiungi un'abitudine",
+      "day": "{name}, {day}",
+      "ahead": "{day} non è ancora qui.",
+      "count": "{count} di {times}",
+      "days": "{count, plural, one {# giorno di fila} other {# giorni di fila}}",
+      "weeks": "{count, plural, one {# settimana di fila} other {# settimane di fila}}"
+    },
+    "turns": {
+      "duty": "Cosa c'è da fare",
+      "dutyHint": "Porta fuori i rifiuti",
+      "people": "Chi fa a turno",
+      "peopleAbout": "Un nome per riga, nel loro ordine. Almeno due.",
+      "rhythm": "Il turno passa a quello dopo",
+      "rhythms": {
+        "day": "Dopo alcuni giorni",
+        "week": "Dopo alcune settimane",
+        "month": "Dopo alcuni mesi",
+        "done": "Quando è fatto"
+      },
+      "each": {
+        "day": "Giorni ciascuno",
+        "week": "Settimane ciascuno",
+        "month": "Mesi ciascuno"
+      },
+      "now": "A chi tocca ora",
+      "since": "Da",
+      "after": "Chi viene dopo",
+      "from": "Da {day}",
+      "until": "Fino a {day}",
+      "lastDay": "Fino a stasera",
+      "lastDone": "Ultima volta fatto il {day}",
+      "done": "Fatto",
+      "skip": "Salta",
+      "swap": "Scambia",
+      "with": "Scambia con",
+      "didDone": "Fatto da {name}.",
+      "didSkip": "{name} salta questo turno.",
+      "didSwap": "{name} ha scambiato il turno con {other}.",
+      "undo": "Annulla"
+    },
     "buttons": {
       "title": "Pulsanti",
       "name": "Nome del pulsante {n}",
@@ -19181,6 +19248,11 @@
       "none": "Ancora nessuna immagine in questa cartella.",
       "more": "{shown} di {total} immagini. Le altre sono nella cartella.",
       "open": "Apri «{name}» nei tuoi file"
+    },
+    "memories": {
+      "none": "Nessuna foto di questo giorno negli anni passati. Le tue foto tornano qui in base alla data in cui sono state scattate.",
+      "around": "Niente proprio quel giorno: queste sono dei giorni vicini.",
+      "ago": "{years, plural, one {# anno fa} other {# anni fa}}"
     },
     "history": {
       "intro": "Ogni modifica di questa pagina, fatta da te o da Bragnan. L'immagine mostra la pagina subito prima della modifica.",

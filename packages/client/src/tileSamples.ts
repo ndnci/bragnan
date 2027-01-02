@@ -77,6 +77,7 @@ export interface TileSample {
 /** One widget of each kind, and all that the widgets read from the server. */
 export interface Samples {
   tiles: Record<TileKind, TileSample>;
+  habits: Schemas["PageHabits"];
   values: Schemas["PageValue"][];
   table: Schemas["DataTableDetail"];
   rows: Schemas["TablePage"];
@@ -437,6 +438,23 @@ export function samplesOf(word: (key: SampleWord) => string, now: Date, zone: st
         { item: "2", by: "Sam" },
       ],
     },
+    habits: {
+      config: {
+        items: [
+          { id: "reading", text: word("reading") },
+          { id: "swimming", text: word("swimming"), times: 2 },
+        ],
+      },
+    },
+    turns: {
+      config: {
+        text: word("plants"),
+        items: ["Ana", "Louis", "Mei"].map((text, i) => ({ id: `${i}`, text })),
+        every: "week",
+        each: 1,
+        turn: { from: day(-3), first: "1" },
+      },
+    },
     buttons: {
       config: {
         buttons: [
@@ -446,6 +464,7 @@ export function samplesOf(word: (key: SampleWord) => string, now: Date, zone: st
         ],
       },
     },
+    memories: { config: {} },
     album: { title: word("travel"), config: { folder_id: SAMPLE } },
     app: { config: { app: SAMPLE } },
     agenda: { config: {} },
@@ -495,6 +514,12 @@ export function samplesOf(word: (key: SampleWord) => string, now: Date, zone: st
 
   return {
     tiles,
+    habits: {
+      days: {
+        reading: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => day(-n)),
+        swimming: [0, 3, 8, 11, 15, 18].map((n) => day(-n)),
+      },
+    },
     values: [
       value("guests", "number", word("guests"), 6, { min: 0, max: 20, step: 1 }),
       value("budget", "number", word("budget"), 120, { min: 0, max: 300, step: 10, unit: "EUR" }),

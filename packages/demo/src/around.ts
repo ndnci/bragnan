@@ -84,6 +84,9 @@ export function around(url: URL, state: State, now: number): unknown {
     // No account can be connected here.
     case `${V1}/mail/unread`:
       return { messages: [], failed: [], accounts: 0 };
+    // No picture of a visitor is here.
+    case `${V1}/files/on-this-day`:
+      return { pictures: [], around: false };
     case `${V1}/files`:
       return url.searchParams.get("recent") === "true" ? recent(state) : undefined;
     case `${V1}/usage`:

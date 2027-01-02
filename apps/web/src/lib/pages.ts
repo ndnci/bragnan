@@ -2,6 +2,7 @@
 
 import { LIVE_REREAD_MS } from "@bragnan/client/changes";
 import { samePlaces, type Place } from "@bragnan/client/grid";
+import { ticked } from "@bragnan/client/habits";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { api } from "./api";
@@ -23,6 +24,7 @@ export const pageKeys = {
   list: ["pages", "list"] as const,
   one: (id: string) => ["pages", "one", id] as const,
   versions: (id: string) => ["pages", "versions", id] as const,
+  habits: (id: string, tile: string) => ["pages", "habits", id, tile] as const,
   shares: (id: string) => ["pages", "shares", id] as const,
   public: ["pages", "public"] as const,
   domains: ["pages", "domains"] as const,
@@ -173,6 +175,43 @@ export function useChangeItem(id: string) {
       if (qc.isMutating({ mutationKey }) === 1) took(qc, page);
     },
     onError: () => qc.invalidateQueries({ queryKey: key }),
+  });
+}
+
+/** The days the caller did the habits of a widget: nobody else's are ever read. */
+export function useHabits(id: string, tile: string) {
+  return useQuery({
+    queryKey: pageKeys.habits(id, tile),
+    refetchInterval: LIVE_REREAD_MS,
+    queryFn: () =>
+      unwrap(
+        api.GET("/api/v1/pages/{id}/tiles/{tile_id}/habits", { params: { path: { id, tile_id: tile } } }),
+      ),
+  });
+}
+
+/** One habit done on a day, or not after all: on screen at once. */
+export function useTickHabit(id: string, tile: string) {
+  const qc = useQueryClient();
+  const key = pageKeys.habits(id, tile);
+  const mutationKey = ["page-habits", tile];
+  return useMutation({
+    mutationKey,
+    scope: { id: `page-habits-${tile}` },
+    mutationFn: (body: { item: string; day: string; on: boolean }) =>
+      unwrap(
+        api.PATCH("/api/v1/pages/{id}/tiles/{tile_id}/items", {
+          params: { path: { id, tile_id: tile } },
+          body,
+        }),
+      ),
+    onMutate: async ({ item, day, on }) => {
+      await qc.cancelQueries({ queryKey: key });
+      qc.setQueryData<Schemas["PageHabits"]>(key, (was) => was && { days: ticked(was.days, item, day, on) });
+    },
+    onSettled: () => {
+      if (qc.isMutating({ mutationKey }) === 1) void qc.invalidateQueries({ queryKey: key });
+    },
   });
 }
 

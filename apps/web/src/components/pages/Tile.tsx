@@ -22,15 +22,18 @@ import { ButtonsTile } from "./ButtonsTile";
 import { ChartTile } from "./ChartTile";
 import { HtmlTile, SiteTile } from "./EmbedTiles";
 import { FormTile } from "./FormTile";
+import { HabitsTile } from "./HabitsTile";
 import { ChecklistTile, PollTile } from "./ListTiles";
 import { MapTile } from "./MapTile";
 import { MediaTile } from "./MediaTile";
+import { MemoriesTile } from "./MemoriesTile";
 import { QrTile } from "./QrTile";
 import { SceneTile } from "./SceneTile";
 import { AgendaTile, AppTile, AutomationsTile, ClockTile, InboxTile, TasksTile } from "./tiles";
 import { ServerTile, TerminalTile } from "./server";
 import { TableTile } from "./TableTile";
 import { TimelineTile } from "./TimelineTile";
+import { TurnsTile } from "./TurnsTile";
 import { ValuesTile } from "./ValuesTile";
 import { CurrenciesTile } from "./Currencies";
 import { CountdownTile, ImageTile, LinksTile, TimerTile, WeatherTile } from "./small";
@@ -73,6 +76,7 @@ function placeOf(tile: PageTile): Route | null {
     case "requests":
       return { panel: "requests" };
     case "files":
+    case "memories":
       return { panel: "files" };
     case "folder":
       return { panel: "files", folder: config.folder_id };
@@ -216,10 +220,16 @@ export function TileBody({ page, tile }: { page: Page; tile: PageTile }) {
       return <ChecklistTile page={page} tile={tile} config={config} />;
     case "poll":
       return <PollTile page={page} tile={tile} config={config} />;
+    case "habits":
+      return <HabitsTile page={page} tile={tile} config={config} />;
+    case "turns":
+      return <TurnsTile page={page} tile={tile} config={config} />;
     case "buttons":
       return <ButtonsTile buttons={config.buttons ?? []} />;
     case "album":
       return config.folder_id ? <AlbumTile folder={config.folder_id} /> : null;
+    case "memories":
+      return <MemoriesTile />;
     case "app":
       return config.app ? <AppTile appId={config.app} /> : null;
     case "agenda":

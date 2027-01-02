@@ -104,6 +104,8 @@ flate2 = { version = "1.1", default-features = false, features = ["rust_backend"
 # Avatars and workspace pictures (ADR-0067): PNG, JPEG and WebP are decoded and re-encoded in
 # memory-safe Rust, without the formats nobody needs for a small square picture.
 image = { version = "0.25.10", default-features = false, features = ["ico", "jpeg", "png", "webp"] }
+# The day a picture was taken, in its own words (JPEG, HEIC, AVIF, PNG, WebP).
+kamadak-exif = "0.6.2"
 
 # Data
 serde = { version = "1.0", features = ["derive"] }

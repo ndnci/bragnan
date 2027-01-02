@@ -5,10 +5,11 @@ use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Tx, db_err, sqlx};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
+use time::{Date, OffsetDateTime};
 use utoipa::ToSchema;
 use uuid::Uuid;
 
-use crate::{Page, Tile, get, history, hold, tiles};
+use crate::{Page, Tile, get, habits, history, hold, tiles, turns};
 
 /// Lines of a checklist, choices of a poll, and the words of one (`packages/client/src/pages.ts`).
 pub const MAX_ITEMS: usize = 100;
@@ -38,6 +39,13 @@ pub struct ItemRequest {
     pub remove: bool,
     /// The words of a new line, after the others.
     pub add: Option<String>,
+    /// Of a habit, and of turns: the day it is for, as the caller's device has it. Without it, today where they live.
+    pub day: Option<String>,
+    /// Of turns: `done`, `skip` (the one after takes it) or `swap` (with somebody, who gives theirs). `item` is then whose turn
+    /// the caller sees: it is refused when it is somebody else's by now.
+    pub turn: Option<String>,
+    /// With whom it is exchanged.
+    pub with: Option<String>,
 }
 
 pub(crate) fn has_items(kind: &str) -> bool {
@@ -91,6 +99,23 @@ pub(crate) fn checked(given: &Map<String, Value>, most: usize) -> Result<Vec<Val
     Ok(kept)
 }
 
+pub(crate) fn has(tile: &Tile, item: &str) -> bool {
+    tile.config["items"]
+        .as_array()
+        .is_some_and(|all| all.iter().any(|i| i["id"] == item))
+}
+
+/// The day something is done: the one the caller's device has, which is at most a day away from that of the server.
+pub(crate) async fn day_of(tx: &mut Tx, said: Option<&str>) -> Result<Date, Error> {
+    let Some(said) = said else {
+        return crate::today(tx).await;
+    };
+    let now = OffsetDateTime::now_utc().date();
+    bragnan_core::turns::day(said)
+        .filter(|d| (*d - now).whole_days().abs() <= 1)
+        .ok_or_else(|| Error::field("day", "invalid"))
+}
+
 fn items(tile: &Tile) -> Vec<Value> {
     tile.config["items"].as_array().cloned().unwrap_or_default()
 }
@@ -126,17 +151,21 @@ pub(crate) async fn forget(tx: &mut Tx, tile: &Tile) -> Result<(), Error> {
 
 /// Does one thing with one line of a checklist, or votes in a poll.
 pub async fn act(tx: &mut Tx, page: Uuid, id: Uuid, req: &ItemRequest) -> Result<Page, Error> {
+    if req.turn.is_some() {
+        return turns::act(tx, page, id, req).await;
+    }
+    let kind: Option<String> =
+        sqlx::query_scalar("SELECT kind FROM page_tiles WHERE id = $1 AND page_id = $2")
+            .bind(id)
+            .bind(page)
+            .fetch_optional(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    if kind.as_deref() == Some("habits") {
+        return habits::act(tx, page, id, req).await;
+    }
     // Who only sees a page votes in its polls: that changes nothing of the page itself.
-    let voting = req.on.is_some() && {
-        let kind: Option<String> =
-            sqlx::query_scalar("SELECT kind FROM page_tiles WHERE id = $1 AND page_id = $2")
-                .bind(id)
-                .bind(page)
-                .fetch_optional(&mut **tx)
-                .await
-                .map_err(db_err)?;
-        kind.as_deref() == Some("poll")
-    };
+    let voting = req.on.is_some() && kind.as_deref() == Some("poll");
     if req.on.is_none() {
         history::begin(tx, page).await?;
     } else if !voting {
