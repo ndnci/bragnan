@@ -206,7 +206,10 @@
     "newsSow": "Son şaxtalardan əvvəl nə əkmək lazımdır",
     "newsSowAbout": "At paxlası, vələmir və ispanaq soyuğa əhəmiyyət vermir.",
     "newsRoses": "Güllər: nə vaxt və nə qədər qısa budamaq lazımdır",
-    "newsElse": "Bu saytın dərc etdikləri burada olardı: demo heç bir sayt oxumur."
+    "newsElse": "Bu saytın dərc etdikləri burada olardı: demo heç bir sayt oxumur.",
+    "townAsks": "Bu həftə şəhərdə nə var, ən çoxu beş sətirdə",
+    "townText": "**Bu həftə şəhərdə**\n\n- Şənbə: bitki bazarı, çayın kənarında, saat 9-dan\n- Bazar: muzey bütün gün pulsuzdur\n- Cüməyə qədər: köhnə körpünün işıqları\n- Çərşənbə axşamı: kitabxana saat 11-də uşaqlar üçün oxuyur",
+    "townNew": "Bu demodur: burada heç bir model işləmir. Öz Bragnanınızda soruşduğunuz şey burada yazılardı və nə qədər desəniz, o qədər yenidən yazılardı."
   },
   "life": {
     "gardenVisit": "Leo ilə bağ planı",

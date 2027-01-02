@@ -4,6 +4,7 @@ import { NumberInput, SegmentedControl, Textarea, TextInput, UnstyledButton } fr
 import { useLocale, useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { frameAddress } from "@bragnan/client/embeds";
+import { keptReady } from "@bragnan/client/kept";
 import {
   addable,
   buttonsReady,
@@ -57,7 +58,9 @@ import { TILE_ICONS } from "./meta";
 import { Previewed } from "./Preview";
 import { SymbolField } from "./Symbolled";
 import { TimelineFields } from "./TimelineFields";
+import { TileSkeleton } from "./Waiting";
 import { PutIn } from "./ValueWindow";
+import { useWritten, WrittenFields } from "./WrittenTile";
 
 /** The words of a note at most (`MAX_NOTE`). */
 const NOTE = 10_000;
@@ -98,6 +101,7 @@ const SWITCH: Partial<Record<TileKind, string>> = {
   weather: "weather",
   news: "news",
   brief: "morning_brief",
+  written: "kept_texts",
   space: "space_threads",
   currencies: "currency_rates",
   health: "health_data",
@@ -107,7 +111,18 @@ const SWITCH: Partial<Record<TileKind, string>> = {
   html: "page_embeds",
 };
 /** What the role of the person must allow. */
-const ROLE: Partial<Record<TileKind, Capability>> = { server: "server", terminal: "server" };
+const ROLE: Partial<Record<TileKind, Capability>> = {
+  server: "server",
+  terminal: "server",
+  written: "automations",
+};
+
+/** What is sent of a widget. */
+interface TileBody {
+  title: string;
+  colour: string;
+  config?: Record<string, never>;
+}
 
 /** Something new on a page, or what one of its tiles shows. */
 export function TileWindow({ page, tile, onClose }: { page: Page; tile?: PageTile; onClose: () => void }) {
@@ -244,6 +259,7 @@ function TileForm({
   onClose: () => void;
 }) {
   const t = useTranslations("pages.tile");
+  const th = useTranslations("pages.written");
   const tc = useTranslations();
   const add = useAddTile();
   const update = useUpdateTile(page.id);
@@ -258,7 +274,8 @@ function TileForm({
   const [cursor, setCursor] = useState<number | null>(null);
   const links = config.links ?? [{ name: "", url: "" }];
   const saving = tile ? update : add;
-  const errors = fieldErrors(saving.error, tc);
+  const written = useWritten(tile, config);
+  const errors = { ...fieldErrors(saving.error, tc), ...fieldErrors(written.error, tc) };
   const lacks =
     ((kind === "table" || kind === "chart" || kind === "form") && !config.table_id) ||
     (kind === "app" && !config.app) ||
@@ -274,6 +291,9 @@ function TileForm({
     (kind === "news" && !config.feeds?.some((f) => feedAddress(f))) ||
     (kind === "space" && !config.space_id) ||
     (kind === "devices" && !(config.connection_id && config.devices?.length)) ||
+    (kind === "written" &&
+      !written.others &&
+      (written.waiting || (written.mine ? !config.automation_id : !keptReady(written.draft)))) ||
     (kind === "html" && !config.html?.trim()) ||
     (kind === "map" && !config.places?.length && !config.values?.length && !config.me) ||
     (kind === "timeline" && !timelineReady(config)) ||
@@ -325,6 +345,12 @@ function TileForm({
     "feeds",
     "connection_id",
     "devices",
+    "automation_id",
+    "asks",
+    "hours",
+    "time",
+    "days",
+    "monthly_budget_micros",
     "space_id",
     "thread_id",
     "group_by",
@@ -334,7 +360,7 @@ function TileForm({
   return (
     <form
       className="flex flex-col gap-4"
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
         const sent =
           kind === "links"
@@ -357,7 +383,17 @@ function TileForm({
                     : kind === "habits"
                       ? { items: config.items?.filter((i) => i.text.trim()) }
                       : config;
-        const body = { title: title.trim(), colour: colour ?? "", config: sent as Record<string, never> };
+        let body: TileBody = {
+          title: title.trim(),
+          colour: colour ?? "",
+          config: sent as Record<string, never>,
+        };
+        if (kind === "written" && written.others) body = { title: body.title, colour: body.colour };
+        else if (kind === "written" && !written.mine) {
+          const id = await written.save(title).catch(() => null);
+          if (!id) return;
+          body.config = { automation_id: id } as unknown as Record<string, never>;
+        }
         if (tile) update.mutate({ tile: tile.id, ...body }, { onSuccess: onClose });
         else add.mutate({ page: page.id, kind, ...body }, { onSuccess: onClose });
       }}
@@ -530,6 +566,23 @@ function TileForm({
       )}
       {kind === "news" && <NewsFields config={config} error={errors.feeds} onChange={setConfig} />}
       {kind === "devices" && <DevicesFields config={config} errors={errors} onChange={setConfig} />}
+      {kind === "written" &&
+        (written.others ? (
+          <p className="m-0 text-sm text-muted">{th("others")}</p>
+        ) : written.waiting ? (
+          <TileSkeleton kind="written" />
+        ) : (
+          <WrittenFields
+            draft={written.draft}
+            own={written.own}
+            mine={written.mine}
+            config={config}
+            errors={errors}
+            onDraft={written.setDraft}
+            onMine={written.setMine}
+            onConfig={setConfig}
+          />
+        ))}
       {kind === "space" && <SpaceFields config={config} errors={errors} onChange={setConfig} />}
       {kind === "html" && (
         <HtmlFields config={config} errors={errors} onChange={setConfig} onKind={tile ? undefined : onKind} />
@@ -553,9 +606,11 @@ function TileForm({
         />
       )}
       <ColourChoice label={t("colour")} colour={colour} onChange={setColour} />
-      {saving.isError && !known && <Alert color="red">{errorMessage(saving.error, tc)}</Alert>}
+      {(saving.error ?? written.error) && !known && (
+        <Alert color="red">{errorMessage(saving.error ?? written.error, tc)}</Alert>
+      )}
       <FormActions onCancel={tile ? onClose : onBack}>
-        <SubmitButton disabled={lacks} loading={saving.isPending}>
+        <SubmitButton disabled={lacks} loading={saving.isPending || written.saving}>
           {tile ? tc("common.save") : t("add")}
         </SubmitButton>
       </FormActions>

@@ -401,6 +401,8 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   somebody else's, and the server refuses to read or to command them. Only a fixed list of actions exists, on the kinds of devices that are known, and only through a request that a person's press makes: no tool of the
   assistant leads there, and its own way to the same API keeps asking. A connection that only reads commands nothing, a lock that wants a code is commanded in Home Assistant, unlocking or opening a door is asked first on the
   screen, and each command is in the audit log.
+- A text that Bragnan keeps up to date on a page (ADR-0307) is an automation: each run has the permissions of a run without its person, and the last text is never given to the next one as an instruction. Its owner alone reads it, which the server
+  decides, because it may come from their mail or their files. It cannot spend without end: the server refuses one without a cap for the month, its rhythm is a short list, and it stops when nobody looks at it or when it keeps failing.
 - A link to an answer (ADR-0158) opens a copy made when it was, never the account: no id, no file, nothing an API of
   the person says. Its token is after the `#` of the address, stored as a hash, and works for 90 days at most. The assistant cannot
   make one, and a private conversation has none.

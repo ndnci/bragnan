@@ -206,7 +206,10 @@
     "newsSow": "Qué sembrar antes de las últimas heladas",
     "newsSowAbout": "Las habas, los guisantes y las espinacas no temen al frío.",
     "newsRoses": "Rosas: cuándo podar y cuánto recortar",
-    "newsElse": "Lo que publica este sitio estaría aquí: la demo no lee ningún sitio."
+    "newsElse": "Lo que publica este sitio estaría aquí: la demo no lee ningún sitio.",
+    "townAsks": "¿Qué hay en la ciudad esta semana, en cinco líneas como máximo?",
+    "townText": "**Esta semana en la ciudad**\n\n- Sábado: el mercado de plantas, junto al río, desde las 9\n- Domingo: el museo es gratis todo el día\n- Hasta el viernes: las luces del puente viejo\n- Martes: la biblioteca lee para niños a las 11",
+    "townNew": "Esta es la demo: aquí no funciona ningún modelo. En tu propio Bragnan, lo que pediste se escribiría aquí, y se escribiría de nuevo tantas veces como digas."
   },
   "life": {
     "gardenVisit": "Plan del jardín con Leo",

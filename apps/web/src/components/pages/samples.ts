@@ -14,6 +14,7 @@ import {
   type FileQuery,
 } from "@/lib/api";
 import { homeKeys } from "@/lib/home";
+import { keptKeys } from "@/lib/kept";
 import { pageKeys } from "@/lib/pages";
 import { threadKeys } from "@/lib/spaces";
 import { tableKeys } from "@/lib/tables";
@@ -34,6 +35,7 @@ const ANSWERS: readonly [QueryKey, (s: Samples, rest: QueryKey) => unknown][] = 
   [inboxKeys.subjects, (s) => s.subjects],
   [inboxKeys.reminders, (s) => s.reminders],
   [[...automationKeys.all, "brief"], (s) => s.brief],
+  [keptKeys.all, (s) => s.kept],
   [automationKeys.all, (s) => s.automations],
   [["runs", "recent"], (s) => s.requests],
   [["mail", "accounts", "unread"], (s) => s.mail],

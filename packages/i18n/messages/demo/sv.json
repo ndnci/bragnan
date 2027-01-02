@@ -206,7 +206,10 @@
     "newsSow": "Vad man ska så före de sista frostnätterna",
     "newsSowAbout": "Bondbönor, ärtor och spenat bryr sig inte om kylan.",
     "newsRoses": "Rosor: när man ska beskära, och hur kort",
-    "newsElse": "Det som den här webbplatsen publicerar skulle vara här: demon läser ingen webbplats."
+    "newsElse": "Det som den här webbplatsen publicerar skulle vara här: demon läser ingen webbplats.",
+    "townAsks": "Vad händer i stan den här veckan, på högst fem rader",
+    "townText": "**Den här veckan i stan**\n\n- Lördag: växtmarknaden, vid floden, från 9\n- Söndag: museet är gratis hela dagen\n- Till fredag: den gamla brons ljus\n- Tisdag: biblioteket läser för barn klockan 11",
+    "townNew": "Det här är demon: ingen modell fungerar här. På din egen Bragnan skulle det du frågade skrivas här, och skrivas igen så ofta som du säger."
   },
   "life": {
     "gardenVisit": "Trädgårdsplan med Leo",

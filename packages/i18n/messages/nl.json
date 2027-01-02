@@ -72,7 +72,8 @@
     "copyName": "{name} (kopie)",
     "duplicated": "Gedupliceerd.",
     "notBrief": "Iedereen heeft één ochtendbriefing.",
-    "notScript": "Het programma is goedgekeurd voor deze automatisering. Vraag Bragnan om nog zo’n automatisering."
+    "notScript": "Het programma is goedgekeurd voor deze automatisering. Vraag Bragnan om nog zo’n automatisering.",
+    "notPage": "Het hoort bij een pagina. Voeg daar een widget toe voor een andere tekst."
   },
   "presence": {
     "greeting": "Waar denk je aan?",
@@ -5474,7 +5475,8 @@
         "webhook": "Webhook",
         "manual": "Jij",
         "retry": "Opnieuw proberen",
-        "later": "Eerdere uitvoering"
+        "later": "Eerdere uitvoering",
+        "looked_at": "Je kwam terug"
       },
       "statuses": {
         "queued": "In wachtrij",
@@ -5512,7 +5514,10 @@
         "script_invalid": "de sandbox weigerde het programma",
         "forbidden": "niet toegestaan op deze instantie",
         "waits_for_brief": "wacht op de ochtendbriefing, die haar vertelt",
-        "waits_for_spaces": "wacht op de antwoorden die in je gedeelde ruimtes worden geschreven"
+        "waits_for_spaces": "wacht op de antwoorden die in je gedeelde ruimtes worden geschreven",
+        "kept_texts_off": "teksten die actueel worden gehouden, zijn uitgeschakeld op deze instantie",
+        "not_looked_at": "niemand keek naar de laatste teksten: het gaat verder wanneer je terugkomt op de pagina",
+        "no_page": "geen enkele pagina toont het nog"
       },
       "statusesInfo": {
         "queued": "Het start zodra het aan de beurt is.",
@@ -15472,6 +15477,12 @@
         "value_on": "Aan: iedereen kan pagina's maken",
         "value_off": "Uit: de pagina's worden bewaard, en niemand opent ze"
       },
+      "feature_kept_texts": {
+        "name": "Actueel gehouden teksten",
+        "about": "Op een pagina kan iedereen een tekst laten herschrijven door de assistent, zo vaak als ze aangeven. Het gebruikt hun modellen, binnen de maandelijkse limiet die ze instellen.",
+        "value_on": "Aan: iedereen kan er een aan een pagina toevoegen",
+        "value_off": "Uit: er wordt niets geschreven en de teksten die er zijn wachten"
+      },
       "feature_weather": {
         "name": "Weer",
         "about": "Een pagina kan het weer van een stad tonen. Deze server leest het bij Open-Meteo, een dienst die gratis is voor niet-commercieel gebruik: alleen de stad wordt verzonden, nooit wie er vraagt. Als je instantie voor een bedrijf is, lees dan eerst hun voorwaarden, of schakel het uit.",
@@ -17986,7 +17997,9 @@
       "dataTry": "Vraagt de API één keer, met je sleutel, en toont wat die antwoordt. Het leest alleen: er verandert daar niets, en er is nog niets opgeslagen.",
       "dataRead": "Vraagt de API onmiddellijk in plaats van te wachten op de volgende keer. Het leest alleen.",
       "rework": "Zeg in je eigen woorden wat er op deze pagina moet veranderen. Bragnan bereidt het verzoek voor en er verandert niets tot je het verstuurt.",
-      "pictureNext": "Gaat verder naar wat er achter de pagina zit: een gratis foto, of een foto van jou. Het kan ook later worden gekozen, in de instellingen van de pagina."
+      "pictureNext": "Gaat verder naar wat er achter de pagina zit: een gratis foto, of een foto van jou. Het kan ook later worden gekozen, in de instellingen van de pagina.",
+      "writeNow": "Bragnan schrijft onmiddellijk een nieuwe tekst. Het telt mee in wat deze widget in een maand mag kosten; de volgende keren blijven zoals ze zijn.",
+      "writeAgain": "Bragnan schrijft deze tekst opnieuw vanaf de volgende keer, binnen de limiet voor de maand."
     },
     "tryWebhook": "Start de automatisering alsof de service zojuist heeft aangeroepen. Wat het doet is echt: er wordt een bericht verzonden, een verzoek kost geld.",
     "letSignIn": "Beëindigt dit wachten: de volgende poging wordt direct geaccepteerd. De telling begint weer bij nul.",
@@ -18327,6 +18340,10 @@
         "name": "Ochtendoverzicht",
         "about": "Wat Bragnan je vanochtend vertelde, en wanneer het volgende komt."
       },
+      "written": {
+        "name": "Actueel gehouden tekst",
+        "about": "Wat je vraagt, opnieuw geschreven door Bragnan zo vaak als je zegt: wat er in de stad te doen is, een samenvatting, een idee voor de dag."
+      },
       "space": {
         "name": "Gesprek van een ruimte",
         "about": "Wat je familie of je team samen tegen Bragnan zegt. Je antwoordt zonder de pagina te verlaten."
@@ -18477,6 +18494,7 @@
       "booksDue": "Je boeken moeten vrijdag terug",
       "breathe": "Adem langzaam",
       "brief": "**Twee dingen vandaag**\n\n- De teamvergadering is om 14 uur: de cijfers van vorige maand staan in je bestanden.\n- De factuur moet vanavond betaald zijn.\n\nHet wordt 19 °C en zonnig: een goede dag om de planten water te geven.",
+      "written": "**Deze week in de stad**\n\n- Zaterdag: de plantenmarkt, aan de rivier\n- Zondag: het museum is de hele dag gratis\n- Tot vrijdag: de lichten van de oude brug",
       "budget": "Budget",
       "call": "Bel de loodgieter",
       "cinema": "Bioscoop",
@@ -19478,6 +19496,45 @@
         "binary_sensor": "Sensoren met twee toestanden",
         "person": "Mensen"
       }
+    },
+    "written": {
+      "source": "Wat deze widget toont",
+      "new": "Een nieuwe tekst",
+      "mine": "Een van mijn automatiseringen",
+      "asks": "Wat te schrijven",
+      "asksAbout": "In je eigen woorden. Elke nieuwe tekst neemt de plaats in van de vorige.",
+      "asksExample": "Wat er deze week in de stad te doen is, in maximaal vijf regels",
+      "every": "Hoe vaak",
+      "everyDays": "Op de dagen en het tijdstip dat ik kies",
+      "everyHours": "{hours, plural, one {Elk uur} other {Elke # uur}}",
+      "time": "Om",
+      "days": "Op",
+      "cap": "Het maximum dat het in een maand mag kosten",
+      "capAbout": "Elke tekst gebruikt je modellen. Zodra dit is besteed, vertelt Bragnan het je en schrijft niets meer tot de volgende maand.",
+      "rules": "De eerste tekst wordt geschreven zodra je opslaat. Wanneer je stopt met naar deze pagina te kijken, stopt Bragnan ook met schrijven en gaat verder wanneer je terugkomt. Alleen jij ziet deze tekst, zelfs op een pagina die je deelt.",
+      "which": "Automatisering",
+      "whichAbout": "De widget toont wat deze het laatst heeft geantwoord. Het schema en de berichten blijven zoals ze zijn.",
+      "whichChoose": "Een automatisering kiezen",
+      "whichNone": "Geen van je automatiseringen vraagt Bragnan om een antwoord.",
+      "automations": "Mijn automatiseringen openen",
+      "first": "Bragnan schrijft de eerste tekst. Deze verschijnt hier vanzelf.",
+      "writing": "Er wordt een nieuwe tekst geschreven",
+      "written": "Geschreven {ago}",
+      "next": "volgende: {when}",
+      "cost": "{spent} van {cap} deze maand",
+      "now": "Nu schrijven",
+      "alreadyWriting": "Het wordt geschreven.",
+      "paused": "Gepauzeerd: er wordt niets nieuws geschreven.",
+      "gaveUp": "Bragnan heeft deze tekst gepauzeerd, omdat het hem meerdere keren achter elkaar niet kon schrijven.",
+      "goOn": "Opnieuw schrijven",
+      "see": "Zien wat er is gebeurd",
+      "spentAll": "Het maximum dat het deze maand mag kosten, is opgebruikt. Verhoog het in de instellingen van deze widget, of wacht op de volgende maand.",
+      "failed": "De laatste tekst kon niet worden geschreven: {why}.",
+      "others": "Alleen de persoon die deze tekst heeft gemaakt, ziet hem.",
+      "off": "Teksten die actueel worden gehouden, zijn uitgeschakeld op deze instantie.",
+      "onPage": "Deze tekst wordt geschreven voor een pagina. Wat er wordt gevraagd, hoe vaak en de limiet worden daar gewijzigd, in de instellingen van de widget.",
+      "noPage": "Geen enkele pagina toont deze tekst meer: er wordt niets nieuws geschreven.",
+      "open": "Openen “{page}”"
     }
   },
   "signInProtection": {

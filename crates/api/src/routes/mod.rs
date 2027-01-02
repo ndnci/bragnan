@@ -50,6 +50,7 @@ pub mod imports;
 pub mod install_count;
 pub mod instance_settings;
 pub mod invitations;
+pub mod kept;
 pub mod kept_folders;
 pub mod kits;
 pub mod live;

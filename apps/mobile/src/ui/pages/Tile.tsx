@@ -61,6 +61,7 @@ import {
 } from "./things";
 import { TimelineTile } from "./Timeline";
 import { ValuesTile } from "./ValuesTile";
+import { WrittenTile } from "./WrittenTile";
 
 /** Columns beside the name of a row. */
 const BESIDE = 2;
@@ -202,6 +203,8 @@ export function TileBody({ page, tile, tone }: { page: Page; tile: PageTile; ton
       return <AutomationsTile />;
     case "brief":
       return <BriefTile />;
+    case "written":
+      return config.automation_id ? <WrittenTile id={config.automation_id} /> : null;
     case "space":
       return <SpaceTile config={config} />;
     case "devices":

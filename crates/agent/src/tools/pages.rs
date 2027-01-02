@@ -557,6 +557,11 @@ const KINDS: &[(&str, &str)] = &[
          the space see it",
     ),
     (
+        "written",
+        "what an automation of the user last answered (`automation_id`, from list_automations), kept in sight. For a new text that \
+         stays up to date here, first create_automation with for_page. Only the user reads it",
+    ),
+    (
         "devices",
         "devices of the user's home (`devices`), with their buttons, from the Home Assistant they connected (`api`, its name in \
          api_list): read GET /states there first for their ids, never guess one. Only the user sees and commands them",
@@ -753,6 +758,7 @@ fn shows() -> Map<String, Value> {
             "type": "array", "maxItems": 12, "description": "For news: the address of each site or of its feed",
             "items": { "type": "string", "maxLength": 500 }
         },
+        "automation_id": { "type": "string", "format": "uuid", "description": "For written" },
         "api": { "type": "string", "maxLength": 120, "description": "For devices: the Home Assistant, by its name in api_list" },
         "devices": {
             "type": "array", "maxItems": 30, "description": "For devices: their entity ids, such as light.kitchen, in the order they are shown",
@@ -899,6 +905,7 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
         "zone",
         "feeds",
         "devices",
+        "automation_id",
         "thread_id",
         "place",
         "lat",

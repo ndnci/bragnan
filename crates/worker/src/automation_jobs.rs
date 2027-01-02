@@ -41,6 +41,8 @@ pub struct AgentStarter {
     pub tunnels: Option<Tunnels>,
     /// The instance has the morning brief.
     pub briefs: bool,
+    /// It keeps texts up to date on pages (ADR-0307).
+    pub kept_texts: bool,
     /// It has the conversations of the shared spaces (ADR-0271).
     pub spaces: bool,
     /// What the programs may use, among the tools of the assistant (ADR-0290).
@@ -140,6 +142,10 @@ impl RunStarter for AgentStarter {
         self.briefs
     }
 
+    fn kept_texts(&self) -> bool {
+        self.kept_texts
+    }
+
     fn run_apart<'a>(&'a self, run: Uuid) -> Pin<Box<dyn Future<Output = Result<(), Error>> + Send + 'a>> {
         Box::pin(async move {
             // Once: a program that already did something is not started again because the server restarted.
@@ -213,6 +219,7 @@ pub struct Tick {
     pub envelope: Envelope,
     pub tunnels: Option<Tunnels>,
     pub briefs: bool,
+    pub kept_texts: bool,
     pub spaces: bool,
     pub tools: Registry,
     pub embedders: Embedders,
@@ -228,6 +235,7 @@ impl Tick {
             envelope: self.envelope,
             tunnels: self.tunnels,
             briefs: self.briefs,
+            kept_texts: self.kept_texts,
             spaces: self.spaces,
             tools: self.tools,
             embedders: self.embedders,

@@ -206,7 +206,10 @@
     "newsSow": "Mitä kylvää ennen viimeisiä halloja",
     "newsSowAbout": "Härkäpavut, herneet ja pinaatti eivät pelkää kylmää.",
     "newsRoses": "Ruusut: milloin leikata ja kuinka lyhyeksi",
-    "newsElse": "Täällä näkyisi se, mitä tämä sivusto julkaisee: demo ei lue mitään sivustoa."
+    "newsElse": "Täällä näkyisi se, mitä tämä sivusto julkaisee: demo ei lue mitään sivustoa.",
+    "townAsks": "Mitä kaupungissa tapahtuu tällä viikolla, enintään viidellä rivillä",
+    "townText": "**Tällä viikolla kaupungissa**\n\n- Lauantai: kasvimarkkinat joen rannalla kello 9 alkaen\n- Sunnuntai: museo on ilmainen koko päivän\n- Perjantaihin asti: vanhan sillan valot\n- Tiistai: kirjastossa luetaan lapsille kello 11",
+    "townNew": "Tämä on demo: täällä ei toimi mikään malli. Omassa Bragnanissasi tähän kirjoitettaisiin se, mitä kysyit, ja kirjoitettaisiin uudelleen niin usein kuin sanot."
   },
   "life": {
     "gardenVisit": "Puutarhasuunnitelma Leon kanssa",

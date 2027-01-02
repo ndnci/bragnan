@@ -38,6 +38,7 @@ import { ServerTile, TerminalTile } from "./server";
 import { TableTile } from "./TableTile";
 import { TimelineTile } from "./TimelineTile";
 import { TurnsTile } from "./TurnsTile";
+import { WrittenTile } from "./WrittenTile";
 import { ValuesTile } from "./ValuesTile";
 import { CurrenciesTile } from "./Currencies";
 import { CountdownTile, ImageTile, LinksTile, TimerTile, WeatherTile } from "./small";
@@ -212,6 +213,8 @@ export function TileBody({ page, tile }: { page: Page; tile: PageTile }) {
       ) : null;
     case "chart":
       return config.table_id ? <ChartTile id={config.table_id} config={config} /> : null;
+    case "written":
+      return config.automation_id ? <WrittenTile id={config.automation_id} /> : null;
     case "devices":
       return <DevicesTile config={config} />;
     case "news":

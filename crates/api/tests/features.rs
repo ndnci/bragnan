@@ -426,6 +426,55 @@ async fn a_morning_brief_is_set_up_by_its_person_unless_it_is_off() {
 }
 
 #[tokio::test]
+async fn a_text_of_a_page_is_kept_up_to_date_under_a_cap_unless_it_is_off() {
+    let db = fresh_db().await;
+    let live = server(&db, &[]).await;
+    let app = live.service();
+    let ada = administrator(&app, &db).await;
+    let path = "/api/v1/kept-texts";
+    let wanted = json!({ "asks": "What is on in town", "hours": 6, "monthly_budget_micros": 1_000_000 });
+    let mut free = wanted.clone();
+    free["monthly_budget_micros"] = json!(0);
+    let (s, said) = read(&app, &ada, "POST", path, free).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{said}");
+
+    let (s, made) = read(&app, &ada, "POST", path, wanted.clone()).await;
+    assert_eq!(s, StatusCode::CREATED, "{made}");
+    assert_eq!(
+        (
+            &made["text"]["own"],
+            &made["text"]["hours"],
+            &made["text"]["writing"]
+        ),
+        (&json!(true), &json!(6), &json!(true)),
+        "{made}"
+    );
+    assert!(made["currency"].is_string());
+    let id = made["text"]["automation_id"].as_str().unwrap();
+    let one = format!("{path}/{id}");
+    let mut daily = json!({ "asks": "What is on in town", "time": "07:30", "days": ["MO"],
+                            "monthly_budget_micros": 2_000_000 });
+    let (s, now) = read(&app, &ada, "PUT", &one, daily.clone()).await;
+    assert_eq!(
+        (s, &now["text"]["time"]),
+        (StatusCode::OK, &json!("07:30")),
+        "{now}"
+    );
+    daily["days"] = json!([]);
+    let (s, _) = read(&app, &ada, "PUT", &one, daily).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    // What is asked in it is changed on its page, not where automations are.
+    let (_, all) = read(&app, &ada, "GET", "/api/v1/automations", Value::Null).await;
+    assert_eq!(all[0]["purpose"], "page", "{all}");
+
+    turn(&app, &ada, "kept_texts", false).await;
+    for (method, uri, body) in [("GET", one.as_str(), Value::Null), ("POST", path, wanted)] {
+        let (s, _) = read(&app, &ada, method, uri, body).await;
+        assert_eq!(s, StatusCode::FORBIDDEN, "{method}");
+    }
+}
+
+#[tokio::test]
 async fn a_task_left_to_the_assistant_waits_for_it_unless_it_is_off() {
     let db = fresh_db().await;
     let live = server(&db, &[]).await;

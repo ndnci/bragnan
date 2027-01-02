@@ -206,7 +206,10 @@
     "newsSow": "Hva du bør så før de siste frostnettene",
     "newsSowAbout": "Bønner, erter og spinat tåler kulden godt.",
     "newsRoses": "Rosenbusker: når de skal beskjæres, og hvor kort",
-    "newsElse": "Det denne siden publiserer, ville stått her: demoen leser ingen side."
+    "newsElse": "Det denne siden publiserer, ville stått her: demoen leser ingen side.",
+    "townAsks": "Hva skjer i byen denne uken, på maks fem linjer",
+    "townText": "**Denne uken i byen**\n\n- Lørdag: plantemarkedet, ved elven, fra kl. 9\n- Søndag: museet er gratis hele dagen\n- Frem til fredag: lysene på den gamle broen\n- Tirsdag: biblioteket leser for barn kl. 11",
+    "townNew": "Dette er demoen: ingen modell fungerer her. På din egen Bragnan ville det du spurte om blitt skrevet her, og skrevet igjen så ofte som du sier."
   },
   "life": {
     "gardenVisit": "Hageplan med Leo",

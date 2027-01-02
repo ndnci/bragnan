@@ -206,7 +206,10 @@
     "newsSow": "O que semear antes das últimas geadas",
     "newsSowAbout": "Favas, ervilhas e espinafre não se importam com o frio.",
     "newsRoses": "Rosas: quando podar e a que altura",
-    "newsElse": "O que este site publica estaria aqui: a demonstração não lê nenhum site."
+    "newsElse": "O que este site publica estaria aqui: a demonstração não lê nenhum site.",
+    "townAsks": "O que se passa na cidade esta semana, em no máximo cinco linhas",
+    "townText": "**Esta semana na cidade**\n\n- Sábado: o mercado de plantas, junto ao rio, a partir das 9\n- Domingo: o museu é gratuito todo o dia\n- Até sexta-feira: as luzes da ponte velha\n- Terça-feira: a biblioteca faz leitura para crianças às 11",
+    "townNew": "Esta é a demonstração: nenhum modelo funciona aqui. No seu próprio Bragnan, o que pediu seria escrito aqui, e escrito de novo tantas vezes quantas disser."
   },
   "life": {
     "gardenVisit": "Plano do jardim com o Leo",

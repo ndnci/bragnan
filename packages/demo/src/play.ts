@@ -108,14 +108,16 @@ export function play(api: DemoApi, url: URL, tell: (event: Played) => void): (()
     // The cards, at first and each time one changes. No end: it looks at what is in memory, while
     // somebody has the screen open.
     // The conversations of the shared space are read again when one changes, as the server says it (ADR-0189).
-    const follow = (told: string, heard: string) => {
+    const follow = (told: string, heard: string, read: string) => {
       const now = JSON.stringify(api.cards());
       const said = api.said();
-      later(LOOK, () => follow(now, said));
+      const wrote = api.wrote();
+      later(LOOK, () => follow(now, said, wrote));
       if (now !== told) tell({ id: "", type: "board", data: now });
       if (said !== heard) tell({ id: "", type: "changed", data: JSON.stringify({ threads: [] }) });
+      if (wrote !== read) tell({ id: "", type: "changed", data: JSON.stringify({ automations: [] }) });
     };
-    later(0, () => follow("", api.said()));
+    later(0, () => follow("", api.said(), api.wrote()));
     return stop;
   }
 

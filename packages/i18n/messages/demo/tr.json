@@ -206,7 +206,10 @@
     "newsSow": "Son donlardan önce ne ekilmeli",
     "newsSowAbout": "Bakla, bezelye ve ıspanak soğuğa aldırmaz.",
     "newsRoses": "Güller: ne zaman ve ne kadar kısa budanmalı",
-    "newsElse": "Bu sitenin yayımladıkları burada olurdu: demo hiçbir siteyi okumaz."
+    "newsElse": "Bu sitenin yayımladıkları burada olurdu: demo hiçbir siteyi okumaz.",
+    "townAsks": "Bu hafta şehirde neler var, en fazla beş satırda",
+    "townText": "**Bu hafta şehirde**\n\n- Cumartesi: bitki pazarı, nehir kenarında, 9'dan itibaren\n- Pazar: müze bütün gün ücretsiz\n- Cumaya kadar: eski köprünün ışıkları\n- Salı: kütüphane 11'de çocuklara kitap okuyor",
+    "townNew": "Bu bir demo: burada hiçbir model çalışmıyor. Kendi Bragnan'ınızda, sorduğunuz şey buraya yazılırdı ve söylediğiniz her seferinde yeniden yazılırdı."
   },
   "life": {
     "gardenVisit": "Leo ile bahçe planı",

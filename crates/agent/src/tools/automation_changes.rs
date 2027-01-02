@@ -316,6 +316,10 @@ async fn asked_change(
     for (purpose, tool) in [
         (Purpose::Brief, "set_morning_brief"),
         (Purpose::Reminder, "the reminder tools"),
+        (
+            Purpose::Page,
+            "the settings of its widget, which the user opens on the page",
+        ),
     ] {
         if a.purpose == purpose.as_str() {
             return Err(ToolError::Invalid(format!("change this one with {tool}")));

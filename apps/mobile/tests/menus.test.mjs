@@ -17,6 +17,7 @@ const SIDE_BY_SIDE = {
   "ui/pages/MediaTile.tsx": "a field of a form",
   "ui/pages/SharePage.tsx": "with people or on the web: what one share is made of",
   "ui/pages/ValueForm.tsx": "a field of a form",
+  "ui/pages/WrittenTile.tsx": "a field of a form",
   "ui/pages/fields.tsx": "a field of a form",
   "ui/pages/files.tsx": "a field of a form",
   "ui/pages/moreFields.tsx": "a field of a form",

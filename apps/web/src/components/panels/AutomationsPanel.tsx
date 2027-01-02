@@ -22,6 +22,7 @@ import { AskBar, AskWindow } from "./automations/Ask";
 import { AutomationCare } from "./automations/Care";
 import { AutomationEditor } from "./automations/Editor";
 import { RunHistory } from "./automations/History";
+import { OnPage } from "./automations/OnPage";
 import { BriefProposal, InBriefButton, RunCounts } from "./automations/InBrief";
 import { ScriptAutomation } from "./automations/Script";
 import { SignIns } from "./automations/SignIns";
@@ -71,6 +72,16 @@ export default function AutomationsPanel() {
         {asking}
         <AskBar automation={current} />
         <BriefSettings onClose={() => setSelected()} />
+        <RunHistory automation={current} />
+      </div>
+    );
+  }
+
+  if (current?.purpose === "page") {
+    return (
+      <div className="flex flex-col gap-4">
+        {asking}
+        <OnPage automation={current} onClose={() => setSelected()} />
         <RunHistory automation={current} />
       </div>
     );
@@ -237,8 +248,15 @@ function Row({
       label: tr("duplicate"),
       hint: tips("automationDuplicate"),
       sign: <IconCopy size={16} stroke={1.7} />,
-      // The brief is one for each person, and a program is approved for its own automation.
-      off: a.purpose === "brief" ? tr("notBrief") : a.action === "script" ? tr("notScript") : undefined,
+      // The brief is one for each person, a text belongs to its page, and a program is approved for its own automation.
+      off:
+        a.purpose === "brief"
+          ? tr("notBrief")
+          : a.purpose === "page"
+            ? tr("notPage")
+            : a.action === "script"
+              ? tr("notScript")
+              : undefined,
       run: onDuplicate,
     },
   ]);

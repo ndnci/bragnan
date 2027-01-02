@@ -3,6 +3,7 @@
 
 import type { Schemas } from "@bragnan/sdk";
 import type { Home, HomeDevice } from "./home";
+import type { KeptText } from "./kept";
 import { addDays } from "./calendar";
 import { USUAL_SYMBOL, type Mark, type TileConfig, type TileKind } from "./pages";
 import type { SceneView } from "./views";
@@ -76,6 +77,7 @@ export const SAMPLE_WORDS = [
   "trip",
   "weekend",
   "what",
+  "written",
 ] as const;
 export type SampleWord = (typeof SAMPLE_WORDS)[number];
 
@@ -101,6 +103,7 @@ export interface Samples {
   automations: Schemas["Automation"][];
   requests: Schemas["RecentRequest"][];
   brief: Schemas["MyMorningBrief"];
+  kept: { text: KeptText; currency: string };
   home: Home;
   news: Schemas["News"];
   threads: Schemas["SpaceThread"][];
@@ -538,6 +541,7 @@ export function samplesOf(word: (key: SampleWord) => string, now: Date, zone: st
     inbox: { config: {} },
     automations: { config: {} },
     brief: { config: {} },
+    written: { config: { automation_id: SAMPLE } },
     space: { config: { space_id: SAMPLE } },
     clock: { config: { symbol: USUAL_SYMBOL } },
     ask: { config: {} },
@@ -672,6 +676,25 @@ export function samplesOf(word: (key: SampleWord) => string, now: Date, zone: st
     inbox: { pending_approvals: 1, pending_proposals: 0, unread: 4 },
     subjects: [subject(word("morning"), 1, 2), subject(word("trip"), 3, 7)],
     automations: [automation(word("morning"), 9), automation(word("plants"), 31)],
+    kept: {
+      text: {
+        automation_id: SAMPLE,
+        name: "",
+        own: true,
+        asks: "",
+        time: "08:00",
+        days: ["MO", "TU", "WE", "TH", "FR", "SA", "SU"],
+        timezone: zone,
+        monthly_budget_micros: 1_000_000,
+        spent_micros: 140_000,
+        state: "on",
+        writing: false,
+        next_at: at(1, 8),
+        last: { run_id: SAMPLE, text: word("written"), at: ago(3) },
+        pages: [],
+      },
+      currency: "EUR",
+    },
     brief: { brief: null, last: { run_id: SAMPLE, text: word("brief"), at: at(0, 7, 30) } },
     home: { devices, commands: true },
     news: {

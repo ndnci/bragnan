@@ -206,7 +206,10 @@
     "newsSow": "Was man vor den letzten Frösten säen sollte",
     "newsSowAbout": "Dicke Bohnen, Erbsen und Spinat stört die Kälte nicht.",
     "newsRoses": "Rosen: Wann man sie schneidet und wie kurz",
-    "newsElse": "Was diese Seite veröffentlicht, stünde hier: Die Demo liest keine Seite."
+    "newsElse": "Was diese Seite veröffentlicht, stünde hier: Die Demo liest keine Seite.",
+    "townAsks": "Was ist diese Woche in der Stadt los, in höchstens fünf Zeilen",
+    "townText": "**Diese Woche in der Stadt**\n\n- Samstag: der Pflanzenmarkt, am Fluss, ab 9\n- Sonntag: das Museum ist den ganzen Tag kostenlos\n- Bis Freitag: die Lichter der alten Brücke\n- Dienstag: die Bibliothek liest um 11 Uhr für Kinder vor",
+    "townNew": "Dies ist die Demo: Hier funktioniert kein Modell. Auf deinem eigenen Bragnan würde hier geschrieben, was du gefragt hast, und so oft neu geschrieben, wie du es sagst."
   },
   "life": {
     "gardenVisit": "Gartenplan mit Leo",

@@ -51,6 +51,7 @@ const ANSWERS: readonly [QueryKey, (s: Samples, rest: QueryKey) => unknown][] = 
   [["inbox", "subjects"], (s) => s.subjects],
   [["inbox", "reminders"], (s) => s.reminders],
   [["automations", "brief"], (s) => s.brief],
+  [["automations", "kept"], (s) => s.kept],
   [["automations"], (s) => s.automations],
   [["recent"], (s) => s.requests],
   [["mail", "unread"], (s) => s.mail],

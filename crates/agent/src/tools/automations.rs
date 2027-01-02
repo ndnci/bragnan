@@ -14,6 +14,7 @@ use std::time::Duration;
 
 use bragnan_automations::brief::{self, Brief, Day, NewBrief, Source};
 use bragnan_automations::gather::{self, Gathers, InBrief};
+use bragnan_automations::kept::{self, NewKept};
 use bragnan_automations::of_spaces::{self, Spaces};
 use bragnan_automations::{self as automations, Action, Definition, Status, Trigger};
 use bragnan_core::error::{Error, ErrorKind};
@@ -30,11 +31,7 @@ pub const CREATE_AUTOMATION: &str = "create_automation";
 pub const SET_BRIEF: &str = "set_morning_brief";
 
 pub fn all() -> Vec<Arc<dyn Tool>> {
-    vec![
-        Arc::new(ListAutomations),
-        Arc::new(CreateAutomation),
-        Arc::new(SetBrief),
-    ]
+    vec![Arc::new(ListAutomations), create(true), Arc::new(SetBrief)]
 }
 
 pub(super) fn tool_error(e: Error) -> ToolError {
@@ -115,6 +112,9 @@ pub(super) fn describe(a: &automations::Automation) -> String {
             a.counts.failed
         ));
     }
+    if a.purpose == automations::Purpose::Page.as_str() {
+        parts.push("a text kept up to date on a page, changed there by the user".into());
+    }
     if a.proposal.is_some() {
         parts.push("a change you proposed waits for the user".into());
     }
@@ -173,7 +173,14 @@ impl Tool for ListAutomations {
 
 // ── create_automation ───────────────────────────────────────────────────────
 
-struct CreateAutomation;
+struct CreateAutomation {
+    /// The instance keeps texts up to date on pages (ADR-0307).
+    kept_texts: bool,
+}
+
+pub fn create(kept_texts: bool) -> Arc<dyn Tool> {
+    Arc::new(CreateAutomation { kept_texts })
+}
 
 static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: CREATE_AUTOMATION,
@@ -191,7 +198,8 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                   told only when something is new since last time, right for anything that is watched), creates a task (create_task, config {title, notes?, priority?, \
                   due_in_days?}; {date} in the title becomes the run's date) or sends a notification \
                   (notify, config {title, body?}). For a row of a table, {the name of a column} in the title, \
-                  the notes or the body becomes what the row has there. Never change the user's own data to try \
+                  the notes or the body becomes what the row has there. For a text that stays up to date on one of \
+                  their pages, `for_page`, then change_page puts it there. Never change the user's own data to try \
                   an automation. Times are in the user's time zone unless timezone is set.",
     parameters: json!({
         "type": "object",
@@ -221,7 +229,13 @@ static CREATE: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
             },
             "action": { "type": "string", "enum": ["agent_run", "create_task", "notify"] },
             "action_config": { "type": "object" },
-            "monthly_budget_micros": { "type": "integer", "minimum": 0, "description": "Spending cap for agent runs, in millionths of the user's currency" }
+            "monthly_budget_micros": { "type": "integer", "minimum": 0, "description": "Spending cap for agent runs, in millionths of the user's currency" },
+            "for_page": {
+                "type": "boolean",
+                "description": "agent_run only: its answer is a short text on a page of the user's, written again each time, and they are sent \
+                                no message. Needs monthly_budget_micros (ask the user for the cap) and a schedule that is an RRULE: \
+                                FREQ=HOURLY;INTERVAL=1, 2, 3, 6 or 12, or FREQ=WEEKLY;BYDAY=MO,TU;BYHOUR=8;BYMINUTE=0"
+            }
         },
         "required": ["name", "trigger", "action", "action_config"],
         "additionalProperties": false
@@ -274,6 +288,47 @@ fn definition(args: &Value) -> Result<Definition, ToolError> {
     Ok(d)
 }
 
+/// A text that stays on a page (ADR-0307), when that is what is asked.
+fn for_page(on: bool, args: &Value, d: &Definition) -> Result<Option<NewKept>, ToolError> {
+    if args["for_page"] != true {
+        return Ok(None);
+    }
+    if !on {
+        return Err(ToolError::Failed(
+            "texts kept up to date on a page are turned off on this instance".into(),
+        ));
+    }
+    let asks = d.action_config["prompt"].as_str().unwrap_or_default();
+    if d.action != Action::AgentRun || asks.trim().is_empty() {
+        return Err(ToolError::Invalid(
+            "for_page goes with the action agent_run and its prompt".into(),
+        ));
+    }
+    let (hours, time, days) = d
+        .schedule
+        .as_deref()
+        .and_then(kept::rhythm)
+        .ok_or_else(|| {
+            ToolError::Invalid(
+                "for_page: schedule is an RRULE, FREQ=HOURLY;INTERVAL=1, 2, 3, 6 or 12, or FREQ=WEEKLY with BYDAY, BYHOUR and BYMINUTE"
+                    .into(),
+            )
+        })?;
+    let Some(most) = d.monthly_budget_micros.filter(|m| *m > 0) else {
+        return Err(ToolError::Invalid(
+            "for_page needs monthly_budget_micros: ask the user the most it may cost in a month".into(),
+        ));
+    };
+    Ok(Some(NewKept {
+        name: Some(d.name.clone()),
+        asks: asks.to_owned(),
+        hours,
+        time,
+        days,
+        monthly_budget_micros: most,
+    }))
+}
+
 impl Tool for CreateAutomation {
     fn def(&self) -> &ToolDef {
         &CREATE
@@ -285,6 +340,7 @@ impl Tool for CreateAutomation {
             let mut tx = ctx.db.scoped(ctx.scope).await.ok()?;
             let checked = async {
                 let d = definition(args)?;
+                for_page(self.kept_texts, args, &d)?;
                 automations::preview(&mut tx, &d, OffsetDateTime::now_utc())
                     .await
                     .map_err(tool_error)
@@ -309,6 +365,19 @@ impl Tool for CreateAutomation {
             let mut tx = ctx.db.scoped(ctx.scope).await?;
             asked_by_the_person(&mut tx, ctx.run_id).await?;
             let now = OffsetDateTime::now_utc();
+            if let Some(new) = for_page(self.kept_texts, &args, &d)? {
+                let text = kept::create(&mut tx, &new, true, now).await.map_err(tool_error)?;
+                tx.commit().await.map_err(db_err)?;
+                return Ok(ToolOutput {
+                    content: format!(
+                        "Created [{}] “{}”. Its first text is being written. It is on no page yet, and stops if it stays so: put it on \
+                         one now with change_page, a widget of the kind written with this automation_id.",
+                        text.automation_id, text.name
+                    ),
+                    summary: said!("Created the automation “{name}”.", name = text.name),
+                    subject: Subject::new("automation", text.automation_id),
+                });
+            }
             let preview = automations::preview(&mut tx, &d, now).await.map_err(tool_error)?;
             let a = automations::create(&mut tx, &d, true, now)
                 .await

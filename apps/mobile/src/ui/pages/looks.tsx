@@ -43,6 +43,7 @@ export const TILE_ICONS: Record<TileKind, IconName> = {
   inbox: "bell",
   automations: "repeat",
   brief: "sunrise",
+  written: "refreshDot",
   space: "chat",
   clock: "clock",
   ask: "ask",

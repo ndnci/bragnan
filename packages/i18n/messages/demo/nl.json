@@ -206,7 +206,10 @@
     "newsSow": "Wat te zaaien voor de laatste nachtvorst",
     "newsSowAbout": "Tuinbonen, erwten en spinazie hebben geen moeite met de kou.",
     "newsRoses": "Rozen: wanneer snoeien, en hoe kort",
-    "newsElse": "Wat deze site publiceert, zou hier staan: de demo leest geen site."
+    "newsElse": "Wat deze site publiceert, zou hier staan: de demo leest geen site.",
+    "townAsks": "Wat is er deze week in de stad te doen, in maximaal vijf regels",
+    "townText": "**Deze week in de stad**\n\n- Zaterdag: de plantenmarkt, aan de rivier, vanaf 9 uur\n- Zondag: het museum is de hele dag gratis\n- Tot vrijdag: de lichten van de oude brug\n- Dinsdag: de bibliotheek leest om 11 uur voor aan kinderen",
+    "townNew": "Dit is de demo: hier werkt geen enkel model. Op je eigen Bragnan zou hier worden geschreven wat je hebt gevraagd, en opnieuw geschreven zo vaak als je zegt."
   },
   "life": {
     "gardenVisit": "Tuinplan met Leo",

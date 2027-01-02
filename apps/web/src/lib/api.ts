@@ -3452,7 +3452,8 @@ export function useRunAutomation() {
   return useMutation({
     mutationFn: (id: string) =>
       unwrap(api.POST("/api/v1/automations/{id}/run", { params: { path: { id } } })),
-    onSuccess: (_r, id) => qc.invalidateQueries({ queryKey: automationKeys.runs(id) }),
+    // Its history, and the widget of a page that shows its last text.
+    onSuccess: () => qc.invalidateQueries({ queryKey: automationKeys.all }),
   });
 }
 

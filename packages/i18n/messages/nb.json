@@ -72,7 +72,8 @@
     "copyName": "{name} (kopi)",
     "duplicated": "Duplisert.",
     "notBrief": "Hver person har én morgenbriefing.",
-    "notScript": "Programmet ble godkjent for denne automatiseringen. Be Bragnan om en til av samme slag."
+    "notScript": "Programmet ble godkjent for denne automatiseringen. Be Bragnan om en til av samme slag.",
+    "notPage": "Den tilhører en side. Legg til en widget der for en annen tekst."
   },
   "presence": {
     "greeting": "Hva tenker du på?",
@@ -5474,7 +5475,8 @@
         "webhook": "Webhook",
         "manual": "Du",
         "retry": "Prøv på nytt",
-        "later": "Tidligere kjøring"
+        "later": "Tidligere kjøring",
+        "looked_at": "Du kom tilbake"
       },
       "statuses": {
         "queued": "I kø",
@@ -5512,7 +5514,10 @@
         "script_invalid": "sandkassen avviste programmet",
         "forbidden": "ikke tillatt på denne instansen",
         "waits_for_brief": "venter på morgenbriefingen, som har den med",
-        "waits_for_spaces": "venter på svarene som skrives i de delte områdene dine"
+        "waits_for_spaces": "venter på svarene som skrives i de delte områdene dine",
+        "kept_texts_off": "tekster som holdes oppdatert er slått av på denne instansen",
+        "not_looked_at": "ingen så på de siste: den fortsetter når du kommer tilbake til siden",
+        "no_page": "ingen side viser den lenger"
       },
       "statusesInfo": {
         "queued": "Den starter så snart turen kommer.",
@@ -15472,6 +15477,12 @@
         "value_on": "På: alle kan lage sider",
         "value_off": "Av: sidene beholdes, og ingen åpner dem"
       },
+      "feature_kept_texts": {
+        "name": "Tekster som holdes oppdatert",
+        "about": "På en side kan hver person få en tekst skrevet på nytt av assistenten så ofte de sier. Den bruker deres modeller, innenfor den månedlige grensen de har satt.",
+        "value_on": "På: hver person kan legge til én på en side",
+        "value_off": "Av: ingenting skrives, og tekstene som er der venter"
+      },
       "feature_weather": {
         "name": "Vær",
         "about": "En side kan vise været i en by. Denne serveren leser det hos Open-Meteo, en tjeneste som er gratis for det som ikke er kommersielt: bare byen sendes, aldri hvem som spør. Hvis din instans er for en bedrift, les vilkårene deres først, eller slå det av.",
@@ -17986,7 +17997,9 @@
       "dataTry": "Spør API-et én gang, med nøkkelen din, og viser hva det svarer. Den leser bare: ingenting endres der, og ingenting lagres ennå.",
       "dataRead": "Spør API-et med en gang i stedet for å vente til neste gang. Den leser bare.",
       "rework": "Si med egne ord hva som bør endres på denne siden. Bragnan forbereder forespørselen, og ingenting endres før du sender den.",
-      "pictureNext": "Går videre til det som er bak siden: et gratis bilde, eller et eget bilde. Det kan også velges senere, i innstillingene for siden."
+      "pictureNext": "Går videre til det som er bak siden: et gratis bilde, eller et eget bilde. Det kan også velges senere, i innstillingene for siden.",
+      "writeNow": "Bragnan skriver en ny tekst med en gang. Det teller med i det denne widgeten kan koste i en måned; de neste gangene forblir som de er.",
+      "writeAgain": "Bragnan skriver denne teksten på nytt fra neste gang av, innenfor grensen for måneden."
     },
     "tryWebhook": "Starter automatiseringen som om tjenesten nettopp hadde kalt. Det den gjør, er ekte: en melding sendes, en forespørsel koster sin pris.",
     "letSignIn": "Avslutter denne ventingen: neste forsøk godtas med en gang. Tellingen starter på nytt fra null.",
@@ -18327,6 +18340,10 @@
         "name": "Morgenbrief",
         "about": "Det Bragnan fortalte deg i morges, og når neste kommer."
       },
+      "written": {
+        "name": "Tekst som holdes oppdatert",
+        "about": "Det du ber om, skrevet på nytt av Bragnan så ofte du sier: hva som skjer i byen, et sammendrag, en idé for dagen."
+      },
       "space": {
         "name": "Samtale i et rom",
         "about": "Det familien din eller teamet ditt sier til Bragnan sammen. Du svarer uten å forlate siden."
@@ -18477,6 +18494,7 @@
       "booksDue": "Bøkene dine skal leveres fredag",
       "breathe": "Pust rolig",
       "brief": "**To ting i dag**\n\n- Teammøtet er kl. 14: tallene for forrige måned ligger i filene dine.\n- Fakturaen forfaller i kveld.\n\nDet blir 19 °C og sol: en god dag for å vanne plantene.",
+      "written": "**Denne uken i byen**\n\n- Lørdag: plantemarkedet, ved elven\n- Søndag: museet er gratis hele dagen\n- Frem til fredag: lysene på den gamle broen",
       "budget": "Budsjett",
       "call": "Ring rørleggeren",
       "cinema": "Kino",
@@ -19478,6 +19496,45 @@
         "binary_sensor": "Sensorer med to tilstander",
         "person": "Personer"
       }
+    },
+    "written": {
+      "source": "Hva denne widgeten viser",
+      "new": "En ny tekst",
+      "mine": "En av mine automatiseringer",
+      "asks": "Hva som skal skrives",
+      "asksAbout": "Med dine egne ord. Hver nye tekst tar plassen til den forrige.",
+      "asksExample": "Hva som skjer i byen denne uken, i høyst fem linjer",
+      "every": "Hvor ofte",
+      "everyDays": "På dagene og på det tidspunktet jeg velger",
+      "everyHours": "{hours, plural, one {Hver time} other {Hver # timer}}",
+      "time": "Klokken",
+      "days": "På",
+      "cap": "Det meste det kan koste i en måned",
+      "capAbout": "Hver tekst bruker dine modeller. Når dette er brukt opp, sier Bragnan fra og skriver ikke mer før neste måned.",
+      "rules": "Den første teksten skrives så snart du lagrer. Når du slutter å se på denne siden, slutter Bragnan også å skrive, og fortsetter når du kommer tilbake. Bare du ser denne teksten, selv på en side du deler.",
+      "which": "Automatisering",
+      "whichAbout": "Widgeten viser det den sist svarte. Tidsplanen og meldingene forblir som de er.",
+      "whichChoose": "Velg en automatisering",
+      "whichNone": "Ingen av automatiseringene dine ber Bragnan om et svar.",
+      "automations": "Åpne mine automatiseringer",
+      "first": "Bragnan skriver den første teksten. Den vil dukke opp her av seg selv.",
+      "writing": "En ny tekst blir skrevet",
+      "written": "Skrevet {ago}",
+      "next": "neste: {when}",
+      "cost": "{spent} av {cap} denne måneden",
+      "now": "Skriv den nå",
+      "alreadyWriting": "Den blir skrevet.",
+      "paused": "Satt på pause: ingenting nytt skrives.",
+      "gaveUp": "Bragnan satte denne teksten på pause, fordi den ikke kunne skrive den flere ganger på rad.",
+      "goOn": "Skriv igjen",
+      "see": "Se hva som skjedde",
+      "spentAll": "Det meste det kan koste denne måneden er brukt opp. Øk det i innstillingene for denne widgeten, eller vent til neste måned.",
+      "failed": "Den siste teksten kunne ikke skrives: {why}.",
+      "others": "Bare personen som laget denne teksten ser den.",
+      "off": "Tekster som holdes oppdatert er slått av på denne instansen.",
+      "onPage": "Denne teksten skrives for en side. Det som spørres om, hvor ofte det spørres og grensen for det, endres der, i innstillingene for widgeten.",
+      "noPage": "Ingen side viser denne teksten lenger: ingenting nytt skrives.",
+      "open": "Åpne «{page}»"
     }
   },
   "signInProtection": {

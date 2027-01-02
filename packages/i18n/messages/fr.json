@@ -72,7 +72,8 @@
     "copyName": "{name} (copie)",
     "duplicated": "Dupliqué.",
     "notBrief": "Chaque personne a un seul résumé matinal.",
-    "notScript": "Son programme a été approuvé pour cette automatisation. Demandez-en une autre du même genre à Bragnan."
+    "notScript": "Son programme a été approuvé pour cette automatisation. Demandez-en une autre du même genre à Bragnan.",
+    "notPage": "Il appartient à une page. Ajoutez-y un widget pour un autre texte."
   },
   "presence": {
     "greeting": "À quoi pensez-vous ?",
@@ -5474,7 +5475,8 @@
         "webhook": "Webhook",
         "manual": "Vous",
         "retry": "Relance",
-        "later": "Exécution précédente"
+        "later": "Exécution précédente",
+        "looked_at": "Retour sur la page"
       },
       "statuses": {
         "queued": "En attente",
@@ -5512,7 +5514,10 @@
         "script_invalid": "le bac à sable a refusé le programme",
         "forbidden": "non autorisé sur cette instance",
         "waits_for_brief": "attend le résumé matinal, qui la donnera",
-        "waits_for_spaces": "attend les réponses en cours d’écriture dans vos espaces partagés"
+        "waits_for_spaces": "attend les réponses en cours d’écriture dans vos espaces partagés",
+        "kept_texts_off": "les textes tenus à jour sont désactivés sur cette instance",
+        "not_looked_at": "personne n’a regardé les derniers : cela reprend quand vous revenez sur la page",
+        "no_page": "plus aucune page ne l’affiche"
       },
       "statusesInfo": {
         "queued": "Elle commence dès que son tour arrive.",
@@ -15472,6 +15477,12 @@
         "value_on": "Activé : tout le monde peut créer des pages",
         "value_off": "Désactivé : les pages sont conservées, et personne ne les ouvre"
       },
+      "feature_kept_texts": {
+        "name": "Textes tenus à jour",
+        "about": "Sur une page, chaque personne peut faire réécrire un texte par l’assistant aussi souvent qu’elle le souhaite. Cela utilise ses modèles, dans la limite mensuelle qu’elle a fixée.",
+        "value_on": "Activé : chaque personne peut en ajouter un à une page",
+        "value_off": "Désactivé : rien n’est écrit, et les textes présents attendent"
+      },
       "feature_weather": {
         "name": "Météo",
         "about": "Une page peut afficher la météo d’une ville. Ce serveur la lit sur Open-Meteo, un service gratuit pour les usages non commerciaux : seule la ville est envoyée, jamais qui la demande. Si votre instance est destinée à une entreprise, lisez d’abord leurs conditions, ou désactivez cette option.",
@@ -17986,7 +17997,9 @@
       "dataTry": "Interroge l’API une fois, avec votre clé, et affiche ce qu’elle répond. Il ne fait que lire : rien ne change là-bas, et rien n’est encore enregistré.",
       "dataRead": "Interroge l’API immédiatement au lieu d’attendre la prochaine fois. Il ne fait que lire.",
       "rework": "Dites avec vos propres mots ce qui devrait changer sur cette page. Bragnan prépare la demande, et rien ne change tant que vous ne l’envoyez pas.",
-      "pictureNext": "Passe à ce qui se trouve derrière la page : une photo gratuite ou une de vos photos. Elle peut aussi être choisie plus tard, dans les réglages de la page."
+      "pictureNext": "Passe à ce qui se trouve derrière la page : une photo gratuite ou une de vos photos. Elle peut aussi être choisie plus tard, dans les réglages de la page.",
+      "writeNow": "Bragnan écrit un nouveau texte tout de suite. Cela compte dans ce que ce widget peut coûter par mois ; les fois suivantes restent inchangées.",
+      "writeAgain": "Bragnan reprend l’écriture de ce texte à sa prochaine échéance, dans la limite du mois."
     },
     "tryWebhook": "Lancez l’automatisation comme si le service venait d’appeler. Ce qu’elle fait est réel : un message est envoyé, une demande coûte son prix.",
     "letSignIn": "Met fin à cette attente : la prochaine tentative est acceptée immédiatement. Le compteur repart de zéro.",
@@ -18327,6 +18340,10 @@
         "name": "Brief du matin",
         "about": "Ce que Bragnan vous a dit ce matin, et quand le prochain arrive."
       },
+      "written": {
+        "name": "Texte tenu à jour",
+        "about": "Ce que vous demandez, réécrit par Bragnan aussi souvent que vous le dites : ce qui se passe en ville, un résumé, une idée pour la journée."
+      },
       "space": {
         "name": "Conversation d’un espace",
         "about": "Ce que votre famille ou votre équipe dit à Bragnan ensemble. Vous répondez sans quitter la page."
@@ -18477,6 +18494,7 @@
       "booksDue": "Vos livres sont à rendre vendredi",
       "breathe": "Respirez lentement",
       "brief": "**Deux choses aujourd’hui**\n\n- La réunion d’équipe est à 14 h : les chiffres du mois dernier sont dans vos fichiers.\n- La facture est due ce soir.\n\nIl fera 19 °C et il y aura du soleil : une bonne journée pour arroser les plantes.",
+      "written": "**Cette semaine en ville**\n\n- Samedi : le marché aux plantes, au bord de la rivière\n- Dimanche : le musée est gratuit toute la journée\n- Jusqu’à vendredi : les lumières du vieux pont",
       "budget": "Budget",
       "call": "Appeler le plombier",
       "cinema": "Cinéma",
@@ -19478,6 +19496,45 @@
         "binary_sensor": "Capteurs à deux états",
         "person": "Personnes"
       }
+    },
+    "written": {
+      "source": "Ce que ce widget affiche",
+      "new": "Un nouveau texte",
+      "mine": "Une de mes automatisations",
+      "asks": "Quoi écrire",
+      "asksAbout": "Avec vos propres mots. Chaque nouveau texte prend la place du précédent.",
+      "asksExample": "Ce qui se passe en ville cette semaine, en cinq lignes au maximum",
+      "every": "À quelle fréquence",
+      "everyDays": "Les jours et à l’heure que je choisis",
+      "everyHours": "{hours, plural, one {Toutes les heures} other {Toutes les # heures}}",
+      "time": "À",
+      "days": "Jours",
+      "cap": "Le coût maximal par mois",
+      "capAbout": "Chaque texte utilise vos modèles. Une fois ce montant dépensé, Bragnan vous prévient et n’écrit plus rien jusqu’au mois suivant.",
+      "rules": "Le premier texte est écrit dès que vous enregistrez. Quand vous cessez de regarder cette page, Bragnan cesse aussi d’écrire, et reprend quand vous revenez. Vous seul voyez ce texte, même sur une page que vous partagez.",
+      "which": "Automatisation",
+      "whichAbout": "Le widget affiche ce qu’elle a répondu en dernier. Sa planification et ses messages restent inchangés.",
+      "whichChoose": "Choisir une automatisation",
+      "whichNone": "Aucune de vos automatisations ne demande de réponse à Bragnan.",
+      "automations": "Ouvrir mes automatisations",
+      "first": "Bragnan écrit le premier texte. Il apparaîtra ici tout seul.",
+      "writing": "Un nouveau texte est en cours d’écriture",
+      "written": "Écrit {ago}",
+      "next": "prochain : {when}",
+      "cost": "{spent} sur {cap} ce mois-ci",
+      "now": "L’écrire maintenant",
+      "alreadyWriting": "Il est en cours d’écriture.",
+      "paused": "En pause : rien de nouveau n’est écrit.",
+      "gaveUp": "Bragnan a mis ce texte en pause, car il n’a pas réussi à l’écrire plusieurs fois de suite.",
+      "goOn": "Reprendre",
+      "see": "Voir ce qui s’est passé",
+      "spentAll": "Le coût maximal pour ce mois est atteint. Augmentez-le dans les réglages de ce widget, ou attendez le mois suivant.",
+      "failed": "Le dernier texte n’a pas pu être écrit : {why}.",
+      "others": "Seule la personne qui a créé ce texte le voit.",
+      "off": "Les textes tenus à jour sont désactivés sur cette instance.",
+      "onPage": "Ce texte est écrit pour une page. Ce qui est demandé, la fréquence et sa limite se modifient sur cette page, dans les réglages du widget.",
+      "noPage": "Plus aucune page n’affiche ce texte : rien de nouveau n’est écrit.",
+      "open": "Ouvrir « {page} »"
     }
   },
   "signInProtection": {

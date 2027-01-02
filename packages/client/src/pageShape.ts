@@ -34,6 +34,7 @@ const SHAPES: Record<string, Waiting> = {
   memories: "grid",
   turns: "text",
   brief: "text",
+  written: "text",
   table: "table",
   form: "ask",
   answer: "text",
