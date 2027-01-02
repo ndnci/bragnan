@@ -266,5 +266,19 @@
     "menuAsked": "Stel vijf avondmaaltijden voor de week voor, met wat er in het seizoen is, en de boodschappenlijst.",
     "menuSaid": "1. **Maandag**: prei- en aardappelsoep\n2. **Dinsdag**: pasta met doperwten en munt\n3. **Woensdag**: gebraden kip, nieuwe worteltjes\n4. **Donderdag**: spinazieomelet\n5. **Vrijdag**: gebakken vis, asperges\n\nDe boodschappenlijst staat bij de taken van deze ruimte.",
     "bins": "Vuilnisbakken buitenzetten"
+  },
+  "home": {
+    "livingLamp": "Woonkamerlamp",
+    "heating": "Verwarming",
+    "frontDoor": "Voordeur",
+    "shutter": "Slaapkamerrolluik",
+    "garage": "Garage",
+    "radio": "Keukenradio",
+    "garden": "Tuin",
+    "goodNight": "Goedenacht",
+    "hallway": "Ganglamp",
+    "washing": "Wasmachine",
+    "window": "Keukenraam",
+    "power": "Huidig stroomverbruik"
   }
 }

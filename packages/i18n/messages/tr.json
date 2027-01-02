@@ -3172,7 +3172,8 @@
         "not_json": "{api} veri olmayan bir şeyle cevap verdi.",
         "misfit": "{api} yanıtı buraya uymuyor.",
         "way_out": "API'ler için seçilen internet çıkışı hiçbir şeyi geçirmedi. İnternet çıkışları bölümünde kontrol edin veya kapatın.",
-        "address_refused": "Bu API, sunucunun adresini reddediyor. Bir internet çıkışı yardımcı olabilir: İnternet çıkışları bölümünde API'ler için bir tane seçin."
+        "address_refused": "Bu API, sunucunun adresini reddediyor. Bir internet çıkışı yardımcı olabilir: İnternet çıkışları bölümünde API'ler için bir tane seçin.",
+        "not_a_home": "{api} bir Home Assistant değil."
       }
     },
     "media": {
@@ -17505,6 +17506,16 @@
       "title": "“{name}” duraklatılsın mı?",
       "what": "Bu alanda artık yanıt vermez. {who} haberdar edilir ve yalnızca o yeniden açabilir.",
       "do": "Duraklat"
+    },
+    "deviceUnlock": {
+      "title": "“{name}” kilidi açılsın mı?",
+      "what": "Kapıda kim varsa içeri girebilir.",
+      "do": "Kilidi aç"
+    },
+    "deviceOpen": {
+      "title": "“{name}” açılsın mı?",
+      "what": "Şimdi açılır ve biri kapatana kadar açık kalır.",
+      "do": "Aç"
     }
   },
   "brief": {
@@ -18435,6 +18446,10 @@
       "terminal": {
         "name": "Terminal",
         "about": "Sunucuda komut yazın. Bu Bragnan'ı çalıştıranlar için, her seferinde bir kodla."
+      },
+      "devices": {
+        "name": "Bağlı ev",
+        "about": "Home Assistant'ınızın ışıkları, panjurları, ısıtması ve sensörleri, düğmeleriyle birlikte."
       }
     },
     "groups": {
@@ -18514,7 +18529,12 @@
       "travel": "Seyahat",
       "trip": "Porto gezisi",
       "weekend": "Bu hafta sonu hava nasıl olacak?",
-      "what": "Ne"
+      "what": "Ne",
+      "lamp": "Oturma odası lambası",
+      "heating": "Isıtma",
+      "shutter": "Yatak odası panjuru",
+      "frontDoor": "Ön kapı",
+      "evening": "Sakin akşam"
     },
     "tile": {
       "add": "Widget ekle",
@@ -19368,6 +19388,96 @@
       "wish": "İsteğiniz",
       "addPicture": "Bir resim ekleyin",
       "optional": "İsteğe bağlı"
+    },
+    "devices": {
+      "which": "Ev",
+      "whichChoose": "Bir ev seç",
+      "devices": "Cihazlar",
+      "devicesAbout": "Işıklar, prizler, panjurlar, kilitler, ısıtma, sahneler, sensörler: seçtiğiniz sırayla. Yalnızca bastığınızda komut verilir.",
+      "devicesChoose": "Cihazları seç",
+      "devicesNone": "Home Assistant'ta bu adda bir cihaz yok.",
+      "none": "Önce Home Assistant'ınızı bağlayın: adresi ve oradaki profilinizde oluşturduğunuz bir anahtar. Anahtar kasanızda kalır.",
+      "connect": "Home Assistant'ı bağla",
+      "notYours": "Bunlar başkasının evinin cihazları: yalnızca bağlayan kişi görür.",
+      "readOnly": "Home Assistant bağlantınız yalnızca okur: buradan hiçbir şeye komut verilemez.",
+      "readOnlyFields": "Home Assistant bağlantınız yalnızca okur. Cihazlarınıza bir sayfadan komut vermek için API'lerinizde değişiklik yapmasına izin verin.",
+      "allow": "Değişiklik yapmasına izin ver",
+      "gone": "{count, plural, one {Home Assistant'ta artık bu cihaz yok:} other {Home Assistant'ta artık bu cihazlar yok:}}",
+      "notDone": "{name} bunu yapmadı.",
+      "code": "Bir kod istiyor: Home Assistant'ı kullanın",
+      "now": "Şimdi {degrees}",
+      "again": "Tekrar dene",
+      "againAbout": "Home Assistant'ınıza hemen sorar.",
+      "level": "{name} seviyesi",
+      "warmer": "{name}: daha sıcak",
+      "colder": "{name}: daha soğuk",
+      "turnOn": "Aç",
+      "turnOff": "Kapat",
+      "does": {
+        "on": "{name} aç",
+        "off": "{name} kapat",
+        "open": "{name} aç",
+        "close": "{name} kapat",
+        "stop": "{name} durdur",
+        "lock": "{name} kilitle",
+        "unlock": "{name} kilidini aç",
+        "run": "{name} başlat",
+        "play": "{name} üzerinde oynat",
+        "pause": "{name} duraklat"
+      },
+      "states": {
+        "on": "Açık",
+        "off": "Kapalı",
+        "open": "Açık",
+        "closed": "Kapalı",
+        "opening": "Açılıyor…",
+        "closing": "Kapanıyor…",
+        "locked": "Kilitli",
+        "unlocked": "Kilidi açık",
+        "locking": "Kilitleniyor…",
+        "unlocking": "Kilit açılıyor…",
+        "jammed": "Sıkışmış",
+        "detected": "Algılandı",
+        "clear": "Hiçbir şey algılanmadı",
+        "low": "Düşük",
+        "normal": "Normal",
+        "connected": "Bağlı",
+        "disconnected": "Bağlantı kesildi",
+        "wet": "Islak",
+        "dry": "Kuru",
+        "home": "Evde",
+        "away": "Dışarıda",
+        "playing": "Oynatılıyor",
+        "paused": "Duraklatıldı",
+        "idle": "Beklemede",
+        "buffering": "Yükleniyor…",
+        "heat": "Isıtıyor",
+        "cool": "Soğutuyor",
+        "heat_cool": "Isıtma ve soğutma",
+        "auto": "Otomatik",
+        "drying": "Havayı kurutuyor",
+        "fan_only": "Yalnızca fan",
+        "running": "Çalışıyor",
+        "unavailable": "Yanıt vermiyor",
+        "unknown": "Bilinmiyor"
+      },
+      "kinds": {
+        "light": "Işıklar",
+        "switch": "Prizler ve anahtarlar",
+        "fan": "Fanlar",
+        "humidifier": "Nemlendiriciler",
+        "cover": "Panjurlar, jaluziler ve garaj kapıları",
+        "valve": "Vanalar",
+        "lock": "Kilitler",
+        "climate": "Isıtma ve klima",
+        "media_player": "Müzik ve televizyonlar",
+        "scene": "Sahneler",
+        "script": "Betikler",
+        "button": "Düğmeler",
+        "sensor": "Sensörler",
+        "binary_sensor": "İki durumlu sensörler",
+        "person": "Kişiler"
+      }
     }
   },
   "signInProtection": {

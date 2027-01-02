@@ -3172,7 +3172,8 @@
         "not_json": "{api} antwoordde met iets dat geen gegevens zijn.",
         "misfit": "Wat {api} antwoordde past hier niet.",
         "way_out": "De gekozen internetuitgang voor API's liet niets door. Controleer hem, of zet hem uit, in Internetuitgangen.",
-        "address_refused": "Deze API weigert het adres van de server. Een internetuitgang kan helpen: kies er een voor API's in Internetuitgangen."
+        "address_refused": "Deze API weigert het adres van de server. Een internetuitgang kan helpen: kies er een voor API's in Internetuitgangen.",
+        "not_a_home": "{api} is geen Home Assistant."
       }
     },
     "media": {
@@ -17505,6 +17506,16 @@
       "title": "“{name}” pauzeren?",
       "what": "Het antwoordt niet meer in deze ruimte. {who} wordt op de hoogte gesteld en is de enige die het weer kan inschakelen.",
       "do": "Pauzeren"
+    },
+    "deviceUnlock": {
+      "title": "“{name}” ontgrendelen?",
+      "what": "Het slot gaat nu open. Wie aan de deur staat, kan binnenkomen.",
+      "do": "Ontgrendelen"
+    },
+    "deviceOpen": {
+      "title": "“{name}” openen?",
+      "what": "Het gaat nu open en blijft open tot iemand het sluit.",
+      "do": "Openen"
     }
   },
   "brief": {
@@ -18435,6 +18446,10 @@
       "terminal": {
         "name": "Terminal",
         "about": "Typ opdrachten op de server. Voor wie deze Bragnan draait, met elke keer een code."
+      },
+      "devices": {
+        "name": "Verbonden huis",
+        "about": "De lampen, de rolluiken, de verwarming en de sensoren van je Home Assistant, met hun knoppen."
       }
     },
     "groups": {
@@ -18514,7 +18529,12 @@
       "travel": "Reizen",
       "trip": "Reis naar Porto",
       "weekend": "Hoe wordt het weer dit weekend?",
-      "what": "Wat"
+      "what": "Wat",
+      "lamp": "Woonkamerlamp",
+      "heating": "Verwarming",
+      "shutter": "Slaapkamerrolluik",
+      "frontDoor": "Voordeur",
+      "evening": "Rustige avond"
     },
     "tile": {
       "add": "Een widget toevoegen",
@@ -19368,6 +19388,96 @@
       "wish": "Je verzoek",
       "addPicture": "Een afbeelding toevoegen",
       "optional": "Optioneel"
+    },
+    "devices": {
+      "which": "Huis",
+      "whichChoose": "Een huis kiezen",
+      "devices": "Apparaten",
+      "devicesAbout": "Lampen, stopcontacten, rolluiken, sloten, verwarming, scènes, sensoren: in de volgorde die jij kiest. Ze worden alleen bediend wanneer je drukt.",
+      "devicesChoose": "Apparaten kiezen",
+      "devicesNone": "Home Assistant heeft geen apparaat met deze naam.",
+      "none": "Verbind eerst je Home Assistant: het adres en een sleutel die je in je profiel daar maakt. De sleutel blijft in je kluis.",
+      "connect": "Home Assistant verbinden",
+      "notYours": "Dit zijn de apparaten van het huis van iemand anders: alleen de persoon die het heeft verbonden, ziet ze.",
+      "readOnly": "Je verbinding met Home Assistant leest alleen: er kan vanaf hier niets worden bediend.",
+      "readOnlyFields": "Je verbinding met Home Assistant leest alleen. Om je apparaten vanaf een pagina te bedienen, laat het dingen wijzigen in je API's.",
+      "allow": "Toestaan dat het dingen wijzigt",
+      "gone": "{count, plural, one {Home Assistant heeft dit apparaat niet meer:} other {Home Assistant heeft deze apparaten niet meer:}}",
+      "notDone": "{name} heeft het niet gedaan.",
+      "code": "Het vraagt om een code: gebruik Home Assistant",
+      "now": "{degrees} nu",
+      "again": "Opnieuw proberen",
+      "againAbout": "Vraagt het direct aan je Home Assistant.",
+      "level": "Niveau van {name}",
+      "warmer": "{name}: warmer",
+      "colder": "{name}: kouder",
+      "turnOn": "Inschakelen",
+      "turnOff": "Uitschakelen",
+      "does": {
+        "on": "{name} inschakelen",
+        "off": "{name} uitschakelen",
+        "open": "{name} openen",
+        "close": "{name} sluiten",
+        "stop": "{name} stoppen",
+        "lock": "{name} vergrendelen",
+        "unlock": "{name} ontgrendelen",
+        "run": "{name} starten",
+        "play": "Afspelen op {name}",
+        "pause": "{name} pauzeren"
+      },
+      "states": {
+        "on": "Aan",
+        "off": "Uit",
+        "open": "Open",
+        "closed": "Gesloten",
+        "opening": "Openen…",
+        "closing": "Sluiten…",
+        "locked": "Vergrendeld",
+        "unlocked": "Ontgrendeld",
+        "locking": "Vergrendelen…",
+        "unlocking": "Ontgrendelen…",
+        "jammed": "Vastgelopen",
+        "detected": "Gedetecteerd",
+        "clear": "Niets gedetecteerd",
+        "low": "Laag",
+        "normal": "Normaal",
+        "connected": "Verbonden",
+        "disconnected": "Niet verbonden",
+        "wet": "Nat",
+        "dry": "Droog",
+        "home": "Thuis",
+        "away": "Afwezig",
+        "playing": "Speelt",
+        "paused": "Gepauzeerd",
+        "idle": "Inactief",
+        "buffering": "Laden…",
+        "heat": "Verwarmen",
+        "cool": "Koelen",
+        "heat_cool": "Verwarmen en koelen",
+        "auto": "Automatisch",
+        "drying": "Lucht drogen",
+        "fan_only": "Alleen ventilator",
+        "running": "Actief",
+        "unavailable": "Reageert niet",
+        "unknown": "Onbekend"
+      },
+      "kinds": {
+        "light": "Lampen",
+        "switch": "Stopcontacten en schakelaars",
+        "fan": "Ventilatoren",
+        "humidifier": "Luchtbevochtigers",
+        "cover": "Rolluiken, jaloezieën en garagedeuren",
+        "valve": "Kleppen",
+        "lock": "Sloten",
+        "climate": "Verwarming en airconditioning",
+        "media_player": "Muziek en televisies",
+        "scene": "Scènes",
+        "script": "Scripts",
+        "button": "Knoppen",
+        "sensor": "Sensoren",
+        "binary_sensor": "Sensoren met twee toestanden",
+        "person": "Mensen"
+      }
     }
   },
   "signInProtection": {

@@ -47,6 +47,7 @@ import { GaugeFields } from "./Gauges";
 import { QrField } from "./QrTile";
 import { FollowField, FollowsField, NamesField, WhereField } from "./FollowFields";
 import { AlbumField, ButtonFields, LinesField, MapFields } from "./moreFields";
+import { DevicesFields } from "./DevicesTile";
 import { HtmlFields, SiteFields } from "./EmbedTiles";
 import { MediaFields } from "./MediaTile";
 import { NewsFields } from "./NewsTile";
@@ -272,6 +273,7 @@ function TileForm({
     (kind === "site" && !frameAddress(config.url ?? "")) ||
     (kind === "news" && !config.feeds?.some((f) => feedAddress(f))) ||
     (kind === "space" && !config.space_id) ||
+    (kind === "devices" && !(config.connection_id && config.devices?.length)) ||
     (kind === "html" && !config.html?.trim()) ||
     (kind === "map" && !config.places?.length && !config.values?.length && !config.me) ||
     (kind === "timeline" && !timelineReady(config)) ||
@@ -321,6 +323,8 @@ function TileForm({
     "url",
     "html",
     "feeds",
+    "connection_id",
+    "devices",
     "space_id",
     "thread_id",
     "group_by",
@@ -525,6 +529,7 @@ function TileForm({
         <SiteFields config={config} errors={errors} onChange={setConfig} onKind={tile ? undefined : onKind} />
       )}
       {kind === "news" && <NewsFields config={config} error={errors.feeds} onChange={setConfig} />}
+      {kind === "devices" && <DevicesFields config={config} errors={errors} onChange={setConfig} />}
       {kind === "space" && <SpaceFields config={config} errors={errors} onChange={setConfig} />}
       {kind === "html" && (
         <HtmlFields config={config} errors={errors} onChange={setConfig} onKind={tile ? undefined : onKind} />

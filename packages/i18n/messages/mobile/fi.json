@@ -290,7 +290,8 @@
         "not_json": "{api} vastasi jollakin, joka ei ole dataa.",
         "misfit": "Palvelun {api} vastaus ei sovi tähän.",
         "way_out": "API:ille valittu internet-reitti ei päästänyt mitään läpi. Tarkista se tai poista se käytöstä kohdassa Internet-reitit.",
-        "address_refused": "Tämä API torjuu palvelimen osoitteen. Internet-reitti voi auttaa: valitse API:ille sellainen kohdassa Internet-reitit."
+        "address_refused": "Tämä API torjuu palvelimen osoitteen. Internet-reitti voi auttaa: valitse API:ille sellainen kohdassa Internet-reitit.",
+        "not_a_home": "{api} ei ole Home Assistant."
       }
     },
     "media": {

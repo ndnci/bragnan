@@ -11,16 +11,20 @@ import { useNotify } from "../panels/ui";
 
 type LiveProblem = Parameters<ReturnType<typeof useTranslations<"views.live">>>[0] & `problems.${string}`;
 
-/** Why nothing was read in an API, in words. */
-export function ApiProblem({ code, api }: { code: string; api?: string }) {
+/** Why nothing was read in an API, or done there, in words. */
+export function useApiProblem() {
   const t = useTranslations("pages.data.api");
   const tl = useTranslations("views.live");
-  const name = api ?? t("yourApi");
-  if (code === "ask") return t("ask");
-  if (code === "nothing_there") return t("nothingThere", { api: name });
-  const key = `problems.${code}` as LiveProblem;
-  return tl.has(key) ? tl(key, { api: name }) : t("old");
+  return (code: string, api?: string): string => {
+    const name = api ?? t("yourApi");
+    if (code === "ask") return t("ask");
+    if (code === "nothing_there") return t("nothingThere", { api: name });
+    const key = `problems.${code}` as LiveProblem;
+    return tl.has(key) ? tl(key, { api: name }) : t("old");
+  };
 }
+
+export const ApiProblem = ({ code, api }: { code: string; api?: string }) => useApiProblem()(code, api);
 
 /**
  * How fresh a value read in an API is, and why it is not when it could not be read. Its owner can ask for it at once;

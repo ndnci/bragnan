@@ -3172,7 +3172,8 @@
         "not_json": "{api} answered with something that is not data.",
         "misfit": "What {api} answered does not fit here.",
         "way_out": "The way out chosen for APIs let nothing through. Check it, or turn it off, in Ways out.",
-        "address_refused": "This API refuses the address of the server. A way out can help: choose one for APIs in Ways out."
+        "address_refused": "This API refuses the address of the server. A way out can help: choose one for APIs in Ways out.",
+        "not_a_home": "{api} is not a Home Assistant."
       }
     },
     "media": {
@@ -17505,6 +17506,16 @@
       "title": "Pause “{name}”?",
       "what": "It no longer answers in this space. {who} is told, and is the only one who can turn it on again.",
       "do": "Pause"
+    },
+    "deviceUnlock": {
+      "title": "Unlock “{name}”?",
+      "what": "The lock opens now. Whoever is at the door can come in.",
+      "do": "Unlock"
+    },
+    "deviceOpen": {
+      "title": "Open “{name}”?",
+      "what": "It opens now, and stays open until somebody closes it.",
+      "do": "Open"
     }
   },
   "brief": {
@@ -18435,6 +18446,10 @@
       "terminal": {
         "name": "Terminal",
         "about": "Type commands on the server. For those who run this Bragnan, with a code each time."
+      },
+      "devices": {
+        "name": "Connected home",
+        "about": "The lights, the shutters, the heating and the sensors of your Home Assistant, with their buttons."
       }
     },
     "groups": {
@@ -18514,7 +18529,12 @@
       "travel": "Travel",
       "trip": "Trip to Porto",
       "weekend": "What will the weather be this weekend?",
-      "what": "What"
+      "what": "What",
+      "lamp": "Living room lamp",
+      "heating": "Heating",
+      "shutter": "Bedroom shutter",
+      "frontDoor": "Front door",
+      "evening": "Quiet evening"
     },
     "tile": {
       "add": "Add a widget",
@@ -19368,6 +19388,96 @@
       "wish": "Your request",
       "addPicture": "Add a picture",
       "optional": "Optional"
+    },
+    "devices": {
+      "which": "Home",
+      "whichChoose": "Choose a home",
+      "devices": "Devices",
+      "devicesAbout": "Lights, sockets, shutters, locks, heating, scenes, sensors: in the order you choose them. They are commanded only when you press.",
+      "devicesChoose": "Choose devices",
+      "devicesNone": "Home Assistant has no device of this name.",
+      "none": "Connect your Home Assistant first: its address and a key that you make in your profile there. The key stays in your vault.",
+      "connect": "Connect Home Assistant",
+      "notYours": "These are the devices of somebody else’s home: only the person who connected it sees them.",
+      "readOnly": "Your connection to Home Assistant only reads: nothing can be commanded from here.",
+      "readOnlyFields": "Your connection to Home Assistant only reads. To command your devices from a page, let it change things, in your APIs.",
+      "allow": "Let it change things",
+      "gone": "{count, plural, one {Home Assistant no longer has this device:} other {Home Assistant no longer has these devices:}}",
+      "notDone": "{name} did not do it.",
+      "code": "It asks for a code: use Home Assistant",
+      "now": "{degrees} now",
+      "again": "Try again",
+      "againAbout": "Asks your Home Assistant at once.",
+      "level": "Level of {name}",
+      "warmer": "{name}: warmer",
+      "colder": "{name}: colder",
+      "turnOn": "Turn on",
+      "turnOff": "Turn off",
+      "does": {
+        "on": "Turn on {name}",
+        "off": "Turn off {name}",
+        "open": "Open {name}",
+        "close": "Close {name}",
+        "stop": "Stop {name}",
+        "lock": "Lock {name}",
+        "unlock": "Unlock {name}",
+        "run": "Start {name}",
+        "play": "Play on {name}",
+        "pause": "Pause {name}"
+      },
+      "states": {
+        "on": "On",
+        "off": "Off",
+        "open": "Open",
+        "closed": "Closed",
+        "opening": "Opening…",
+        "closing": "Closing…",
+        "locked": "Locked",
+        "unlocked": "Unlocked",
+        "locking": "Locking…",
+        "unlocking": "Unlocking…",
+        "jammed": "Jammed",
+        "detected": "Detected",
+        "clear": "Nothing detected",
+        "low": "Low",
+        "normal": "Normal",
+        "connected": "Connected",
+        "disconnected": "Disconnected",
+        "wet": "Wet",
+        "dry": "Dry",
+        "home": "At home",
+        "away": "Away",
+        "playing": "Playing",
+        "paused": "Paused",
+        "idle": "Idle",
+        "buffering": "Loading…",
+        "heat": "Heating",
+        "cool": "Cooling",
+        "heat_cool": "Heating and cooling",
+        "auto": "Automatic",
+        "drying": "Drying the air",
+        "fan_only": "Fan only",
+        "running": "Running",
+        "unavailable": "Does not answer",
+        "unknown": "Unknown"
+      },
+      "kinds": {
+        "light": "Lights",
+        "switch": "Sockets and switches",
+        "fan": "Fans",
+        "humidifier": "Humidifiers",
+        "cover": "Shutters, blinds and garage doors",
+        "valve": "Valves",
+        "lock": "Locks",
+        "climate": "Heating and air conditioning",
+        "media_player": "Music and televisions",
+        "scene": "Scenes",
+        "script": "Scripts",
+        "button": "Buttons",
+        "sensor": "Sensors",
+        "binary_sensor": "Sensors with two states",
+        "person": "People"
+      }
     }
   },
   "signInProtection": {

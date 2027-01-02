@@ -13,6 +13,7 @@ import {
   taskKeys,
   type FileQuery,
 } from "@/lib/api";
+import { homeKeys } from "@/lib/home";
 import { pageKeys } from "@/lib/pages";
 import { threadKeys } from "@/lib/spaces";
 import { tableKeys } from "@/lib/tables";
@@ -47,6 +48,7 @@ const ANSWERS: readonly [QueryKey, (s: Samples, rest: QueryKey) => unknown][] = 
   [["health"], (s) => s.checks],
   [threadKeys.list(SAMPLE), (s) => s.threads],
   [["currency-rates"], (s) => s.rates],
+  [homeKeys.all, (s) => s.home],
   [["news"], (s) => s.news],
   [["weather"], (s) => s.weather],
   [["files", "folders"], (s) => s.folders],

@@ -3172,7 +3172,8 @@
         "not_json": "{api} svarede med noget, der ikke er data.",
         "misfit": "Svaret fra {api} passer ikke her.",
         "way_out": "Den internetudgang, der er valgt til API'er, lod intet slippe igennem. Kontrollér den, eller slå den fra, under Internetudgange.",
-        "address_refused": "Denne API afviser serverens adresse. En internetudgang kan hjælpe: vælg en til API'er under Internetudgange."
+        "address_refused": "Denne API afviser serverens adresse. En internetudgang kan hjælpe: vælg en til API'er under Internetudgange.",
+        "not_a_home": "{api} er ikke en Home Assistant."
       }
     },
     "media": {
@@ -17505,6 +17506,16 @@
       "title": "Sæt “{name}” på pause?",
       "what": "Den svarer ikke længere i dette rum. {who} får besked og er den eneste, der kan tænde den igen.",
       "do": "Sæt på pause"
+    },
+    "deviceUnlock": {
+      "title": "Lås “{name}” op?",
+      "what": "Låsen åbner nu. Den, der står ved døren, kan komme ind.",
+      "do": "Lås op"
+    },
+    "deviceOpen": {
+      "title": "Åbn “{name}”?",
+      "what": "Det åbner nu og forbliver åbent, indtil nogen lukker det.",
+      "do": "Åbn"
     }
   },
   "brief": {
@@ -18435,6 +18446,10 @@
       "terminal": {
         "name": "Terminal",
         "about": "Skriv kommandoer på serveren. For dem, der driver denne Bragnan, med en kode hver gang."
+      },
+      "devices": {
+        "name": "Tilknyttet hjem",
+        "about": "Lysene, skodderne, varmen og sensorerne i din Home Assistant, med deres knapper."
       }
     },
     "groups": {
@@ -18514,7 +18529,12 @@
       "travel": "Rejse",
       "trip": "Tur til Porto",
       "weekend": "Hvordan bliver vejret i weekenden?",
-      "what": "Hvad"
+      "what": "Hvad",
+      "lamp": "Stuelampe",
+      "heating": "Varme",
+      "shutter": "Soveværelsesskodde",
+      "frontDoor": "Hoveddør",
+      "evening": "Rolig aften"
     },
     "tile": {
       "add": "Tilføj en widget",
@@ -19368,6 +19388,96 @@
       "wish": "Din anmodning",
       "addPicture": "Tilføj et billede",
       "optional": "Valgfrit"
+    },
+    "devices": {
+      "which": "Hjem",
+      "whichChoose": "Vælg et hjem",
+      "devices": "Enheder",
+      "devicesAbout": "Lys, stikkontakter, skodder, låse, varme, scener, sensorer: i den rækkefølge, du vælger dem. De styres kun, når du trykker.",
+      "devicesChoose": "Vælg enheder",
+      "devicesNone": "Home Assistant har ingen enhed med dette navn.",
+      "none": "Forbind din Home Assistant først: dens adresse og en nøgle, som du opretter i din profil der. Nøglen bliver i din boks.",
+      "connect": "Forbind Home Assistant",
+      "notYours": "Dette er enhederne i en andens hjem: kun den person, der har forbundet det, ser dem.",
+      "readOnly": "Din forbindelse til Home Assistant læser kun: intet kan styres herfra.",
+      "readOnlyFields": "Din forbindelse til Home Assistant læser kun. For at styre dine enheder fra en side skal du give den lov til at ændre ting, i dine API'er.",
+      "allow": "Giv den lov til at ændre ting",
+      "gone": "{count, plural, one {Home Assistant har ikke længere denne enhed:} other {Home Assistant har ikke længere disse enheder:}}",
+      "notDone": "{name} gjorde det ikke.",
+      "code": "Den beder om en kode: brug Home Assistant",
+      "now": "{degrees} nu",
+      "again": "Prøv igen",
+      "againAbout": "Spørger din Home Assistant med det samme.",
+      "level": "Niveau for {name}",
+      "warmer": "{name}: varmere",
+      "colder": "{name}: koldere",
+      "turnOn": "Tænd",
+      "turnOff": "Sluk",
+      "does": {
+        "on": "Tænd {name}",
+        "off": "Sluk {name}",
+        "open": "Åbn {name}",
+        "close": "Luk {name}",
+        "stop": "Stop {name}",
+        "lock": "Lås {name}",
+        "unlock": "Lås {name} op",
+        "run": "Start {name}",
+        "play": "Afspil på {name}",
+        "pause": "Sæt {name} på pause"
+      },
+      "states": {
+        "on": "Tændt",
+        "off": "Slukket",
+        "open": "Åben",
+        "closed": "Lukket",
+        "opening": "Åbner…",
+        "closing": "Lukker…",
+        "locked": "Låst",
+        "unlocked": "Ulåst",
+        "locking": "Låser…",
+        "unlocking": "Låser op…",
+        "jammed": "Blokeret",
+        "detected": "Registreret",
+        "clear": "Intet registreret",
+        "low": "Lav",
+        "normal": "Normal",
+        "connected": "Tilknyttet",
+        "disconnected": "Afbrudt",
+        "wet": "Våd",
+        "dry": "Tør",
+        "home": "Hjemme",
+        "away": "Ude",
+        "playing": "Afspiller",
+        "paused": "Sat på pause",
+        "idle": "Inaktiv",
+        "buffering": "Indlæser…",
+        "heat": "Opvarmning",
+        "cool": "Nedkøling",
+        "heat_cool": "Opvarmning og nedkøling",
+        "auto": "Automatisk",
+        "drying": "Tørrer luften",
+        "fan_only": "Kun ventilator",
+        "running": "Kører",
+        "unavailable": "Svarer ikke",
+        "unknown": "Ukendt"
+      },
+      "kinds": {
+        "light": "Lys",
+        "switch": "Stikkontakter og afbrydere",
+        "fan": "Ventilatorer",
+        "humidifier": "Luftfugtere",
+        "cover": "Skodder, persienner og garageporte",
+        "valve": "Ventiler",
+        "lock": "Låse",
+        "climate": "Opvarmning og aircondition",
+        "media_player": "Musik og fjernsyn",
+        "scene": "Scener",
+        "script": "Scripts",
+        "button": "Knapper",
+        "sensor": "Sensorer",
+        "binary_sensor": "Sensorer med to tilstande",
+        "person": "Personer"
+      }
     }
   },
   "signInProtection": {

@@ -6,6 +6,7 @@ import { COLUMNS, samePlaces, type Place } from "@bragnan/client/grid";
 import { ticked } from "@bragnan/client/habits";
 import { turnNow } from "@bragnan/client/turns";
 import { LISBON, READ_SITES, SIGHTS } from "./around";
+import { HOME_ASSISTANT, SHOWN } from "./home";
 import { isItem, type Item } from "./contract";
 import { LEAVES_IN } from "./life";
 import type { State } from "./state";
@@ -331,7 +332,7 @@ export class DemoPages {
     this.morning();
   }
 
-  /** What the morning begins with: the brief of the day, what the members of the house said, the news. */
+  /** What the morning begins with: the brief of the day, what the members of the house said, the news, the lights and the shutters. */
   private morning() {
     const now = Date.parse(this.state.now());
     const at = (minutes: number) => new Date(now + minutes * 60_000).toISOString();
@@ -355,10 +356,16 @@ export class DemoPages {
     this.add(page, { kind: "brief" });
     this.add(page, { kind: "space", config: { space_id: HOUSE.workspace_id } });
     this.add(page, { kind: "news", config: { feeds: READ_SITES, outside: true } });
+    this.add(page, {
+      kind: "devices",
+      title: "At home",
+      config: { connection_id: this.values.connect(HOME_ASSISTANT), devices: SHOWN },
+    });
     this.place(page, [
       [0, 0, 6, 7],
       [6, 0, 6, 8],
       [0, 7, 6, 9],
+      [6, 8, 6, 8],
     ]);
   }
 

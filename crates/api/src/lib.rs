@@ -916,6 +916,8 @@ pub fn router(state: AppState) -> Router {
         .route("/conversations/{id}/messages", get(routes::runs::messages))
         .route("/framing", get(routes::framing::get))
         .route("/news", get(routes::news::get))
+        .route("/home/{id}", get(routes::home::get))
+        .route("/home/{id}/command", post(routes::home::command))
         .route("/weather", get(routes::weather::get))
         .route("/weather/places", get(routes::weather::places))
         .route("/rates", get(routes::rates::get))

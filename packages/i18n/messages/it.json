@@ -3172,7 +3172,8 @@
         "not_json": "{api} ha risposto con qualcosa che non contiene dati.",
         "misfit": "La risposta di {api} non è adatta qui.",
         "way_out": "La via d'uscita scelta per le API non ha lasciato passare nulla. Controllala o disattivala in Vie d'uscita.",
-        "address_refused": "Questa API rifiuta l'indirizzo del server. Una via d'uscita può aiutare: scegline una per le API in Vie d'uscita."
+        "address_refused": "Questa API rifiuta l'indirizzo del server. Una via d'uscita può aiutare: scegline una per le API in Vie d'uscita.",
+        "not_a_home": "{api} non è un Home Assistant."
       }
     },
     "media": {
@@ -17505,6 +17506,16 @@
       "title": "Mettere in pausa «{name}»?",
       "what": "Non risponde più in questo spazio. {who} riceve un avviso ed è la sola persona che può riattivarla.",
       "do": "Metti in pausa"
+    },
+    "deviceUnlock": {
+      "title": "Sbloccare «{name}»?",
+      "what": "La serratura si apre ora. Chiunque sia alla porta può entrare.",
+      "do": "Sblocca"
+    },
+    "deviceOpen": {
+      "title": "Aprire «{name}»?",
+      "what": "Si apre ora e resta aperto finché qualcuno non lo chiude.",
+      "do": "Apri"
     }
   },
   "brief": {
@@ -18435,6 +18446,10 @@
       "terminal": {
         "name": "Terminale",
         "about": "Digita comandi sul server. Per chi gestisce questo Bragnan, con un codice ogni volta."
+      },
+      "devices": {
+        "name": "Casa connessa",
+        "about": "Le luci, le tapparelle, il riscaldamento e i sensori del tuo Home Assistant, con i loro pulsanti."
       }
     },
     "groups": {
@@ -18514,7 +18529,12 @@
       "travel": "Viaggio",
       "trip": "Viaggio a Porto",
       "weekend": "Che tempo farà questo fine settimana?",
-      "what": "Cosa"
+      "what": "Cosa",
+      "lamp": "Lampada del soggiorno",
+      "heating": "Riscaldamento",
+      "shutter": "Tapparella della camera",
+      "frontDoor": "Porta d'ingresso",
+      "evening": "Serata tranquilla"
     },
     "tile": {
       "add": "Aggiungi un widget",
@@ -19368,6 +19388,96 @@
       "wish": "La tua richiesta",
       "addPicture": "Aggiungi un'immagine",
       "optional": "Facoltativo"
+    },
+    "devices": {
+      "which": "Casa",
+      "whichChoose": "Scegli una casa",
+      "devices": "Dispositivi",
+      "devicesAbout": "Luci, prese, tapparelle, serrature, riscaldamento, scene, sensori: nell'ordine che scegli tu. Vengono comandati solo quando premi.",
+      "devicesChoose": "Scegli i dispositivi",
+      "devicesNone": "Home Assistant non ha alcun dispositivo con questo nome.",
+      "none": "Collega prima il tuo Home Assistant: il suo indirizzo e una chiave che crei nel tuo profilo lì. La chiave resta nella tua cassaforte.",
+      "connect": "Collega Home Assistant",
+      "notYours": "Questi sono i dispositivi della casa di qualcun altro: solo chi l'ha collegata li vede.",
+      "readOnly": "La tua connessione a Home Assistant è solo in lettura: da qui non si può comandare nulla.",
+      "readOnlyFields": "La tua connessione a Home Assistant è solo in lettura. Per comandare i tuoi dispositivi da una pagina, consentile di modificare le cose, nelle tue API.",
+      "allow": "Consentile di modificare le cose",
+      "gone": "{count, plural, one {Home Assistant non ha più questo dispositivo:} other {Home Assistant non ha più questi dispositivi:}}",
+      "notDone": "{name} non l'ha fatto.",
+      "code": "Chiede un codice: usa Home Assistant",
+      "now": "{degrees} ora",
+      "again": "Riprova",
+      "againAbout": "Interroga subito il tuo Home Assistant.",
+      "level": "Livello di {name}",
+      "warmer": "{name}: più caldo",
+      "colder": "{name}: più freddo",
+      "turnOn": "Accendi",
+      "turnOff": "Spegni",
+      "does": {
+        "on": "Accendi {name}",
+        "off": "Spegni {name}",
+        "open": "Apri {name}",
+        "close": "Chiudi {name}",
+        "stop": "Ferma {name}",
+        "lock": "Blocca {name}",
+        "unlock": "Sblocca {name}",
+        "run": "Avvia {name}",
+        "play": "Riproduci su {name}",
+        "pause": "Metti in pausa {name}"
+      },
+      "states": {
+        "on": "Acceso",
+        "off": "Spento",
+        "open": "Aperto",
+        "closed": "Chiuso",
+        "opening": "Apertura…",
+        "closing": "Chiusura…",
+        "locked": "Bloccato",
+        "unlocked": "Sbloccato",
+        "locking": "Bloccaggio…",
+        "unlocking": "Sbloccaggio…",
+        "jammed": "Inceppato",
+        "detected": "Rilevato",
+        "clear": "Nessun rilevamento",
+        "low": "Basso",
+        "normal": "Normale",
+        "connected": "Connesso",
+        "disconnected": "Disconnesso",
+        "wet": "Bagnato",
+        "dry": "Asciutto",
+        "home": "A casa",
+        "away": "Fuori casa",
+        "playing": "In riproduzione",
+        "paused": "In pausa",
+        "idle": "Inattivo",
+        "buffering": "Caricamento…",
+        "heat": "Riscaldamento",
+        "cool": "Raffreddamento",
+        "heat_cool": "Riscaldamento e raffreddamento",
+        "auto": "Automatico",
+        "drying": "Deumidificazione",
+        "fan_only": "Solo ventola",
+        "running": "In funzione",
+        "unavailable": "Non risponde",
+        "unknown": "Sconosciuto"
+      },
+      "kinds": {
+        "light": "Luci",
+        "switch": "Prese e interruttori",
+        "fan": "Ventilatori",
+        "humidifier": "Umidificatori",
+        "cover": "Tapparelle, persiane e porte da garage",
+        "valve": "Valvole",
+        "lock": "Serrature",
+        "climate": "Riscaldamento e aria condizionata",
+        "media_player": "Musica e televisori",
+        "scene": "Scene",
+        "script": "Script",
+        "button": "Pulsanti",
+        "sensor": "Sensori",
+        "binary_sensor": "Sensori a due stati",
+        "person": "Persone"
+      }
     }
   },
   "signInProtection": {

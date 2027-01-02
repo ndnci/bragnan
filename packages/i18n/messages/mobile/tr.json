@@ -290,7 +290,8 @@
         "not_json": "{api} veri olmayan bir şeyle cevap verdi.",
         "misfit": "{api} yanıtı buraya uymuyor.",
         "way_out": "API'ler için seçilen internet çıkışı hiçbir şeyi geçirmedi. İnternet çıkışları bölümünde kontrol edin veya kapatın.",
-        "address_refused": "Bu API, sunucunun adresini reddediyor. Bir internet çıkışı yardımcı olabilir: İnternet çıkışları bölümünde API'ler için bir tane seçin."
+        "address_refused": "Bu API, sunucunun adresini reddediyor. Bir internet çıkışı yardımcı olabilir: İnternet çıkışları bölümünde API'ler için bir tane seçin.",
+        "not_a_home": "{api} bir Home Assistant değil."
       }
     },
     "media": {

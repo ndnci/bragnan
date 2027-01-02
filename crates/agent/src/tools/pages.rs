@@ -119,6 +119,18 @@ async fn page(tx: &mut Tx, wanted: &str) -> Result<Page, ToolError> {
     }
 }
 
+/// An API that the user connected, by its name.
+async fn connected(tx: &mut Tx, name: &str) -> Result<Uuid, ToolError> {
+    let all = bragnan_apis::store::list(tx).await?;
+    bragnan_apis::store::meant(&all, name)
+        .map(|c| c.id)
+        .ok_or_else(|| {
+            ToolError::Invalid(format!(
+                "api: the user has no connected API named “{name}”; api_list gives them"
+            ))
+        })
+}
+
 /// A folder of the user, by its name or its id.
 async fn folder(tx: &mut Tx, wanted: &str) -> Result<Uuid, ToolError> {
     if let Ok(id) = Uuid::parse_str(wanted) {
@@ -544,6 +556,11 @@ const KINDS: &[(&str, &str)] = &[
         "the last conversations of a shared space (`space`), or one of them (`thread_id`), to read and to go on with; only members of \
          the space see it",
     ),
+    (
+        "devices",
+        "devices of the user's home (`devices`), with their buttons, from the Home Assistant they connected (`api`, its name in \
+         api_list): read GET /states there first for their ids, never guess one. Only the user sees and commands them",
+    ),
     ("weather", "the weather of a place (`place`, `lat` and `lon`)"),
     (
         "currencies",
@@ -736,6 +753,11 @@ fn shows() -> Map<String, Value> {
             "type": "array", "maxItems": 12, "description": "For news: the address of each site or of its feed",
             "items": { "type": "string", "maxLength": 500 }
         },
+        "api": { "type": "string", "maxLength": 120, "description": "For devices: the Home Assistant, by its name in api_list" },
+        "devices": {
+            "type": "array", "maxItems": 30, "description": "For devices: their entity ids, such as light.kitchen, in the order they are shown",
+            "items": { "type": "string", "maxLength": 255 }
+        },
         "space": { "type": "string", "maxLength": 120, "description": "For space: its name or id" },
         "thread_id": { "type": "string", "format": "uuid", "description": "For space: one of its conversations" },
         "folder": { "type": "string", "maxLength": 255, "description": "For folder, file and album: the name of the folder, or its id" },
@@ -876,6 +898,7 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
         "app",
         "zone",
         "feeds",
+        "devices",
         "thread_id",
         "place",
         "lat",
@@ -964,6 +987,9 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
             config.remove("thread_id");
         }
         config.insert("space_id".into(), space);
+    }
+    if let Some(name) = said(c, "api") {
+        config.insert("connection_id".into(), json!(connected(tx, name).await?));
     }
     if said(c, "table").is_some() {
         let table = json!(super::tables::table(tx, c).await?.id);
@@ -1313,14 +1339,8 @@ async fn worth(tx: &mut Tx, c: &Value, was: Option<&values::Value>) -> Result<Re
             measure,
         }))
     } else if let Some(api) = said(c, "api") {
-        let all = bragnan_apis::store::list(tx).await?;
-        let found = bragnan_apis::store::meant(&all, api).ok_or_else(|| {
-            ToolError::Invalid(format!(
-                "api: the user has no connected API named “{api}”; api_list gives them"
-            ))
-        })?;
         Some(Some(Source::Api {
-            connection_id: found.id,
+            connection_id: connected(tx, api).await?,
             path: said(c, "path").unwrap_or_default().to_owned(),
             pointer: said(c, "pointer").unwrap_or_default().to_owned(),
             every: c

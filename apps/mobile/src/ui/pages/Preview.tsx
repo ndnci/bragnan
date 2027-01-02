@@ -65,6 +65,7 @@ const ANSWERS: readonly [QueryKey, (s: Samples, rest: QueryKey) => unknown][] = 
   [["health-checks"], (s) => s.checks],
   [["currency-rates"], (s) => s.rates],
   [["news"], (s) => s.news],
+  [["home"], (s) => s.home],
   [["threads", "list", SAMPLE], (s) => s.threads],
   [["weather"], (s) => s.weather],
   [["files", "folders"], (s) => s.folders],

@@ -227,3 +227,59 @@ async fn news_come_from_addresses_that_a_person_agrees_to() {
         assert_eq!(kept(&mut tx, page, "news", config).await.unwrap_err(), said);
     }
 }
+
+#[tokio::test]
+async fn the_devices_of_a_home_are_named_and_its_connection_is_ones_own() {
+    let db = fresh_db().await;
+    let ada = person(&db).await;
+    let mut tx = db.scoped(ada).await.unwrap();
+    let asked = PageRequest {
+        name: Some("House".into()),
+        ..PageRequest::default()
+    };
+    let page = create(&mut tx, &asked, &Here::assistant()).await.unwrap().id;
+    let home = bragnan_apis::store::create(
+        &mut tx,
+        ada,
+        bragnan_apis::store::New {
+            name: "Home",
+            setup: &bragnan_apis::Setup::Service {
+                service: "homeassistant".into(),
+                address: Some("http://home.example:8123".into()),
+            },
+            secret_id: None,
+            allow_changes: false,
+        },
+    )
+    .await
+    .unwrap()
+    .id;
+    let config = json!({ "connection_id": home, "devices": [" light.kitchen ", "lock.front", "light.kitchen"], "other": 1 });
+    assert_eq!(
+        kept(&mut tx, page, "devices", config).await.unwrap(),
+        json!({ "connection_id": home, "devices": ["light.kitchen", "lock.front"] })
+    );
+    let many: Vec<String> = (0..31).map(|n| format!("light.n{n}")).collect();
+    for (wrong, said) in [
+        (json!({ "devices": ["light.kitchen"] }), "connection_id: required"),
+        (
+            json!({ "connection_id": uuid::Uuid::now_v7(), "devices": ["light.kitchen"] }),
+            "connection_id: invalid",
+        ),
+        (json!({ "connection_id": home }), "devices: required"),
+        (
+            json!({ "connection_id": home, "devices": many }),
+            "devices: too_many",
+        ),
+        (
+            json!({ "connection_id": home, "devices": ["light"] }),
+            "devices: invalid",
+        ),
+        (
+            json!({ "connection_id": home, "devices": ["light.a/../b"] }),
+            "devices: invalid",
+        ),
+    ] {
+        assert_eq!(kept(&mut tx, page, "devices", wrong).await.unwrap_err(), said);
+    }
+}

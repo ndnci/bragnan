@@ -266,5 +266,19 @@
     "menuAsked": "Foreslå fem middager for uken, med det som er i sesong, og listen over hva som skal kjøpes.",
     "menuSaid": "1. **Mandag**: purre- og potetsuppe\n2. **Tirsdag**: pasta med erter og mynte\n3. **Onsdag**: stekt kylling, nye gulrøtter\n4. **Torsdag**: spinatomelett\n5. **Fredag**: ovnsbakt fisk, asparges\n\nListen over hva som skal kjøpes, ligger i oppgavene for dette rommet.",
     "bins": "Søppelkasser som skal settes ut"
+  },
+  "home": {
+    "livingLamp": "Stuelampe",
+    "heating": "Oppvarming",
+    "frontDoor": "Hoveddør",
+    "shutter": "Soveromsskodde",
+    "garage": "Garasje",
+    "radio": "Kjøkkenradio",
+    "garden": "Hage",
+    "goodNight": "God natt",
+    "hallway": "Ganglys",
+    "washing": "Vaskemaskin",
+    "window": "Kjøkkenvindu",
+    "power": "Strøm brukt nå"
   }
 }

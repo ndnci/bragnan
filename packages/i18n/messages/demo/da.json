@@ -266,5 +266,19 @@
     "menuAsked": "Foreslå fem aftensmåltider til ugen med det, der er i sæson, og listen over, hvad der skal købes.",
     "menuSaid": "1. **Mandag**: porre- og kartoffelsuppe\n2. **Tirsdag**: pasta med ærter og mynte\n3. **Onsdag**: stegt kylling, nye gulerødder\n4. **Torsdag**: spinatomelet\n5. **Fredag**: bagt fisk, asparges\n\nListen over, hvad der skal købes, står i dette rums opgaver.",
     "bins": "Skraldespande, der skal sættes ud"
+  },
+  "home": {
+    "livingLamp": "Stuelampe",
+    "heating": "Varme",
+    "frontDoor": "Hoveddør",
+    "shutter": "Soverværelsesrulleskodde",
+    "garage": "Garage",
+    "radio": "Køkkenradio",
+    "garden": "Have",
+    "goodNight": "Godnat",
+    "hallway": "Ganglys",
+    "washing": "Vaskemaskine",
+    "window": "Køkkenvindue",
+    "power": "Strømforbrug nu"
   }
 }

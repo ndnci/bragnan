@@ -43,7 +43,7 @@ pub const UPDATE: &str = "api_update";
 pub const REMOVE: &str = "api_remove";
 
 /// Most bytes read from an answer, before `pick` keeps a part of it.
-const MAX_ANSWER: usize = 2 * 1024 * 1024;
+pub(crate) const MAX_ANSWER: usize = 2 * 1024 * 1024;
 /// Most characters given to the model (the executor bounds it again).
 const MAX_SHOWN: usize = 15_000;
 /// Largest body sent.
@@ -466,6 +466,8 @@ pub(crate) struct Caller<'a> {
     pub envelope: &'a Envelope,
     pub private: &'a [String],
     pub tunnels: Option<&'a Tunnels>,
+    /// Most bytes read of an answer.
+    pub most: usize,
 }
 
 impl Caller<'_> {
@@ -523,7 +525,7 @@ impl Caller<'_> {
             query: args.get("query"),
             headers,
             body,
-            max: MAX_ANSWER,
+            max: self.most,
         };
         let answer = self.by_the_way_out(c, target, request).await?;
         if let Err(e) = store::record_use(self.db, self.scope, c.id, answer.status, read).await {
@@ -648,6 +650,7 @@ impl CallTool {
             scope: ctx.scope,
             envelope: &ctx.envelope,
             private: &self.private,
+            most: MAX_ANSWER,
             tunnels: self.tunnels.as_ref(),
         };
         let target = caller.target(&c)?;

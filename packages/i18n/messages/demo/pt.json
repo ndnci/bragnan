@@ -266,5 +266,19 @@
     "menuAsked": "Proponha cinco jantares para a semana, com o que está na época, e a lista do que comprar.",
     "menuSaid": "1. **Segunda-feira**: sopa de alho-porro e batata\n2. **Terça-feira**: massa com ervilhas e hortelã\n3. **Quarta-feira**: frango assado, cenouras novas\n4. **Quinta-feira**: omelete de espinafre\n5. **Sexta-feira**: peixe no forno, espargos\n\nA lista do que comprar está nas tarefas deste espaço.",
     "bins": "Contentores para pôr na rua"
+  },
+  "home": {
+    "livingLamp": "Lâmpada da sala",
+    "heating": "Aquecimento",
+    "frontDoor": "Porta da frente",
+    "shutter": "Persiana do quarto",
+    "garage": "Garagem",
+    "radio": "Rádio da cozinha",
+    "garden": "Jardim",
+    "goodNight": "Boa noite",
+    "hallway": "Luz do corredor",
+    "washing": "Máquina de lavar",
+    "window": "Janela da cozinha",
+    "power": "Potência utilizada agora"
   }
 }

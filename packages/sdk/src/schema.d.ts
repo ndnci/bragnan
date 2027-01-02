@@ -5990,6 +5990,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/home/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The devices of a home, as they are now. */
+        get: operations["getHome"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/home/{id}/command": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** What a person asks of a device by pressing. Home Assistant answers once it is done. */
+        post: operations["commandHome"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/hooks/{id}": {
         parameters: {
             query?: never;
@@ -16410,6 +16444,22 @@ export interface components {
         CodeOnPerformanceRequest: {
             enabled: boolean;
         };
+        CommandHome: {
+            action: components["schemas"]["HomeAction"];
+            /** @description `light.kitchen` */
+            device: string;
+            /**
+             * Format: double
+             * @description For `level`, in percent, and for `temperature`, in degrees.
+             */
+            value?: number | null;
+        };
+        Commanded: {
+            /** @description Why it was not done: the codes of `LiveView`, or `read_only`. */
+            problem?: string | null;
+            /** @description What Home Assistant said of it. */
+            said?: string | null;
+        };
         CompanyDirectory: {
             /** @description The address to give the directory. */
             address: string;
@@ -18654,6 +18704,60 @@ export interface components {
         };
         /** @enum {string} */
         HitKind: "memory" | "chunk";
+        Home: {
+            /** @description This connection may command, and not only read. */
+            commands: boolean;
+            /** @description Nothing: nobody asked, or it could not be read. */
+            devices?: components["schemas"]["HomeDevice"][] | null;
+            /** @description Why there is nothing: the codes of `LiveView`, or `not_a_home`. */
+            problem?: string | null;
+        };
+        /**
+         * @description What a person can ask of a device. `level` and `temperature` come with a value.
+         * @enum {string}
+         */
+        HomeAction: "on" | "off" | "level" | "open" | "close" | "stop" | "lock" | "unlock" | "temperature" | "run" | "play" | "pause";
+        HomeDevice: {
+            /** @description What can be asked of it now. */
+            can: components["schemas"]["HomeAction"][];
+            /** @description What it measures or opens: `temperature`, `garage`, `motion`. */
+            class?: string | null;
+            /** @description It wants a code: it is commanded in Home Assistant. */
+            code: boolean;
+            /**
+             * Format: double
+             * @description Of a heating: what it is now, what was asked, and between what it can be set.
+             */
+            current?: number | null;
+            /** @description `light.kitchen` */
+            id: string;
+            kind: components["schemas"]["HomeDeviceKind"];
+            /** Format: double */
+            least?: number | null;
+            /**
+             * Format: int32
+             * @description In percent, when it has one.
+             */
+            level?: number | null;
+            /** Format: double */
+            most?: number | null;
+            /** @description The name it has in Home Assistant. */
+            name: string;
+            /** @description What is played. */
+            playing?: string | null;
+            /** @description As Home Assistant says it: `on`, `closing`, `21.4`, `unavailable`. */
+            state: string;
+            /** Format: double */
+            step?: number | null;
+            /** Format: double */
+            target?: number | null;
+            unit?: string | null;
+        };
+        /**
+         * @description What a device is: the domain of its entity. What is not here is not shown.
+         * @enum {string}
+         */
+        HomeDeviceKind: "light" | "switch" | "fan" | "humidifier" | "cover" | "valve" | "lock" | "climate" | "media_player" | "scene" | "script" | "button" | "sensor" | "binary_sensor" | "person";
         /** @enum {string} */
         HostedInterval: "month" | "year";
         /** @description What a plan gives; `null` when it has no such limit. */
@@ -43352,6 +43456,107 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ClosedAccessDto"];
+                };
+            };
+        };
+    };
+    getHome: {
+        parameters: {
+            query?: {
+                /** @description The ids of the devices, separated by commas, in the order they come back. Without it, every device that can be shown. */
+                devices?: string | null;
+            };
+            header?: never;
+            path: {
+                /** @description The connection to Home Assistant */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description As they are now; why there is nothing is in `problem` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Home"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    commandHome: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The connection to Home Assistant */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CommandHome"];
+            };
+        };
+        responses: {
+            /** @description Done, or why it was not in `problem` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Commanded"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
         };

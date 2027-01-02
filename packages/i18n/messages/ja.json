@@ -3172,7 +3172,8 @@
         "not_json": "{api} がデータではないものを返しました。",
         "misfit": "{api} の応答は、ここで想定された形ではありません。",
         "way_out": "API 用に選んだ出口は何も通しませんでした。「ネットへの出口」で確認するか、オフにしてください。",
-        "address_refused": "この API はサーバーのアドレスを拒否しています。別の出口が役立つことがあります。「ネットへの出口」で API 用の出口を選んでください。"
+        "address_refused": "この API はサーバーのアドレスを拒否しています。別の出口が役立つことがあります。「ネットへの出口」で API 用の出口を選んでください。",
+        "not_a_home": "{api} は Home Assistant ではありません。"
       }
     },
     "media": {
@@ -17505,6 +17506,16 @@
       "title": "「{name}」を一時停止しますか？",
       "what": "このスペースでは回答しなくなります。{who}に通知され、再びオンにできるのは{who}だけです。",
       "do": "一時停止"
+    },
+    "deviceUnlock": {
+      "title": "「{name}」のロックを解除しますか？",
+      "what": "ロックが今解除されます。ドアの前にいる人は誰でも入ることができます。",
+      "do": "ロック解除"
+    },
+    "deviceOpen": {
+      "title": "「{name}」を開きますか？",
+      "what": "今開き、誰かが閉めるまで開いたままになります。",
+      "do": "開く"
     }
   },
   "brief": {
@@ -18435,6 +18446,10 @@
       "terminal": {
         "name": "ターミナル",
         "about": "サーバーでコマンドを入力します。このBragnanを運用する人向けで、毎回コードが必要です。"
+      },
+      "devices": {
+        "name": "スマートホーム",
+        "about": "Home Assistant の照明、シャッター、暖房、センサーと、そのボタン。"
       }
     },
     "groups": {
@@ -18514,7 +18529,12 @@
       "travel": "旅行",
       "trip": "ポルトへの旅",
       "weekend": "今週末の天気はどうなりますか？",
-      "what": "何"
+      "what": "何",
+      "lamp": "リビングのランプ",
+      "heating": "暖房",
+      "shutter": "寝室のシャッター",
+      "frontDoor": "玄関のドア",
+      "evening": "静かな夜"
     },
     "tile": {
       "add": "ウィジェットを追加",
@@ -19368,6 +19388,96 @@
       "wish": "あなたのリクエスト",
       "addPicture": "写真を追加",
       "optional": "任意"
+    },
+    "devices": {
+      "which": "家",
+      "whichChoose": "家を選ぶ",
+      "devices": "デバイス",
+      "devicesAbout": "照明、コンセント、シャッター、ロック、暖房、シーン、センサー：選んだ順に並びます。押したときだけ操作されます。",
+      "devicesChoose": "デバイスを選ぶ",
+      "devicesNone": "Home Assistant にこの名前のデバイスはありません。",
+      "none": "まず Home Assistant を接続してください：そのアドレスと、そこでプロフィールで作成したキーが必要です。キーはあなたの保管庫に残ります。",
+      "connect": "Home Assistant を接続",
+      "notYours": "これらは他の人の家のデバイスです：接続した人だけが見ることができます。",
+      "readOnly": "Home Assistant への接続は読み取り専用です：ここからは何も操作できません。",
+      "readOnlyFields": "Home Assistant への接続は読み取り専用です。ページからデバイスを操作するには、API で変更を許可してください。",
+      "allow": "変更を許可する",
+      "gone": "{count, plural, one {Home Assistant にこのデバイスはもうありません：} other {Home Assistant にこれらのデバイスはもうありません：}}",
+      "notDone": "{name} は実行されませんでした。",
+      "code": "コードが必要です：Home Assistant を使用してください",
+      "now": "現在 {degrees}",
+      "again": "再試行",
+      "againAbout": "すぐに Home Assistant に問い合わせます。",
+      "level": "{name} のレベル",
+      "warmer": "{name}：暖かくする",
+      "colder": "{name}：冷たくする",
+      "turnOn": "オンにする",
+      "turnOff": "オフにする",
+      "does": {
+        "on": "{name} をオンにする",
+        "off": "{name} をオフにする",
+        "open": "{name} を開く",
+        "close": "{name} を閉じる",
+        "stop": "{name} を停止",
+        "lock": "{name} をロック",
+        "unlock": "{name} のロックを解除",
+        "run": "{name} を開始",
+        "play": "{name} で再生",
+        "pause": "{name} を一時停止"
+      },
+      "states": {
+        "on": "オン",
+        "off": "オフ",
+        "open": "開いています",
+        "closed": "閉じています",
+        "opening": "開いている途中…",
+        "closing": "閉じている途中…",
+        "locked": "施錠済み",
+        "unlocked": "解錠済み",
+        "locking": "施錠中…",
+        "unlocking": "解錠中…",
+        "jammed": "詰まっています",
+        "detected": "検出されました",
+        "clear": "何も検出されていません",
+        "low": "低い",
+        "normal": "正常",
+        "connected": "接続済み",
+        "disconnected": "切断されています",
+        "wet": "濡れています",
+        "dry": "乾いています",
+        "home": "在宅",
+        "away": "外出中",
+        "playing": "再生中",
+        "paused": "一時停止中",
+        "idle": "待機中",
+        "buffering": "読み込み中…",
+        "heat": "暖房中",
+        "cool": "冷房中",
+        "heat_cool": "暖房と冷房",
+        "auto": "自動",
+        "drying": "空気を乾燥させています",
+        "fan_only": "送風のみ",
+        "running": "動作中",
+        "unavailable": "応答がありません",
+        "unknown": "不明"
+      },
+      "kinds": {
+        "light": "照明",
+        "switch": "コンセントとスイッチ",
+        "fan": "扇風機",
+        "humidifier": "加湿器",
+        "cover": "シャッター、ブラインド、ガレージドア",
+        "valve": "バルブ",
+        "lock": "ロック",
+        "climate": "暖房と空調",
+        "media_player": "音楽とテレビ",
+        "scene": "シーン",
+        "script": "スクリプト",
+        "button": "ボタン",
+        "sensor": "センサー",
+        "binary_sensor": "2つの状態を持つセンサー",
+        "person": "人物"
+      }
     }
   },
   "signInProtection": {

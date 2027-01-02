@@ -266,5 +266,19 @@
     "menuAsked": "Həftə üçün mövsümdə olanlarla beş şam yeməyi təklif edin və alınacaqların siyahısını verin.",
     "menuSaid": "1. **Bazar ertəsi**: pırasa və kartof şorbası\n2. **Çərşənbə axşamı**: göy noxud və nanə ilə makaron\n3. **Çərşənbə**: qızardılmış toyuq, təzə yerkökü\n4. **Cümə axşamı**: ispanaq omleti\n5. **Cümə**: bişmiş balıq, qulançar\n\nAlınacaqların siyahısı bu məkanın tapşırıqlarındadır.",
     "bins": "Çölə çıxarılacaq zibil qutuları"
+  },
+  "home": {
+    "livingLamp": "Qonaq otağı lampası",
+    "heating": "İstilik",
+    "frontDoor": "Giriş qapısı",
+    "shutter": "Yataq otağı jalüzü",
+    "garage": "Qaraj",
+    "radio": "Mətbəx radiosu",
+    "garden": "Bağ",
+    "goodNight": "Gecəniz xoş",
+    "hallway": "Dəhliz işığı",
+    "washing": "Paltaryuyan maşın",
+    "window": "Mətbəx pəncərəsi",
+    "power": "Hazırda istifadə olunan güc"
   }
 }

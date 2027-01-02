@@ -266,5 +266,19 @@
     "menuAsked": "Föreslå fem middagar för veckan, med det som är i säsong, och listan över vad som ska köpas.",
     "menuSaid": "1. **Måndag**: purjolöks- och potatissoppa\n2. **Tisdag**: pasta med ärtor och mynta\n3. **Onsdag**: stekt kyckling, nya morötter\n4. **Torsdag**: spenatomelett\n5. **Fredag**: ugnsbakad fisk, sparris\n\nListan över vad som ska köpas finns i uppgifterna för detta utrymme.",
     "bins": "Sopkärl att ställa ut"
+  },
+  "home": {
+    "livingLamp": "Vardagsrumslampa",
+    "heating": "Värme",
+    "frontDoor": "Ytterdörr",
+    "shutter": "Sovrumsrullgardin",
+    "garage": "Garage",
+    "radio": "Köksradio",
+    "garden": "Trädgård",
+    "goodNight": "God natt",
+    "hallway": "Hallbelysning",
+    "washing": "Tvättmaskin",
+    "window": "Köksfönster",
+    "power": "Effekt som används just nu"
   }
 }

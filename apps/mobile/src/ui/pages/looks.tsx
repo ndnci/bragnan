@@ -65,6 +65,7 @@ export const TILE_ICONS: Record<TileKind, IconName> = {
   media: "play",
   scene: "cube",
   news: "rss",
+  devices: "smartHome",
   site: "web",
   html: "code",
   spending: "budget",

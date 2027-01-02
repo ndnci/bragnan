@@ -3172,7 +3172,8 @@
         "not_json": "{api} 的响应不是数据格式。",
         "misfit": "{api} 的响应与此处的预期不符。",
         "way_out": "为 API 选择的出口没有让任何流量通过。请在“上网出口”中检查或关闭它。",
-        "address_refused": "此 API 拒绝服务器的地址。换一个出口可能有用：请在“上网出口”中为 API 选择一个。"
+        "address_refused": "此 API 拒绝服务器的地址。换一个出口可能有用：请在“上网出口”中为 API 选择一个。",
+        "not_a_home": "{api} 不是 Home Assistant。"
       }
     },
     "media": {
@@ -17505,6 +17506,16 @@
       "title": "暂停“{name}”？",
       "what": "它将不再在此空间中回答。{who} 会收到通知，并且只有该人员可以重新开启它。",
       "do": "暂停"
+    },
+    "deviceUnlock": {
+      "title": "解锁“{name}”？",
+      "what": "门锁现在会打开。门口的人可以进来。",
+      "do": "解锁"
+    },
+    "deviceOpen": {
+      "title": "打开“{name}”？",
+      "what": "它现在会打开，并保持打开状态，直到有人将其关闭。",
+      "do": "打开"
     }
   },
   "brief": {
@@ -18435,6 +18446,10 @@
       "terminal": {
         "name": "终端",
         "about": "在服务器上输入命令。供运行此 Bragnan 的人员使用，每次都需要验证码。"
+      },
+      "devices": {
+        "name": "已连接的家居",
+        "about": "您 Home Assistant 中的灯、百叶窗、供暖设备和传感器，以及它们的按钮。"
       }
     },
     "groups": {
@@ -18514,7 +18529,12 @@
       "travel": "旅行",
       "trip": "波尔图之旅",
       "weekend": "这个周末天气会怎么样？",
-      "what": "什么"
+      "what": "什么",
+      "lamp": "客厅灯",
+      "heating": "供暖",
+      "shutter": "卧室百叶窗",
+      "frontDoor": "前门",
+      "evening": "宁静夜晚"
     },
     "tile": {
       "add": "添加小组件",
@@ -19368,6 +19388,96 @@
       "wish": "您的请求",
       "addPicture": "添加图片",
       "optional": "可选"
+    },
+    "devices": {
+      "which": "家居",
+      "whichChoose": "选择家居",
+      "devices": "设备",
+      "devicesAbout": "灯、插座、百叶窗、门锁、供暖、场景、传感器：按您选择的顺序排列。仅在您按下时才会发出指令。",
+      "devicesChoose": "选择设备",
+      "devicesNone": "Home Assistant 中没有此名称的设备。",
+      "none": "请先连接您的 Home Assistant：填写其地址以及您在其个人资料中创建的密钥。密钥会保存在您的保险库中。",
+      "connect": "连接 Home Assistant",
+      "notYours": "这些是别人家中的设备：只有连接它的人才能看到。",
+      "readOnly": "您与 Home Assistant 的连接仅限读取：无法从此处发出指令。",
+      "readOnlyFields": "您与 Home Assistant 的连接仅限读取。要从页面控制您的设备，请在您的 API 中允许其更改内容。",
+      "allow": "允许其更改内容",
+      "gone": "{count, plural, one {Home Assistant 已不再拥有此设备：} other {Home Assistant 已不再拥有这些设备：}}",
+      "notDone": "{name} 未执行该操作。",
+      "code": "它要求输入代码：请使用 Home Assistant",
+      "now": "当前 {degrees}",
+      "again": "重试",
+      "againAbout": "立即询问您的 Home Assistant。",
+      "level": "{name} 的级别",
+      "warmer": "{name}：调高温度",
+      "colder": "{name}：调低温度",
+      "turnOn": "开启",
+      "turnOff": "关闭",
+      "does": {
+        "on": "开启 {name}",
+        "off": "关闭 {name}",
+        "open": "打开 {name}",
+        "close": "关闭 {name}",
+        "stop": "停止 {name}",
+        "lock": "锁定 {name}",
+        "unlock": "解锁 {name}",
+        "run": "启动 {name}",
+        "play": "在 {name} 上播放",
+        "pause": "暂停 {name}"
+      },
+      "states": {
+        "on": "开启",
+        "off": "关闭",
+        "open": "打开",
+        "closed": "已关闭",
+        "opening": "正在打开…",
+        "closing": "正在关闭…",
+        "locked": "已锁定",
+        "unlocked": "已解锁",
+        "locking": "正在锁定…",
+        "unlocking": "正在解锁…",
+        "jammed": "卡住",
+        "detected": "已检测到",
+        "clear": "未检测到任何内容",
+        "low": "低",
+        "normal": "正常",
+        "connected": "已连接",
+        "disconnected": "已断开连接",
+        "wet": "潮湿",
+        "dry": "干燥",
+        "home": "在家",
+        "away": "离家",
+        "playing": "正在播放",
+        "paused": "已暂停",
+        "idle": "空闲",
+        "buffering": "正在加载…",
+        "heat": "正在加热",
+        "cool": "正在制冷",
+        "heat_cool": "加热和制冷",
+        "auto": "自动",
+        "drying": "正在除湿",
+        "fan_only": "仅送风",
+        "running": "运行中",
+        "unavailable": "无响应",
+        "unknown": "未知"
+      },
+      "kinds": {
+        "light": "灯",
+        "switch": "插座和开关",
+        "fan": "风扇",
+        "humidifier": "加湿器",
+        "cover": "百叶窗、百叶帘和车库门",
+        "valve": "阀门",
+        "lock": "锁",
+        "climate": "供暖和空调",
+        "media_player": "音乐和电视",
+        "scene": "场景",
+        "script": "脚本",
+        "button": "按钮",
+        "sensor": "传感器",
+        "binary_sensor": "双态传感器",
+        "person": "人物"
+      }
     }
   },
   "signInProtection": {

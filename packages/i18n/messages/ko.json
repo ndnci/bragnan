@@ -3172,7 +3172,8 @@
         "not_json": "{api}이(가) 데이터가 아닌 응답을 보냈습니다.",
         "misfit": "{api}의 응답이 여기에 맞지 않습니다.",
         "way_out": "API용으로 선택한 경로가 아무것도 통과시키지 않았습니다. ‘인터넷 경로’에서 확인하거나 끄세요.",
-        "address_refused": "이 API가 서버의 주소를 거부합니다. 다른 경로가 도움이 될 수 있습니다. ‘인터넷 경로’에서 API용 경로를 선택하세요."
+        "address_refused": "이 API가 서버의 주소를 거부합니다. 다른 경로가 도움이 될 수 있습니다. ‘인터넷 경로’에서 API용 경로를 선택하세요.",
+        "not_a_home": "{api}은(는) Home Assistant가 아닙니다."
       }
     },
     "media": {
@@ -17505,6 +17506,16 @@
       "title": "“{name}”을(를) 일시 중지할까요?",
       "what": "이 공간에서 더 이상 답변하지 않습니다. {who}에게 알려지며, 다시 켤 수 있는 사람은 {who}뿐입니다.",
       "do": "일시 중지"
+    },
+    "deviceUnlock": {
+      "title": "“{name}”을(를) 잠금 해제할까요?",
+      "what": "지금 잠금이 해제됩니다. 문 앞에 있는 사람이 들어올 수 있습니다.",
+      "do": "잠금 해제"
+    },
+    "deviceOpen": {
+      "title": "“{name}”을(를) 열까요?",
+      "what": "지금 열리며, 누군가 닫을 때까지 열린 상태로 유지됩니다.",
+      "do": "열기"
     }
   },
   "brief": {
@@ -18435,6 +18446,10 @@
       "terminal": {
         "name": "터미널",
         "about": "서버에서 명령을 입력합니다. 이 Bragnan을 운영하는 사람을 위한 것이며, 매번 코드가 필요합니다."
+      },
+      "devices": {
+        "name": "연결된 집",
+        "about": "Home Assistant의 조명, 셔터, 난방, 센서와 그 버튼들입니다."
       }
     },
     "groups": {
@@ -18514,7 +18529,12 @@
       "travel": "여행",
       "trip": "포르투 여행",
       "weekend": "이번 주말 날씨는 어떨까요?",
-      "what": "무엇"
+      "what": "무엇",
+      "lamp": "거실 조명",
+      "heating": "난방",
+      "shutter": "침실 셔터",
+      "frontDoor": "현관문",
+      "evening": "조용한 저녁"
     },
     "tile": {
       "add": "위젯 추가",
@@ -19368,6 +19388,96 @@
       "wish": "요청",
       "addPicture": "사진 추가",
       "optional": "선택 사항"
+    },
+    "devices": {
+      "which": "집",
+      "whichChoose": "집 선택",
+      "devices": "기기",
+      "devicesAbout": "조명, 콘센트, 셔터, 잠금장치, 난방, 장면, 센서: 선택한 순서대로 표시됩니다. 누를 때만 명령이 전달됩니다.",
+      "devicesChoose": "기기 선택",
+      "devicesNone": "Home Assistant에 이 이름의 기기가 없습니다.",
+      "none": "먼저 Home Assistant를 연결하세요: 주소와 해당 프로필에서 생성한 키가 필요합니다. 키는 보관함에 보관됩니다.",
+      "connect": "Home Assistant 연결",
+      "notYours": "다른 사람의 집 기기입니다: 연결한 사람만 볼 수 있습니다.",
+      "readOnly": "Home Assistant 연결이 읽기 전용입니다: 여기서는 아무것도 명령할 수 없습니다.",
+      "readOnlyFields": "Home Assistant 연결이 읽기 전용입니다. 페이지에서 기기를 명령하려면 API에서 변경을 허용하세요.",
+      "allow": "변경 허용",
+      "gone": "{count, plural, one {Home Assistant에 더 이상 이 기기가 없습니다:} other {Home Assistant에 더 이상 이 기기들이 없습니다:}}",
+      "notDone": "{name}이(가) 작동하지 않았습니다.",
+      "code": "코드를 요구합니다: Home Assistant를 사용하세요",
+      "now": "현재 {degrees}",
+      "again": "다시 시도",
+      "againAbout": "즉시 Home Assistant에 요청합니다.",
+      "level": "{name} 수준",
+      "warmer": "{name}: 더 따뜻하게",
+      "colder": "{name}: 더 차갑게",
+      "turnOn": "켜기",
+      "turnOff": "끄기",
+      "does": {
+        "on": "{name} 켜기",
+        "off": "{name} 끄기",
+        "open": "{name} 열기",
+        "close": "{name} 닫기",
+        "stop": "{name} 정지",
+        "lock": "{name} 잠금",
+        "unlock": "{name} 잠금 해제",
+        "run": "{name} 시작",
+        "play": "{name}에서 재생",
+        "pause": "{name} 일시정지"
+      },
+      "states": {
+        "on": "켜짐",
+        "off": "꺼짐",
+        "open": "열림",
+        "closed": "닫힘",
+        "opening": "여는 중…",
+        "closing": "닫는 중…",
+        "locked": "잠김",
+        "unlocked": "잠금 해제됨",
+        "locking": "잠그는 중…",
+        "unlocking": "잠금 해제 중…",
+        "jammed": "걸림",
+        "detected": "감지됨",
+        "clear": "감지된 것 없음",
+        "low": "낮음",
+        "normal": "정상",
+        "connected": "연결됨",
+        "disconnected": "연결 끊김",
+        "wet": "젖음",
+        "dry": "건조",
+        "home": "집에 있음",
+        "away": "외출 중",
+        "playing": "재생 중",
+        "paused": "일시 정지됨",
+        "idle": "대기 중",
+        "buffering": "로딩 중…",
+        "heat": "난방 중",
+        "cool": "냉방 중",
+        "heat_cool": "난방 및 냉방",
+        "auto": "자동",
+        "drying": "공기 건조 중",
+        "fan_only": "팬만",
+        "running": "작동 중",
+        "unavailable": "응답 없음",
+        "unknown": "알 수 없음"
+      },
+      "kinds": {
+        "light": "조명",
+        "switch": "콘센트 및 스위치",
+        "fan": "선풍기",
+        "humidifier": "가습기",
+        "cover": "셔터, 블라인드 및 차고 문",
+        "valve": "밸브",
+        "lock": "잠금 장치",
+        "climate": "난방 및 냉방",
+        "media_player": "음악 및 텔레비전",
+        "scene": "장면",
+        "script": "스크립트",
+        "button": "버튼",
+        "sensor": "센서",
+        "binary_sensor": "두 가지 상태가 있는 센서",
+        "person": "사람"
+      }
     }
   },
   "signInProtection": {

@@ -2,6 +2,7 @@
 // them gives it to its real widgets in the place of what the server says, so that an example never looks like something else.
 
 import type { Schemas } from "@bragnan/sdk";
+import type { Home, HomeDevice } from "./home";
 import { addDays } from "./calendar";
 import { USUAL_SYMBOL, type Mark, type TileConfig, type TileKind } from "./pages";
 import type { SceneView } from "./views";
@@ -24,17 +25,21 @@ export const SAMPLE_WORDS = [
   "day",
   "dentist",
   "electricity",
+  "evening",
   "expenses",
   "fewer",
   "food",
+  "frontDoor",
   "goal",
   "guests",
+  "heating",
   "home",
   "invoice",
   "invoices",
   "itinerary",
   "keys",
   "kind",
+  "lamp",
   "leaving",
   "leisure",
   "library",
@@ -57,6 +62,7 @@ export const SAMPLE_WORDS = [
   "reading",
   "restaurant",
   "savings",
+  "shutter",
   "shutters",
   "siteText",
   "siteTitle",
@@ -95,6 +101,7 @@ export interface Samples {
   automations: Schemas["Automation"][];
   requests: Schemas["RecentRequest"][];
   brief: Schemas["MyMorningBrief"];
+  home: Home;
   news: Schemas["News"];
   threads: Schemas["SpaceThread"][];
   mail: Schemas["UnreadMail"];
@@ -412,6 +419,38 @@ export function samplesOf(word: (key: SampleWord) => string, now: Date, zone: st
   ];
 
   const items = [word("plants"), word("shutters"), word("keys")].map((text, i) => ({ id: `${i}`, text }));
+  const device = (
+    id: string,
+    kind: HomeDevice["kind"],
+    name: string,
+    more: Partial<HomeDevice>,
+  ): HomeDevice => ({
+    id,
+    kind,
+    name,
+    state: "off",
+    code: false,
+    can: [],
+    ...more,
+  });
+  const devices: HomeDevice[] = [
+    device("light.lamp", "light", word("lamp"), { state: "on", level: 60, can: ["on", "off", "level"] }),
+    device("climate.heating", "climate", word("heating"), {
+      state: "heat",
+      current: 19.5,
+      target: 20,
+      unit: "°C",
+      can: ["temperature"],
+    }),
+    device("cover.shutter", "cover", word("shutter"), {
+      state: "open",
+      class: "shutter",
+      can: ["open", "close", "stop"],
+    }),
+    device("lock.door", "lock", word("frontDoor"), { state: "locked", can: ["lock", "unlock"] }),
+    device("sensor.garden", "sensor", word("outside"), { state: "12.4", unit: "°C", class: "temperature" }),
+    device("scene.evening", "scene", word("evening"), { state: "unknown", can: ["run"] }),
+  ];
   const tiles: Record<TileKind, TileSample> = {
     answer: { config: { text: word("answer") } },
     note: { config: { text: `**${word("leaving")}**\n\n${items.map((i) => `- ${i.text}`).join("\n")}` } },
@@ -511,6 +550,7 @@ export function samplesOf(word: (key: SampleWord) => string, now: Date, zone: st
     birthdays: { config: {} },
     goals: { config: {} },
     month: { config: {} },
+    devices: { config: { connection_id: SAMPLE, devices: devices.map((d) => d.id) } },
     weather: { config: { place: "Porto", lat: 41.15, lon: -8.61 } },
     currencies: { config: { currency: "EUR", into: ["USD", "GBP", "JPY"], amount: 100 } },
     links: {
@@ -633,6 +673,7 @@ export function samplesOf(word: (key: SampleWord) => string, now: Date, zone: st
     subjects: [subject(word("morning"), 1, 2), subject(word("trip"), 3, 7)],
     automations: [automation(word("morning"), 9), automation(word("plants"), 31)],
     brief: { brief: null, last: { run_id: SAMPLE, text: word("brief"), at: at(0, 7, 30) } },
+    home: { devices, commands: true },
     news: {
       name: word("newsSite"),
       items: [word("newsHall"), word("newsPaths"), word("newsSundays")].map((title, i) => ({

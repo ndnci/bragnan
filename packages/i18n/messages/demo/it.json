@@ -266,5 +266,19 @@
     "menuAsked": "Proponi cinque cene per la settimana, con ciò che è di stagione, e la lista di cosa comprare.",
     "menuSaid": "1. **Lunedì**: zuppa di porri e patate\n2. **Martedì**: pasta con piselli e menta\n3. **Mercoledì**: pollo arrosto, carote novelle\n4. **Giovedì**: omelette agli spinaci\n5. **Venerdì**: pesce al forno, asparagi\n\nLa lista di cosa comprare è nelle attività di questo spazio.",
     "bins": "Bidoni da portare fuori"
+  },
+  "home": {
+    "livingLamp": "Lampada del soggiorno",
+    "heating": "Riscaldamento",
+    "frontDoor": "Porta d'ingresso",
+    "shutter": "Tapparella della camera da letto",
+    "garage": "Garage",
+    "radio": "Radio della cucina",
+    "garden": "Giardino",
+    "goodNight": "Buonanotte",
+    "hallway": "Luce del corridoio",
+    "washing": "Lavatrice",
+    "window": "Finestra della cucina",
+    "power": "Potenza consumata ora"
   }
 }

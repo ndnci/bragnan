@@ -1057,7 +1057,8 @@ enum PageCmd {
         /// for a checklist or a poll, item= once for each line; for habits, item=Read or item=Run:3 for three days of a week;
         /// for turns, text= for what there is to do, item= once for each person, every= (day, week, month or done), each=2,
         /// first= for whose turn it is and day= for since when; for an album, folder=<id>;
-        /// for news, feed=example.org once for each site; for the conversations of a shared space, space=Home; for buttons,
+        /// for news, feed=example.org once for each site; for the conversations of a shared space, space=Home;
+        /// for your Home Assistant, device= once for each, by its name or as light.kitchen; for buttons,
         /// button="Name=page:Trip", run:, ask: or data:guests+1; title= and colour= for its looks
         #[arg(long, value_name = "WHAT=VALUE")]
         with: Vec<String>,
@@ -1078,6 +1079,20 @@ enum PageCmd {
         /// Of swap: who takes it, and gives theirs
         #[arg(long, required_if_eq("act", "swap"))]
         with: Option<String>,
+    },
+    /// Command a device of your home that a widget shows, as a press on the page does
+    Press {
+        page: String,
+        #[arg(value_name = "WIDGET")]
+        tile: String,
+        /// Its name, or as Home Assistant calls it: light.kitchen
+        device: String,
+        /// on, off, open, close, stop, lock, unlock, run, play, pause, a level (40%) or degrees (20.5)
+        #[arg(value_name = "WHAT")]
+        act: String,
+        /// Without asking, for what lets somebody in: a lock, a garage
+        #[arg(long)]
+        yes: bool,
     },
     /// Tick a line of a checklist or a habit of today, or vote in a poll; --off takes it back
     Tick {
@@ -1923,6 +1938,15 @@ async fn run(cli: Cli) -> Result<u8> {
                 with,
             }) => {
                 pages::turn(c, &page, &tile, &act, with.as_deref(), out).await?;
+            }
+            Some(PageCmd::Press {
+                page,
+                tile,
+                device,
+                act,
+                yes,
+            }) => {
+                pages::press(c, &page, &tile, &device, &act, yes, out).await?;
             }
             Some(PageCmd::Tick {
                 page,

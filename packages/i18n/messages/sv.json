@@ -3172,7 +3172,8 @@
         "not_json": "{api} svarade med något som inte är data.",
         "misfit": "Svaret från {api} passar inte här.",
         "way_out": "Internetutgången som valts för API:er släppte inte igenom något. Kontrollera den, eller stäng av den, under Internetutgångar.",
-        "address_refused": "Detta API nekar serverns adress. En internetutgång kan hjälpa: välj en för API:er under Internetutgångar."
+        "address_refused": "Detta API nekar serverns adress. En internetutgång kan hjälpa: välj en för API:er under Internetutgångar.",
+        "not_a_home": "{api} är inte en Home Assistant."
       }
     },
     "media": {
@@ -17505,6 +17506,16 @@
       "title": "Pausa ”{name}”?",
       "what": "Den svarar inte längre i det här utrymmet. {who} får veta det och är den enda som kan slå på den igen.",
       "do": "Pausa"
+    },
+    "deviceUnlock": {
+      "title": "Lås upp ”{name}”?",
+      "what": "Låset öppnas nu. Den som står vid dörren kan komma in.",
+      "do": "Lås upp"
+    },
+    "deviceOpen": {
+      "title": "Öppna ”{name}”?",
+      "what": "Det öppnas nu och förblir öppet tills någon stänger det.",
+      "do": "Öppna"
     }
   },
   "brief": {
@@ -18435,6 +18446,10 @@
       "terminal": {
         "name": "Terminal",
         "about": "Skriv kommandon på servern. För de som kör den här Bragnan, med en kod varje gång."
+      },
+      "devices": {
+        "name": "Anslutet hem",
+        "about": "Lamporna, persiennerna, värmen och sensorerna i din Home Assistant, med deras knappar."
       }
     },
     "groups": {
@@ -18514,7 +18529,12 @@
       "travel": "Resa",
       "trip": "Resa till Porto",
       "weekend": "Hur blir vädret i helgen?",
-      "what": "Vad"
+      "what": "Vad",
+      "lamp": "Vardagsrumslampa",
+      "heating": "Värme",
+      "shutter": "Sovrumsrullgardin",
+      "frontDoor": "Ytterdörr",
+      "evening": "Lugn kväll"
     },
     "tile": {
       "add": "Lägg till en widget",
@@ -19368,6 +19388,96 @@
       "wish": "Din förfrågan",
       "addPicture": "Lägg till en bild",
       "optional": "Valfritt"
+    },
+    "devices": {
+      "which": "Hem",
+      "whichChoose": "Välj ett hem",
+      "devices": "Enheter",
+      "devicesAbout": "Lampor, uttag, persienner, lås, värme, scener, sensorer: i den ordning du väljer dem. De styrs bara när du trycker.",
+      "devicesChoose": "Välj enheter",
+      "devicesNone": "Home Assistant har ingen enhet med detta namn.",
+      "none": "Anslut din Home Assistant först: dess adress och en nyckel som du skapar i din profil där. Nyckeln stannar i ditt valv.",
+      "connect": "Anslut Home Assistant",
+      "notYours": "Detta är enheterna i någon annans hem: bara den som anslöt det ser dem.",
+      "readOnly": "Din anslutning till Home Assistant är bara läsbar: inget kan styras härifrån.",
+      "readOnlyFields": "Din anslutning till Home Assistant är bara läsbar. För att styra dina enheter från en sida, låt den ändra saker, i dina API:er.",
+      "allow": "Låt den ändra saker",
+      "gone": "{count, plural, one {Home Assistant har inte längre denna enhet:} other {Home Assistant har inte längre dessa enheter:}}",
+      "notDone": "{name} gjorde det inte.",
+      "code": "Den begär en kod: använd Home Assistant",
+      "now": "{degrees} nu",
+      "again": "Försök igen",
+      "againAbout": "Frågar din Home Assistant direkt.",
+      "level": "Nivå för {name}",
+      "warmer": "{name}: varmare",
+      "colder": "{name}: kallare",
+      "turnOn": "Slå på",
+      "turnOff": "Stäng av",
+      "does": {
+        "on": "Slå på {name}",
+        "off": "Stäng av {name}",
+        "open": "Öppna {name}",
+        "close": "Stäng {name}",
+        "stop": "Stoppa {name}",
+        "lock": "Lås {name}",
+        "unlock": "Lås upp {name}",
+        "run": "Starta {name}",
+        "play": "Spela på {name}",
+        "pause": "Pausa {name}"
+      },
+      "states": {
+        "on": "På",
+        "off": "Av",
+        "open": "Öppen",
+        "closed": "Stängd",
+        "opening": "Öppnar…",
+        "closing": "Stänger…",
+        "locked": "Låst",
+        "unlocked": "Olåst",
+        "locking": "Låser…",
+        "unlocking": "Låser upp…",
+        "jammed": "Fastnat",
+        "detected": "Upptäckt",
+        "clear": "Inget upptäckt",
+        "low": "Låg",
+        "normal": "Normal",
+        "connected": "Ansluten",
+        "disconnected": "Frånkopplad",
+        "wet": "Blöt",
+        "dry": "Torr",
+        "home": "Hemma",
+        "away": "Borta",
+        "playing": "Spelar",
+        "paused": "Pausad",
+        "idle": "Viloläge",
+        "buffering": "Laddar…",
+        "heat": "Värmer",
+        "cool": "Kyler",
+        "heat_cool": "Värmer och kyler",
+        "auto": "Automatisk",
+        "drying": "Torkar luften",
+        "fan_only": "Endast fläkt",
+        "running": "Igång",
+        "unavailable": "Svarar inte",
+        "unknown": "Okänd"
+      },
+      "kinds": {
+        "light": "Belysning",
+        "switch": "Uttag och strömbrytare",
+        "fan": "Fläktar",
+        "humidifier": "Luftfuktare",
+        "cover": "Persienner, rullgardiner och garageportar",
+        "valve": "Ventiler",
+        "lock": "Lås",
+        "climate": "Värme och luftkonditionering",
+        "media_player": "Musik och tv-apparater",
+        "scene": "Scener",
+        "script": "Skript",
+        "button": "Knappar",
+        "sensor": "Sensorer",
+        "binary_sensor": "Sensorer med två tillstånd",
+        "person": "Personer"
+      }
     }
   },
   "signInProtection": {

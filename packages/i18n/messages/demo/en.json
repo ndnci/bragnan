@@ -266,5 +266,19 @@
     "menuAsked": "Propose five dinners for the week, with what is in season, and the list of what to buy.",
     "menuSaid": "1. **Monday**: leek and potato soup\n2. **Tuesday**: pasta with peas and mint\n3. **Wednesday**: roast chicken, new carrots\n4. **Thursday**: spinach omelette\n5. **Friday**: baked fish, asparagus\n\nThe list of what to buy is in the tasks of this space.",
     "bins": "Bins to take out"
+  },
+  "home": {
+    "livingLamp": "Living room lamp",
+    "heating": "Heating",
+    "frontDoor": "Front door",
+    "shutter": "Bedroom shutter",
+    "garage": "Garage",
+    "radio": "Kitchen radio",
+    "garden": "Garden",
+    "goodNight": "Good night",
+    "hallway": "Hallway light",
+    "washing": "Washing machine",
+    "window": "Kitchen window",
+    "power": "Power used now"
   }
 }

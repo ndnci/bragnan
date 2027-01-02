@@ -3172,7 +3172,8 @@
         "not_json": "{api} hat mit etwas geantwortet, das keine Daten enthält.",
         "misfit": "Was {api} geantwortet hat, passt nicht hierher.",
         "way_out": "Der für APIs gewählte Internet-Ausgang hat nichts durchgelassen. Prüfe ihn oder schalte ihn unter „Internet-Ausgänge“ aus.",
-        "address_refused": "Diese API lehnt die Adresse des Servers ab. Ein Internet-Ausgang kann helfen: Wähle unter „Internet-Ausgänge“ einen für APIs."
+        "address_refused": "Diese API lehnt die Adresse des Servers ab. Ein Internet-Ausgang kann helfen: Wähle unter „Internet-Ausgänge“ einen für APIs.",
+        "not_a_home": "{api} ist kein Home Assistant."
       }
     },
     "media": {
@@ -17505,6 +17506,16 @@
       "title": "„{name}“ pausieren?",
       "what": "Sie antwortet nicht mehr in diesem Bereich. {who} wird benachrichtigt und ist der Einzige, der sie wieder einschalten kann.",
       "do": "Pausieren"
+    },
+    "deviceUnlock": {
+      "title": "„{name}“ entsperren?",
+      "what": "Das Schloss öffnet sich jetzt. Wer an der Tür steht, kann hereinkommen.",
+      "do": "Entsperren"
+    },
+    "deviceOpen": {
+      "title": "„{name}“ öffnen?",
+      "what": "Es öffnet sich jetzt und bleibt offen, bis jemand es schließt.",
+      "do": "Öffnen"
     }
   },
   "brief": {
@@ -18435,6 +18446,10 @@
       "terminal": {
         "name": "Terminal",
         "about": "Befehle auf dem Server eingeben. Für die, die dieses Bragnan betreiben, jedes Mal mit einem Code."
+      },
+      "devices": {
+        "name": "Vernetztes Zuhause",
+        "about": "Die Lichter, die Rollläden, die Heizung und die Sensoren deines Home Assistant, mit ihren Schaltflächen."
       }
     },
     "groups": {
@@ -18514,7 +18529,12 @@
       "travel": "Reisen",
       "trip": "Reise nach Porto",
       "weekend": "Wie wird das Wetter dieses Wochenende?",
-      "what": "Was"
+      "what": "Was",
+      "lamp": "Wohnzimmerlampe",
+      "heating": "Heizung",
+      "shutter": "Schlafzimmerrollladen",
+      "frontDoor": "Haustür",
+      "evening": "Ruhiger Abend"
     },
     "tile": {
       "add": "Widget hinzufügen",
@@ -19368,6 +19388,96 @@
       "wish": "Deine Anfrage",
       "addPicture": "Ein Bild hinzufügen",
       "optional": "Optional"
+    },
+    "devices": {
+      "which": "Zuhause",
+      "whichChoose": "Ein Zuhause wählen",
+      "devices": "Geräte",
+      "devicesAbout": "Lichter, Steckdosen, Rollläden, Schlösser, Heizung, Szenen, Sensoren: in der Reihenfolge, die du wählst. Sie werden nur bedient, wenn du drückst.",
+      "devicesChoose": "Geräte wählen",
+      "devicesNone": "Home Assistant hat kein Gerät mit diesem Namen.",
+      "none": "Verbinde zuerst deinen Home Assistant: seine Adresse und einen Schlüssel, den du dort in deinem Profil erstellst. Der Schlüssel bleibt in deinem Tresor.",
+      "connect": "Home Assistant verbinden",
+      "notYours": "Das sind die Geräte eines fremden Zuhauses: Nur die Person, die es verbunden hat, sieht sie.",
+      "readOnly": "Deine Verbindung zu Home Assistant liest nur: Von hier aus kann nichts bedient werden.",
+      "readOnlyFields": "Deine Verbindung zu Home Assistant liest nur. Damit du deine Geräte von einer Seite aus bedienen kannst, erlaube ihr in deinen APIs, Dinge zu ändern.",
+      "allow": "Änderungen erlauben",
+      "gone": "{count, plural, one {Home Assistant hat dieses Gerät nicht mehr:} other {Home Assistant hat diese Geräte nicht mehr:}}",
+      "notDone": "{name} hat es nicht ausgeführt.",
+      "code": "Es verlangt einen Code: Verwende Home Assistant",
+      "now": "{degrees} jetzt",
+      "again": "Erneut versuchen",
+      "againAbout": "Fragt deinen Home Assistant sofort.",
+      "level": "Stufe von {name}",
+      "warmer": "{name}: wärmer",
+      "colder": "{name}: kälter",
+      "turnOn": "Einschalten",
+      "turnOff": "Ausschalten",
+      "does": {
+        "on": "{name} einschalten",
+        "off": "{name} ausschalten",
+        "open": "{name} öffnen",
+        "close": "{name} schließen",
+        "stop": "{name} stoppen",
+        "lock": "{name} verriegeln",
+        "unlock": "{name} entsperren",
+        "run": "{name} starten",
+        "play": "Auf {name} abspielen",
+        "pause": "{name} pausieren"
+      },
+      "states": {
+        "on": "Ein",
+        "off": "Aus",
+        "open": "Offen",
+        "closed": "Geschlossen",
+        "opening": "Öffnet…",
+        "closing": "Schließt…",
+        "locked": "Verriegelt",
+        "unlocked": "Entriegelt",
+        "locking": "Wird verriegelt…",
+        "unlocking": "Wird entriegelt…",
+        "jammed": "Blockiert",
+        "detected": "Erkannt",
+        "clear": "Nichts erkannt",
+        "low": "Niedrig",
+        "normal": "Normal",
+        "connected": "Verbunden",
+        "disconnected": "Getrennt",
+        "wet": "Nass",
+        "dry": "Trocken",
+        "home": "Zuhause",
+        "away": "Abwesend",
+        "playing": "Wiedergabe",
+        "paused": "Pausiert",
+        "idle": "Leerlauf",
+        "buffering": "Lädt…",
+        "heat": "Heizt",
+        "cool": "Kühlt",
+        "heat_cool": "Heizen und Kühlen",
+        "auto": "Automatisch",
+        "drying": "Luftentfeuchtung",
+        "fan_only": "Nur Lüfter",
+        "running": "Läuft",
+        "unavailable": "Antwortet nicht",
+        "unknown": "Unbekannt"
+      },
+      "kinds": {
+        "light": "Lampen",
+        "switch": "Steckdosen und Schalter",
+        "fan": "Ventilatoren",
+        "humidifier": "Luftbefeuchter",
+        "cover": "Rollläden, Jalousien und Garagentore",
+        "valve": "Ventile",
+        "lock": "Schlösser",
+        "climate": "Heizung und Klimaanlage",
+        "media_player": "Musik und Fernseher",
+        "scene": "Szenen",
+        "script": "Skripte",
+        "button": "Tasten",
+        "sensor": "Sensoren",
+        "binary_sensor": "Sensoren mit zwei Zuständen",
+        "person": "Personen"
+      }
     }
   },
   "signInProtection": {

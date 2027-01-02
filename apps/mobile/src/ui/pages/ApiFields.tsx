@@ -25,7 +25,7 @@ const HOUR = 60;
 /** A list needs a value for what is the whole answer, whose pointer is empty. */
 const WHOLE = "whole";
 
-function useConnections(enabled = true) {
+export function useConnections(enabled = true) {
   const api = useApi();
   const { instance } = useApp();
   return useQuery({
@@ -179,15 +179,19 @@ export function ApiFields({
 type LiveProblem = Parameters<ReturnType<typeof useTranslations<"views.live">>>[0] & `problems.${string}`;
 
 /** Why nothing was read, in words. */
-function ApiProblem({ code, api }: { code: string; api?: string }) {
+export function useApiProblem() {
   const t = useTranslations("shared.pages.data.api");
   const tl = useTranslations("views.live");
-  const name = api ?? t("yourApi");
-  if (code === "ask") return t("ask");
-  if (code === "nothing_there") return t("nothingThere", { api: name });
-  const key = `problems.${code}` as LiveProblem;
-  return tl.has(key) ? tl(key, { api: name }) : t("old");
+  return (code: string, api?: string): string => {
+    const name = api ?? t("yourApi");
+    if (code === "ask") return t("ask");
+    if (code === "nothing_there") return t("nothingThere", { api: name });
+    const key = `problems.${code}` as LiveProblem;
+    return tl.has(key) ? tl(key, { api: name }) : t("old");
+  };
 }
+
+const ApiProblem = ({ code, api }: { code: string; api?: string }) => useApiProblem()(code, api);
 
 /** How fresh it is, and why it is not when it could not be read; its owner can ask for it at once. */
 export function ReadingOf({ value, always }: { value: PageValue; always?: boolean }) {

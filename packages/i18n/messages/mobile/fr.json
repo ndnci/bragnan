@@ -290,7 +290,8 @@
         "not_json": "La réponse de {api} ne contient pas de données lisibles.",
         "misfit": "La réponse de {api} ne correspond pas à ce qui était prévu ici.",
         "way_out": "La voie de sortie choisie pour les API n’a rien laissé passer. Vérifiez-la, ou désactivez-la, dans Voies de sortie.",
-        "address_refused": "Cette API refuse l’adresse du serveur. Une voie de sortie peut aider : choisissez-en une pour les API dans Voies de sortie."
+        "address_refused": "Cette API refuse l’adresse du serveur. Une voie de sortie peut aider : choisissez-en une pour les API dans Voies de sortie.",
+        "not_a_home": "{api} n’est pas un Home Assistant."
       }
     },
     "media": {
