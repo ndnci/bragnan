@@ -131,17 +131,20 @@ async fn show(db: &Db, who: Scope, id: Uuid) {
     .unwrap();
 }
 
-/// Its time has come: another one each time, as there is one run for each.
+/// Its time has come, once more. There is one run for each time, to the second, and the tests go faster than that: the
+/// times of the runs so far are forgotten.
 async fn due(db: &Db, id: Uuid) {
-    sqlx::query(
-        "UPDATE automations SET next_run_at = $2 - interval '1 second' *
-           (SELECT count(*) FROM automation_runs WHERE automation_id = $1) WHERE id = $1",
-    )
-    .bind(id)
-    .bind(OffsetDateTime::now_utc() - Duration::seconds(5))
-    .execute(db.system())
-    .await
-    .unwrap();
+    sqlx::query("UPDATE automation_runs SET dedup_key = id::text WHERE automation_id = $1")
+        .bind(id)
+        .execute(db.system())
+        .await
+        .unwrap();
+    sqlx::query("UPDATE automations SET next_run_at = $2 WHERE id = $1")
+        .bind(id)
+        .bind(OffsetDateTime::now_utc() - Duration::seconds(5))
+        .execute(db.system())
+        .await
+        .unwrap();
 }
 
 /// What is under way is answered: what was asked.
