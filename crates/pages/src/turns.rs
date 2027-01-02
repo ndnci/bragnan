@@ -1,7 +1,7 @@
 //! The widget that says whose turn it is (ADR-0304): what it keeps, and what a press does to it. How the turns go is in
 //! `bragnan_core::turns`.
 
-use bragnan_core::error::{Error, ErrorKind};
+use bragnan_core::error::Error;
 use bragnan_core::turns::{MAX_COUNT, Order, Rhythm, Swap, Turn, day, rhythm};
 use bragnan_db::{Tx, db_err, sqlx};
 use serde_json::{Map, Value, json};
@@ -38,7 +38,7 @@ pub(crate) fn checked(given: &Map<String, Value>, today: Date) -> Result<Map<Str
         .iter_mut()
         .zip(given["items"].as_array().into_iter().flatten())
     {
-        for key in ["user", "group"] {
+        for key in ["user", "group", "gone"] {
             if let Some(v) = said.get(key) {
                 kept[key] = v.clone();
             }
@@ -101,7 +101,10 @@ pub(crate) fn checked(given: &Map<String, Value>, today: Date) -> Result<Map<Str
     let turn = Turn {
         from: from.to_string(),
         first: first
-            .or_else(|| people[0]["id"].as_str())
+            .or_else(|| {
+                let first = people.iter().find(|p| p["gone"] != true);
+                first.unwrap_or(&people[0])["id"].as_str()
+            })
             .unwrap_or_default()
             .to_owned(),
         count: match said["count"].as_i64() {
@@ -172,7 +175,8 @@ pub(crate) async fn act(tx: &mut Tx, page: Uuid, id: Uuid, req: &ItemRequest) ->
     }
     let today = items::day_of(tx, req.day.as_deref()).await?;
     let mut order = Order::read(&tile.config)
-        .ok_or_else(|| Error::new(ErrorKind::Internal, "This widget cannot be read."))?;
+        // Nobody takes part any more: there is no turn to pass.
+        .ok_or_else(|| Error::field("turn", "invalid"))?;
     let n = order.now(today);
     // Two people press at once, or one twice: the second one meant a turn that is over.
     if req.item.as_deref().is_some_and(|seen| seen != order.who(n)) {

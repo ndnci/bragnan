@@ -129,7 +129,9 @@ fn holds(tile: &Value) -> String {
     }
     if text(tile, "kind") == "turns" {
         let now = turns::day(&today()).and_then(|day| turns::told(config, day));
-        let whose = now.map_or_else(String::new, |(who, until, after)| {
+        // Every account is closed or out of reach (ADR-0308).
+        let nobody = || "nobody takes turns any more".to_owned();
+        let whose = now.map_or_else(nobody, |(who, until, after)| {
             let until = until.map(|d| format!(" until {d}")).unwrap_or_default();
             let after = after.map(|a| format!(", then {a}")).unwrap_or_default();
             format!("{who}{until}{after}")

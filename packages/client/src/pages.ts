@@ -343,6 +343,8 @@ export interface TileItem {
   /** Of somebody who takes turns: their account here; `group`, when everyone of a group brought them. */
   user?: string;
   group?: boolean;
+  /** Their account is closed or out of reach: they take no turn until they are back. */
+  gone?: boolean;
 }
 /** What a button does (ADR-0288). */
 export const ACTS = ["page", "value", "ask", "automation"] as const;

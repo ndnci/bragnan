@@ -177,11 +177,13 @@ async fn today(tx: &mut Tx, page: &Page) -> Result<HashMap<Uuid, String>, Error>
     let today = pages::today(tx).await?;
     for tile in &page.tiles {
         let words = match tile.kind.as_str() {
-            "turns" => turns::told(&tile.config, today).map(|(who, until, after)| {
-                let until = until.map(|d| format!(" until {d}")).unwrap_or_default();
-                let after = after.map(|a| format!(", then {a}")).unwrap_or_default();
-                format!(" · now: {who}{until}{after}")
-            }),
+            "turns" => turns::told(&tile.config, today)
+                .map(|(who, until, after)| {
+                    let until = until.map(|d| format!(" until {d}")).unwrap_or_default();
+                    let after = after.map(|a| format!(", then {a}")).unwrap_or_default();
+                    format!(" · now: {who}{until}{after}")
+                })
+                .or_else(|| Some(" · nobody takes turns any more".to_owned())),
             "habits" => {
                 let day = today.to_string();
                 let days = pages::habits::days(tx, page.id, tile.id).await?.days;
@@ -716,7 +718,7 @@ fn shows() -> Map<String, Value> {
         },
         "way": { "type": "string", "enum": ["walk", "bike", "car", "transit"], "description": "For map: how one goes from a place to the next" },
         "items": {
-            "type": "array", "maxItems": 100, "description": "For checklist, poll, habits and turns (the people): all the lines, in their order. Keep the `id` of those that stay, or what was ticked is lost. For turns, `@Nora Lind` is somebody who has an account here, among the people of the page and of the user's shared spaces: they are told when it is their turn; a name alone is anyone",
+            "type": "array", "maxItems": 100, "description": "For checklist, poll, habits and turns (the people): all the lines, in their order. Keep the `id` of those that stay, or what was ticked is lost. For turns, `@Nora Lind` is somebody who has an account here, among the people of the page and of the user's shared spaces: they are told when it is their turn; a name alone is anyone; one that is `gone` has a closed account or can no longer open the page, and takes no turn",
             "items": {
                 "type": "object",
                 "properties": { "id": { "type": "string", "maxLength": 12 }, "text": { "type": "string", "maxLength": 200 },

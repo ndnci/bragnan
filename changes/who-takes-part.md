@@ -1,5 +1,5 @@
 ### Pages
-- **Who takes part in "Whose turn"**: besides names written by hand, type `@` to choose people who have an account, or take everyone who can open the page or everyone in a shared space. Whoever joins or leaves later is followed by itself, and the turn stays with the same person.
+- **Who takes part in "Whose turn"**: people are badges with their picture. Besides names written by hand, type `@` to choose people who have an account, or take everyone who can open the page or everyone in a shared space. Whoever joins or leaves later is followed by itself, and the turn stays with the same person. Somebody whose account is closed takes no turn.
 
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/daaf9535-5752-4d04-bc5c-6172f70557ae"><img src="https://github.com/user-attachments/assets/9342900f-2d7a-4a12-a3ce-472164c056c4" alt="An @ opens the list of those who have an account: who can open the page, then a shared space" width="438"></picture>
 

@@ -68,6 +68,10 @@ pub struct Tile {
     #[sqlx(skip)]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub told: Option<bool>,
+    /// Of turns: those who take part under their account, as the caller sees them.
+    #[sqlx(skip)]
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub faces: Vec<people::PagePerson>,
 }
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow, ToSchema)]

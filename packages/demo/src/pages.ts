@@ -36,6 +36,8 @@ export const HOUSE = {
   workspace_id: "018f0000-0000-7000-8000-00000000a003",
   name: "Our house",
 };
+/** How those two look, everywhere the demo shows them. */
+const FACES: Record<string, string> = { [NORA.user_id]: "f2", [ELIAS.user_id]: "m3" };
 const OTHERS = [HOUSE, ELIAS, NORA];
 
 /** The domain an administrator kept for a page, and which one is there. */
@@ -66,7 +68,8 @@ const AS_FIRST = { fit: "fill", blurred: false, veil: "medium", gone: false };
 type Share = (typeof OTHERS)[number] & { id: string; can_change: boolean };
 type Web = Item & { page_id: string };
 type Mark = { item: string; by: string | null };
-export type Tile = Item & Place & { kind: string; config: Item; marks: Mark[]; told?: boolean };
+export type Tile = Item &
+  Place & { kind: string; config: Item; marks: Mark[]; told?: boolean; faces?: PagePerson[] };
 export type Page = Item & { id: string; tiles: Tile[] };
 /** What a page looks like and holds: what going back to an earlier version changes (ADR-0291). */
 type Was = { name: string; icon: unknown; colour: unknown; picture: unknown; tiles: Tile[] };
@@ -141,14 +144,25 @@ export class DemoPages {
 
   private me(): PagePerson {
     const user = this.state.object("/api/v1/me")?.user;
-    const { id, display_name } = isItem(user) ? user : {};
-    return { user: text(id), name: text(display_name) };
+    const { id, display_name, avatar } = isItem(user) ? user : {};
+    const { drawn, picture_url } = isItem(avatar) ? avatar : {};
+    const look = { drawn: text(drawn) || null, picture_url: text(picture_url) || null };
+    return { user: text(id), name: text(display_name), avatar: look };
+  }
+
+  /** Everyone of the shared space. */
+  private house(): PagePerson[] {
+    const others = [NORA, ELIAS].map(({ user_id, name }) => ({
+      user: user_id,
+      name,
+      avatar: { drawn: FACES[user_id], picture_url: null },
+    }));
+    return [this.me(), ...others];
   }
 
   /** Whom a widget of turns can name (ADR-0308): who sees the page, and everyone of the shared space. */
   private people(page: Page, q: string): PagePeople {
-    const others = [NORA, ELIAS].map(({ user_id, name }) => ({ user: user_id, name }));
-    const house = [this.me(), ...others];
+    const house = this.house();
     const shares = this.shares.get(page.id) ?? [];
     const whole = shares.some((s) => s.workspace_id !== null);
     const sees = (p: PagePerson) => p === house[0] || whole || shares.some((s) => s.user_id === p.user);
@@ -163,6 +177,12 @@ export class DemoPages {
   private toldOf(tile: Pick<Tile, "config"> & { told?: unknown }): boolean | undefined {
     const items = (tile.config.items ?? []) as { user?: string }[];
     return items.some((i) => i.user && i.user === this.me().user) ? tile.told !== false : undefined;
+  }
+
+  /** Those who take turns under their account. */
+  private facesOf(config: Item): PagePerson[] {
+    const items = (config.items ?? []) as { user?: string }[];
+    return this.house().filter((p) => items.some((i) => i.user === p.user));
   }
 
   private person(): { features?: unknown; preferences?: Item } {
@@ -630,6 +650,7 @@ export class DemoPages {
         colour: text(input.colour) || null,
         config,
         told: this.toldOf({ config }),
+        faces: this.facesOf(config),
         marks: [],
         x,
         y,
@@ -892,6 +913,7 @@ export class DemoPages {
         const left = new Set(((tile.config.items ?? []) as { id: string }[]).map((i) => i.id));
         tile.marks = tile.marks.filter((m) => left.has(m.item));
         tile.told = this.toldOf(tile);
+        tile.faces = this.facesOf(tile.config);
       }
       return this.changed(page);
     }

@@ -232,6 +232,16 @@ async fn a_form_offers_those_of_the_page_and_of_the_spaces_in_common() {
         all(lab.ada, "CLE").await,
         (vec![], vec![("Choir".into(), strings(&["Cleo"]))])
     );
+    // With how they look.
+    sqlx::query("UPDATE users SET avatar_drawn = 'm2' WHERE id = $1")
+        .bind(lab.bob.user_id)
+        .execute(lab.db.system())
+        .await
+        .unwrap();
+    let mut tx = lab.db.scoped(lab.ada).await.unwrap();
+    let found = offered(&mut tx, lab.page, "bob").await.unwrap();
+    assert_eq!(found.page[0].avatar.drawn.as_deref(), Some("m2"));
+    drop(tx);
     // Who does not see the page finds nobody, and who only sees it neither.
     assert_eq!(all(lab.cleo, "").await, (vec![], vec![]));
     sqlx::query("UPDATE page_shares SET can_change = false")
@@ -432,7 +442,7 @@ async fn a_press_tells_at_once_whoever_gets_the_turn() {
     assert_eq!(lab.told(lab.bob).await.len(), 2);
     lab.press(lab.bob, made.id, "skip").await;
     sweep(pool, night, Some(made.id)).await.unwrap();
-    // An account that is closed stays as a name, and is told nothing.
+    // Whose account is closed stays on the list, takes no turn, and is told nothing.
     sqlx::query("UPDATE users SET disabled_at = now() WHERE id = $1")
         .bind(lab.bob.user_id)
         .execute(pool)
@@ -440,7 +450,22 @@ async fn a_press_tells_at_once_whoever_gets_the_turn() {
         .unwrap();
     let now = lab.seen(lab.ada, made.id).await;
     assert_eq!(names(&now), ["Ada", "Bob"]);
-    assert_eq!(now.config["items"][1]["user"], Value::Null);
+    assert_eq!(now.config["items"][1]["gone"], json!(true));
     lab.press(lab.ada, made.id, "done").await;
     assert_eq!(sweep(pool, noon(0), None).await.unwrap(), 0);
+    let now = lab.seen(lab.ada, made.id).await;
+    assert_eq!(whose(&now), "Ada");
+    assert_eq!(now.faces.len(), 1);
+    // Saved again as it is, the line stays; opened again, the account takes its turns as before.
+    let kept = lab.set(lab.ada, made.id, now.config.clone()).await.unwrap();
+    assert_eq!(kept.config["items"], now.config["items"]);
+    sqlx::query("UPDATE users SET disabled_at = NULL WHERE id = $1")
+        .bind(lab.bob.user_id)
+        .execute(pool)
+        .await
+        .unwrap();
+    let now = lab.seen(lab.ada, made.id).await;
+    assert_eq!(now.config["items"][1]["gone"], Value::Null);
+    lab.press(lab.ada, made.id, "done").await;
+    assert_eq!(whose(&lab.seen(lab.ada, made.id).await), "Bob");
 }

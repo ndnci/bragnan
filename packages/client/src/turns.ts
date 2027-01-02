@@ -2,7 +2,7 @@
 // (`crates/pages/src/turns.rs`), and `contracts/turns.json` holds cases for both.
 
 import { addDays } from "./calendar";
-import { daysTo, linesOf, type TileConfig, type TileItem } from "./pages";
+import { daysTo, type TileConfig, type TileItem } from "./pages";
 
 /** How the turn goes on: every so many days, weeks or months, or when it is done. */
 export const RHYTHMS = ["day", "week", "month", "done"] as const;
@@ -44,9 +44,12 @@ export function monthsLater(day: string, months: number): string {
   return new Date(Date.UTC(y, m - 1 + months, Math.min(d, last))).toISOString().slice(0, 10);
 }
 
+/** Those who take turns: without who has a closed account, or one that is out of reach (ADR-0308). */
+export const taking = (config: TileConfig): TileItem[] => (config.items ?? []).filter((p) => !p.gone);
+
 /** Whose turn it is on that day; nothing without people. */
 export function turnNow(config: TileConfig, today: string): TurnNow | null {
-  const people = config.items ?? [];
+  const people = taking(config);
   const turn = config.turn;
   if (!turn || people.length === 0) return null;
   const every = rhythmOf(config);
@@ -79,22 +82,31 @@ export function turnNow(config: TileConfig, today: string): TurnNow | null {
   return { who, since, until: starts(now + 1), ahead: since !== null && since > today, then };
 }
 
+/** Somebody looked for with an `@` and not found: to be chosen in the list, or taken off. */
+export const isStranger = (person: TileItem): boolean => !person.user && person.text.startsWith("@");
+
 /** What it needs before it can be kept is there: without anyone said, it is the turn of the first, from today. */
 export function turnsReady(config: TileConfig): boolean {
   const people = config.items ?? [];
   // A group can be one person for now: the others come to it later.
   const least = config.with?.length ? 1 : LEAST_PEOPLE;
   const enough = people.length >= least && people.length <= MOST_PEOPLE;
-  return !!config.text?.trim() && enough && strangers(people).length === 0;
+  return !!config.text?.trim() && enough && !people.some(isStranger);
 }
 
 /** Everyone who can open the page, among the groups of a widget (`with`); the others are ids of shared spaces. */
 export const WHOLE_PAGE = "page";
 
+/** What shows somebody: their picture, else a drawn avatar, else their initials. */
+export interface PersonLook {
+  drawn?: string | null;
+  picture_url?: string | null;
+}
 /** Somebody with an account, and whom a form can name (`crates/pages/src/people.rs`). */
 export interface PagePerson {
   user: string;
   name: string;
+  avatar?: PersonLook;
 }
 export interface PagePeople {
   page: PagePerson[];
@@ -108,70 +120,72 @@ export const lineOf = ({ user, name }: PagePerson): TileItem => ({
   user,
 });
 
-/** The people of a widget as they are written in a form: one per line, `@` before an account. Those of a group are not there. */
-export const writtenPeople = (people: readonly TileItem[]): string =>
-  people
-    .filter((p) => !p.group)
-    .map((p) => (p.user ? `@${p.text}` : p.text))
-    .join("\n");
+const everyone = (offered: PagePeople | undefined): PagePerson[] => [
+  ...(offered?.page ?? []),
+  ...(offered?.spaces ?? []).flatMap((s) => s.people),
+];
 
-/** `@` lines that name nobody of the list: a person is chosen in it. */
-export const strangers = (people: readonly TileItem[]): TileItem[] =>
-  people.filter((p) => !p.user && p.text.startsWith("@"));
+/** How each account looks, from what the widget and the lists of the form say. */
+export const looksOf = (...all: (readonly PagePerson[] | undefined)[]): Map<string, PersonLook> =>
+  new Map(all.flatMap((people) => (people ?? []).flatMap((p) => (p.avatar ? [[p.user, p.avatar]] : []))));
+
+/** What is looked for among the accounts from what is typed, and whether only an account is meant (`@`). */
+export function soughtIn(typed: string): { said: string; account: boolean } {
+  const words = typed.trimStart();
+  const account = words.startsWith("@");
+  return { said: (account ? words.slice(1) : words).trim(), account };
+}
 
 /**
- * Who takes turns from what is written in a form: the names, the accounts (`picked`: those the person chose, and those that
- * were there), then everyone of the groups, each person once.
+ * The people in what was typed or pasted, one per line or between commas: names, and the whole name of an account after an `@`
+ * when only one has it. `left`: what is after an `@` and names nobody, to be chosen in the list.
  */
-export function peopleIn(
+export function peopleTyped(
   text: string,
+  offered: PagePeople | undefined,
+): { people: TileItem[]; left: string } {
+  const people: TileItem[] = [];
+  const left: string[] = [];
+  for (const part of text.split(/[\n,;]/)) {
+    const { said, account } = soughtIn(part);
+    if (!account) {
+      if (said) people.push({ text: said });
+      continue;
+    }
+    const called = everyone(offered).filter((p) => p.name.toLowerCase() === said.toLowerCase());
+    const [one] = called;
+    if (one && called.every((p) => p.user === one.user)) people.push(lineOf(one));
+    else left.push(part.trim());
+  }
+  return { people, left: left.join(", ") };
+}
+
+/** Those a person chose, one by one: not those a group brings. */
+export const chosenIn = (people: readonly TileItem[] | undefined): TileItem[] =>
+  (people ?? []).filter((p) => !p.group);
+
+/** `chosen`, with more people at the end: the same account once. */
+export function withMore(chosen: readonly TileItem[], more: readonly TileItem[]): TileItem[] {
+  const all = [...chosen];
+  for (const p of more) if (!p.user || !all.some((a) => a.user === p.user)) all.push(p);
+  return all;
+}
+
+/** Everyone of a widget: those who were chosen, then everyone of the groups, each account once. */
+export function withGroups(
+  chosen: readonly TileItem[],
   was: readonly TileItem[],
-  picked: readonly PagePerson[],
   groups: readonly string[],
   offered: PagePeople | undefined,
 ): TileItem[] {
-  const known = [...was.flatMap((w) => (w.user ? [{ user: w.user, name: w.text }] : [])), ...picked];
-  const near = [...(offered?.page ?? []), ...(offered?.spaces ?? []).flatMap((s) => s.people)];
-  // A whole name typed by hand, when only one account has it.
-  const alone = (name: string) => {
-    const called = near.filter((p) => p.name === name);
-    return called.every((p) => p.user === called[0]?.user) ? called.slice(0, 1) : [];
-  };
-  const taken = new Set<string>();
-  const written = linesOf(
-    text,
-    was.filter((w) => !w.user),
-  ).flatMap((line): TileItem[] => {
-    if (!line.text.startsWith("@")) return [line];
-    const name = line.text.slice(1).trim();
-    const same = [...known, ...alone(name)].filter((k) => k.name === name);
-    // Two people with the same name: the first line is the first one.
-    const who = same.find((k) => !taken.has(k.user));
-    if (!who) return same.length ? [] : [{ text: line.text }];
-    taken.add(who.user);
-    return [lineOf(who)];
-  });
-  const brought = groups.flatMap((g): PagePerson[] => {
+  const all = withMore([], chosen);
+  for (const g of groups) {
     const people = g === WHOLE_PAGE ? offered?.page : offered?.spaces.find((s) => s.id === g)?.people;
     // Not read yet, or a space this person is not in: those who were there stay.
-    return people ?? was.flatMap((w) => (w.group && w.user ? [{ user: w.user, name: w.text }] : []));
-  });
-  const others = brought.flatMap((p): TileItem[] => {
-    if (taken.has(p.user)) return [];
-    taken.add(p.user);
-    return [{ ...lineOf(p), group: true }];
-  });
-  return [...written, ...others.slice(0, Math.max(0, MOST_PEOPLE - written.length))];
-}
-
-/** What is typed after an `@` on the line of the cursor, and where that line is; nothing without one. */
-export function mentionAt(text: string, at: number): { said: string; from: number; to: number } | null {
-  const from = text.lastIndexOf("\n", at - 1) + 1;
-  const end = text.indexOf("\n", at);
-  const to = end < 0 ? text.length : end;
-  const line = text.slice(from, at);
-  const words = line.trimStart();
-  return words.startsWith("@") ? { said: words.slice(1).trim(), from, to } : null;
+    const brought = people ? people.map((p) => ({ ...lineOf(p), group: true })) : was.filter((w) => w.group);
+    for (const p of brought) if (all.length < MOST_PEOPLE && !all.some((a) => a.user === p.user)) all.push(p);
+  }
+  return all;
 }
 
 /** What a person is called in a form: one that was just typed has no id yet, and goes by its words. */
@@ -186,7 +200,7 @@ export function turnInForm(
   was: TileConfig,
   today: string,
 ): { who: TileItem | undefined; since: string } {
-  const people = config.items ?? [];
+  const people = taking(config);
   const whose = turnNow(was, today);
   const same = whose !== null && config.turn === was.turn;
   const first = same

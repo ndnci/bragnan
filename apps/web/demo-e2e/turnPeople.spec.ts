@@ -21,9 +21,10 @@ const added = async (page: Page, kind: RegExp) => {
 };
 const tile = (page: Page, kind: string) => page.locator(`[data-testid="page-tile"][data-kind="${kind}"]`);
 
-/** What is in the field of names, a line each. */
-const lines = async (page: Page) =>
-  (await page.getByLabel("Who takes turns").inputValue()).split("\n").filter(Boolean);
+/** The badges of the field, in their order. */
+const badges = (page: Page) => page.getByRole("dialog").locator('[data-testid="person"]:not([data-group])');
+/** Their names, without the initials that stand for a picture. */
+const named = (page: Page) => badges(page).locator('[dir="auto"]');
 
 for (const theme of ["light", "dark"] as const)
   test(`people with an account and whole groups take turns, ${theme}`, async ({ page }) => {
@@ -31,32 +32,57 @@ for (const theme of ["light", "dark"] as const)
     await added(page, /^Whose turn/);
     const window = page.getByRole("dialog");
     await window.getByLabel("What there is to do").fill("Mow the lawn");
-    const names = window.getByLabel("Who takes turns");
+    const names = window.getByRole("combobox", { name: "Who takes turns" });
     await names.click();
-    await names.pressSequentially("Gran\n@");
+    // Anyone's name, without an account: Enter makes a badge of it.
+    await names.pressSequentially("Gran");
+    await expect(page.getByRole("option", { name: /Add “Gran”/ })).toBeVisible();
+    await page.keyboard.press("Enter");
+    await expect(named(page)).toHaveText(["Gran"]);
+    await names.pressSequentially("@");
     await expect(page.getByRole("option", { name: "Elias Berg" }).first()).toBeVisible();
     await expect(page.getByText("On this page", { exact: true })).toBeVisible();
     await expect(page.getByText("Our house", { exact: true })).toBeVisible();
+    // Everyone is shown with their face.
+    await expect(
+      page.getByRole("option", { name: "Nora Lind" }).first().locator("[data-avatar=f2]"),
+    ).toBeVisible();
     await shot(page, `people-list-${theme}`);
-    // With the keyboard alone: what is typed is looked for, and the line says the name.
+    // With the keyboard alone: what follows the @ is looked for, and Enter takes the first one.
     await names.pressSequentially("nor");
     await expect(page.getByRole("option", { name: "Elias Berg" })).toHaveCount(0);
     await expect(page.getByRole("option", { name: "Nora Lind" }).first()).toBeVisible();
-    await page.keyboard.press("ArrowDown");
     await page.keyboard.press("Enter");
-    await expect.poll(() => lines(page)).toEqual(["Gran", "@Nora Lind"]);
+    await expect(named(page)).toHaveText(["Gran", "Nora Lind"]);
+    await expect(badges(page).last().locator("[data-avatar=f2]")).toBeVisible();
     await expect(page.getByRole("option")).toHaveCount(0);
-    // An Enter in the field is a line, as everywhere.
+    // Somebody who is looked for and not found has to be chosen, or taken off.
     await names.pressSequentially("@nobody here");
     await expect(page.getByText(/Nobody by that name here/)).toBeVisible();
     await names.blur();
     await expect(window.getByText(/choose somebody in the list/)).toBeVisible();
     await expect(window.getByRole("button", { name: "Add a widget" })).toBeDisabled();
-    await names.fill("Gran\n@Nora Lind\n");
-    await names.blur();
+    await window.getByRole("button", { name: "Take @nobody here off" }).click();
+    // Several names pasted at once; the last one goes with Backspace.
+    await names.fill("Uncle Jo, Kim,");
+    await expect(named(page)).toHaveText(["Gran", "Nora Lind", "Uncle Jo", "Kim"]);
+    await names.press("Backspace");
+    await expect(named(page)).toHaveText(["Gran", "Nora Lind", "Uncle Jo"]);
+    // Their places: by the menu of a badge, and dragged.
+    await window.getByRole("button", { name: "Nora Lind: move or take off" }).click();
+    await expect(page.getByRole("menuitem")).toHaveText(["Move earlier", "Move later", "Take off"]);
+    await shot(page, `people-badge-${theme}`);
+    await page.getByRole("menuitem", { name: "Move earlier" }).click();
+    await expect(named(page)).toHaveText(["Nora Lind", "Gran", "Uncle Jo"]);
+    await badges(page).first().getByText("Nora Lind").hover();
+    await page.mouse.down();
+    const to = (await badges(page).nth(1).boundingBox())!;
+    await page.mouse.move(to.x + to.width / 2 + 10, to.y + to.height / 2, { steps: 8 });
+    await page.mouse.up();
+    await expect(named(page)).toHaveText(["Gran", "Nora Lind", "Uncle Jo"]);
+    await expect(page.getByRole("menuitem")).toHaveCount(0);
 
     await window.getByText("None: only the names below").click();
-    await shot(page, `people-groups-${theme}`);
     await page.getByRole("option", { name: "Everyone in Our house" }).click();
     await page.keyboard.press("Escape");
     await expect(window.getByTestId("brought")).toContainText("Elias Berg");

@@ -8,20 +8,24 @@ import { type TileConfig, type TileItem } from "@bragnan/client/pages";
 import {
   DUTY_WORDS,
   keyOf,
+  looksOf,
   MOST_EACH,
   RHYTHMS,
   rhythmOf,
+  taking,
   turnInForm,
   turnNow,
+  type PersonLook,
   type Rhythm,
   type Turn,
   type TurnNow,
 } from "@bragnan/client/turns";
 import { mayChange, useChangeItem, useSaveTile, useTellTurns, type Page, type PageTile } from "@/pages";
+import { Face } from "../Face";
 import { Button, Field, Label, Note } from "../kit";
 import { Pick, PickDate, PickList } from "../Pick";
 import { Sheet } from "../Sheet";
-import { mix, useTheme } from "../theme";
+import { useTheme } from "../theme";
 import { Text } from "../Text";
 import type { Part } from "./fields";
 import { Failed } from "./parts";
@@ -29,17 +33,7 @@ import { PeopleField } from "./PeopleField";
 import { useTick } from "./small";
 
 /** Who may change the page says that it is done, passes or exchanges. */
-export function TurnsTile({
-  page,
-  tile,
-  config,
-  tone,
-}: {
-  page: Page;
-  tile: PageTile;
-  config: TileConfig;
-  tone: string;
-}) {
+export function TurnsTile({ page, tile, config }: { page: Page; tile: PageTile; config: TileConfig }) {
   const t = useTranslations("shared.pages");
   const tc = useTranslations("common");
   const today = localDay(new Date(useTick(60_000)));
@@ -49,7 +43,12 @@ export function TurnsTile({
   const [did, setDid] = useState<{ said: string; before: Turn } | null>(null);
   const [swaps, setSwaps] = useState(false);
   const now = turnNow(config, today);
-  if (!now || !config.turn) return null;
+  // Everyone who took turns has a closed account, or can no longer open the page.
+  if (!now || !config.turn) return <Note>{t("turns.nobodyLeft")}</Note>;
+  const looks = looksOf(tile.faces);
+  const face = (p: TileItem, size: number) => (
+    <Face name={p.text} look={p.user ? looks.get(p.user) : null} size={size} />
+  );
   const who = now.who;
   const act = (turn: "done" | "skip" | "swap", said: string, other?: TileItem) => {
     const before = config.turn!;
@@ -68,10 +67,10 @@ export function TurnsTile({
       { onSuccess: () => setDid(null) },
     );
   const busy = change.isPending || back.isPending;
-  const others = (config.items ?? []).filter((p) => p !== who);
+  const others = taking(config).filter((p) => p !== who);
   return (
     <View style={styles.all}>
-      <Whose now={now} config={config} today={today} tone={tone} />
+      <Whose now={now} config={config} today={today} looks={looks} />
       {(change.isError || back.isError) && <Failed error={change.error ?? back.error} />}
       {mayChange(page) && (
         <View style={styles.ways}>
@@ -122,7 +121,7 @@ export function TurnsTile({
       <Sheet open={swaps} title={t("turns.with")} close={tc("cancel")} onClose={() => setSwaps(false)}>
         <Note>{t("turnInfo.swap")}</Note>
         <PickList
-          options={others.map((p) => ({ value: keyOf(p), label: p.text }))}
+          options={others.map((p) => ({ value: keyOf(p), label: p.text, mark: face(p, 30) }))}
           chosen={[]}
           onPick={(key) => {
             const other = others.find((p) => keyOf(p) === key);
@@ -162,12 +161,12 @@ function Whose({
   now,
   config,
   today,
-  tone,
+  looks,
 }: {
   now: TurnNow;
   config: TileConfig;
   today: string;
-  tone: string;
+  looks: Map<string, PersonLook>;
 }) {
   const t = useTranslations("shared.pages.turns");
   const theme = useTheme();
@@ -185,15 +184,7 @@ function Whose({
   return (
     <>
       <View accessible style={styles.who}>
-        <View style={[styles.mark, { backgroundColor: mix(tone, theme.surface, 0.16) }]}>
-          <Text
-            accessibilityElementsHidden
-            importantForAccessibility="no"
-            style={[styles.letter, { color: tone }]}
-          >
-            {[...now.who.text][0]?.toUpperCase()}
-          </Text>
-        </View>
+        <Face name={now.who.text} look={now.who.user ? looks.get(now.who.user) : null} size={48} />
         <View style={styles.said}>
           <Text style={[styles.name, { color: theme.text }]}>{now.who.text}</Text>
           {until ? <Note>{until}</Note> : null}
@@ -203,6 +194,7 @@ function Whose({
         <View accessibilityLabel={t("after")} style={styles.then}>
           {now.then.map(({ who, day: from }) => (
             <View key={keyOf(who)} accessible style={styles.after}>
+              <Face name={who.text} look={who.user ? looks.get(who.user) : null} size={24} />
               <Text numberOfLines={1} style={[styles.other, { color: theme.text }]}>
                 {who.text}
               </Text>
@@ -226,7 +218,7 @@ export function TurnFields({ page, config, onChange }: Part & { page: Page }) {
   // As it was when the form was opened: until somebody says whose turn it is, it stays that of the same person.
   const [was] = useState(config);
   const [each, setEach] = useState(String(config.each ?? 1));
-  const people = config.items ?? [];
+  const people = taking(config);
   const every = rhythmOf(config);
   const { who, since } = turnInForm(config, was, today);
   const say = (said: Partial<Turn>) =>
@@ -287,13 +279,11 @@ export function TurnFields({ page, config, onChange }: Part & { page: Page }) {
 const styles = StyleSheet.create({
   all: { gap: 12, paddingTop: 2 },
   who: { flexDirection: "row", alignItems: "center", gap: 12 },
-  mark: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center" },
-  letter: { fontSize: 20, lineHeight: 26, fontWeight: "600" },
   said: { flex: 1 },
   name: { fontSize: 18, lineHeight: 24, fontWeight: "600" },
-  then: { gap: 4 },
-  after: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", gap: 12 },
-  other: { flexShrink: 1, fontSize: 14, lineHeight: 21 },
+  then: { gap: 7 },
+  after: { flexDirection: "row", alignItems: "center", gap: 8 },
+  other: { flex: 1, fontSize: 14, lineHeight: 21 },
   when: { fontSize: 13, lineHeight: 19, fontVariant: ["tabular-nums"] },
   ways: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   did: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 4 },

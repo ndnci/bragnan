@@ -142,7 +142,7 @@ On a page you share, everyone ticks their own days. **Nobody sees yours**, not e
 
 ### Whose turn it is
 
-The bins, the plants, the notes of the weekly meeting: write what there is to do and who takes turns, one name per line. Anyone can be in it, with an account or without. The turn goes to the next person after some days, weeks or months, or once
+The bins, the plants, the notes of the weekly meeting: write what there is to do and who takes turns: a name, then Enter. Drag a name to change its place, or press it. Anyone can be in it, with an account or without. The turn goes to the next person after some days, weeks or months, or once
 you press **Done**. Under **Whose turn it is now** and **Since**, you say where the order begins.
 
 - **Skip**: the next person takes this turn, and the order goes on from them.
@@ -154,7 +154,7 @@ Those who may change the page press these buttons; the others see whose turn it 
 #### Who takes part
 
 - **Names**, one per line: a child, a neighbour, a team.
-- **People who have an account here**: type `@` and choose them in the list, which shows those who can open the page, then those of your shared spaces. Bragnan tells them when it is their turn.
+- **People who have an account here**: type `@` and choose them in the list, which shows those who can open the page, then those of your shared spaces. Bragnan tells them when it is their turn. Somebody whose account is closed, or who can no longer open the page, turns grey and takes no turn; if they come back, so does their place.
 - **Whole groups**: everyone who can open this page, or everyone in a shared space. Whoever joins later takes part too, after the others, and whoever leaves no longer does. The turn stays with the same person. The names you wrote come first.
 
 Everyone who can open the page sees these names. At most 50 people take part in one widget.

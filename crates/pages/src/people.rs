@@ -1,14 +1,17 @@
 //! Who takes turns (ADR-0308): names written by hand, accounts chosen one by one (`user`), and everyone of a group (`with`:
 //! whoever can open the page, or a shared space). A group is followed as it is now: whoever comes is added after the others,
 //! whoever leaves is taken off, and the turn stays that of the same person. Those who have an account are told of their turn.
+//! Somebody chosen by name whose account is closed, or out of reach, is `gone`: their line stays, and they take no turn until
+//! they are back.
 
 use bragnan_core::error::Error;
 use bragnan_core::turns::{Order, Rhythm};
 use bragnan_db::{Tx, db_err, sqlx};
+use bragnan_identity::avatar;
 use bragnan_notify::text::{fill, texts};
 use bragnan_notify::{New, Priority, notify_system};
 use bragnan_queue::{NewJob, Queue};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 use sqlx::PgPool;
 use time::{Date, OffsetDateTime};
@@ -35,11 +38,37 @@ struct Found {
     grouped: bool,
 }
 
-/// Somebody who can take turns.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, ToSchema)]
+/// What shows somebody: their picture, else a drawn avatar, else their initials (neither set).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[schema(as = PersonLook)]
+pub struct Look {
+    pub drawn: Option<String>,
+    pub picture_url: Option<String>,
+}
+
+/// Somebody who can take turns, or who does.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
 pub struct PagePerson {
     pub user: Uuid,
     pub name: String,
+    pub avatar: Look,
+}
+
+/// How they look to the caller, who sees the picture of those they share a space with, and the initials of the others.
+async fn looks(tx: &mut Tx, people: Vec<(Uuid, String)>) -> Result<Vec<PagePerson>, Error> {
+    let ids: Vec<Uuid> = people.iter().map(|(user, _)| *user).collect();
+    let mut seen = avatar::of_users(tx, &ids).await?;
+    Ok(people
+        .into_iter()
+        .map(|(user, name)| PagePerson {
+            user,
+            name,
+            avatar: seen.remove(&user).map_or_else(Look::default, |a| Look {
+                drawn: a.drawn,
+                picture_url: a.picture_url,
+            }),
+        })
+        .collect())
 }
 
 #[derive(Debug, Clone, Serialize, ToSchema)]
@@ -67,8 +96,14 @@ pub async fn offered(tx: &mut Tx, page: Uuid, query: &str) -> Result<PagePeople,
             .await
             .map_err(db_err)?;
     let mut all = PagePeople::default();
-    for (space, called, user, name) in rows {
-        let one = PagePerson { user, name };
+    let people = looks(
+        tx,
+        rows.iter()
+            .map(|(.., user, name)| (*user, name.clone()))
+            .collect(),
+    )
+    .await?;
+    for ((space, called, ..), one) in rows.into_iter().zip(people) {
         let Some(id) = space else {
             all.page.push(one);
             continue;
@@ -118,7 +153,7 @@ fn line<'a>(config: &'a Value, item: &str) -> Option<&'a Value> {
 }
 
 /// The lines with what `found` says of the accounts: their names of today, those a group brings, without those it no longer has.
-/// Somebody who was chosen by name and whose account is out of reach stays, as a name alone.
+/// Somebody who was chosen by name and whose account is closed or out of reach stays, and is `gone` until they are back.
 fn joined(config: &Value, found: &[Found]) -> Value {
     let mut kept: Vec<Value> = Vec::new();
     for item in config["items"].as_array().into_iter().flatten() {
@@ -136,7 +171,7 @@ fn joined(config: &Value, found: &[Found]) -> Value {
                 kept.push(line);
             }
             _ if by_group => {}
-            _ => kept.push(json!({ "id": item["id"], "text": item["text"] })),
+            _ => kept.push(json!({ "id": item["id"], "text": item["text"], "user": user, "gone": true })),
         }
     }
     for f in found.iter().filter(|f| f.grouped) {
@@ -147,11 +182,15 @@ fn joined(config: &Value, found: &[Found]) -> Value {
             kept.push(json!({ "id": line_id(f.user_id), "text": f.name, "user": f.user_id, "group": true }));
         }
     }
-    let mut now = config.clone();
-    // Everyone is gone: the last ones stay, or nobody could say anything of the widget any more.
-    if !kept.is_empty() {
-        now["items"] = Value::Array(kept);
+    // Everyone is gone: the last ones stay, without a turn, and the widget says that nobody takes part any more.
+    if kept.is_empty() {
+        kept = config["items"].as_array().cloned().unwrap_or_default();
+        for line in &mut kept {
+            line["gone"] = json!(true);
+        }
     }
+    let mut now = config.clone();
+    now["items"] = Value::Array(kept);
     now
 }
 
@@ -192,7 +231,15 @@ pub(crate) async fn live(tx: &mut Tx, page: Uuid, all: &mut [Tile]) -> Result<()
         .fetch_one(&mut **tx)
         .await
         .map_err(db_err)?;
-        tile.told = accounts(&tile.config).contains(&me).then_some(!muted);
+        let there: Vec<(Uuid, String)> = tile.config["items"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter(|i| i["gone"] != true)
+            .filter_map(|i| Some((user_of(i)?, i["text"].as_str()?.to_owned())))
+            .collect();
+        tile.told = there.iter().any(|(user, _)| *user == me).then_some(!muted);
+        tile.faces = looks(tx, there).await?;
     }
     Ok(())
 }
@@ -600,12 +647,29 @@ mod tests {
         assert_eq!(names, ["Kim", "Samuel", "Gran", "Lee"]);
         let order = Order::read(&now).unwrap();
         assert_eq!(order.who(order.now(today)), line_id(sam));
-        // Whoever came with the group leaves with it; somebody chosen by name stays, without their account.
+        // Whoever came with the group leaves with it; somebody chosen by name stays, and takes no turn until they are back.
         let now = followed(&was, &found(&[(lee, "Lee", true)]), today).unwrap();
-        assert_eq!(now["items"][0], json!({ "id": line_id(sam), "text": "Sam" }));
-        assert_eq!(accounts(&now), [lee]);
-        // Nobody is left: the widget stays as it is.
-        let alone = json!({ "items": [was["items"][0]], "with": ["page"] });
-        assert_eq!(joined(&alone, &[]), alone);
+        assert_eq!(
+            now["items"][0],
+            json!({ "id": line_id(sam), "text": "Sam", "user": sam, "gone": true })
+        );
+        let order = Order::read(&now).unwrap();
+        assert_eq!(order.people, ["gran", &line_id(lee)]);
+        assert_eq!(order.who(order.now(today)), "gran");
+        let back = followed(&now, &found(&[(sam, "Sam", false), (lee, "Lee", true)]), today).unwrap();
+        assert_eq!(
+            back["items"][0],
+            json!({ "id": line_id(sam), "text": "Sam", "user": sam })
+        );
+        let order = Order::read(&back).unwrap();
+        assert_eq!(order.who(order.now(today)), "gran");
+        // Nobody is left: nobody has the turn, until somebody is back.
+        let mut alone = was.clone();
+        alone["items"] = json!([was["items"][0]]);
+        let nobody = followed(&alone, &[], today).unwrap();
+        assert!(Order::read(&nobody).is_none());
+        assert_eq!(followed(&nobody, &[], today), None);
+        let back = followed(&nobody, &found(&[(kim, "Kim", true)]), today).unwrap();
+        assert_eq!(back["items"], alone["items"]);
     }
 }

@@ -2,23 +2,31 @@ import { expect, test } from "vitest";
 import cases from "../../../contracts/turns.json";
 import type { TileConfig } from "./pages";
 import {
+  chosenIn,
   lineOf,
-  mentionAt,
+  looksOf,
   monthsLater,
-  peopleIn,
-  strangers,
+  peopleTyped,
+  soughtIn,
   turnInForm,
   turnNow,
   turnsReady,
   WHOLE_PAGE,
-  writtenPeople,
+  withGroups,
+  withMore,
   type PagePeople,
   type Turn,
 } from "./turns";
 
-const config = (c: { people: string[]; every: string; each: number; turn: Turn }): TileConfig => ({
+const config = (c: {
+  people: string[];
+  gone?: string[];
+  every: string;
+  each: number;
+  turn: Turn;
+}): TileConfig => ({
   text: "The bins",
-  items: c.people.map((id) => ({ id, text: id.toUpperCase() })),
+  items: c.people.map((id) => ({ id, text: id.toUpperCase(), gone: c.gone?.includes(id) })),
   every: c.every,
   each: c.each,
   turn: c.turn,
@@ -59,6 +67,8 @@ test("it needs something to do, two people and a day", () => {
   expect(turnsReady(ready)).toBe(true);
   expect(turnsReady({ ...ready, text: " " })).toBe(false);
   expect(turnsReady({ ...ready, items: ready.items!.slice(0, 1) })).toBe(false);
+  // Somebody looked for and not found has to be chosen, or taken off.
+  expect(turnsReady({ ...ready, items: [...ready.items!, { text: "@nobody" }] })).toBe(false);
   expect(turnNow({ ...ready, items: [] }, "2027-01-04")).toBeNull();
 });
 
@@ -86,47 +96,59 @@ test("in a form, the turn stays with the same person until somebody says otherwi
   });
 });
 
-test("who takes turns is names, accounts after an @, and everyone of a group, each once", () => {
-  const person = (n: number, name: string) => ({ user: `018f0000-0000-7000-8000-00000000a00${n}`, name });
-  const [nora, elias, kim, other] = [
-    person(1, "Nora Lind"),
-    person(2, "Elias"),
-    person(3, "Kim"),
-    person(4, "Kim"),
-  ];
-  const offered: PagePeople = {
-    page: [nora!, elias!],
-    spaces: [{ id: "house", name: "House", people: [nora!, kim!] }],
-  };
-  const made = peopleIn("Gran\n@Nora Lind\n\n", [], [nora!], [WHOLE_PAGE, "house"], offered);
+const person = (n: number, name: string) => ({ user: `018f0000-0000-7000-8000-00000000a00${n}`, name });
+const nora = person(1, "Nora Lind");
+const elias = person(2, "Elias");
+const kim = person(3, "Kim");
+const other = person(4, "Kim");
+const offered: PagePeople = {
+  page: [nora, elias],
+  spaces: [{ id: "house", name: "House", people: [nora, kim] }],
+};
+
+test("who takes turns is who was chosen, then everyone of the groups, each once", () => {
+  const chosen = [{ text: "Gran" }, lineOf(nora)];
+  const made = withGroups(chosen, [], [WHOLE_PAGE, "house"], offered);
   expect(made).toEqual([
     { text: "Gran" },
-    { id: "00000000a001", text: "Nora Lind", user: nora!.user },
-    { ...lineOf(elias!), group: true },
-    { ...lineOf(kim!), group: true },
+    { id: "00000000a001", text: "Nora Lind", user: nora.user },
+    { ...lineOf(elias), group: true },
+    { ...lineOf(kim), group: true },
   ]);
-  expect(writtenPeople(made)).toBe("Gran\n@Nora Lind");
-  // Opened again, the text says the same people; a group this person is not in keeps those it brought.
-  expect(peopleIn(writtenPeople(made), made, [], ["elsewhere"], offered)).toEqual(made);
-  expect(peopleIn("Gran\n@Nora Lind", made, [], [], offered)).toEqual(made.slice(0, 2));
-  // Two people of the same name are two lines; the same person twice is one.
-  const twins = peopleIn("@Kim\n@Kim\n@Kim", [], [kim!, other!], [], offered);
-  expect(twins.map((p) => p.user)).toEqual([kim!.user, other!.user]);
-  // A whole name typed by hand is the only account that has it; with two of them, one has to be chosen.
-  expect(peopleIn("@Kim", [], [], [], offered)).toEqual([lineOf(kim!)]);
-  const both = { page: [kim!], spaces: [{ id: "house", name: "House", people: [kim!, other!] }] };
-  expect(strangers(peopleIn("@Kim", [], [], [], both))).toHaveLength(1);
-  const nobody = peopleIn("Gran\n@Somebody", [], [], [], offered);
-  expect(strangers(nobody)).toEqual([{ text: "@Somebody" }]);
-  expect(turnsReady({ text: "The bins", items: nobody })).toBe(false);
-  expect(turnsReady({ text: "The bins", items: [lineOf(nora!)], with: [WHOLE_PAGE] })).toBe(true);
+  expect(chosenIn(made)).toEqual(chosen);
+  // A group this person is not in keeps those it brought; without it, they are gone.
+  expect(withGroups(chosen, made, ["elsewhere"], offered)).toEqual(made);
+  expect(withGroups(chosen, made, [], offered)).toEqual(chosen);
+  // Two people of the same name are two; the same account twice is one.
+  expect(withMore(chosen, [lineOf(kim), lineOf(other), lineOf(nora), { text: "Gran" }])).toHaveLength(5);
+  expect(turnsReady({ text: "The bins", items: [lineOf(nora)], with: [WHOLE_PAGE] })).toBe(true);
+  expect(turnsReady({ text: "The bins", items: [lineOf(nora)] })).toBe(false);
 });
 
-test("what is typed after an @ is looked for on the line of the cursor", () => {
-  expect(mentionAt("Gran\n@no", 8)).toEqual({ said: "no", from: 5, to: 8 });
-  expect(mentionAt("@", 1)).toEqual({ said: "", from: 0, to: 1 });
-  expect(mentionAt("@Nora Lind\nGran", 3)).toEqual({ said: "No", from: 0, to: 10 });
-  expect(mentionAt("Gran\n@no", 2)).toBeNull();
-  expect(mentionAt("gran@home", 9)).toBeNull();
-  expect(mentionAt("", 0)).toBeNull();
+test("what is typed is names, and accounts by their whole name after an @", () => {
+  expect(peopleTyped("Gran\n  Mia Berg , @nora lind;", offered)).toEqual({
+    people: [{ text: "Gran" }, { text: "Mia Berg" }, lineOf(nora)],
+    left: "",
+  });
+  expect(peopleTyped("@Somebody, Gran", offered)).toEqual({ people: [{ text: "Gran" }], left: "@Somebody" });
+  // Two accounts have that name: one has to be chosen.
+  const both = { page: [kim], spaces: [{ id: "house", name: "House", people: [kim, other] }] };
+  expect(peopleTyped("@Kim", both).left).toBe("@Kim");
+  expect(soughtIn(" @no")).toEqual({ said: "no", account: true });
+  expect(soughtIn("gran@home")).toEqual({ said: "gran@home", account: false });
+});
+
+test("how somebody looks comes from wherever it is known", () => {
+  const looks = looksOf([{ ...nora, avatar: { drawn: "f2" } }, kim], undefined);
+  expect(looks.get(nora.user)).toEqual({ drawn: "f2" });
+  expect(looks.has(kim.user)).toBe(false);
+});
+
+test("whose account is closed takes no turn, and nobody has it when nobody is left", () => {
+  const items = [{ id: "a", text: "A", user: "a", gone: true }];
+  const turn = { from: "2027-01-04", first: "a" };
+  expect(turnNow({ items, turn }, "2027-01-04")).toBeNull();
+  const two = [...items, { id: "b", text: "B" }];
+  expect(turnNow({ items: two, turn }, "2027-01-04")!.who.id).toBe("b");
+  expect(turnInForm({ items: two, turn }, { items: two, turn }, "2027-01-04").who!.id).toBe("b");
 });

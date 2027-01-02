@@ -2,11 +2,11 @@
 // same cases. What is shown afterwards is worked out by the widget itself (`packages/client/src/turns.ts`).
 
 import type { TileConfig } from "@bragnan/client/pages";
-import { rhythmOf, turnNow, type Turn } from "@bragnan/client/turns";
+import { rhythmOf, taking, turnNow, type Turn } from "@bragnan/client/turns";
 
 /** The turns once it is done, passed, or exchanged with somebody; nothing when that cannot be. */
 export function turnAfter(config: TileConfig, act: string, today: string, other?: string): Turn | undefined {
-  const people = (config.items ?? []).map((p) => p.id ?? p.text);
+  const people = taking(config).map((p) => p.id ?? p.text);
   const turn = config.turn;
   if (!turn || people.length < 2) return undefined;
   const now = numberOf(config, today);

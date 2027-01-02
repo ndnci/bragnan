@@ -70652,12 +70652,16 @@
       },
       "PagePerson": {
         "type": "object",
-        "description": "Somebody who can take turns.",
+        "description": "Somebody who can take turns, or who does.",
         "required": [
           "user",
-          "name"
+          "name",
+          "avatar"
         ],
         "properties": {
+          "avatar": {
+            "$ref": "#/components/schemas/PersonLook"
+          },
           "name": {
             "type": "string"
           },
@@ -70912,6 +70916,13 @@
           "config": {
             "type": "object",
             "description": "What to show: `text` and `run_id` of an answer, `text` of a note, `table_id` and `view_id`, `app`, `zone`."
+          },
+          "faces": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PagePerson"
+            },
+            "description": "Of turns: those who take part under their account, as the caller sees them."
           },
           "h": {
             "type": "integer",
@@ -71671,6 +71682,24 @@
             }
           }
         ]
+      },
+      "PersonLook": {
+        "type": "object",
+        "description": "What shows somebody: their picture, else a drawn avatar, else their initials (neither set).",
+        "properties": {
+          "drawn": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "picture_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
       },
       "PersonPage": {
         "type": "object",

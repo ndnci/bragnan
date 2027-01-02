@@ -22228,8 +22228,9 @@ export interface components {
             page: components["schemas"]["PagePerson"][];
             spaces: components["schemas"]["PageSpacePeople"][];
         };
-        /** @description Somebody who can take turns. */
+        /** @description Somebody who can take turns, or who does. */
         PagePerson: {
+            avatar: components["schemas"]["PersonLook"];
             name: string;
             /** Format: uuid */
             user: string;
@@ -22313,6 +22314,8 @@ export interface components {
             colour?: string | null;
             /** @description What to show: `text` and `run_id` of an answer, `text` of a note, `table_id` and `view_id`, `app`, `zone`. */
             config: Record<string, never>;
+            /** @description Of turns: those who take part under their account, as the caller sees them. */
+            faces?: components["schemas"]["PagePerson"][];
             /** Format: int32 */
             h: number;
             /** Format: uuid */
@@ -22567,6 +22570,11 @@ export interface components {
              * @description Next birthday (today included); `None` without day and month.
              */
             next_birthday?: string | null;
+        };
+        /** @description What shows somebody: their picture, else a drawn avatar, else their initials (neither set). */
+        PersonLook: {
+            drawn?: string | null;
+            picture_url?: string | null;
         };
         PersonPage: {
             /** @description What the caller may do with it: `own`, `change`, or only `see`. */
