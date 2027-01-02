@@ -58,7 +58,12 @@ The widget **Connected home** puts the devices you choose on a [page](pages.md#a
 
 ## With your assistant
 
-Ask it what you want to know, or to change something: “Is the garage closed?”, “Turn off the living room”. It asks you before it changes anything, unless you decided otherwise in **My Bragnan → Permissions**. It cannot connect a system by itself, nor let anybody in.
+Ask it what you want to know, or to change something: “Is the garage closed?”, “How warm is it upstairs?”, “Turn off the living room”. It works in the homes that are open to you, with what you may do there.
+
+- **It asks you before it changes anything**, with the name of each device. To stop being asked for your lights, allow **Command the home** in **My Bragnan → Permissions**.
+- **Unlocking, and opening a garage, a door or a gate, asks you every time**, whatever you allowed. So does a cover whose system does not say what it is.
+- **Mind your scenes, scripts and buttons**: Bragnan does not know what each of them does in your system. If one opens your gate, keep being asked.
+- It cannot connect a system by itself, arrange your home, nor let anybody in.
 
 ## In a terminal
 

@@ -13801,7 +13801,8 @@
       "general": "Allgemein",
       "installed": "Installierte Apps",
       "pages": "Seiten",
-      "spaces": "Gemeinsame Bereiche"
+      "spaces": "Gemeinsame Bereiche",
+      "home": "Zuhause"
     },
     "names": {
       "addresses_create": "Eine Adresse anlegen",
@@ -13993,7 +13994,9 @@
       "change_space_people": "Auswählen, wer in einem gemeinsamen Bereich ist",
       "find_things": "Etwas anhand seiner Adresse oder seines Namens finden",
       "delete_things": "Dinge löschen",
-      "addresses_remove": "Eine Adresse entfernen"
+      "addresses_remove": "Eine Adresse entfernen",
+      "home_devices": "Zuhause ansehen",
+      "home_command": "Zuhause steuern"
     },
     "about": {
       "addresses_create": "Legt einen Alias oder eine temporäre Adresse an, die bei dir ankommt.",
@@ -14185,7 +14188,9 @@
       "change_space_people": "Lädt Personen in einen gemeinsamen Bereich ein, ändert, was sie dort tun dürfen, oder entfernt sie.",
       "find_things": "Sagt, was hinter einer Adresse von Bragnan steckt, die du einfügst, oder findet, was du hast, anhand seines Namens.",
       "delete_things": "Löscht, worum du bittest: Tresor-Elemente, Automatisierungen, Tabellen, Seiten, Skills, Dateien…",
-      "addresses_remove": "Entfernt einen deiner Aliase oder eine deiner temporären Adressen."
+      "addresses_remove": "Entfernt einen deiner Aliase oder eine deiner temporären Adressen.",
+      "home_devices": "Sagt, wie die Lichter, die Rollläden, die Heizung, die Schlösser und die Sensoren deines Zuhauses jetzt sind.",
+      "home_command": "Schaltet ein, öffnet, heizt, schließt ab oder spielt ab, was du in deinem Zuhause verlangst."
     },
     "details": {
       "addresses_create": "Legt eine Adresse auf der Domain dieses Servers an, die bei deiner Hauptadresse ankommt: einen Alias mit einem Namen deiner Wahl oder eine temporäre Adresse mit zufälligem Namen, etwa für eine Anmeldung. Eine temporäre Adresse empfängt nur für die angegebene Zeit, von einer Stunde bis zu {$addressDays} Tagen. Du genehmigst jede Adresse, bevor es sie gibt.",
@@ -14377,7 +14382,9 @@
       "change_space_people": "Lädt Personen per E-Mail-Adresse ein, ändert die Rolle von jemandem in einem Bereich, entfernt jemanden oder bricht eine Einladung ab. Es fragt dich jedes Mal, mit jedem Namen und jeder Rolle, selbst in einer Unterhaltung, in der du vorher alles akzeptierst. Es funktioniert nur in den Bereichen, die du leitest. An jede eingeladene Person geht eine E-Mail mit einem Link; Bragnan sieht diesen Link selbst nie. Es macht niemals jemanden zum Eigentümer und tut dies niemals aus einer Automatisierung.",
       "find_things": "Füge die Adresse von etwas in Bragnan ein oder gib seinen Namen an: ein Tresor-Element, eine Datei, eine Aufgabe, eine Tabelle, eine Seite, eine Automatisierung, einen Skill, eine App. Bragnan liest, um welche Art von Ding es sich handelt, seinen Namen, einige Fakten wie seinen Status oder seine Größe und was es verwendet. Es liest niemals das Passwort oder den Schlüssel eines Tresor-Elements und sieht nur, was du selbst öffnen kannst. Es ändert nichts.",
       "delete_things": "Löscht, worum du bittest, ein Ding oder mehrere auf einmal: Tresor-Elemente, Automatisierungen, Tabellen oder deren Spalten, Seiten, Personen, Skills, Packs und Apps, endgültig. Dateien und Ordner landen im Papierkorb, wo du sie wiederherstellen kannst. Du siehst zuerst den Namen jedes Dings und was es verwendet, und du antwortest jedes Mal; für ein Tresor-Element antwortet keine Einstellung für dich. Wenn eines davon nicht gelöscht werden kann, wird keines gelöscht. Was eine App behält, bleibt, falls du sie erneut installierst. Ein Element, das aus deinem Passwortmanager stammt oder das jemand mit dir geteilt hat, wird niemals gelöscht.",
-      "addresses_remove": "Entfernt einen Alias oder eine temporäre Adresse auf der Domain dieses Bragnan endgültig: Sie empfängt ab dann nichts mehr, und was sie empfangen hat, bleibt. Du antwortest jedes Mal. Deine Hauptadresse enthält dein Postfach, daher kannst nur du sie entfernen, in Mein Bragnan, Adressen."
+      "addresses_remove": "Entfernt einen Alias oder eine temporäre Adresse auf der Domain dieses Bragnan endgültig: Sie empfängt ab dann nichts mehr, und was sie empfangen hat, bleibt. Du antwortest jedes Mal. Deine Hauptadresse enthält dein Postfach, daher kannst nur du sie entfernen, in Mein Bragnan, Adressen.",
+      "home_devices": "Liest, wie die Geräte eines Zuhauses jetzt sind, Raum für Raum, wenn du etwas darüber fragst. Es sieht nur die Zuhause, die für dich offen sind, und niemals ein dort verborgenes Gerät. In deinem Zuhause ändert sich nichts.",
+      "home_command": "Steuert die Lichter, Steckdosen, Rollläden, Heizung, Schlösser, Musik und Szenen eines Zuhauses, das für dich offen ist, wenn du es steuern darfst. Es fragt dich zuerst, mit dem Namen jedes Geräts, es sei denn, du entscheidest hier anders. Das Entsperren sowie das Öffnen einer Garage, einer Tür oder eines Tors fragt dich jedes Mal, selbst in einer Unterhaltung, in der du vorher alles akzeptierst. Bedenke bei einer Szene, einem Skript oder einem Knopf: Was dabei passiert, wird in deinem eigenen System entschieden, und Bragnan weiß nicht, ob dabei etwas geöffnet wird. Es verbindet niemals ein System, richtet niemals einen Raum ein und lässt niemals jemanden herein."
     }
   },
   "notFound": {
@@ -15870,7 +15877,7 @@
       },
       "feature_accept_all": {
         "name": "Alles akzeptieren",
-        "about": "Personen können die Rückfragen in einer Unterhaltung beenden: Der Assistent handelt dann, ohne sie zuerst zu fragen. Er fragt weiterhin, bevor er bezahlt, einen Eintrag des Tresors löscht oder die Einstellungen der Instanz ändert, und wenn eine Seite versucht, ihn zu manipulieren.",
+        "about": "Personen können die Rückfragen in einer Unterhaltung beenden: Der Assistent handelt dann, ohne sie zuerst zu fragen. Er fragt weiterhin, bevor er bezahlt, einen Eintrag des Tresors löscht oder die Einstellungen der Instanz ändert, und wenn eine Seite versucht, ihn zu manipulieren. Vor dem Öffnen eines Schlosses, einer Tür oder einer Garage des Zuhauses wird immer gefragt.",
         "value_on": "Ein: Jede Person kann es in einer Unterhaltung einschalten",
         "value_off": "Aus: Der Assistent fragt in jeder Unterhaltung, wie in der Autonomie gewählt"
       },
@@ -18222,7 +18229,7 @@
     "title": "Alles akzeptieren",
     "hint": "In dieser Unterhaltung hört Bragnan auf, vor dem Handeln zu fragen, und was auf dich wartet, geht sofort weiter.",
     "chip": "Alles akzeptiert",
-    "about": "In dieser Unterhaltung sendet, ändert und löscht Bragnan, ohne dich vorher zu fragen. Es fragt jedoch weiterhin nach, bevor es bezahlt, einen Eintrag deines Tresors löscht, jemanden in einen geteilten Bereich einlädt oder aus diesem entfernt oder die Einstellungen der Instanz ändert, und auch dann, wenn eine Seite versucht, es zu steuern.",
+    "about": "In dieser Unterhaltung sendet, ändert und löscht Bragnan, ohne dich vorher zu fragen. Es fragt jedoch weiterhin nach, bevor es bezahlt, einen Eintrag deines Tresors löscht, jemanden in einen geteilten Bereich einlädt oder aus diesem entfernt oder die Einstellungen der Instanz ändert, und auch dann, wenn eine Seite versucht, es zu steuern. Vor dem Öffnen eines Schlosses, einer Tür oder einer Garage des Zuhauses wird immer gefragt.",
     "remove": "Wieder fragen",
     "offAbout": "Ab der nächsten Aktion fragt Bragnan dich in dieser Unterhaltung, bevor er handelt.",
     "shared": "Andere schreiben in dieser Unterhaltung: Was dort getan wird, wird einzeln akzeptiert.",

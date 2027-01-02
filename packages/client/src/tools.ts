@@ -141,6 +141,7 @@ export const TOOL_GROUPS = {
     "check_mcp_server",
     "remove_mcp_server",
   ],
+  home: ["home_devices", "home_command"],
   creation: ["create_image", "create_video", "create_audio"],
   automations: [
     "list_automations",

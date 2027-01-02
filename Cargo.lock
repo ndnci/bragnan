@@ -627,6 +627,7 @@ dependencies = [
  "image",
  "jiff",
  "jsonschema",
+ "percent-encoding",
  "psl",
  "pulldown-cmark",
  "quick-xml 0.43.0",

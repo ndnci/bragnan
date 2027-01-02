@@ -13801,7 +13801,8 @@
       "general": "Genel",
       "installed": "Yüklü uygulamalar",
       "pages": "Sayfalar",
-      "spaces": "Paylaşılan alanlar"
+      "spaces": "Paylaşılan alanlar",
+      "home": "Ev"
     },
     "names": {
       "addresses_create": "Adres oluştur",
@@ -13993,7 +13994,9 @@
       "change_space_people": "Paylaşılan alanda kimlerin olacağını seçin",
       "find_things": "Bir şeyi adresinden veya adından bul",
       "delete_things": "Şeyleri sil",
-      "addresses_remove": "Bir adresi kaldır"
+      "addresses_remove": "Bir adresi kaldır",
+      "home_devices": "Eve bakın",
+      "home_command": "Eve komut verin"
     },
     "about": {
       "addresses_create": "Size ulaşan bir takma ad veya geçici adres oluşturur.",
@@ -14185,7 +14188,9 @@
       "change_space_people": "İnsanları paylaşılan bir alana davet eder, orada neler yapabileceklerini değiştirir veya onları çıkarır.",
       "find_things": "Yapıştırdığınız bir Bragnan adresinin arkasında ne olduğunu söyler veya adından neye sahip olduğunuzu bulur.",
       "delete_things": "Silmesini istediğiniz şeyleri siler: kasa öğeleri, otomasyonlar, tablolar, sayfalar, beceriler, dosyalar…",
-      "addresses_remove": "Takma adlarınızdan birini veya geçici adreslerinizden birini kaldırır."
+      "addresses_remove": "Takma adlarınızdan birini veya geçici adreslerinizden birini kaldırır.",
+      "home_devices": "Evinizdeki ışıkların, panjurların, ısıtmanın, kilitlerin ve sensörlerin şu anda nasıl olduğunu söyler.",
+      "home_command": "Evinizde istediğiniz şeyi açar, çalıştırır, ısıtır, kilitler veya oynatır."
     },
     "details": {
       "addresses_create": "Bu sunucunun alan adında, ana adresinize ileten bir adres oluşturur: istediğiniz isimde bir takma ad veya örneğin bir kayıt için rastgele isimli geçici bir adres. Geçici olan, verilen süreden sonra (bir saatten {$addressDays} güne kadar) almayı durdurur. Her adresi var olmadan önce onaylarsınız.",
@@ -14377,7 +14382,9 @@
       "change_space_people": "İnsanları e-posta adresleriyle davet eder, bir alandaki birinin rolünü değiştirir, birini çıkarır veya bir daveti iptal eder. Her seferinde, her ad ve her rol için sizden onay ister; her şeyi önceden kabul ettiğiniz bir konuşmada bile. Yalnızca yönettiğiniz alanlarda çalışır. Davet edilen her kişiye bağlantı içeren bir e-posta gider; Bragnan bu bağlantıyı kendisi hiçbir zaman görmez. Hiç kimseyi sahip yapmaz ve bunu bir otomasyondan asla yapmaz.",
       "find_things": "Bragnan'daki bir şeyin adresini yapıştırın veya adını verin: bir kasa öğesi, bir dosya, bir görev, bir tablo, bir sayfa, bir otomasyon, bir beceri, bir uygulama. Bragnan bunun ne tür bir şey olduğunu, adını, durumu veya boyutu gibi birkaç bilgiyi ve onu neyin kullandığını okur. Bir kasa öğesinin parolasını veya anahtarını asla okumaz ve yalnızca kendiniz açabileceğiniz şeyleri görür. Hiçbir şeyi değiştirmez.",
       "delete_things": "İstediğiniz şeyleri, birini veya birkaçını birden kalıcı olarak siler: kasa öğeleri, otomasyonlar, tablolar veya sütunları, sayfalar, kişiler, beceriler, paketler ve uygulamalar. Dosyalar ve klasörler, geri koyabileceğiniz çöp kutusuna gider. Önce her şeyin adını ve onu neyin kullandığını görürsünüz ve her seferinde yanıt verirsiniz; bir kasa öğesi için hiçbir ayar sizin adınıza yanıt vermez. Bunlardan biri silinemezse hiçbiri silinmez. Bir uygulamanın sakladığı şeyler, yeniden yüklerseniz diye kalır. Parola yöneticinizden gelen veya birinin sizinle paylaştığı bir öğe asla silinmez.",
-      "addresses_remove": "Bu Bragnan'ın alan adındaki bir takma adı veya geçici adresi kalıcı olarak kaldırır: o andan itibaren hiçbir şey almaz ve aldığı şeyler kalır. Her seferinde yanıt verirsiniz. Ana adresiniz posta kutunuzu barındırır, bu yüzden onu yalnızca siz, Benim Bragnan'ım, Adresler bölümünde kaldırabilirsiniz."
+      "addresses_remove": "Bu Bragnan'ın alan adındaki bir takma adı veya geçici adresi kalıcı olarak kaldırır: o andan itibaren hiçbir şey almaz ve aldığı şeyler kalır. Her seferinde yanıt verirsiniz. Ana adresiniz posta kutunuzu barındırır, bu yüzden onu yalnızca siz, Benim Bragnan'ım, Adresler bölümünde kaldırabilirsiniz.",
+      "home_devices": "Bir evin cihazlarının şu anda nasıl olduğunu, oda oda, bununla ilgili bir şey sorduğunuzda okur. Yalnızca size açık olan evleri görür ve orada gizli bir cihazı asla görmez. Evinizde hiçbir şey değişmez.",
+      "home_command": "Size açık olan bir evin ışıklarına, prizlerine, panjurlarına, ısıtmasına, kilitlerine, müziğine ve sahnelerine, komut verme yetkiniz varsa komut verir. Burada aksini seçmediğiniz sürece, her cihazın adıyla birlikte önce size sorar. Kilidi açmak ve bir garajı, kapıyı veya bahçe kapısını açmak, her şeyi önceden kabul ettiğiniz bir konuşmada bile her seferinde size sorar. Bir sahneye, betiğe veya düğmeye dikkat edin: ne yaptığı kendi sisteminizde belirlenir ve Bragnan bunun bir şey açıp açmadığını bilmez. Asla bir sistem bağlamaz, bir oda düzenlemez veya birini içeri almaz."
     }
   },
   "notFound": {
@@ -15870,7 +15877,7 @@
       },
       "feature_accept_all": {
         "name": "Her şeyi kabul edin",
-        "about": "Kişiler tek bir konuşmada soruları durdurabilir: asistan o zaman onlara sormadan hareket eder. Yine de ödeme yapmadan, kasadan bir kaydı silmeden veya örneğin ayarlarını değiştirmeden önce ve bir sayfa onu manipüle etmeye çalıştığında sorar.",
+        "about": "Kişiler tek bir konuşmada soruları durdurabilir: asistan o zaman onlara sormadan hareket eder. Yine de ödeme yapmadan, kasadan bir kaydı silmeden veya örneğin ayarlarını değiştirmeden önce ve bir sayfa onu manipüle etmeye çalıştığında sorar. Evdeki bir kilidi, kapıyı veya garajı açmadan önce her zaman sorar.",
         "value_on": "Açık: her kişi bunu bir konuşmada açabilir",
         "value_off": "Kapalı: asistan Özerklik'te seçildiği gibi her konuşmada sorar"
       },
@@ -18222,7 +18229,7 @@
     "title": "Her şeyi kabul edin",
     "hint": "Bu konuşmada Bragnan hareket etmeden önce sormayı bırakır ve sizi bekleyen şeyler hemen devam eder.",
     "chip": "Her şey kabul edildi",
-    "about": "Bu konuşmada Bragnan, size önce sormadan gönderir, değiştirir ve siler. Yine de ödeme yapmadan, kasanızdaki bir kaydı silmeden, paylaşılan bir alana birini davet etmeden veya çıkarmadan ya da örnek ayarlarını değiştirmeden önce ve bir sayfa onu yönlendirmeye çalıştığında size sorar.",
+    "about": "Bu konuşmada Bragnan, size önce sormadan gönderir, değiştirir ve siler. Yine de ödeme yapmadan, kasanızdaki bir kaydı silmeden, paylaşılan bir alana birini davet etmeden veya çıkarmadan ya da örnek ayarlarını değiştirmeden önce ve bir sayfa onu yönlendirmeye çalıştığında size sorar. Evdeki bir kilidi, kapıyı veya garajı açmadan önce her zaman sorar.",
     "remove": "Bana tekrar sor",
     "offAbout": "Bir sonraki işlemden itibaren Bragnan bu konuşmada hareket etmeden önce size sorar.",
     "shared": "Bu konuşmaya başkaları da yazıyor: orada yapılanlar tek tek kabul edilir.",

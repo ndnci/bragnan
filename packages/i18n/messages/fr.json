@@ -13801,7 +13801,8 @@
       "general": "Général",
       "installed": "Apps installées",
       "pages": "Pages",
-      "spaces": "Espaces partagés"
+      "spaces": "Espaces partagés",
+      "home": "Maison"
     },
     "names": {
       "addresses_create": "Créer une adresse",
@@ -13993,7 +13994,9 @@
       "change_space_people": "Choisir qui fait partie d’un espace partagé",
       "find_things": "Trouver quelque chose par son adresse ou son nom",
       "delete_things": "Supprimer des éléments",
-      "addresses_remove": "Supprimer une adresse"
+      "addresses_remove": "Supprimer une adresse",
+      "home_devices": "Consulter la maison",
+      "home_command": "Commander la maison"
     },
     "about": {
       "addresses_create": "Crée un alias ou une adresse temporaire qui arrive chez vous.",
@@ -14185,7 +14188,9 @@
       "change_space_people": "Invite des personnes dans un espace partagé, modifie ce qu’elles peuvent y faire ou les en retire.",
       "find_things": "Indique ce qui se trouve derrière une adresse de Bragnan que vous collez, ou trouve ce que vous avez par son nom.",
       "delete_things": "Supprime ce que vous lui demandez de supprimer : éléments du coffre, automatisations, tableaux, pages, skills, fichiers…",
-      "addresses_remove": "Supprime l’un de vos alias ou adresses temporaires."
+      "addresses_remove": "Supprime l’un de vos alias ou adresses temporaires.",
+      "home_devices": "Indique l’état actuel des lumières, des volets, du chauffage, des serrures et des capteurs de votre maison.",
+      "home_command": "Allume, ouvre, chauffe, verrouille ou lance ce que vous demandez dans votre maison."
     },
     "details": {
       "addresses_create": "Crée une adresse sur le domaine de ce serveur, qui arrive dans votre adresse principale : un alias au nom de votre choix, ou une adresse temporaire au nom aléatoire, pour une inscription par exemple. Une adresse temporaire cesse de recevoir après la durée donnée, d’une heure à {$addressDays} jours. Vous approuvez chaque adresse avant sa création.",
@@ -14377,7 +14382,9 @@
       "change_space_people": "Invite des personnes par leur adresse e-mail, modifie le rôle de quelqu’un dans un espace, retire quelqu’un ou annule une invitation. Il vous demande à chaque fois, avec chaque nom et chaque rôle, même dans une conversation où vous acceptez tout à l’avance. Il fonctionne uniquement dans les espaces que vous administrez. Un e-mail contenant un lien est envoyé à chaque personne invitée ; Bragnan ne voit jamais ce lien lui-même. Il ne nomme jamais quelqu’un propriétaire et ne fait jamais cela depuis une automatisation.",
       "find_things": "Collez l’adresse de quelque chose dans Bragnan, ou donnez son nom : un élément du coffre, un fichier, une tâche, un tableau, une page, une automatisation, un skill, une app. Bragnan lit de quel type de chose il s’agit, son nom, quelques faits comme son statut ou sa taille, et ce qui l’utilise. Il ne lit jamais le mot de passe ni la clé d’un élément du coffre, et il ne voit que ce que vous pouvez ouvrir vous-même. Il ne modifie rien.",
       "delete_things": "Supprime définitivement ce que vous demandez, un élément ou plusieurs à la fois : éléments du coffre, automatisations, tableaux ou leurs colonnes, pages, personnes, skills, packs et apps. Les fichiers et dossiers vont à la corbeille, où vous pouvez les remettre. Vous voyez d’abord le nom de chaque chose et ce qui l’utilise, et vous répondez à chaque fois ; pour un élément du coffre, aucun réglage ne répond à votre place. Si l’un d’eux ne peut pas être supprimé, aucun ne l’est. Ce qu’une app conserve reste, au cas où vous la réinstalleriez. Un élément qui vient de votre gestionnaire de mots de passe, ou que quelqu’un a partagé avec vous, n’est jamais supprimé.",
-      "addresses_remove": "Supprime définitivement un alias ou une adresse temporaire sur le domaine de ce Bragnan : elle ne reçoit plus rien à partir de ce moment, et ce qu’elle a reçu reste. Vous répondez à chaque fois. Votre adresse principale contient votre boîte aux lettres, c’est donc à vous de la supprimer, dans Mon Bragnan, Adresses."
+      "addresses_remove": "Supprime définitivement un alias ou une adresse temporaire sur le domaine de ce Bragnan : elle ne reçoit plus rien à partir de ce moment, et ce qu’elle a reçu reste. Vous répondez à chaque fois. Votre adresse principale contient votre boîte aux lettres, c’est donc à vous de la supprimer, dans Mon Bragnan, Adresses.",
+      "home_devices": "Lit l’état actuel des appareils d’une maison, pièce par pièce, lorsque vous posez une question à ce sujet. Il ne voit que les maisons qui vous sont ouvertes, et jamais un appareil qui y est caché. Rien ne change dans votre maison.",
+      "home_command": "Commande les lumières, les prises, les volets, le chauffage, les serrures, la musique et les scènes d’une maison qui vous est ouverte, si vous avez le droit de la commander. Il vous demande d’abord confirmation, avec le nom de chaque appareil, sauf si vous en décidez autrement ici. Le déverrouillage, ainsi que l’ouverture d’un garage, d’une porte ou d’un portail, vous demande confirmation à chaque fois, même dans une conversation où vous acceptez tout à l’avance. Attention à une scène, un script ou un bouton : ce qu’il fait est décidé dans votre propre système, et Bragnan ne sait pas s’il ouvre quelque chose. Il ne connecte jamais un système, n’aménage jamais une pièce et ne fait jamais entrer personne."
     }
   },
   "notFound": {
@@ -15870,7 +15877,7 @@
       },
       "feature_accept_all": {
         "name": "Tout accepter",
-        "about": "Chacun peut arrêter les questions dans une conversation : l’assistant agit alors sans demander avant. Il demande encore avant de payer, de supprimer une entrée du coffre ou de changer les réglages de l’instance, et quand une page essaie de le manipuler.",
+        "about": "Chacun peut arrêter les questions dans une conversation : l’assistant agit alors sans demander avant. Il demande encore avant de payer, de supprimer une entrée du coffre ou de changer les réglages de l’instance, et quand une page essaie de le manipuler. Il demande toujours avant d’ouvrir une serrure, une porte ou un garage de la maison.",
         "value_on": "Activé : chacun peut l’activer dans une conversation",
         "value_off": "Désactivé : l’assistant demande dans chaque conversation, comme choisi dans Autonomie"
       },
@@ -18222,7 +18229,7 @@
     "title": "Tout accepter",
     "hint": "Dans cette conversation, Bragnan ne demande plus avant d’agir, et ce qui vous attend continue aussitôt.",
     "chip": "Tout est accepté",
-    "about": "Dans cette conversation, Bragnan envoie, modifie et supprime sans vous demander au préalable. Il demande toutefois votre accord avant de payer, de supprimer une entrée de votre coffre, d’inviter ou de retirer quelqu’un d’un espace partagé ou de modifier les réglages de l’instance, ainsi que lorsqu’une page tente de l’orienter.",
+    "about": "Dans cette conversation, Bragnan envoie, modifie et supprime sans vous demander au préalable. Il demande toutefois votre accord avant de payer, de supprimer une entrée de votre coffre, d’inviter ou de retirer quelqu’un d’un espace partagé ou de modifier les réglages de l’instance, ainsi que lorsqu’une page tente de l’orienter. Il demande toujours avant d’ouvrir une serrure, une porte ou un garage de la maison.",
     "remove": "Me redemander",
     "offAbout": "Dès la prochaine action, Bragnan vous demande avant d’agir dans cette conversation.",
     "shared": "D’autres personnes écrivent dans cette conversation : ce qui s’y fait est accepté une chose à la fois.",

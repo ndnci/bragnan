@@ -436,5 +436,21 @@
   "made_the_shared_space": "Opprettet det delte området «{name}».",
   "invited_to_the_space": "Invitert til «{space}»: {n}.",
   "changed_who_is_in_the_space": "Endret hvem som er i «{space}».",
-  "put_the_page_back": "Siden «{page}» satt tilbake slik den var."
+  "put_the_page_back": "Siden «{page}» satt tilbake slik den var.",
+  "looked_at_the_devices_of": "Sett på enhetene til «{name}».",
+  "home_turn_on": "Slå på i «{home}»",
+  "home_turn_off": "Slå av i «{home}»",
+  "home_set_level": "Sett til {n} % i «{home}»",
+  "home_set_degrees": "Sett til {n}° i «{home}»",
+  "home_open": "Åpne i «{home}»",
+  "home_close": "Lukk i «{home}»",
+  "home_stop": "Stopp i «{home}»",
+  "home_lock": "Lås i «{home}»",
+  "home_unlock": "Lås opp i «{home}»",
+  "home_start": "Start i «{home}»",
+  "home_play": "Spill av i «{home}»",
+  "home_pause": "Sett på pause i «{home}»",
+  "home_what_names": "{what}: {names}",
+  "home_somebody_could_come_in": "Noen kan komme inn. Du blir spurt hver gang.",
+  "home_nothing_was_asked": "Hjemmet ble ikke bedt om noe."
 }

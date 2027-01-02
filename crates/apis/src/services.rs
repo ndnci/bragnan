@@ -40,6 +40,9 @@ pub struct Service {
     pub category: String,
     #[serde(default)]
     pub read_posts: Vec<String>,
+    /// The only GET paths that just read, when a GET of this service may change something.
+    #[serde(default)]
+    pub read_gets: Vec<String>,
     #[serde(default)]
     pub operations: Vec<ListedOperation>,
 }
@@ -48,8 +51,16 @@ pub struct Service {
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 #[serde(untagged)]
 pub enum Check {
-    Graphql { query: String },
-    Rest { method: String, path: String },
+    Graphql {
+        query: String,
+    },
+    Rest {
+        method: String,
+        path: String,
+        /// For an API that is asked everything in a body.
+        #[serde(default)]
+        body: Option<serde_json::Value>,
+    },
 }
 
 /// An operation written by hand, for a service without a document.
@@ -180,6 +191,7 @@ impl Service {
             openapi_url: self.openapi_url.clone(),
             docs_url: Some(self.docs_url.clone()),
             read_posts: self.read_posts.clone(),
+            read_gets: self.read_gets.clone(),
             check: Some(self.check.clone()),
             operations: self.operations.clone(),
         })
@@ -336,7 +348,7 @@ mod tests {
                     crate::http::address(&target.base_url, path, None, &s.auth)
                         .unwrap_or_else(|e| panic!("{id}: {e:?}"));
                     assert!(
-                        s.openapi_url.is_some() || s.operations.len() >= 5,
+                        s.openapi_url.is_some() || s.operations.len() >= 5 || !s.read_posts.is_empty(),
                         "{id} says nothing of what it can do"
                     );
                 }

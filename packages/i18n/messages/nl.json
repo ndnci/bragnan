@@ -13801,7 +13801,8 @@
       "general": "Algemeen",
       "installed": "Geïnstalleerde apps",
       "pages": "Pagina's",
-      "spaces": "Gedeelde ruimtes"
+      "spaces": "Gedeelde ruimtes",
+      "home": "Huis"
     },
     "names": {
       "addresses_create": "Een adres aanmaken",
@@ -13993,7 +13994,9 @@
       "change_space_people": "Kiezen wie er in een gedeelde ruimte zit",
       "find_things": "Iets vinden op basis van het adres of de naam",
       "delete_things": "Dingen verwijderen",
-      "addresses_remove": "Een adres verwijderen"
+      "addresses_remove": "Een adres verwijderen",
+      "home_devices": "Bekijk het huis",
+      "home_command": "Bedien het huis"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij jou bezorgt.",
@@ -14185,7 +14188,9 @@
       "change_space_people": "Nodigt mensen uit voor een gedeelde ruimte, wijzigt wat ze daar mogen doen of verwijdert ze.",
       "find_things": "Zegt wat er achter een adres van Bragnan zit dat je plakt, of vindt wat je hebt op basis van de naam.",
       "delete_things": "Verwijdert wat je vraagt te verwijderen: kluisitems, automatiseringen, tabellen, pagina's, vaardigheden, bestanden…",
-      "addresses_remove": "Verwijdert een van je aliassen of tijdelijke adressen."
+      "addresses_remove": "Verwijdert een van je aliassen of tijdelijke adressen.",
+      "home_devices": "Vertelt hoe de lichten, de rolluiken, de verwarming, de sloten en de sensoren van je huis er nu voor staan.",
+      "home_command": "Zet aan, opent, verwarmt, vergrendelt of speelt wat je in je huis vraagt."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot {$addressDays} dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -14377,7 +14382,9 @@
       "change_space_people": "Nodigt mensen uit via hun e-mailadres, wijzigt de rol van iemand in een ruimte, verwijdert iemand of annuleert een uitnodiging. Het vraagt je elke keer, met elke naam en elke rol, zelfs in een gesprek waarin je alles vooraf accepteert. Het werkt alleen in de ruimtes die je beheert. Naar elke uitgenodigde persoon gaat een e-mail met een link; Bragnan ziet die link zelf nooit. Het maakt nooit iemand eigenaar en doet dit nooit vanuit een automatisering.",
       "find_things": "Plak het adres van iets in Bragnan, of geef de naam: een kluisitem, een bestand, een taak, een tabel, een pagina, een automatisering, een vaardigheid, een app. Bragnan leest wat voor soort ding het is, de naam, een paar feiten zoals de status of de grootte, en wat er gebruik van maakt. Het leest nooit het wachtwoord of de sleutel van een kluisitem, en het ziet alleen wat je zelf kunt openen. Het verandert niets.",
       "delete_things": "Verwijdert wat je vraagt, één ding of meerdere tegelijk: kluisitems, automatiseringen, tabellen of hun kolommen, pagina's, mensen, vaardigheden, pakketten en apps, definitief. Bestanden en mappen gaan naar de prullenbak, waar je ze kunt terugzetten. Je ziet eerst de naam van elk ding en wat er gebruik van maakt, en je antwoordt elke keer; voor een kluisitem antwoordt geen enkele instelling voor je. Als een van hen niet kan worden verwijderd, wordt geen enkele verwijderd. Wat een app bewaart, blijft, voor het geval je die opnieuw installeert. Een item dat uit je wachtwoordbeheerder komt, of dat iemand met je heeft gedeeld, wordt nooit verwijderd.",
-      "addresses_remove": "Verwijdert een alias of een tijdelijk adres op het domein van deze Bragnan, definitief: het ontvangt vanaf dan niets meer, en wat het heeft ontvangen blijft. Je antwoordt elke keer. Je hoofdadres bevat je mailbox, dus alleen jij kunt het verwijderen, in Mijn Bragnan, Adressen."
+      "addresses_remove": "Verwijdert een alias of een tijdelijk adres op het domein van deze Bragnan, definitief: het ontvangt vanaf dan niets meer, en wat het heeft ontvangen blijft. Je antwoordt elke keer. Je hoofdadres bevat je mailbox, dus alleen jij kunt het verwijderen, in Mijn Bragnan, Adressen.",
+      "home_devices": "Leest hoe de apparaten van een huis er nu voor staan, kamer per kamer, wanneer je er iets over vraagt. Het ziet alleen de huizen die voor jou openstaan, en nooit een apparaat dat daar verborgen is. Er verandert niets in je huis.",
+      "home_command": "Bedient de lichten, stopcontacten, rolluiken, verwarming, sloten, muziek en scènes van een huis dat voor jou openstaat, als je het mag bedienen. Het vraagt je eerst, met de naam van elk apparaat, tenzij je hier anders beslist. Voor het ontgrendelen en voor het openen van een garage, een deur of een poort vraagt het je elke keer, zelfs in een gesprek waarin je vooraf alles accepteert. Let op een scène, een script of een knop: wat die doet, wordt in je eigen systeem beslist, en Bragnan weet niet of die iets opent. Het verbindt nooit een systeem, richt nooit een kamer in en laat nooit iemand binnen."
     }
   },
   "notFound": {
@@ -15870,7 +15877,7 @@
       },
       "feature_accept_all": {
         "name": "Alles accepteren",
-        "about": "Mensen kunnen de vragen in één gesprek stoppen: de assistent handelt dan zonder hen eerst te vragen. Hij vraagt nog steeds voordat hij betaalt, een item uit de kluis verwijdert of de instellingen van de instantie wijzigt, en wanneer een pagina hem probeert te manipuleren.",
+        "about": "Mensen kunnen de vragen in één gesprek stoppen: de assistent handelt dan zonder hen eerst te vragen. Hij vraagt nog steeds voordat hij betaalt, een item uit de kluis verwijdert of de instellingen van de instantie wijzigt, en wanneer een pagina hem probeert te manipuleren. Er wordt altijd gevraagd voordat een slot, een deur of een garage van het huis opengaat.",
         "value_on": "Aan: elke persoon kan het in een gesprek inschakelen",
         "value_off": "Uit: de assistent vraagt in elk gesprek, zoals gekozen in Autonomie"
       },
@@ -18222,7 +18229,7 @@
     "title": "Alles accepteren",
     "hint": "In dit gesprek stopt Bragnan met vragen voordat hij handelt, en wat op je wacht gaat meteen verder.",
     "chip": "Alles geaccepteerd",
-    "about": "In dit gesprek verzendt, wijzigt en verwijdert Bragnan zonder het je eerst te vragen. Het vraagt nog steeds om toestemming voordat het betaalt, een item uit je kluis verwijdert, iemand uit een gedeelde ruimte uitnodigt of verwijdert of de instellingen van de instantie wijzigt, en wanneer een pagina het probeert te sturen.",
+    "about": "In dit gesprek verzendt, wijzigt en verwijdert Bragnan zonder het je eerst te vragen. Het vraagt nog steeds om toestemming voordat het betaalt, een item uit je kluis verwijdert, iemand uit een gedeelde ruimte uitnodigt of verwijdert of de instellingen van de instantie wijzigt, en wanneer een pagina het probeert te sturen. Er wordt altijd gevraagd voordat een slot, een deur of een garage van het huis opengaat.",
     "remove": "Mij opnieuw vragen",
     "offAbout": "Vanaf de volgende actie vraagt Bragnan je voordat hij in dit gesprek handelt.",
     "shared": "Anderen schrijven in dit gesprek: wat daar wordt gedaan, wordt één voor één geaccepteerd.",

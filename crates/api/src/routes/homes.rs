@@ -6,7 +6,7 @@ use axum::{
     extract::{Path, Query, State},
     http::StatusCode,
 };
-use bragnan_agent::home::{self as house, Action, Commanded, HomeDevices};
+use bragnan_agent::home::{self as house, Action, By, Commanded, HomeDevices};
 use bragnan_apis::store;
 use bragnan_core::error::Error;
 use bragnan_db::{Tx, db_err, sqlx};
@@ -314,7 +314,7 @@ pub async fn command(
     not_too_often(&state, "command", ctx.user_id)?;
     Ok(Json(
         super::live::live(&state, &ctx)
-            .command_device(id, &req.device, req.action, req.value)
+            .command_device(id, &req.device, req.action, req.value, By::Person)
             .await?,
     ))
 }

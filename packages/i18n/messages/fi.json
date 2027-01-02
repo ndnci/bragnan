@@ -13801,7 +13801,8 @@
       "general": "Yleinen",
       "installed": "Asennetut sovellukset",
       "pages": "Sivut",
-      "spaces": "Jaetut tilat"
+      "spaces": "Jaetut tilat",
+      "home": "Koti"
     },
     "names": {
       "addresses_create": "Luo osoite",
@@ -13993,7 +13994,9 @@
       "change_space_people": "Valitse, ketkä ovat jaetussa tilassa",
       "find_things": "Etsi jotain sen osoitteen tai nimen perusteella",
       "delete_things": "Poista asioita",
-      "addresses_remove": "Poista osoite"
+      "addresses_remove": "Poista osoite",
+      "home_devices": "Katso kotia",
+      "home_command": "Komenna kotia"
     },
     "about": {
       "addresses_create": "Luo aliaksen tai väliaikaisen osoitteen, joka toimittaa sinulle.",
@@ -14185,7 +14188,9 @@
       "change_space_people": "Kutsuu ihmisiä jaettuun tilaan, muuttaa heidän oikeuksiaan siellä tai poistaa heidät.",
       "find_things": "Kertoo, mitä Bragnanin osoitteen takana on, kun liität sen, tai löytää asian sen nimen perusteella.",
       "delete_things": "Poistaa sen, mitä pyydät poistamaan: holvin kohteet, automaatiot, taulukot, sivut, taidot, tiedostot…",
-      "addresses_remove": "Poistaa yhden aliaksistasi tai väliaikaisista osoitteistasi."
+      "addresses_remove": "Poistaa yhden aliaksistasi tai väliaikaisista osoitteistasi.",
+      "home_devices": "Kertoo, miten kotisi valot, säleverhot, lämmitys, lukot ja anturit ovat nyt.",
+      "home_command": "Kytkee päälle, avaa, lämmittää, lukitsee tai toistaa mitä pyydät kodissasi."
     },
     "details": {
       "addresses_create": "Luo osoitteen tämän palvelimen verkkotunnuksella, joka toimittaa viestit pääosoitteeseesi: aliaksen haluamallasi nimellä tai tilapäisen osoitteen satunnaisella nimellä, esimerkiksi rekisteröitymistä varten. Tilapäinen osoite lakkaa vastaanottamasta viestejä annetun ajan jälkeen, yhdestä tunnista {$addressDays} päivään. Hyväksyt jokaisen osoitteen ennen sen luomista.",
@@ -14377,7 +14382,9 @@
       "change_space_people": "Kutsuu ihmisiä sähköpostiosoitteellaan, muuttaa jonkun roolia tilassa, poistaa jonkun tai peruu kutsun. Se kysyy sinulta joka kerta, jokaisen nimen ja roolin kohdalla, myös keskustelussa, jossa hyväksyt kaiken etukäteen. Se toimii vain tiloissa, joita hallitset. Jokaiselle kutsutulle lähtee sähköposti, jossa on linkki; Bragnan ei itse koskaan näe sitä linkkiä. Se ei koskaan tee kenestäkään omistajaa eikä tee tätä koskaan automaation kautta.",
       "find_things": "Liitä jonkin Bragnanissa olevan asian osoite tai anna sen nimi: holvin kohde, tiedosto, tehtävä, taulukko, sivu, automaatio, taito, sovellus. Bragnan selvittää, minkälainen asia se on, sen nimen, muutamia tietoja kuten tilan tai koon, ja mikä sitä käyttää. Se ei koskaan lue holvin kohteen salasanaa tai avainta, ja se näkee vain sen, mitä voit itse avata. Se ei muuta mitään.",
       "delete_things": "Poistaa sen, mitä pyydät, yhden tai useita kerralla: holvin kohteet, automaatiot, taulukot tai niiden sarakkeet, sivut, ihmiset, taidot, paketit ja sovellukset, pysyvästi. Tiedostot ja kansiot menevät roskakoriin, josta voit palauttaa ne. Näet ensin jokaisen asian nimen ja mikä sitä käyttää, ja vastaat joka kerta; holvin kohteen kohdalla mikään asetus ei vastaa puolestasi. Jos jotain niistä ei voi poistaa, mitään ei poisteta. Sovelluksen säilyttämä sisältö jää, siltä varalta että asennat sen uudelleen. Salasananhallinnastasi peräisin olevaa kohdetta tai jonkun sinulle jakamaa kohdetta ei koskaan poisteta.",
-      "addresses_remove": "Poistaa aliaksen tai väliaikaisen osoitteen tämän Bragnanin verkkotunnuksella pysyvästi: se ei vastaanota enää mitään, ja se, mitä se on vastaanottanut, säilyy. Vastaat joka kerta. Pääosoitteesi sisältää postilaatikkosi, joten vain sinä voit poistaa sen kohdassa Oma Bragnan, Osoitteet."
+      "addresses_remove": "Poistaa aliaksen tai väliaikaisen osoitteen tämän Bragnanin verkkotunnuksella pysyvästi: se ei vastaanota enää mitään, ja se, mitä se on vastaanottanut, säilyy. Vastaat joka kerta. Pääosoitteesi sisältää postilaatikkosi, joten vain sinä voit poistaa sen kohdassa Oma Bragnan, Osoitteet.",
+      "home_devices": "Lukee, miten kodin laitteet ovat nyt, huone huoneelta, kun kysyt jotain siitä. Se näkee vain kodit, jotka ovat sinulle avoimia, eikä koskaan niissä piilotettua laitetta. Kodissasi ei muutu mikään.",
+      "home_command": "Ohjaa sinulle avoimen kodin valoja, pistorasioita, säleverhoja, lämmitystä, lukkoja, musiikkia ja kohtauksia, jos saat komentaa sitä. Se kysyy sinulta ensin, kunkin laitteen nimellä, ellet päätä täällä toisin. Lukituksen avaaminen sekä autotallin, oven tai portin avaaminen kysyy sinulta joka kerta, myös keskustelussa, jossa hyväksyt kaiken etukäteen. Huomioi kohtaus, skripti tai painike: mitä se tekee, päätetään omassa järjestelmässäsi, eikä Bragnan tiedä, avaako se jotain. Se ei koskaan yhdistä järjestelmää, järjestä huonetta tai päästä ketään sisään."
     }
   },
   "notFound": {
@@ -15870,7 +15877,7 @@
       },
       "feature_accept_all": {
         "name": "Hyväksy kaikki",
-        "about": "Ihmiset voivat lopettaa kysymykset yhdessä keskustelussa: avustaja toimii silloin kysymättä heiltä ensin. Se kysyy silti ennen kuin maksaa, poistaa holvin merkinnän tai muuttaa instanssin asetuksia, ja kun sivu yrittää manipuloida sitä.",
+        "about": "Ihmiset voivat lopettaa kysymykset yhdessä keskustelussa: avustaja toimii silloin kysymättä heiltä ensin. Se kysyy silti ennen kuin maksaa, poistaa holvin merkinnän tai muuttaa instanssin asetuksia, ja kun sivu yrittää manipuloida sitä. Se kysyy aina ennen kuin se avaa kodin lukon, oven tai autotallin.",
         "value_on": "Päällä: jokainen voi ottaa sen käyttöön keskustelussa",
         "value_off": "Pois: avustaja kysyy jokaisessa keskustelussa, kuten Autonomiassa on valittu"
       },
@@ -18222,7 +18229,7 @@
     "title": "Hyväksy kaikki",
     "hint": "Tässä keskustelussa Bragnan lakkaa kysymästä ennen toimimista, ja sinua odottavat asiat jatkuvat heti.",
     "chip": "Kaikki hyväksytty",
-    "about": "Tässä keskustelussa Bragnan lähettää, muuttaa ja poistaa kysymättä sinulta ensin. Se kysyy kuitenkin ennen kuin se maksaa, poistaa merkinnän holvistasi, kutsuu tai poistaa jonkun jaetusta tilasta tai muuttaa instanssin asetuksia, ja myös silloin, kun sivu yrittää ohjata sitä.",
+    "about": "Tässä keskustelussa Bragnan lähettää, muuttaa ja poistaa kysymättä sinulta ensin. Se kysyy kuitenkin ennen kuin se maksaa, poistaa merkinnän holvistasi, kutsuu tai poistaa jonkun jaetusta tilasta tai muuttaa instanssin asetuksia, ja myös silloin, kun sivu yrittää ohjata sitä. Se kysyy aina ennen kuin se avaa kodin lukon, oven tai autotallin.",
     "remove": "Kysy minulta uudelleen",
     "offAbout": "Seuraavasta toiminnosta alkaen Bragnan kysyy sinulta ennen kuin toimii tässä keskustelussa.",
     "shared": "Muut kirjoittavat tässä keskustelussa: siellä tehdyt asiat hyväksytään yksi kerrallaan.",

@@ -13801,7 +13801,8 @@
       "general": "Generale",
       "installed": "App installate",
       "pages": "Pagine",
-      "spaces": "Spazi condivisi"
+      "spaces": "Spazi condivisi",
+      "home": "Casa"
     },
     "names": {
       "addresses_create": "Crea un indirizzo",
@@ -13993,7 +13994,9 @@
       "change_space_people": "Scegli chi fa parte di uno spazio condiviso",
       "find_things": "Trova qualcosa tramite il suo indirizzo o nome",
       "delete_things": "Elimina elementi",
-      "addresses_remove": "Rimuovi un indirizzo"
+      "addresses_remove": "Rimuovi un indirizzo",
+      "home_devices": "Guarda la casa",
+      "home_command": "Comanda la casa"
     },
     "about": {
       "addresses_create": "Crea un alias o un indirizzo temporaneo che arriva a te.",
@@ -14185,7 +14188,9 @@
       "change_space_people": "Invita persone in uno spazio condiviso, modifica ciò che possono fare o le rimuove.",
       "find_things": "Dice cosa c'è dietro un indirizzo di Bragnan che incolli, oppure trova ciò che hai tramite il suo nome.",
       "delete_things": "Elimina ciò che gli chiedi di eliminare: elementi della cassaforte, automazioni, tabelle, pagine, skill, file…",
-      "addresses_remove": "Rimuove uno dei tuoi alias o indirizzi temporanei."
+      "addresses_remove": "Rimuove uno dei tuoi alias o indirizzi temporanei.",
+      "home_devices": "Dice come sono ora le luci, le tapparelle, il riscaldamento, le serrature e i sensori della tua casa.",
+      "home_command": "Accende, apre, riscalda, chiude a chiave o riproduce ciò che chiedi nella tua casa."
     },
     "details": {
       "addresses_create": "Crea un indirizzo sul dominio di questo server che arriva al tuo indirizzo principale: un alias con il nome che vuoi o un indirizzo temporaneo con un nome casuale, per esempio per un’iscrizione. Un indirizzo temporaneo smette di ricevere dopo il tempo indicato, da un’ora a {$addressDays} giorni. Approvi ogni indirizzo prima che esista.",
@@ -14377,7 +14382,9 @@
       "change_space_people": "Invita persone tramite il loro indirizzo email, modifica il ruolo di qualcuno in uno spazio, rimuove qualcuno o annulla un invito. Te lo chiede ogni volta, con ogni nome e ogni ruolo, anche in una conversazione in cui accetti tutto in anticipo. Funziona solo negli spazi che gestisci. A ogni persona invitata viene inviata un'email con un link; Bragnan non vede mai quel link. Non rende mai qualcuno proprietario e non esegue mai questa operazione da un'automazione.",
       "find_things": "Incolla l'indirizzo di qualcosa in Bragnan, oppure dà il suo nome: un elemento della cassaforte, un file, un'attività, una tabella, una pagina, un'automazione, una skill, un'app. Bragnan legge che tipo di elemento è, il suo nome, alcuni dati come lo stato o la dimensione e cosa lo utilizza. Non legge mai la password o la chiave di un elemento della cassaforte e vede solo ciò che tu stesso puoi aprire. Non cambia nulla.",
       "delete_things": "Elimina ciò che chiedi, uno o più elementi alla volta: elementi della cassaforte, automazioni, tabelle o le loro colonne, pagine, persone, skill, pacchetti e app, definitivamente. File e cartelle vanno nel cestino, da dove puoi ripristinarli. Vedi prima il nome di ciascun elemento e cosa lo utilizza, e rispondi ogni volta; per un elemento della cassaforte, nessuna impostazione risponde al posto tuo. Se uno di essi non può essere eliminato, nessuno lo è. Ciò che un'app conserva rimane, nel caso la installi di nuovo. Un elemento che proviene dal tuo gestore di password, o che qualcuno ha condiviso con te, non viene mai eliminato.",
-      "addresses_remove": "Rimuove definitivamente un alias o un indirizzo temporaneo sul dominio di questo Bragnan: da quel momento non riceve più nulla e ciò che ha ricevuto rimane. Rispondi ogni volta. Il tuo indirizzo principale contiene la tua casella di posta, quindi solo tu puoi rimuoverlo, in Il mio Bragnan, Indirizzi."
+      "addresses_remove": "Rimuove definitivamente un alias o un indirizzo temporaneo sul dominio di questo Bragnan: da quel momento non riceve più nulla e ciò che ha ricevuto rimane. Rispondi ogni volta. Il tuo indirizzo principale contiene la tua casella di posta, quindi solo tu puoi rimuoverlo, in Il mio Bragnan, Indirizzi.",
+      "home_devices": "Legge come sono ora i dispositivi di una casa, stanza per stanza, quando chiedi qualcosa al riguardo. Vede solo le case che ti sono aperte, e mai un dispositivo nascosto lì. Nulla cambia nella tua casa.",
+      "home_command": "Comanda le luci, le prese, le tapparelle, il riscaldamento, le serrature, la musica e le scene di una casa che ti è aperta, se puoi comandarla. Ti chiede prima, con il nome di ciascun dispositivo, a meno che tu non decida diversamente qui. Sbloccare e aprire un garage, una porta o un cancello ti chiede conferma ogni volta, anche in una conversazione in cui accetti tutto in anticipo. Attenzione a una scena, a uno script o a un pulsante: ciò che fa è deciso nel tuo sistema, e Bragnan non sa se apre qualcosa. Non collega mai un sistema, non sistema una stanza e non fa entrare nessuno."
     }
   },
   "notFound": {
@@ -15870,7 +15877,7 @@
       },
       "feature_accept_all": {
         "name": "Accetta tutto",
-        "about": "Le persone possono fermare le domande in una conversazione: l'assistente agisce quindi senza chiedere loro prima. Chiede comunque prima di pagare, eliminare una voce della cassaforte o modificare le impostazioni dell'istanza, e quando una pagina cerca di manipolarlo.",
+        "about": "Le persone possono fermare le domande in una conversazione: l'assistente agisce quindi senza chiedere loro prima. Chiede comunque prima di pagare, eliminare una voce della cassaforte o modificare le impostazioni dell'istanza, e quando una pagina cerca di manipolarlo. Chiede sempre prima di aprire una serratura, una porta o un garage della casa.",
         "value_on": "Attivo: ogni persona può attivarlo in una conversazione",
         "value_off": "Disattivo: l'assistente chiede in ogni conversazione, come scelto in Autonomia"
       },
@@ -18222,7 +18229,7 @@
     "title": "Accetta tutto",
     "hint": "In questa conversazione, Bragnan smette di chiedere prima di agire, e ciò che ti aspetta prosegue subito.",
     "chip": "Tutto accettato",
-    "about": "In questa conversazione, Bragnan invia, modifica ed elimina senza chiedertelo prima. Chiede comunque prima di pagare, di eliminare una voce dalla tua cassaforte, di invitare o rimuovere qualcuno da uno spazio condiviso o di modificare le impostazioni dell'istanza, e quando una pagina tenta di influenzarlo.",
+    "about": "In questa conversazione, Bragnan invia, modifica ed elimina senza chiedertelo prima. Chiede comunque prima di pagare, di eliminare una voce dalla tua cassaforte, di invitare o rimuovere qualcuno da uno spazio condiviso o di modificare le impostazioni dell'istanza, e quando una pagina tenta di influenzarlo. Chiede sempre prima di aprire una serratura, una porta o un garage della casa.",
     "remove": "Chiedimelo di nuovo",
     "offAbout": "Dalla prossima azione in poi, Bragnan ti chiede prima di agire in questa conversazione.",
     "shared": "Altri scrivono in questa conversazione: ciò che vi si fa si accetta una cosa alla volta.",

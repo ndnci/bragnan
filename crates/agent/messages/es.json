@@ -436,5 +436,21 @@
   "made_the_shared_space": "Creado el espacio compartido «{name}».",
   "invited_to_the_space": "Invitados a «{space}»: {n}.",
   "changed_who_is_in_the_space": "Cambiado quién está en «{space}».",
-  "put_the_page_back": "Página «{page}» restaurada a su estado anterior."
+  "put_the_page_back": "Página «{page}» restaurada a su estado anterior.",
+  "looked_at_the_devices_of": "Se revisaron los dispositivos de «{name}».",
+  "home_turn_on": "Encender en «{home}»",
+  "home_turn_off": "Apagar en «{home}»",
+  "home_set_level": "Establecer en {n} % en «{home}»",
+  "home_set_degrees": "Establecer en {n}° en «{home}»",
+  "home_open": "Abrir en «{home}»",
+  "home_close": "Cerrar en «{home}»",
+  "home_stop": "Detener en «{home}»",
+  "home_lock": "Cerrar con llave en «{home}»",
+  "home_unlock": "Abrir la cerradura en «{home}»",
+  "home_start": "Iniciar en «{home}»",
+  "home_play": "Reproducir en «{home}»",
+  "home_pause": "Pausar en «{home}»",
+  "home_what_names": "{what}: {names}",
+  "home_somebody_could_come_in": "Alguien podría entrar. Se te pregunta cada vez.",
+  "home_nothing_was_asked": "No se pidió nada a la casa."
 }

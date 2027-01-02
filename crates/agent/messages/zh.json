@@ -436,5 +436,21 @@
   "made_the_shared_space": "创建了共享空间“{name}”。",
   "invited_to_the_space": "邀请加入“{space}”：{n}。",
   "changed_who_is_in_the_space": "更改了“{space}”中的成员。",
-  "put_the_page_back": "页面“{page}”已恢复原样。"
+  "put_the_page_back": "页面“{page}”已恢复原样。",
+  "looked_at_the_devices_of": "查看了“{name}”的设备。",
+  "home_turn_on": "在“{home}”中开启",
+  "home_turn_off": "在“{home}”中关闭",
+  "home_set_level": "在“{home}”中设置为 {n}%",
+  "home_set_degrees": "在“{home}”中设置为 {n}°",
+  "home_open": "在“{home}”中打开",
+  "home_close": "在“{home}”中关闭",
+  "home_stop": "在“{home}”中停止",
+  "home_lock": "在“{home}”中上锁",
+  "home_unlock": "在“{home}”中解锁",
+  "home_start": "在“{home}”中启动",
+  "home_play": "在“{home}”中播放",
+  "home_pause": "在“{home}”中暂停",
+  "home_what_names": "{what}：{names}",
+  "home_somebody_could_come_in": "可能会有人进来。每次都会询问您。",
+  "home_nothing_was_asked": "没有向家庭发出任何请求。"
 }

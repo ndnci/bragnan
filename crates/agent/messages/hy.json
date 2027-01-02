@@ -436,5 +436,21 @@
   "made_the_shared_space": "Ստեղծվել է ընդհանուր տարածքը՝ «{name}»։",
   "invited_to_the_space": "Հրավիրվել է «{space}» տարածք՝ {n}։",
   "changed_who_is_in_the_space": "Փոխվել է, թե ովքեր են «{space}» տարածքում։",
-  "put_the_page_back": "Վերադարձվել է «{page}» էջը նախկին վիճակին։"
+  "put_the_page_back": "Վերադարձվել է «{page}» էջը նախկին վիճակին։",
+  "looked_at_the_devices_of": "Դիտվել են «{name}»-ի սարքերը։",
+  "home_turn_on": "Միացվել է «{home}»-ում։",
+  "home_turn_off": "Անջատվել է «{home}»-ում։",
+  "home_set_level": "Սահմանվել է {n} % «{home}»-ում։",
+  "home_set_degrees": "Սահմանվել է {n}° «{home}»-ում։",
+  "home_open": "Բացվել է «{home}»-ում։",
+  "home_close": "Փակվել է «{home}»-ում։",
+  "home_stop": "Կանգնեցվել է «{home}»-ում։",
+  "home_lock": "Կողպվել է «{home}»-ում։",
+  "home_unlock": "Բացվել է կողպեքը «{home}»-ում։",
+  "home_start": "Սկսվել է «{home}»-ում։",
+  "home_play": "Նվագարկվել է «{home}»-ում։",
+  "home_pause": "Դադարեցվել է «{home}»-ում։",
+  "home_what_names": "{what}: {names}",
+  "home_somebody_could_come_in": "Ինչ-որ մեկը կարող է ներս մտնել։ Ամեն անգամ ձեզ հարցնում են։",
+  "home_nothing_was_asked": "Տանը ոչ մի հարցում չի արվել։"
 }

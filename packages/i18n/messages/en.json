@@ -13801,7 +13801,8 @@
       "general": "General",
       "installed": "Installed apps",
       "pages": "Pages",
-      "spaces": "Shared spaces"
+      "spaces": "Shared spaces",
+      "home": "Home"
     },
     "names": {
       "addresses_create": "Create an address",
@@ -13993,7 +13994,9 @@
       "change_space_people": "Choose who is in a shared space",
       "find_things": "Find something by its address or name",
       "delete_things": "Delete things",
-      "addresses_remove": "Remove an address"
+      "addresses_remove": "Remove an address",
+      "home_devices": "Look at the home",
+      "home_command": "Command the home"
     },
     "about": {
       "addresses_create": "Makes an alias or a temporary address that delivers to you.",
@@ -14185,7 +14188,9 @@
       "change_space_people": "Invites people to a shared space, changes what they may do there, or removes them.",
       "find_things": "Says what is behind an address of Bragnan that you paste, or finds what you have by its name.",
       "delete_things": "Deletes what you ask it to delete: vault items, automations, tables, pages, skills, files…",
-      "addresses_remove": "Removes one of your aliases or temporary addresses."
+      "addresses_remove": "Removes one of your aliases or temporary addresses.",
+      "home_devices": "Says how the lights, the shutters, the heating, the locks and the sensors of your home are now.",
+      "home_command": "Turns on, opens, heats, locks or plays what you ask for in your home."
     },
     "details": {
       "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to {$addressDays} days. You approve each address before it exists.",
@@ -14377,7 +14382,9 @@
       "change_space_people": "Invites people by their email address, changes the role of somebody in a space, removes somebody, or cancels an invitation. It asks you each time, with each name and each role, even in a conversation where you accept everything beforehand. It works only in the spaces that you run. An email with a link goes to each person invited; Bragnan never sees that link itself. It never makes somebody an owner, and never does this from an automation.",
       "find_things": "Paste the address of something in Bragnan, or give its name: a vault item, a file, a task, a table, a page, an automation, a skill, an app. Bragnan reads what kind of thing it is, its name, a few facts such as its status or its size, and what uses it. It never reads the password or the key of a vault item, and it sees only what you can open yourself. It changes nothing.",
       "delete_things": "Deletes what you ask for, one thing or several at once: vault items, automations, tables or their columns, pages, people, skills, packs and apps, for good. Files and folders go to the trash, where you can put them back. You first see the name of each thing and what uses it, and you answer each time; for a vault item, no setting answers for you. If one of them cannot be deleted, none is. What an app keeps stays, in case you install it again. An item that comes from your password manager, or that somebody shared with you, is never deleted.",
-      "addresses_remove": "Removes an alias or a temporary address on the domain of this Bragnan, for good: it receives nothing from then on, and what it received stays. You answer each time. Your main address holds your mailbox, so only you can remove it, in My Bragnan, Addresses."
+      "addresses_remove": "Removes an alias or a temporary address on the domain of this Bragnan, for good: it receives nothing from then on, and what it received stays. You answer each time. Your main address holds your mailbox, so only you can remove it, in My Bragnan, Addresses.",
+      "home_devices": "Reads how the devices of a home are now, room by room, when you ask something about it. It sees only the homes that are open to you, and never a device hidden there. Nothing changes in your home.",
+      "home_command": "Commands the lights, sockets, shutters, heating, locks, music and scenes of a home that is open to you, if you may command it. It asks you first, with the name of each device, unless you decide otherwise here. Unlocking, and opening a garage, a door or a gate, asks you every time, even in a conversation where you accept everything beforehand. Mind a scene, a script or a button: what it does is decided in your own system, and Bragnan does not know whether it opens something. It never connects a system, arranges a room or lets somebody in."
     }
   },
   "notFound": {
@@ -15870,7 +15877,7 @@
       },
       "feature_accept_all": {
         "name": "Accept everything",
-        "about": "People can stop the questions in one conversation: the assistant then acts without asking them first. It still asks before it pays, deletes an entry of the vault or changes the settings of the instance, and when a page tries to steer it.",
+        "about": "People can stop the questions in one conversation: the assistant then acts without asking them first. It still asks before it pays, deletes an entry of the vault or changes the settings of the instance, and when a page tries to steer it. It always asks before it opens a lock, a door or a garage of the home.",
         "value_on": "On: each person can turn it on in a conversation",
         "value_off": "Off: the assistant asks in every conversation, as chosen in Autonomy"
       },
@@ -18222,7 +18229,7 @@
     "title": "Accept everything",
     "hint": "In this conversation, Bragnan stops asking before it acts, and what waits for you goes on at once.",
     "chip": "Everything accepted",
-    "about": "In this conversation, Bragnan sends, changes and deletes without asking you first. It still asks before it pays, deletes an entry of your vault, invites or removes somebody of a shared space or changes the settings of the instance, and when a page tries to steer it.",
+    "about": "In this conversation, Bragnan sends, changes and deletes without asking you first. It still asks before it pays, deletes an entry of your vault, invites or removes somebody of a shared space or changes the settings of the instance, and when a page tries to steer it. It always asks before it opens a lock, a door or a garage of the home.",
     "remove": "Ask me again",
     "offAbout": "From the next action on, Bragnan asks you before it acts in this conversation.",
     "shared": "Others write in this conversation: what is done there is accepted one by one.",

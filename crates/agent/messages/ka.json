@@ -436,5 +436,21 @@
   "made_the_shared_space": "საერთო სივრცე „{name}“ შექმნილია.",
   "invited_to_the_space": "„{space}“-ში მიწვეულია: {n}.",
   "changed_who_is_in_the_space": "შეცვლილია, ვინ იმყოფება „{space}“-ში.",
-  "put_the_page_back": "გვერდი „{page}“ დაბრუნებულ იქნა ისე, როგორც იყო."
+  "put_the_page_back": "გვერდი „{page}“ დაბრუნებულ იქნა ისე, როგორც იყო.",
+  "looked_at_the_devices_of": "ნანახია „{name}“-ის მოწყობილობები.",
+  "home_turn_on": "ჩართვა „{home}“-ში",
+  "home_turn_off": "გამორთვა „{home}“-ში",
+  "home_set_level": "დაყენება {n} %-ზე „{home}“-ში",
+  "home_set_degrees": "დაყენება {n}°-ზე „{home}“-ში",
+  "home_open": "გაღება „{home}“-ში",
+  "home_close": "დახურვა „{home}“-ში",
+  "home_stop": "გაჩერება „{home}“-ში",
+  "home_lock": "ჩაკეტვა „{home}“-ში",
+  "home_unlock": "საკეტის გაღება „{home}“-ში",
+  "home_start": "დაწყება „{home}“-ში",
+  "home_play": "დაკვრა „{home}“-ში",
+  "home_pause": "დაპაუზება „{home}“-ში",
+  "home_what_names": "{what}: {names}",
+  "home_somebody_could_come_in": "ვინმე შეიძლება შემოვიდეს. ყოველ ჯერზე გკითხავთ.",
+  "home_nothing_was_asked": "სახლისგან არაფერი მოთხოვნილია."
 }

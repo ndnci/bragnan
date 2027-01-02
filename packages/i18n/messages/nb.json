@@ -13801,7 +13801,8 @@
       "general": "Generelt",
       "installed": "Installerte apper",
       "pages": "Sider",
-      "spaces": "Delte områder"
+      "spaces": "Delte områder",
+      "home": "Hjem"
     },
     "names": {
       "addresses_create": "Opprett en adresse",
@@ -13993,7 +13994,9 @@
       "change_space_people": "Velg hvem som er i et delt område",
       "find_things": "Finn noe ved hjelp av adressen eller navnet",
       "delete_things": "Slett ting",
-      "addresses_remove": "Fjern en adresse"
+      "addresses_remove": "Fjern en adresse",
+      "home_devices": "Se på hjemmet",
+      "home_command": "Styr hjemmet"
     },
     "about": {
       "addresses_create": "Lager et alias eller en midlertidig adresse som leverer til deg.",
@@ -14185,7 +14188,9 @@
       "change_space_people": "Inviterer personer til et delt område, endrer hva de kan gjøre der, eller fjerner dem.",
       "find_things": "Sier hva som ligger bak en Bragnan-adresse du limer inn, eller finner det du har ved hjelp av navnet.",
       "delete_things": "Sletter det du ber den slette: hvelv-elementer, automatiseringer, tabeller, sider, ferdigheter, filer …",
-      "addresses_remove": "Fjerner ett av aliasene dine eller én av de midlertidige adressene dine."
+      "addresses_remove": "Fjerner ett av aliasene dine eller én av de midlertidige adressene dine.",
+      "home_devices": "Sier hvordan lysene, persiennene, varmen, låsene og sensorene i hjemmet ditt har det nå.",
+      "home_command": "Slår på, åpner, varmer opp, låser eller spiller det du ber om i hjemmet ditt."
     },
     "details": {
       "addresses_create": "Oppretter en adresse på denne serverens domene som leverer til din hovedadresse: et alias med navnet du ønsker, eller en midlertidig adresse med et tilfeldig navn, for eksempel for en registrering. En midlertidig adresse slutter å motta etter den angitte tiden, fra én time til {$addressDays} dager. Du godkjenner hver adresse før den opprettes.",
@@ -14377,7 +14382,9 @@
       "change_space_people": "Inviterer personer med e-postadressen deres, endrer rollen til noen i et område, fjerner noen eller kansellerer en invitasjon. Det spør deg hver gang, med hvert navn og hver rolle, selv i en samtale der du godtar alt på forhånd. Det fungerer bare i områdene du administrerer. En e-post med en lenke går til hver person som inviteres; Bragnan ser aldri den lenken selv. Det gjør aldri noen til eier, og gjør aldri dette fra en automatisering.",
       "find_things": "Lim inn adressen til noe i Bragnan, eller oppgi navnet: et hvelv-element, en fil, en oppgave, en tabell, en side, en automatisering, en ferdighet, en app. Bragnan leser hva slags ting det er, navnet, noen fakta som status eller størrelse, og hva som bruker det. Den leser aldri passordet eller nøkkelen til et hvelv-element, og den ser bare det du selv kan åpne. Den endrer ingenting.",
       "delete_things": "Sletter det du ber om, én ting eller flere samtidig: hvelv-elementer, automatiseringer, tabeller eller kolonnene deres, sider, personer, ferdigheter, pakker og apper, for godt. Filer og mapper går til papirkurven, der du kan legge dem tilbake. Du ser først navnet på hver ting og hva som bruker det, og du svarer hver gang; for et hvelv-element svarer ingen innstilling for deg. Hvis én av dem ikke kan slettes, slettes ingen. Det en app beholder, blir værende, i tilfelle du installerer den igjen. Et element som kommer fra passordbehandleren din, eller som noen har delt med deg, slettes aldri.",
-      "addresses_remove": "Fjerner et alias eller en midlertidig adresse på domenet til denne Bragnan, for godt: den mottar ingenting fra da av, og det den har mottatt, blir værende. Du svarer hver gang. Hovedadressen din har postkassen din, så bare du kan fjerne den, i Min Bragnan, Adresser."
+      "addresses_remove": "Fjerner et alias eller en midlertidig adresse på domenet til denne Bragnan, for godt: den mottar ingenting fra da av, og det den har mottatt, blir værende. Du svarer hver gang. Hovedadressen din har postkassen din, så bare du kan fjerne den, i Min Bragnan, Adresser.",
+      "home_devices": "Leser hvordan enhetene i et hjem har det nå, rom for rom, når du spør om noe om det. Den ser bare hjemmene som er åpne for deg, og aldri en enhet som er skjult der. Ingenting endres i hjemmet ditt.",
+      "home_command": "Styrer lysene, stikkontaktene, persiennene, varmen, låsene, musikken og scenene i et hjem som er åpent for deg, hvis du har lov til å styre det. Den spør deg først, med navnet på hver enhet, med mindre du bestemmer noe annet her. Opplåsing, og åpning av en garasje, en dør eller en port, spør deg hver gang, selv i en samtale der du godtar alt på forhånd. Vær oppmerksom på en scene, et skript eller en knapp: det den gjør, bestemmes i ditt eget system, og Bragnan vet ikke om den åpner noe. Den kobler aldri til et system, innreder aldri et rom og slipper aldri noen inn."
     }
   },
   "notFound": {
@@ -15870,7 +15877,7 @@
       },
       "feature_accept_all": {
         "name": "Godta alt",
-        "about": "Personer kan stoppe spørsmålene i én samtale: assistenten handler da uten å spørre dem først. Den spør fortsatt før den betaler, sletter en oppføring i hvelvet eller endrer innstillingene for instansen, og når en side prøver å manipulere den.",
+        "about": "Personer kan stoppe spørsmålene i én samtale: assistenten handler da uten å spørre dem først. Den spør fortsatt før den betaler, sletter en oppføring i hvelvet eller endrer innstillingene for instansen, og når en side prøver å manipulere den. Den spør alltid før den åpner en lås, en dør eller en garasje i hjemmet.",
         "value_on": "På: hver person kan slå det på i en samtale",
         "value_off": "Av: assistenten spør i hver samtale, slik det er valgt i Autonomi"
       },
@@ -18222,7 +18229,7 @@
     "title": "Godta alt",
     "hint": "I denne samtalen slutter Bragnan å spørre før den handler, og det som venter på deg, går videre med en gang.",
     "chip": "Alt godtatt",
-    "about": "I denne samtalen sender, endrer og sletter Bragnan uten å spørre deg først. Den spør fortsatt før den betaler, før den sletter en oppføring i hvelvet ditt, før den inviterer eller fjerner noen fra et delt rom, eller før den endrer innstillingene for instansen, og når en side prøver å styre den.",
+    "about": "I denne samtalen sender, endrer og sletter Bragnan uten å spørre deg først. Den spør fortsatt før den betaler, før den sletter en oppføring i hvelvet ditt, før den inviterer eller fjerner noen fra et delt rom, eller før den endrer innstillingene for instansen, og når en side prøver å styre den. Den spør alltid før den åpner en lås, en dør eller en garasje i hjemmet.",
     "remove": "Spør meg igjen",
     "offAbout": "Fra neste handling av spør Bragnan deg før den handler i denne samtalen.",
     "shared": "Andre skriver i denne samtalen: det som gjøres der, godtas én for én.",

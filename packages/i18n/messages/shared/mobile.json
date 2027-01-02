@@ -190,7 +190,9 @@
       "change_space_people": "Choose who is in a shared space",
       "find_things": "Find something by its address or name",
       "delete_things": "Delete things",
-      "addresses_remove": "Remove an address"
+      "addresses_remove": "Remove an address",
+      "home_devices": "Look at the home",
+      "home_command": "Command the home"
     },
     "subjects": {
       "memory": "Memory",
@@ -212,7 +214,8 @@
       "general": "General",
       "installed": "Installed apps",
       "pages": "Pages",
-      "spaces": "Shared spaces"
+      "spaces": "Shared spaces",
+      "home": "Home"
     },
     "approval": {
       "title": "Allow: {action}?",
@@ -1476,7 +1479,7 @@
         },
         "accept_all": {
           "name": "Accept everything",
-          "about": "People can stop the questions in one conversation: the assistant then acts without asking them first. It still asks before it pays, deletes an entry of the vault or changes the settings of the instance, and when a page tries to steer it."
+          "about": "People can stop the questions in one conversation: the assistant then acts without asking them first. It still asks before it pays, deletes an entry of the vault or changes the settings of the instance, and when a page tries to steer it. It always asks before it opens a lock, a door or a garage of the home."
         },
         "advice": {
           "name": "Advice under an answer",
@@ -1827,7 +1830,7 @@
       "title": "Accept everything",
       "hint": "In this conversation, Bragnan stops asking before it acts, and what waits for you goes on at once.",
       "chip": "Everything accepted",
-      "about": "In this conversation, Bragnan sends, changes and deletes without asking you first. It still asks before it pays, deletes an entry of your vault, invites or removes somebody of a shared space or changes the settings of the instance, and when a page tries to steer it.",
+      "about": "In this conversation, Bragnan sends, changes and deletes without asking you first. It still asks before it pays, deletes an entry of your vault, invites or removes somebody of a shared space or changes the settings of the instance, and when a page tries to steer it. It always asks before it opens a lock, a door or a garage of the home.",
       "remove": "Ask me again",
       "offAbout": "From the next action on, Bragnan asks you before it acts in this conversation.",
       "shared": "Others write in this conversation: what is done there is accepted one by one.",
@@ -5062,7 +5065,9 @@
       "change_space_people": "Choisir qui fait partie d’un espace partagé",
       "find_things": "Trouver quelque chose par son adresse ou son nom",
       "delete_things": "Supprimer des éléments",
-      "addresses_remove": "Supprimer une adresse"
+      "addresses_remove": "Supprimer une adresse",
+      "home_devices": "Consulter la maison",
+      "home_command": "Commander la maison"
     },
     "subjects": {
       "memory": "Mémoire",
@@ -5084,7 +5089,8 @@
       "general": "Général",
       "installed": "Apps installées",
       "pages": "Pages",
-      "spaces": "Espaces partagés"
+      "spaces": "Espaces partagés",
+      "home": "Maison"
     },
     "approval": {
       "title": "Autoriser : {action} ?",
@@ -6348,7 +6354,7 @@
         },
         "accept_all": {
           "name": "Tout accepter",
-          "about": "Chacun peut arrêter les questions dans une conversation : l’assistant agit alors sans demander avant. Il demande encore avant de payer, de supprimer une entrée du coffre ou de changer les réglages de l’instance, et quand une page essaie de le manipuler."
+          "about": "Chacun peut arrêter les questions dans une conversation : l’assistant agit alors sans demander avant. Il demande encore avant de payer, de supprimer une entrée du coffre ou de changer les réglages de l’instance, et quand une page essaie de le manipuler. Il demande toujours avant d’ouvrir une serrure, une porte ou un garage de la maison."
         },
         "advice": {
           "name": "Conseils sous une réponse",
@@ -6699,7 +6705,7 @@
       "title": "Tout accepter",
       "hint": "Dans cette conversation, Bragnan ne demande plus avant d’agir, et ce qui vous attend continue aussitôt.",
       "chip": "Tout est accepté",
-      "about": "Dans cette conversation, Bragnan envoie, modifie et supprime sans vous demander au préalable. Il demande toutefois votre accord avant de payer, de supprimer une entrée de votre coffre, d’inviter ou de retirer quelqu’un d’un espace partagé ou de modifier les réglages de l’instance, ainsi que lorsqu’une page tente de l’orienter.",
+      "about": "Dans cette conversation, Bragnan envoie, modifie et supprime sans vous demander au préalable. Il demande toutefois votre accord avant de payer, de supprimer une entrée de votre coffre, d’inviter ou de retirer quelqu’un d’un espace partagé ou de modifier les réglages de l’instance, ainsi que lorsqu’une page tente de l’orienter. Il demande toujours avant d’ouvrir une serrure, une porte ou un garage de la maison.",
       "remove": "Me redemander",
       "offAbout": "Dès la prochaine action, Bragnan vous demande avant d’agir dans cette conversation.",
       "shared": "D’autres personnes écrivent dans cette conversation : ce qui s’y fait est accepté une chose à la fois.",
@@ -9934,7 +9940,9 @@
       "change_space_people": "Elegir quién está en un espacio compartido",
       "find_things": "Encontrar algo por su dirección o nombre",
       "delete_things": "Eliminar cosas",
-      "addresses_remove": "Eliminar una dirección"
+      "addresses_remove": "Eliminar una dirección",
+      "home_devices": "Ver la casa",
+      "home_command": "Controlar la casa"
     },
     "subjects": {
       "memory": "Memoria",
@@ -9956,7 +9964,8 @@
       "general": "General",
       "installed": "Apps instaladas",
       "pages": "Páginas",
-      "spaces": "Espacios compartidos"
+      "spaces": "Espacios compartidos",
+      "home": "Casa"
     },
     "approval": {
       "title": "¿Permitir: {action}?",
@@ -11220,7 +11229,7 @@
         },
         "accept_all": {
           "name": "Aceptar todo",
-          "about": "Las personas pueden detener las preguntas en una conversación: el asistente entonces actúa sin preguntarles primero. Sigue preguntando antes de pagar, eliminar una entrada de la bóveda o cambiar la configuración de la instancia, y cuando una página intenta manipularlo."
+          "about": "Las personas pueden detener las preguntas en una conversación: el asistente entonces actúa sin preguntarles primero. Sigue preguntando antes de pagar, eliminar una entrada de la bóveda o cambiar la configuración de la instancia, y cuando una página intenta manipularlo. Siempre pregunta antes de abrir una cerradura, una puerta o un garaje de la casa."
         },
         "advice": {
           "name": "Consejos bajo una respuesta",
@@ -11571,7 +11580,7 @@
       "title": "Aceptar todo",
       "hint": "En esta conversación, Bragnan deja de preguntar antes de actuar, y lo que te espera continúa de inmediato.",
       "chip": "Todo aceptado",
-      "about": "En esta conversación, Bragnan envía, cambia y elimina sin preguntarte primero. Sigue preguntando antes de pagar, eliminar una entrada de tu bóveda, invitar o quitar a alguien de un espacio compartido o cambiar la configuración de la instancia, y cuando una página intenta manipularlo.",
+      "about": "En esta conversación, Bragnan envía, cambia y elimina sin preguntarte primero. Sigue preguntando antes de pagar, eliminar una entrada de tu bóveda, invitar o quitar a alguien de un espacio compartido o cambiar la configuración de la instancia, y cuando una página intenta manipularlo. Siempre pregunta antes de abrir una cerradura, una puerta o un garaje de la casa.",
       "remove": "Preguntarme de nuevo",
       "offAbout": "A partir de la siguiente acción, Bragnan te pregunta antes de actuar en esta conversación.",
       "shared": "Otras personas escriben en esta conversación: lo que se hace allí se acepta cosa por cosa.",
@@ -14806,7 +14815,9 @@
       "change_space_people": "Scegli chi fa parte di uno spazio condiviso",
       "find_things": "Trova qualcosa tramite il suo indirizzo o nome",
       "delete_things": "Elimina elementi",
-      "addresses_remove": "Rimuovi un indirizzo"
+      "addresses_remove": "Rimuovi un indirizzo",
+      "home_devices": "Guarda la casa",
+      "home_command": "Comanda la casa"
     },
     "subjects": {
       "memory": "Memoria",
@@ -14828,7 +14839,8 @@
       "general": "Generale",
       "installed": "App installate",
       "pages": "Pagine",
-      "spaces": "Spazi condivisi"
+      "spaces": "Spazi condivisi",
+      "home": "Casa"
     },
     "approval": {
       "title": "Consentire: {action}?",
@@ -16092,7 +16104,7 @@
         },
         "accept_all": {
           "name": "Accetta tutto",
-          "about": "Le persone possono fermare le domande in una conversazione: l'assistente agisce quindi senza chiedere loro prima. Chiede comunque prima di pagare, eliminare una voce della cassaforte o modificare le impostazioni dell'istanza, e quando una pagina cerca di manipolarlo."
+          "about": "Le persone possono fermare le domande in una conversazione: l'assistente agisce quindi senza chiedere loro prima. Chiede comunque prima di pagare, eliminare una voce della cassaforte o modificare le impostazioni dell'istanza, e quando una pagina cerca di manipolarlo. Chiede sempre prima di aprire una serratura, una porta o un garage della casa."
         },
         "advice": {
           "name": "Consigli sotto una risposta",
@@ -16443,7 +16455,7 @@
       "title": "Accetta tutto",
       "hint": "In questa conversazione, Bragnan smette di chiedere prima di agire, e ciò che ti aspetta prosegue subito.",
       "chip": "Tutto accettato",
-      "about": "In questa conversazione, Bragnan invia, modifica ed elimina senza chiedertelo prima. Chiede comunque prima di pagare, di eliminare una voce dalla tua cassaforte, di invitare o rimuovere qualcuno da uno spazio condiviso o di modificare le impostazioni dell'istanza, e quando una pagina tenta di influenzarlo.",
+      "about": "In questa conversazione, Bragnan invia, modifica ed elimina senza chiedertelo prima. Chiede comunque prima di pagare, di eliminare una voce dalla tua cassaforte, di invitare o rimuovere qualcuno da uno spazio condiviso o di modificare le impostazioni dell'istanza, e quando una pagina tenta di influenzarlo. Chiede sempre prima di aprire una serratura, una porta o un garage della casa.",
       "remove": "Chiedimelo di nuovo",
       "offAbout": "Dalla prossima azione in poi, Bragnan ti chiede prima di agire in questa conversazione.",
       "shared": "Altri scrivono in questa conversazione: ciò che vi si fa si accetta una cosa alla volta.",
@@ -19678,7 +19690,9 @@
       "change_space_people": "Auswählen, wer in einem gemeinsamen Bereich ist",
       "find_things": "Etwas anhand seiner Adresse oder seines Namens finden",
       "delete_things": "Dinge löschen",
-      "addresses_remove": "Eine Adresse entfernen"
+      "addresses_remove": "Eine Adresse entfernen",
+      "home_devices": "Zuhause ansehen",
+      "home_command": "Zuhause steuern"
     },
     "subjects": {
       "memory": "Gedächtnis",
@@ -19700,7 +19714,8 @@
       "general": "Allgemein",
       "installed": "Installierte Apps",
       "pages": "Seiten",
-      "spaces": "Gemeinsame Bereiche"
+      "spaces": "Gemeinsame Bereiche",
+      "home": "Zuhause"
     },
     "approval": {
       "title": "Erlauben: {action}?",
@@ -20964,7 +20979,7 @@
         },
         "accept_all": {
           "name": "Alles akzeptieren",
-          "about": "Personen können die Rückfragen in einer Unterhaltung beenden: Der Assistent handelt dann, ohne sie zuerst zu fragen. Er fragt weiterhin, bevor er bezahlt, einen Eintrag des Tresors löscht oder die Einstellungen der Instanz ändert, und wenn eine Seite versucht, ihn zu manipulieren."
+          "about": "Personen können die Rückfragen in einer Unterhaltung beenden: Der Assistent handelt dann, ohne sie zuerst zu fragen. Er fragt weiterhin, bevor er bezahlt, einen Eintrag des Tresors löscht oder die Einstellungen der Instanz ändert, und wenn eine Seite versucht, ihn zu manipulieren. Vor dem Öffnen eines Schlosses, einer Tür oder einer Garage des Zuhauses wird immer gefragt."
         },
         "advice": {
           "name": "Tipps unter einer Antwort",
@@ -21315,7 +21330,7 @@
       "title": "Alles akzeptieren",
       "hint": "In dieser Unterhaltung hört Bragnan auf, vor dem Handeln zu fragen, und was auf dich wartet, geht sofort weiter.",
       "chip": "Alles akzeptiert",
-      "about": "In dieser Unterhaltung sendet, ändert und löscht Bragnan, ohne dich vorher zu fragen. Es fragt jedoch weiterhin nach, bevor es bezahlt, einen Eintrag deines Tresors löscht, jemanden in einen geteilten Bereich einlädt oder aus diesem entfernt oder die Einstellungen der Instanz ändert, und auch dann, wenn eine Seite versucht, es zu steuern.",
+      "about": "In dieser Unterhaltung sendet, ändert und löscht Bragnan, ohne dich vorher zu fragen. Es fragt jedoch weiterhin nach, bevor es bezahlt, einen Eintrag deines Tresors löscht, jemanden in einen geteilten Bereich einlädt oder aus diesem entfernt oder die Einstellungen der Instanz ändert, und auch dann, wenn eine Seite versucht, es zu steuern. Vor dem Öffnen eines Schlosses, einer Tür oder einer Garage des Zuhauses wird immer gefragt.",
       "remove": "Wieder fragen",
       "offAbout": "Ab der nächsten Aktion fragt Bragnan dich in dieser Unterhaltung, bevor er handelt.",
       "shared": "Andere schreiben in dieser Unterhaltung: Was dort getan wird, wird einzeln akzeptiert.",
@@ -24550,7 +24565,9 @@
       "change_space_people": "Kiezen wie er in een gedeelde ruimte zit",
       "find_things": "Iets vinden op basis van het adres of de naam",
       "delete_things": "Dingen verwijderen",
-      "addresses_remove": "Een adres verwijderen"
+      "addresses_remove": "Een adres verwijderen",
+      "home_devices": "Bekijk het huis",
+      "home_command": "Bedien het huis"
     },
     "subjects": {
       "memory": "Geheugen",
@@ -24572,7 +24589,8 @@
       "general": "Algemeen",
       "installed": "Geïnstalleerde apps",
       "pages": "Pagina's",
-      "spaces": "Gedeelde ruimtes"
+      "spaces": "Gedeelde ruimtes",
+      "home": "Huis"
     },
     "approval": {
       "title": "Toestaan: {action}?",
@@ -25836,7 +25854,7 @@
         },
         "accept_all": {
           "name": "Alles accepteren",
-          "about": "Mensen kunnen de vragen in één gesprek stoppen: de assistent handelt dan zonder hen eerst te vragen. Hij vraagt nog steeds voordat hij betaalt, een item uit de kluis verwijdert of de instellingen van de instantie wijzigt, en wanneer een pagina hem probeert te manipuleren."
+          "about": "Mensen kunnen de vragen in één gesprek stoppen: de assistent handelt dan zonder hen eerst te vragen. Hij vraagt nog steeds voordat hij betaalt, een item uit de kluis verwijdert of de instellingen van de instantie wijzigt, en wanneer een pagina hem probeert te manipuleren. Er wordt altijd gevraagd voordat een slot, een deur of een garage van het huis opengaat."
         },
         "advice": {
           "name": "Advies onder een antwoord",
@@ -26187,7 +26205,7 @@
       "title": "Alles accepteren",
       "hint": "In dit gesprek stopt Bragnan met vragen voordat hij handelt, en wat op je wacht gaat meteen verder.",
       "chip": "Alles geaccepteerd",
-      "about": "In dit gesprek verzendt, wijzigt en verwijdert Bragnan zonder het je eerst te vragen. Het vraagt nog steeds om toestemming voordat het betaalt, een item uit je kluis verwijdert, iemand uit een gedeelde ruimte uitnodigt of verwijdert of de instellingen van de instantie wijzigt, en wanneer een pagina het probeert te sturen.",
+      "about": "In dit gesprek verzendt, wijzigt en verwijdert Bragnan zonder het je eerst te vragen. Het vraagt nog steeds om toestemming voordat het betaalt, een item uit je kluis verwijdert, iemand uit een gedeelde ruimte uitnodigt of verwijdert of de instellingen van de instantie wijzigt, en wanneer een pagina het probeert te sturen. Er wordt altijd gevraagd voordat een slot, een deur of een garage van het huis opengaat.",
       "remove": "Mij opnieuw vragen",
       "offAbout": "Vanaf de volgende actie vraagt Bragnan je voordat hij in dit gesprek handelt.",
       "shared": "Anderen schrijven in dit gesprek: wat daar wordt gedaan, wordt één voor één geaccepteerd.",
@@ -29422,7 +29440,9 @@
       "change_space_people": "Escolher quem está num espaço partilhado",
       "find_things": "Encontrar algo pelo seu endereço ou nome",
       "delete_things": "Eliminar coisas",
-      "addresses_remove": "Remover um endereço"
+      "addresses_remove": "Remover um endereço",
+      "home_devices": "Ver a casa",
+      "home_command": "Comandar a casa"
     },
     "subjects": {
       "memory": "Memória",
@@ -29444,7 +29464,8 @@
       "general": "Geral",
       "installed": "Aplicações instaladas",
       "pages": "Páginas",
-      "spaces": "Espaços partilhados"
+      "spaces": "Espaços partilhados",
+      "home": "Casa"
     },
     "approval": {
       "title": "Permitir: {action}?",
@@ -30708,7 +30729,7 @@
         },
         "accept_all": {
           "name": "Aceitar tudo",
-          "about": "As pessoas podem parar as perguntas numa conversa: o assistente age então sem perguntar primeiro. Continua a perguntar antes de pagar, de eliminar uma entrada do cofre ou de alterar as definições da instância, e quando uma página tenta manipulá-lo."
+          "about": "As pessoas podem parar as perguntas numa conversa: o assistente age então sem perguntar primeiro. Continua a perguntar antes de pagar, de eliminar uma entrada do cofre ou de alterar as definições da instância, e quando uma página tenta manipulá-lo. Pergunta sempre antes de abrir uma fechadura, uma porta ou uma garagem da casa."
         },
         "advice": {
           "name": "Conselhos por baixo de uma resposta",
@@ -31059,7 +31080,7 @@
       "title": "Aceitar tudo",
       "hint": "Nesta conversa, o Bragnan deixa de perguntar antes de agir, e o que está à sua espera avança de imediato.",
       "chip": "Tudo aceite",
-      "about": "Nesta conversa, o Bragnan envia, altera e elimina sem lhe perguntar primeiro. Ele ainda pergunta antes de pagar, de eliminar uma entrada do seu cofre, de convidar ou remover alguém de um espaço partilhado ou de alterar as definições da instância, e quando uma página tenta orientá-lo.",
+      "about": "Nesta conversa, o Bragnan envia, altera e elimina sem lhe perguntar primeiro. Ele ainda pergunta antes de pagar, de eliminar uma entrada do seu cofre, de convidar ou remover alguém de um espaço partilhado ou de alterar as definições da instância, e quando uma página tenta orientá-lo. Pergunta sempre antes de abrir uma fechadura, uma porta ou uma garagem da casa.",
       "remove": "Perguntar-me novamente",
       "offAbout": "A partir da próxima ação, o Bragnan pergunta-lhe antes de agir nesta conversa.",
       "shared": "Outras pessoas escrevem nesta conversa: o que é feito ali é aceite uma coisa de cada vez.",
@@ -34294,7 +34315,9 @@
       "change_space_people": "Välj vilka som är i ett delat utrymme",
       "find_things": "Hitta något via dess adress eller namn",
       "delete_things": "Radera saker",
-      "addresses_remove": "Ta bort en adress"
+      "addresses_remove": "Ta bort en adress",
+      "home_devices": "Titta på hemmet",
+      "home_command": "Styr hemmet"
     },
     "subjects": {
       "memory": "Minne",
@@ -34316,7 +34339,8 @@
       "general": "Allmänt",
       "installed": "Installerade appar",
       "pages": "Sidor",
-      "spaces": "Delade utrymmen"
+      "spaces": "Delade utrymmen",
+      "home": "Hem"
     },
     "approval": {
       "title": "Tillåt: {action}?",
@@ -35580,7 +35604,7 @@
         },
         "accept_all": {
           "name": "Acceptera allt",
-          "about": "Personer kan stoppa frågorna i en konversation: assistenten agerar då utan att fråga dem först. Den frågar fortfarande innan den betalar, raderar en post i valvet eller ändrar instansens inställningar, och när en sida försöker manipulera den."
+          "about": "Personer kan stoppa frågorna i en konversation: assistenten agerar då utan att fråga dem först. Den frågar fortfarande innan den betalar, raderar en post i valvet eller ändrar instansens inställningar, och när en sida försöker manipulera den. Den frågar alltid innan den öppnar ett lås, en dörr eller ett garage i hemmet."
         },
         "advice": {
           "name": "Råd under ett svar",
@@ -35931,7 +35955,7 @@
       "title": "Acceptera allt",
       "hint": "I den här konversationen slutar Bragnan fråga innan den agerar, och det som väntar på dig fortsätter direkt.",
       "chip": "Allt accepterat",
-      "about": "I den här konversationen skickar, ändrar och raderar Bragnan utan att fråga dig först. Den frågar fortfarande innan den betalar, innan den raderar en post i ditt valv, innan den bjuder in eller tar bort någon från ett delat utrymme, innan den ändrar instansens inställningar och innan en sida försöker styra den.",
+      "about": "I den här konversationen skickar, ändrar och raderar Bragnan utan att fråga dig först. Den frågar fortfarande innan den betalar, innan den raderar en post i ditt valv, innan den bjuder in eller tar bort någon från ett delat utrymme, innan den ändrar instansens inställningar och innan en sida försöker styra den. Den frågar alltid innan den öppnar ett lås, en dörr eller ett garage i hemmet.",
       "remove": "Fråga mig igen",
       "offAbout": "Från nästa åtgärd frågar Bragnan dig innan den agerar i den här konversationen.",
       "shared": "Andra skriver i den här konversationen: det som görs där accepteras en i taget.",
@@ -39166,7 +39190,9 @@
       "change_space_people": "Vælg, hvem der er i et delt rum",
       "find_things": "Find noget ud fra dets adresse eller navn",
       "delete_things": "Slet ting",
-      "addresses_remove": "Fjern en adresse"
+      "addresses_remove": "Fjern en adresse",
+      "home_devices": "Se på hjemmet",
+      "home_command": "Styr hjemmet"
     },
     "subjects": {
       "memory": "Hukommelse",
@@ -39188,7 +39214,8 @@
       "general": "Generelt",
       "installed": "Installerede apps",
       "pages": "Sider",
-      "spaces": "Delte rum"
+      "spaces": "Delte rum",
+      "home": "Hjem"
     },
     "approval": {
       "title": "Tillad: {action}?",
@@ -40452,7 +40479,7 @@
         },
         "accept_all": {
           "name": "Accepter alt",
-          "about": "Folk kan stoppe spørgsmålene i én samtale: assistenten handler derefter uden først at spørge dem. Den spørger stadig, før den betaler, sletter en post i boksen eller ændrer indstillingerne for instansen, og når en side forsøger at manipulere den."
+          "about": "Folk kan stoppe spørgsmålene i én samtale: assistenten handler derefter uden først at spørge dem. Den spørger stadig, før den betaler, sletter en post i boksen eller ændrer indstillingerne for instansen, og når en side forsøger at manipulere den. Den spørger altid, før den åbner en lås, en dør eller en garage i hjemmet."
         },
         "advice": {
           "name": "Råd under et svar",
@@ -40803,7 +40830,7 @@
       "title": "Accepter alt",
       "hint": "I denne samtale holder Bragnan op med at spørge, før den handler, og det, der venter på dig, fortsætter med det samme.",
       "chip": "Alt accepteret",
-      "about": "I denne samtale sender, ændrer og sletter Bragnan uden først at spørge dig. Den spørger stadig, før den betaler, sletter en post i din boks, inviterer eller fjerner nogen fra et delt rum eller ændrer indstillingerne for instansen, og når en side forsøger at styre den.",
+      "about": "I denne samtale sender, ændrer og sletter Bragnan uden først at spørge dig. Den spørger stadig, før den betaler, sletter en post i din boks, inviterer eller fjerner nogen fra et delt rum eller ændrer indstillingerne for instansen, og når en side forsøger at styre den. Den spørger altid, før den åbner en lås, en dør eller en garage i hjemmet.",
       "remove": "Spørg mig igen",
       "offAbout": "Fra og med den næste handling spørger Bragnan dig, før den handler i denne samtale.",
       "shared": "Andre skriver i denne samtale: det, der gøres der, accepteres én ad gangen.",
@@ -44038,7 +44065,9 @@
       "change_space_people": "Velg hvem som er i et delt område",
       "find_things": "Finn noe ved hjelp av adressen eller navnet",
       "delete_things": "Slett ting",
-      "addresses_remove": "Fjern en adresse"
+      "addresses_remove": "Fjern en adresse",
+      "home_devices": "Se på hjemmet",
+      "home_command": "Styr hjemmet"
     },
     "subjects": {
       "memory": "Minne",
@@ -44060,7 +44089,8 @@
       "general": "Generelt",
       "installed": "Installerte apper",
       "pages": "Sider",
-      "spaces": "Delte områder"
+      "spaces": "Delte områder",
+      "home": "Hjem"
     },
     "approval": {
       "title": "Tillat: {action}?",
@@ -45324,7 +45354,7 @@
         },
         "accept_all": {
           "name": "Godta alt",
-          "about": "Personer kan stoppe spørsmålene i én samtale: assistenten handler da uten å spørre dem først. Den spør fortsatt før den betaler, sletter en oppføring i hvelvet eller endrer innstillingene for instansen, og når en side prøver å manipulere den."
+          "about": "Personer kan stoppe spørsmålene i én samtale: assistenten handler da uten å spørre dem først. Den spør fortsatt før den betaler, sletter en oppføring i hvelvet eller endrer innstillingene for instansen, og når en side prøver å manipulere den. Den spør alltid før den åpner en lås, en dør eller en garasje i hjemmet."
         },
         "advice": {
           "name": "Råd under et svar",
@@ -45675,7 +45705,7 @@
       "title": "Godta alt",
       "hint": "I denne samtalen slutter Bragnan å spørre før den handler, og det som venter på deg, går videre med en gang.",
       "chip": "Alt godtatt",
-      "about": "I denne samtalen sender, endrer og sletter Bragnan uten å spørre deg først. Den spør fortsatt før den betaler, før den sletter en oppføring i hvelvet ditt, før den inviterer eller fjerner noen fra et delt rom, eller før den endrer innstillingene for instansen, og når en side prøver å styre den.",
+      "about": "I denne samtalen sender, endrer og sletter Bragnan uten å spørre deg først. Den spør fortsatt før den betaler, før den sletter en oppføring i hvelvet ditt, før den inviterer eller fjerner noen fra et delt rom, eller før den endrer innstillingene for instansen, og når en side prøver å styre den. Den spør alltid før den åpner en lås, en dør eller en garasje i hjemmet.",
       "remove": "Spør meg igjen",
       "offAbout": "Fra neste handling av spør Bragnan deg før den handler i denne samtalen.",
       "shared": "Andre skriver i denne samtalen: det som gjøres der, godtas én for én.",
@@ -48910,7 +48940,9 @@
       "change_space_people": "Valitse, ketkä ovat jaetussa tilassa",
       "find_things": "Etsi jotain sen osoitteen tai nimen perusteella",
       "delete_things": "Poista asioita",
-      "addresses_remove": "Poista osoite"
+      "addresses_remove": "Poista osoite",
+      "home_devices": "Katso kotia",
+      "home_command": "Komenna kotia"
     },
     "subjects": {
       "memory": "Muisti",
@@ -48932,7 +48964,8 @@
       "general": "Yleinen",
       "installed": "Asennetut sovellukset",
       "pages": "Sivut",
-      "spaces": "Jaetut tilat"
+      "spaces": "Jaetut tilat",
+      "home": "Koti"
     },
     "approval": {
       "title": "Sallitaanko: {action}?",
@@ -50196,7 +50229,7 @@
         },
         "accept_all": {
           "name": "Hyväksy kaikki",
-          "about": "Ihmiset voivat lopettaa kysymykset yhdessä keskustelussa: avustaja toimii silloin kysymättä heiltä ensin. Se kysyy silti ennen kuin maksaa, poistaa holvin merkinnän tai muuttaa instanssin asetuksia, ja kun sivu yrittää manipuloida sitä."
+          "about": "Ihmiset voivat lopettaa kysymykset yhdessä keskustelussa: avustaja toimii silloin kysymättä heiltä ensin. Se kysyy silti ennen kuin maksaa, poistaa holvin merkinnän tai muuttaa instanssin asetuksia, ja kun sivu yrittää manipuloida sitä. Se kysyy aina ennen kuin se avaa kodin lukon, oven tai autotallin."
         },
         "advice": {
           "name": "Neuvot vastauksen alla",
@@ -50547,7 +50580,7 @@
       "title": "Hyväksy kaikki",
       "hint": "Tässä keskustelussa Bragnan lakkaa kysymästä ennen toimimista, ja sinua odottavat asiat jatkuvat heti.",
       "chip": "Kaikki hyväksytty",
-      "about": "Tässä keskustelussa Bragnan lähettää, muuttaa ja poistaa kysymättä sinulta ensin. Se kysyy kuitenkin ennen kuin se maksaa, poistaa merkinnän holvistasi, kutsuu tai poistaa jonkun jaetusta tilasta tai muuttaa instanssin asetuksia, ja myös silloin, kun sivu yrittää ohjata sitä.",
+      "about": "Tässä keskustelussa Bragnan lähettää, muuttaa ja poistaa kysymättä sinulta ensin. Se kysyy kuitenkin ennen kuin se maksaa, poistaa merkinnän holvistasi, kutsuu tai poistaa jonkun jaetusta tilasta tai muuttaa instanssin asetuksia, ja myös silloin, kun sivu yrittää ohjata sitä. Se kysyy aina ennen kuin se avaa kodin lukon, oven tai autotallin.",
       "remove": "Kysy minulta uudelleen",
       "offAbout": "Seuraavasta toiminnosta alkaen Bragnan kysyy sinulta ennen kuin toimii tässä keskustelussa.",
       "shared": "Muut kirjoittavat tässä keskustelussa: siellä tehdyt asiat hyväksytään yksi kerrallaan.",
@@ -53782,7 +53815,9 @@
       "change_space_people": "选择共享空间中的成员",
       "find_things": "通过地址或名称查找内容",
       "delete_things": "删除内容",
-      "addresses_remove": "移除地址"
+      "addresses_remove": "移除地址",
+      "home_devices": "查看家居",
+      "home_command": "控制家居"
     },
     "subjects": {
       "memory": "记忆",
@@ -53804,7 +53839,8 @@
       "general": "通用",
       "installed": "已安装的应用",
       "pages": "页面",
-      "spaces": "共享空间"
+      "spaces": "共享空间",
+      "home": "住宅"
     },
     "approval": {
       "title": "允许：{action}？",
@@ -55068,7 +55104,7 @@
         },
         "accept_all": {
           "name": "全部接受",
-          "about": "人们可以在单个对话中停止询问：助手随后会不经询问直接行动。但在付款、删除保险库条目或更改实例设置之前，以及当页面试图操控它时，它仍会先询问。"
+          "about": "人们可以在单个对话中停止询问：助手随后会不经询问直接行动。但在付款、删除保险库条目或更改实例设置之前，以及当页面试图操控它时，它仍会先询问。在打开家中的门锁、门或车库之前，它总会先询问。"
         },
         "advice": {
           "name": "回答下方的建议",
@@ -55419,7 +55455,7 @@
       "title": "全部接受",
       "hint": "在此对话中，Bragnan 行动前不再询问，等待您处理的事项会立即继续。",
       "chip": "已全部接受",
-      "about": "在此对话中，Bragnan 会未经事先询问就发送、更改和删除内容。但在付款、删除您保险库中的条目、邀请或移除共享空间中的成员、更改实例设置，以及页面试图引导它时，它仍会先询问您。",
+      "about": "在此对话中，Bragnan 会未经事先询问就发送、更改和删除内容。但在付款、删除您保险库中的条目、邀请或移除共享空间中的成员、更改实例设置，以及页面试图引导它时，它仍会先询问您。在打开家中的门锁、门或车库之前，它总会先询问。",
       "remove": "重新询问我",
       "offAbout": "从下一个操作开始，Bragnan 在此对话中行动前会先询问您。",
       "shared": "其他人也会在此对话中发言：其中的操作会逐项接受。",
@@ -58654,7 +58690,9 @@
       "change_space_people": "共有スペースのメンバーを選ぶ",
       "find_things": "アドレスまたは名前で何かを探します",
       "delete_things": "ものを削除します",
-      "addresses_remove": "アドレスを削除します"
+      "addresses_remove": "アドレスを削除します",
+      "home_devices": "家の状態を見る",
+      "home_command": "家を操作する"
     },
     "subjects": {
       "memory": "記憶",
@@ -58676,7 +58714,8 @@
       "general": "一般",
       "installed": "インストール済みアプリ",
       "pages": "ページ",
-      "spaces": "共有スペース"
+      "spaces": "共有スペース",
+      "home": "ホーム"
     },
     "approval": {
       "title": "{action} を許可しますか？",
@@ -59940,7 +59979,7 @@
         },
         "accept_all": {
           "name": "すべてを受け入れる",
-          "about": "1つの会話の中で質問を止められます。アシスタントは確認せずに行動します。ただし、支払い、保管庫の項目の削除、インスタンスの設定変更、およびページが操作しようとする場合は、必ず確認します。"
+          "about": "1つの会話の中で質問を止められます。アシスタントは確認せずに行動します。ただし、支払い、保管庫の項目の削除、インスタンスの設定変更、およびページが操作しようとする場合は、必ず確認します。家の鍵、ドア、ガレージを開ける前には、必ず確認します。"
         },
         "advice": {
           "name": "回答の下のアドバイス",
@@ -60291,7 +60330,7 @@
       "title": "すべてを受け入れる",
       "hint": "この会話では、Bragnanは行動する前に確認しなくなり、あなたを待っているものはすぐに進みます。",
       "chip": "すべて受け入れ済み",
-      "about": "この会話では、Bragnan はあなたに確認せずに送信、変更、削除を行います。ただし、支払いを行う前、保管庫の項目を削除する前、共有スペースへの招待やメンバーの削除を行う前、インスタンスの設定を変更する前、およびページが操作を誘導しようとする場合は、依然として確認を求めます。",
+      "about": "この会話では、Bragnan はあなたに確認せずに送信、変更、削除を行います。ただし、支払いを行う前、保管庫の項目を削除する前、共有スペースへの招待やメンバーの削除を行う前、インスタンスの設定を変更する前、およびページが操作を誘導しようとする場合は、依然として確認を求めます。家の鍵、ドア、ガレージを開ける前には、必ず確認します。",
       "remove": "もう一度確認する",
       "offAbout": "次の操作から、Bragnanはこの会話で行動する前に確認します。",
       "shared": "この会話には他の人も書き込んでいます。そこで行われることは1つずつ受け入れられます。",
@@ -63526,7 +63565,9 @@
       "change_space_people": "공유 공간에 포함할 사람 선택",
       "find_things": "주소나 이름으로 무언가 찾기",
       "delete_things": "항목 삭제",
-      "addresses_remove": "주소 제거"
+      "addresses_remove": "주소 제거",
+      "home_devices": "집 상태 보기",
+      "home_command": "집 제어하기"
     },
     "subjects": {
       "memory": "메모리",
@@ -63548,7 +63589,8 @@
       "general": "일반",
       "installed": "설치된 앱",
       "pages": "페이지",
-      "spaces": "공유 공간"
+      "spaces": "공유 공간",
+      "home": "홈"
     },
     "approval": {
       "title": "{action}을(를) 허용하시겠습니까?",
@@ -64812,7 +64854,7 @@
         },
         "accept_all": {
           "name": "모두 수락",
-          "about": "사용자는 한 대화에서 질문을 멈출 수 있습니다. 그러면 어시스턴트가 먼저 묻지 않고 행동합니다. 다만 결제하거나, 보관함 항목을 삭제하거나, 인스턴스 설정을 변경할 때, 그리고 페이지가 어시스턴트를 조종하려 할 때는 여전히 먼저 묻습니다."
+          "about": "사용자는 한 대화에서 질문을 멈출 수 있습니다. 그러면 어시스턴트가 먼저 묻지 않고 행동합니다. 다만 결제하거나, 보관함 항목을 삭제하거나, 인스턴스 설정을 변경할 때, 그리고 페이지가 어시스턴트를 조종하려 할 때는 여전히 먼저 묻습니다. 집의 잠금장치, 문, 차고를 열기 전에는 항상 먼저 묻습니다."
         },
         "advice": {
           "name": "답변 아래의 조언",
@@ -65163,7 +65205,7 @@
       "title": "모두 수락",
       "hint": "이 대화에서 Bragnan은 행동하기 전에 묻지 않으며, 사용자를 기다리던 작업이 즉시 진행됩니다.",
       "chip": "모두 수락됨",
-      "about": "이 대화에서 Bragnan은 먼저 묻지 않고 전송하고 변경하고 삭제합니다. 그래도 결제하기 전, 보관함의 항목을 삭제하기 전, 공유 공간에 누군가를 초대하거나 공유 공간에서 누군가를 제거하기 전, 인스턴스 설정을 변경하기 전, 그리고 페이지가 Bragnan을 조종하려 할 때는 여전히 먼저 묻습니다.",
+      "about": "이 대화에서 Bragnan은 먼저 묻지 않고 전송하고 변경하고 삭제합니다. 그래도 결제하기 전, 보관함의 항목을 삭제하기 전, 공유 공간에 누군가를 초대하거나 공유 공간에서 누군가를 제거하기 전, 인스턴스 설정을 변경하기 전, 그리고 페이지가 Bragnan을 조종하려 할 때는 여전히 먼저 묻습니다. 집의 잠금장치, 문, 차고를 열기 전에는 항상 먼저 묻습니다.",
       "remove": "다시 묻기",
       "offAbout": "다음 행동부터 Bragnan은 이 대화에서 행동하기 전에 먼저 묻습니다.",
       "shared": "다른 사람들도 이 대화에 글을 씁니다. 그곳에서 이루어지는 작업은 하나씩 수락됩니다.",
@@ -68398,7 +68440,9 @@
       "change_space_people": "اختيار من يكون في المساحة المشتركة",
       "find_things": "العثور على شيء ما بواسطة عنوانه أو اسمه",
       "delete_things": "حذف الأشياء",
-      "addresses_remove": "إزالة عنوان"
+      "addresses_remove": "إزالة عنوان",
+      "home_devices": "انظر إلى المنزل",
+      "home_command": "تحكم في المنزل"
     },
     "subjects": {
       "memory": "الذاكرة",
@@ -68420,7 +68464,8 @@
       "general": "عام",
       "installed": "التطبيقات المثبتة",
       "pages": "الصفحات",
-      "spaces": "المساحات المشتركة"
+      "spaces": "المساحات المشتركة",
+      "home": "المنزل"
     },
     "approval": {
       "title": "السماح بـ: {action}؟",
@@ -69684,7 +69729,7 @@
         },
         "accept_all": {
           "name": "قبول كل شيء",
-          "about": "يمكن للأشخاص إيقاف الأسئلة في محادثة واحدة: يتصرف المساعد بعدها دون أن يسألهم أولاً. لكنه لا يزال يسأل قبل الدفع أو حذف مدخل من الخزنة أو تغيير إعدادات النسخة، وعندما تحاول صفحة التلاعب به."
+          "about": "يمكن للأشخاص إيقاف الأسئلة في محادثة واحدة: يتصرف المساعد بعدها دون أن يسألهم أولاً. لكنه لا يزال يسأل قبل الدفع أو حذف مدخل من الخزنة أو تغيير إعدادات النسخة، وعندما تحاول صفحة التلاعب به. ويسأل دائماً قبل أن يفتح قفلاً أو باباً أو مرآباً في المنزل."
         },
         "advice": {
           "name": "نصائح تحت الإجابة",
@@ -70035,7 +70080,7 @@
       "title": "قبول كل شيء",
       "hint": "في هذه المحادثة، يتوقف Bragnan عن السؤال قبل أن يتصرف، وما ينتظرك يمضي فوراً.",
       "chip": "كل شيء مقبول",
-      "about": "في هذه المحادثة، يرسل Bragnan ويغيّر ويحذف دون أن يسألك أولاً. لكنه لا يزال يسأل قبل أن يدفع، أو يحذف مدخلاً من خزنتك، أو يدعو شخصاً إلى مساحة مشتركة أو يزيله منها، أو يغيّر إعدادات النسخة، وكذلك عندما تحاول صفحة ما توجيهه.",
+      "about": "في هذه المحادثة، يرسل Bragnan ويغيّر ويحذف دون أن يسألك أولاً. لكنه لا يزال يسأل قبل أن يدفع، أو يحذف مدخلاً من خزنتك، أو يدعو شخصاً إلى مساحة مشتركة أو يزيله منها، أو يغيّر إعدادات النسخة، وكذلك عندما تحاول صفحة ما توجيهه. ويسأل دائماً قبل أن يفتح قفلاً أو باباً أو مرآباً في المنزل.",
       "remove": "إعادة السؤال إليّ",
       "offAbout": "من الإجراء التالي فصاعداً، يسألك Bragnan قبل أن يتصرف في هذه المحادثة.",
       "shared": "يكتب آخرون في هذه المحادثة: ما يُفعل هناك يُقبل واحداً تلو الآخر.",
@@ -73270,7 +73315,9 @@
       "change_space_people": "चुनें कि साझा स्थान में कौन है",
       "find_things": "किसी चीज़ को उसके पते या नाम से खोजें",
       "delete_things": "चीज़ें हटाएँ",
-      "addresses_remove": "एक पता हटाएँ"
+      "addresses_remove": "एक पता हटाएँ",
+      "home_devices": "घर देखें",
+      "home_command": "घर को निर्देश दें"
     },
     "subjects": {
       "memory": "मेमोरी",
@@ -73292,7 +73339,8 @@
       "general": "सामान्य",
       "installed": "इंस्टॉल किए गए ऐप्स",
       "pages": "पेज",
-      "spaces": "साझा स्थान"
+      "spaces": "साझा स्थान",
+      "home": "घर"
     },
     "approval": {
       "title": "अनुमति दें: {action}?",
@@ -74556,7 +74604,7 @@
         },
         "accept_all": {
           "name": "सब कुछ स्वीकार करें",
-          "about": "लोग एक बातचीत में सवाल रोक सकते हैं: सहायक तब पहले उनसे पूछे बिना काम करता है। भुगतान करने, वॉल्ट की कोई प्रविष्टि हटाने या इंस्टेंस की सेटिंग्स बदलने से पहले, और जब कोई पेज उसे बहकाने की कोशिश करता है, तब भी वह पूछता है।"
+          "about": "लोग एक बातचीत में सवाल रोक सकते हैं: सहायक तब पहले उनसे पूछे बिना काम करता है। भुगतान करने, वॉल्ट की कोई प्रविष्टि हटाने या इंस्टेंस की सेटिंग्स बदलने से पहले, और जब कोई पेज उसे बहकाने की कोशिश करता है, तब भी वह पूछता है। घर का कोई ताला, दरवाज़ा या गैराज खोलने से पहले यह हमेशा पूछता है।"
         },
         "advice": {
           "name": "उत्तर के नीचे सलाह",
@@ -74907,7 +74955,7 @@
       "title": "सब कुछ स्वीकार करें",
       "hint": "इस बातचीत में, Bragnan काम करने से पहले पूछना बंद कर देता है, और जो आपका इंतज़ार कर रहा है वह तुरंत आगे बढ़ जाता है।",
       "chip": "सब कुछ स्वीकार किया गया",
-      "about": "इस बातचीत में, Bragnan आपसे पहले पूछे बिना भेजता, बदलता और हटाता है। यह भुगतान करने से पहले, आपके वॉल्ट की किसी प्रविष्टि को हटाने से पहले, किसी साझा स्पेस में किसी को आमंत्रित या हटाने से पहले, इंस्टेंस की सेटिंग्स बदलने से पहले, और जब कोई पेज उसे दिशा देने की कोशिश करता है, तब भी पूछता है।",
+      "about": "इस बातचीत में, Bragnan आपसे पहले पूछे बिना भेजता, बदलता और हटाता है। यह भुगतान करने से पहले, आपके वॉल्ट की किसी प्रविष्टि को हटाने से पहले, किसी साझा स्पेस में किसी को आमंत्रित या हटाने से पहले, इंस्टेंस की सेटिंग्स बदलने से पहले, और जब कोई पेज उसे दिशा देने की कोशिश करता है, तब भी पूछता है। घर का कोई ताला, दरवाज़ा या गैराज खोलने से पहले यह हमेशा पूछता है।",
       "remove": "मुझसे फिर पूछें",
       "offAbout": "अगली कार्रवाई से, Bragnan इस बातचीत में काम करने से पहले आपसे पूछेगा।",
       "shared": "इस बातचीत में दूसरे लिखते हैं: वहाँ जो किया जाता है वह एक-एक करके स्वीकार किया जाता है।",
@@ -78142,7 +78190,9 @@
       "change_space_people": "Ortaq məkanda kimin olacağını seçin",
       "find_things": "Nəyisə ünvanına və ya adına görə tapın",
       "delete_things": "Şeyləri silin",
-      "addresses_remove": "Ünvanı çıxarın"
+      "addresses_remove": "Ünvanı çıxarın",
+      "home_devices": "Evə baxın",
+      "home_command": "Evə əmr verin"
     },
     "subjects": {
       "memory": "Yaddaş",
@@ -78164,7 +78214,8 @@
       "general": "Ümumi",
       "installed": "Quraşdırılmış tətbiqlər",
       "pages": "Səhifələr",
-      "spaces": "Ortaq məkanlar"
+      "spaces": "Ortaq məkanlar",
+      "home": "Ev"
     },
     "approval": {
       "title": "İcazə: {action}?",
@@ -79428,7 +79479,7 @@
         },
         "accept_all": {
           "name": "Hər şeyi qəbul et",
-          "about": "İnsanlar bir söhbətdə sualları dayandıra bilər: köməkçi bundan sonra onlardan soruşmadan hərəkət edir. Yenə də ödəniş etməzdən, seyfin bir qeydini silməzdən və ya instansiyanın parametrlərini dəyişməzdən əvvəl, həmçinin bir səhifə onu manipulyasiya etməyə çalışdıqda soruşur."
+          "about": "İnsanlar bir söhbətdə sualları dayandıra bilər: köməkçi bundan sonra onlardan soruşmadan hərəkət edir. Yenə də ödəniş etməzdən, seyfin bir qeydini silməzdən və ya instansiyanın parametrlərini dəyişməzdən əvvəl, həmçinin bir səhifə onu manipulyasiya etməyə çalışdıqda soruşur. Evdəki kilidi, qapını və ya qarajı açmazdan əvvəl həmişə soruşur."
         },
         "advice": {
           "name": "Cavabın altında məsləhətlər",
@@ -79779,7 +79830,7 @@
       "title": "Hər şeyi qəbul et",
       "hint": "Bu söhbətdə Bragnan hərəkət etməzdən əvvəl soruşmağı dayandırır və sizi gözləyən işlər dərhal davam edir.",
       "chip": "Hər şey qəbul edildi",
-      "about": "Bu söhbətdə Bragnan sizdən əvvəlcə soruşmadan göndərir, dəyişdirir və silir. Yenə də ödəniş etməzdən əvvəl, seyfinizdəki bir qeydi silməzdən əvvəl, paylaşılan məkana kimsəni dəvət etməzdən və ya oradan kimsəni çıxarmazdan əvvəl, instansiyanın parametrlərini dəyişməzdən əvvəl və bir səhifə onu yönləndirməyə çalışdıqda soruşur.",
+      "about": "Bu söhbətdə Bragnan sizdən əvvəlcə soruşmadan göndərir, dəyişdirir və silir. Yenə də ödəniş etməzdən əvvəl, seyfinizdəki bir qeydi silməzdən əvvəl, paylaşılan məkana kimsəni dəvət etməzdən və ya oradan kimsəni çıxarmazdan əvvəl, instansiyanın parametrlərini dəyişməzdən əvvəl və bir səhifə onu yönləndirməyə çalışdıqda soruşur. Evdəki kilidi, qapını və ya qarajı açmazdan əvvəl həmişə soruşur.",
       "remove": "Yenidən soruş",
       "offAbout": "Növbəti hərəkətdən başlayaraq Bragnan bu söhbətdə hərəkət etməzdən əvvəl sizdən soruşacaq.",
       "shared": "Bu söhbətdə başqaları da yazır: orada görülən işlər bir-bir qəbul edilir.",
@@ -83014,7 +83065,9 @@
       "change_space_people": "Ընտրել, թե ով է ընդհանուր տարածքում",
       "find_things": "Գտնել ինչ-որ բան ըստ դրա հասցեի կամ անվան",
       "delete_things": "Ջնջել իրեր",
-      "addresses_remove": "Հեռացնել հասցե"
+      "addresses_remove": "Հեռացնել հասցե",
+      "home_devices": "Դիտել տունը",
+      "home_command": "Կառավարել տունը"
     },
     "subjects": {
       "memory": "Հիշողություն",
@@ -83036,7 +83089,8 @@
       "general": "Ընդհանուր",
       "installed": "Տեղադրված հավելվածներ",
       "pages": "Էջեր",
-      "spaces": "Ընդհանուր տարածքներ"
+      "spaces": "Ընդհանուր տարածքներ",
+      "home": "Տուն"
     },
     "approval": {
       "title": "Թույլատրել: {action}?",
@@ -84300,7 +84354,7 @@
         },
         "accept_all": {
           "name": "Ընդունել ամեն ինչ",
-          "about": "Մարդիկ կարող են դադարեցնել հարցերը մեկ զրույցում։ Օգնականն այդ դեպքում գործում է առանց նրանց նախապես հարցնելու։ Այն դեռ հարցնում է նախքան վճարելը, պահոցի գրառումը ջնջելը կամ ինստանսի կարգավորումները փոխելը, ինչպես նաև երբ էջը փորձում է մանիպուլացնել այն։"
+          "about": "Մարդիկ կարող են դադարեցնել հարցերը մեկ զրույցում։ Օգնականն այդ դեպքում գործում է առանց նրանց նախապես հարցնելու։ Այն դեռ հարցնում է նախքան վճարելը, պահոցի գրառումը ջնջելը կամ ինստանսի կարգավորումները փոխելը, ինչպես նաև երբ էջը փորձում է մանիպուլացնել այն։ Տան կողպեքը, դուռը կամ ավտոտնակը բացելուց առաջ այն միշտ հարցնում է։"
         },
         "advice": {
           "name": "Խորհուրդներ պատասխանի տակ",
@@ -84651,7 +84705,7 @@
       "title": "Ընդունել ամեն ինչ",
       "hint": "Այս զրույցում Bragnan-ը դադարում է հարցնել նախքան գործելը, և այն, ինչ սպասում է ձեզ, շարունակվում է անմիջապես։",
       "chip": "Ամեն ինչ ընդունված է",
-      "about": "Այս զրույցում Bragnan-ը ուղարկում, փոփոխում և ջնջում է՝ առանց ձեզ նախապես հարցնելու։ Այն դեռ հարցնում է նախքան վճարելը, ձեր պահոցի գրառումը ջնջելը, ընդհանուր տարածքի որևէ մասնակցի հրավիրելը կամ հեռացնելը կամ ինստանսի կարգավորումները փոխելը, ինչպես նաև այն դեպքում, երբ էջը փորձում է ուղղորդել այն։",
+      "about": "Այս զրույցում Bragnan-ը ուղարկում, փոփոխում և ջնջում է՝ առանց ձեզ նախապես հարցնելու։ Այն դեռ հարցնում է նախքան վճարելը, ձեր պահոցի գրառումը ջնջելը, ընդհանուր տարածքի որևէ մասնակցի հրավիրելը կամ հեռացնելը կամ ինստանսի կարգավորումները փոխելը, ինչպես նաև այն դեպքում, երբ էջը փորձում է ուղղորդել այն։ Տան կողպեքը, դուռը կամ ավտոտնակը բացելուց առաջ այն միշտ հարցնում է։",
       "remove": "Կրկին հարցրեք ինձ",
       "offAbout": "Հաջորդ գործողությունից սկսած՝ Bragnan-ը հարցնում է ձեզ նախքան այս զրույցում գործելը։",
       "shared": "Ուրիշներն են գրում այս զրույցում։ Այնտեղ կատարվածն ընդունվում է մեկ առ մեկ։",
@@ -87886,7 +87940,9 @@
       "change_space_people": "საერთო სივრცეში მონაწილეების არჩევა",
       "find_things": "რამის პოვნა მისი მისამართით ან სახელით",
       "delete_things": "ნივთების წაშლა",
-      "addresses_remove": "მისამართის წაშლა"
+      "addresses_remove": "მისამართის წაშლა",
+      "home_devices": "სახლის ნახვა",
+      "home_command": "სახლის მართვა"
     },
     "subjects": {
       "memory": "მეხსიერება",
@@ -87908,7 +87964,8 @@
       "general": "ზოგადი",
       "installed": "დაყენებული აპები",
       "pages": "გვერდები",
-      "spaces": "საერთო სივრცეები"
+      "spaces": "საერთო სივრცეები",
+      "home": "სახლი"
     },
     "approval": {
       "title": "დაშვება: {action}?",
@@ -89172,7 +89229,7 @@
         },
         "accept_all": {
           "name": "ყველაფრის მიღება",
-          "about": "ადამიანებს შეუძლიათ შეაჩერონ კითხვები ერთ საუბარში: ასისტენტი შემდეგ მოქმედებს ისე, რომ ჯერ არ ჰკითხავს მათ. ის მაინც იკითხავს გადახდამდე, სეიფის ჩანაწერის წაშლამდე ან ინსტანციის პარამეტრების შეცვლამდე, ასევე მაშინ, როცა გვერდი ცდილობს მის მანიპულირებას."
+          "about": "ადამიანებს შეუძლიათ შეაჩერონ კითხვები ერთ საუბარში: ასისტენტი შემდეგ მოქმედებს ისე, რომ ჯერ არ ჰკითხავს მათ. ის მაინც იკითხავს გადახდამდე, სეიფის ჩანაწერის წაშლამდე ან ინსტანციის პარამეტრების შეცვლამდე, ასევე მაშინ, როცა გვერდი ცდილობს მის მანიპულირებას. სახლის საკეტის, კარის ან ავტოფარეხის გაღებამდე ის ყოველთვის იკითხავს."
         },
         "advice": {
           "name": "რჩევები პასუხის ქვეშ",
@@ -89523,7 +89580,7 @@
       "title": "ყველაფრის მიღება",
       "hint": "ამ საუბარში Bragnan აღარ იკითხავს მოქმედებამდე და ის, რაც თქვენ გელოდებათ, მაშინვე გრძელდება.",
       "chip": "ყველაფერი მიღებულია",
-      "about": "ამ საუბარში Bragnan აგზავნის, ცვლის და შლის თქვენგან წინასწარი კითხვის გარეშე. ის მაინც გკითხავთ, სანამ გადაიხდის, წაშლის თქვენი სეიფის ჩანაწერს, მოიწვევს ან ამოიღებს ვინმეს საერთო სივრციდან ან შეცვლის ინსტანციის პარამეტრებს, ასევე მაშინ, როცა გვერდი ცდილობს მის მართვას.",
+      "about": "ამ საუბარში Bragnan აგზავნის, ცვლის და შლის თქვენგან წინასწარი კითხვის გარეშე. ის მაინც გკითხავთ, სანამ გადაიხდის, წაშლის თქვენი სეიფის ჩანაწერს, მოიწვევს ან ამოიღებს ვინმეს საერთო სივრციდან ან შეცვლის ინსტანციის პარამეტრებს, ასევე მაშინ, როცა გვერდი ცდილობს მის მართვას. სახლის საკეტის, კარის ან ავტოფარეხის გაღებამდე ის ყოველთვის იკითხავს.",
       "remove": "კვლავ მკითხვა",
       "offAbout": "შემდეგი მოქმედებიდან დაწყებული, Bragnan ამ საუბარში მოქმედებამდე მოგკითხავთ.",
       "shared": "სხვები წერენ ამ საუბარში: რაც იქ კეთდება, მიიღება სათითაოდ.",
@@ -92758,7 +92815,9 @@
       "change_space_people": "Paylaşılan alanda kimlerin olacağını seçin",
       "find_things": "Bir şeyi adresinden veya adından bul",
       "delete_things": "Şeyleri sil",
-      "addresses_remove": "Bir adresi kaldır"
+      "addresses_remove": "Bir adresi kaldır",
+      "home_devices": "Eve bakın",
+      "home_command": "Eve komut verin"
     },
     "subjects": {
       "memory": "Bellek",
@@ -92780,7 +92839,8 @@
       "general": "Genel",
       "installed": "Yüklü uygulamalar",
       "pages": "Sayfalar",
-      "spaces": "Paylaşılan alanlar"
+      "spaces": "Paylaşılan alanlar",
+      "home": "Ev"
     },
     "approval": {
       "title": "İzin ver: {action}?",
@@ -94044,7 +94104,7 @@
         },
         "accept_all": {
           "name": "Her şeyi kabul edin",
-          "about": "Kişiler tek bir konuşmada soruları durdurabilir: asistan o zaman onlara sormadan hareket eder. Yine de ödeme yapmadan, kasadan bir kaydı silmeden veya örneğin ayarlarını değiştirmeden önce ve bir sayfa onu manipüle etmeye çalıştığında sorar."
+          "about": "Kişiler tek bir konuşmada soruları durdurabilir: asistan o zaman onlara sormadan hareket eder. Yine de ödeme yapmadan, kasadan bir kaydı silmeden veya örneğin ayarlarını değiştirmeden önce ve bir sayfa onu manipüle etmeye çalıştığında sorar. Evdeki bir kilidi, kapıyı veya garajı açmadan önce her zaman sorar."
         },
         "advice": {
           "name": "Yanıtın altındaki öneriler",
@@ -94395,7 +94455,7 @@
       "title": "Her şeyi kabul edin",
       "hint": "Bu konuşmada Bragnan hareket etmeden önce sormayı bırakır ve sizi bekleyen şeyler hemen devam eder.",
       "chip": "Her şey kabul edildi",
-      "about": "Bu konuşmada Bragnan, size önce sormadan gönderir, değiştirir ve siler. Yine de ödeme yapmadan, kasanızdaki bir kaydı silmeden, paylaşılan bir alana birini davet etmeden veya çıkarmadan ya da örnek ayarlarını değiştirmeden önce ve bir sayfa onu yönlendirmeye çalıştığında size sorar.",
+      "about": "Bu konuşmada Bragnan, size önce sormadan gönderir, değiştirir ve siler. Yine de ödeme yapmadan, kasanızdaki bir kaydı silmeden, paylaşılan bir alana birini davet etmeden veya çıkarmadan ya da örnek ayarlarını değiştirmeden önce ve bir sayfa onu yönlendirmeye çalıştığında size sorar. Evdeki bir kilidi, kapıyı veya garajı açmadan önce her zaman sorar.",
       "remove": "Bana tekrar sor",
       "offAbout": "Bir sonraki işlemden itibaren Bragnan bu konuşmada hareket etmeden önce size sorar.",
       "shared": "Bu konuşmaya başkaları da yazıyor: orada yapılanlar tek tek kabul edilir.",
@@ -97630,7 +97690,9 @@
       "change_space_people": "Выбрать, кто входит в общее пространство",
       "find_things": "Найти что-либо по его адресу или названию",
       "delete_things": "Удалить что-либо",
-      "addresses_remove": "Удалить адрес"
+      "addresses_remove": "Удалить адрес",
+      "home_devices": "Посмотреть дом",
+      "home_command": "Управлять домом"
     },
     "subjects": {
       "memory": "Память",
@@ -97652,7 +97714,8 @@
       "general": "Общее",
       "installed": "Установленные приложения",
       "pages": "Страницы",
-      "spaces": "Общие пространства"
+      "spaces": "Общие пространства",
+      "home": "Дом"
     },
     "approval": {
       "title": "Разрешить: {action}?",
@@ -98916,7 +98979,7 @@
         },
         "accept_all": {
           "name": "Принимать всё",
-          "about": "Люди могут отключить вопросы в одном разговоре: тогда ассистент действует, не спрашивая их. Он всё равно спрашивает перед оплатой, удалением записи хранилища или изменением настроек экземпляра, а также когда страница пытается им манипулировать."
+          "about": "Люди могут отключить вопросы в одном разговоре: тогда ассистент действует, не спрашивая их. Он всё равно спрашивает перед оплатой, удалением записи хранилища или изменением настроек экземпляра, а также когда страница пытается им манипулировать. Перед тем как открыть замок, дверь или гараж в доме, он спрашивает всегда."
         },
         "advice": {
           "name": "Советы под ответом",
@@ -99267,7 +99330,7 @@
       "title": "Принимать всё",
       "hint": "В этом разговоре Bragnan перестаёт спрашивать перед действием, и то, что ждёт вас, выполняется сразу.",
       "chip": "Всё принято",
-      "about": "В этом диалоге Bragnan отправляет, изменяет и удаляет, не спрашивая вас. Он всё же спрашивает перед оплатой, удалением записи из вашего хранилища, приглашением или удалением кого-либо из общего пространства, изменением настроек экземпляра, а также когда страница пытается им управлять.",
+      "about": "В этом диалоге Bragnan отправляет, изменяет и удаляет, не спрашивая вас. Он всё же спрашивает перед оплатой, удалением записи из вашего хранилища, приглашением или удалением кого-либо из общего пространства, изменением настроек экземпляра, а также когда страница пытается им управлять. Перед тем как открыть замок, дверь или гараж в доме, он спрашивает всегда.",
       "remove": "Спрашивать меня снова",
       "offAbout": "Начиная со следующего действия, Bragnan будет спрашивать вас перед действием в этом разговоре.",
       "shared": "В этом разговоре пишут другие: то, что там делается, принимается по отдельности.",
@@ -102502,7 +102565,9 @@
       "change_space_people": "Вибрати, хто входить до спільного простору",
       "find_things": "Знайти щось за його адресою або назвою",
       "delete_things": "Видалити речі",
-      "addresses_remove": "Видалити адресу"
+      "addresses_remove": "Видалити адресу",
+      "home_devices": "Подивитися на дім",
+      "home_command": "Керувати домом"
     },
     "subjects": {
       "memory": "Пам’ять",
@@ -102524,7 +102589,8 @@
       "general": "Загальне",
       "installed": "Встановлені застосунки",
       "pages": "Сторінки",
-      "spaces": "Спільні простори"
+      "spaces": "Спільні простори",
+      "home": "Дім"
     },
     "approval": {
       "title": "Дозволити: {action}?",
@@ -103788,7 +103854,7 @@
         },
         "accept_all": {
           "name": "Приймати все",
-          "about": "Люди можуть вимкнути запитання в одній розмові: тоді помічник діє, не питаючи їх спочатку. Він усе ще питає перед оплатою, видаленням запису зі сховища або зміною налаштувань інстансу, а також коли сторінка намагається ним маніпулювати."
+          "about": "Люди можуть вимкнути запитання в одній розмові: тоді помічник діє, не питаючи їх спочатку. Він усе ще питає перед оплатою, видаленням запису зі сховища або зміною налаштувань інстансу, а також коли сторінка намагається ним маніпулювати. Перед тим як відчинити замок, двері чи гараж у домі, він питає завжди."
         },
         "advice": {
           "name": "Поради під відповіддю",
@@ -104139,7 +104205,7 @@
       "title": "Приймати все",
       "hint": "У цій розмові Bragnan перестає питати перед тим, як діяти, і те, що чекає на вас, виконується одразу.",
       "chip": "Усе прийнято",
-      "about": "У цій розмові Bragnan надсилає, змінює та видаляє, не запитуючи вас попередньо. Він усе ще запитує перед тим, як платити, видаляти запис із вашого сховища, запрошувати або вилучати когось зі спільного простору чи змінювати налаштування інстансу, а також коли сторінка намагається ним керувати.",
+      "about": "У цій розмові Bragnan надсилає, змінює та видаляє, не запитуючи вас попередньо. Він усе ще запитує перед тим, як платити, видаляти запис із вашого сховища, запрошувати або вилучати когось зі спільного простору чи змінювати налаштування інстансу, а також коли сторінка намагається ним керувати. Перед тим як відчинити замок, двері чи гараж у домі, він питає завжди.",
       "remove": "Запитати мене знову",
       "offAbout": "Починаючи з наступної дії, Bragnan питатиме вас перед тим, як діяти в цій розмові.",
       "shared": "Інші пишуть у цій розмові: те, що там робиться, приймається по одному.",

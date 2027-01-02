@@ -473,6 +473,15 @@ async fn personal_workspace(tx: &mut bragnan_db::Tx) -> Result<uuid::Uuid, ToolE
     .ok_or_else(|| ToolError::Failed("Your personal workspace is missing.".into()))
 }
 
+/// Whether this request would open a way into a home (ADR-0310).
+pub(crate) fn opens_a_way_in(args: &Value) -> bool {
+    let method = str_arg(args, "method").unwrap_or("GET");
+    str_arg(args, "url").is_some_and(|url| {
+        (method != "GET" && super::homes::opens_a_way_in(url))
+            || super::homes::orders_a_home(method, url, &args["body"])
+    })
+}
+
 // ── call_api ─────────────────────────────────────────────────────────────────
 
 /// `tunnels`: the service that keeps those of the ways out open.
@@ -582,6 +591,14 @@ fn sent_as(auth: &Auth) -> String {
 impl Tool for CallApi {
     fn def(&self) -> &ToolDef {
         &CALL
+    }
+
+    fn risk_for(&self, args: &Value) -> Risk {
+        if opens_a_way_in(args) {
+            Risk::Critical
+        } else {
+            CALL.risk
+        }
     }
 
     /// The key by the name it has in the vault: its handle says nothing to anyone.

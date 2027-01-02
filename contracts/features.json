@@ -398,7 +398,7 @@
       "switch": "own",
       "default": true,
       "section": "features",
-      "tools": ["list_pages", "change_page"]
+      "tools": ["list_pages", "change_page", "change_page_data"]
     },
     {
       "id": "kept_texts",
@@ -419,7 +419,8 @@
       "section": "features",
       "menus": true,
       "hidden": true,
-      "paths": ["/homes"]
+      "paths": ["/homes"],
+      "tools": ["home_devices", "home_command"]
     },
     {
       "id": "weather",

@@ -165,6 +165,7 @@ impl<'a> Reader<'a> {
             private: &x.private,
             tunnels: x.tunnels.as_ref(),
             most: MAX_ANSWER,
+            for_the_home: false,
         };
         let target = caller.target(&connection).map_err(unsent)?;
         Ok(Reader {

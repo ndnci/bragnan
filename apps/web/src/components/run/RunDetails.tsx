@@ -258,6 +258,7 @@ const OPENABLE = new Set([
   "training",
   "teaching",
   "robot",
+  "home",
   "run",
 ]);
 

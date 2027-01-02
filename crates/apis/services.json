@@ -1504,6 +1504,153 @@
     ]
   },
   {
+    "id": "homey",
+    "name": "Homey",
+    "kind": "rest",
+    "category": "home",
+    "base_url": "{address}",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://support.homey.app/hc/en-us/articles/8178797067292",
+    "docs_url": "https://api.developer.homey.app/",
+    "check": {
+      "method": "GET",
+      "path": "/api/manager/devices/device"
+    },
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api/manager/devices/device",
+        "summary": "List the devices and the state of each"
+      },
+      {
+        "method": "GET",
+        "path": "/api/manager/devices/device/{id}",
+        "summary": "Read one device",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The device id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/manager/zones/zone",
+        "summary": "List the zones (rooms)"
+      },
+      {
+        "method": "GET",
+        "path": "/api/manager/moods/mood",
+        "summary": "List the moods (scenes)"
+      },
+      {
+        "method": "GET",
+        "path": "/api/manager/flow/flow",
+        "summary": "List the flows (automations)"
+      },
+      {
+        "method": "GET",
+        "path": "/api/manager/flow/advancedflow",
+        "summary": "List the advanced flows"
+      },
+      {
+        "method": "GET",
+        "path": "/api/manager/sessions/session/me",
+        "summary": "Read what this key may do"
+      }
+    ]
+  },
+  {
+    "id": "hubitat",
+    "name": "Hubitat",
+    "kind": "rest",
+    "category": "home",
+    "base_url": "{address}",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://docs2.hubitat.com/en/apps/maker-api",
+    "docs_url": "https://docs2.hubitat.com/en/apps/maker-api",
+    "check": {
+      "method": "GET",
+      "path": "/devices"
+    },
+    "read_gets": [
+      "/devices",
+      "/devices/all",
+      "/devices/{id}",
+      "/devices/{id}/events",
+      "/devices/{id}/commands",
+      "/devices/{id}/capabilities",
+      "/modes",
+      "/hsm",
+      "/rooms",
+      "/hubvariables"
+    ],
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/devices",
+        "summary": "List the devices chosen in Maker API"
+      },
+      {
+        "method": "GET",
+        "path": "/devices/all",
+        "summary": "List these devices with the state of each"
+      },
+      {
+        "method": "GET",
+        "path": "/devices/{id}",
+        "summary": "Read one device",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The device id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/devices/{id}/events",
+        "summary": "Read the last events of a device",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "about": "The device id"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/modes",
+        "summary": "List the modes of the hub and the one it is in"
+      },
+      {
+        "method": "GET",
+        "path": "/hsm",
+        "summary": "Read the state of the safety monitor"
+      },
+      {
+        "method": "GET",
+        "path": "/rooms",
+        "summary": "List the rooms"
+      },
+      {
+        "method": "GET",
+        "path": "/hubvariables",
+        "summary": "List the variables of the hub"
+      }
+    ]
+  },
+  {
     "id": "hubspot",
     "name": "HubSpot",
     "kind": "rest",
@@ -1758,6 +1905,52 @@
       "/contacts/search",
       "/conversations/search",
       "/tickets/search"
+    ]
+  },
+  {
+    "id": "jeedom",
+    "name": "Jeedom",
+    "kind": "rest",
+    "category": "home",
+    "base_url": "{address}/core/api",
+    "auth": {
+      "as": "body",
+      "pointer": "/params/apikey"
+    },
+    "key_url": "https://doc.jeedom.com/core/4.6/en_US/user",
+    "docs_url": "https://doc.jeedom.com/core/4.6/en_US/jsonrpc_api",
+    "check": {
+      "method": "POST",
+      "path": "/jeeApi.php",
+      "body": {
+        "jsonrpc": "2.0",
+        "id": "1",
+        "method": "jeeObject::all",
+        "params": {}
+      }
+    },
+    "read_posts": [
+      "/jeeApi.php#version",
+      "/jeeApi.php#jeeObject::all",
+      "/jeeApi.php#jeeObject::full",
+      "/jeeApi.php#jeeObject::byId",
+      "/jeeApi.php#eqLogic::all",
+      "/jeeApi.php#eqLogic::byId",
+      "/jeeApi.php#eqLogic::fullById",
+      "/jeeApi.php#cmd::all",
+      "/jeeApi.php#cmd::byId",
+      "/jeeApi.php#cmd::getHistory",
+      "/jeeApi.php#scenario::all",
+      "/jeeApi.php#scenario::byId",
+      "/jeeApi.php#summary::global"
+    ],
+    "operations": [
+      {
+        "method": "POST",
+        "path": "/jeeApi.php",
+        "summary": "Read the rooms, the equipment, the commands or the scenarios (JSON-RPC 2.0: the method is in the body)",
+        "body": "{\"jsonrpc\":\"2.0\",\"id\":\"1\",\"method\":\"eqLogic::all\",\"params\":{}}. Methods that read: jeeObject::all (rooms), eqLogic::all and eqLogic::byId (equipment), cmd::all and cmd::byId (commands, their value in currentValue), scenario::all, summary::global. The ::byId ones take \"params\":{\"id\":1}. The key is added by itself"
+      }
     ]
   },
   {
@@ -3063,6 +3256,119 @@
         "path": "/v1/comments",
         "summary": "Add a comment to a page or a discussion",
         "body": "parent {page_id}, rich_text (array), discussion_id"
+      }
+    ]
+  },
+  {
+    "id": "openhab",
+    "name": "openHAB",
+    "kind": "rest",
+    "category": "home",
+    "base_url": "{address}/rest",
+    "auth": {
+      "as": "bearer"
+    },
+    "key_url": "https://www.openhab.org/docs/configuration/apitokens.html",
+    "docs_url": "https://www.openhab.org/docs/configuration/restdocs.html",
+    "check": {
+      "method": "GET",
+      "path": "/auth/apitokens"
+    },
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/items",
+        "summary": "List the items and the state of each",
+        "params": [
+          {
+            "name": "tags",
+            "in": "query",
+            "required": false,
+            "about": "Only items with these tags"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "about": "Only items of this type"
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "about": "Only these fields, separated by commas"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/items/{name}",
+        "summary": "Read one item",
+        "params": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "about": "The item name"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/items/{name}/state",
+        "summary": "Read the state of one item",
+        "params": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "about": "The item name"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/rules",
+        "summary": "List the rules, the scenes and the scripts",
+        "params": [
+          {
+            "name": "summary",
+            "in": "query",
+            "required": false,
+            "about": "true for a short answer"
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "required": false,
+            "about": "Only rules with this tag, such as Scene"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/persistence/items/{name}",
+        "summary": "Read the history of an item",
+        "params": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "about": "The item name"
+          },
+          {
+            "name": "starttime",
+            "in": "query",
+            "required": false,
+            "about": "From this time"
+          },
+          {
+            "name": "endtime",
+            "in": "query",
+            "required": false,
+            "about": "Until this time"
+          }
+        ]
       }
     ]
   },

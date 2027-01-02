@@ -27,6 +27,7 @@ use std::collections::BTreeMap;
 use bragnan_core::error::Error;
 use bragnan_net::{Policy, Url};
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 use uuid::Uuid;
 
 /// Largest document (OpenAPI or GraphQL schema) read from an API.
@@ -87,6 +88,9 @@ pub enum Auth {
         #[serde(default)]
         scopes: Vec<String>,
     },
+    /// In the JSON body of each call, at this place (`/params/apikey`). Only for a ready-made service whose
+    /// every call is one body sent to one address; nobody describes an API this way by hand.
+    Body { pointer: String },
 }
 
 impl Auth {
@@ -103,6 +107,7 @@ impl Auth {
                 "as the token of the person's own account there, signed in on the service's page (OAuth 2)"
                     .into()
             }
+            Auth::Body { .. } => "in the body of each call, by itself".into(),
         }
     }
 
@@ -301,6 +306,8 @@ pub struct Target {
     pub docs_url: Option<String>,
     /// POST paths that only read.
     pub read_posts: Vec<String>,
+    /// The only GET paths that just read, for an API that also changes things with a GET. Empty: they all do.
+    pub read_gets: Vec<String>,
     pub check: Option<services::Check>,
     /// Operations written by hand, when the service has no document.
     pub operations: Vec<services::ListedOperation>,
@@ -323,6 +330,7 @@ impl Setup {
                 openapi_url: c.openapi_url.clone().filter(|u| !u.trim().is_empty()),
                 docs_url: c.docs_url.clone().filter(|u| !u.trim().is_empty()),
                 read_posts: Vec::new(),
+                read_gets: Vec::new(),
                 check: c
                     .test_path
                     .as_deref()
@@ -331,11 +339,15 @@ impl Setup {
                     .map(|path| services::Check::Rest {
                         method: "GET".into(),
                         path: path.to_owned(),
+                        body: None,
                     })
                     .or_else(|| c.known_check()),
                 operations: Vec::new(),
             },
         };
+        if matches!((self, &target.auth), (Setup::Custom(_), Auth::Body { .. })) {
+            return Err(Error::field("auth", "invalid"));
+        }
         target.validate(private)?;
         Ok(target)
     }
@@ -469,10 +481,30 @@ impl Target {
         self.auth.sign_in_page().is_some() && self.auth == next.auth && self.key_stays_with(next)
     }
 
-    /// This POST only reads data, the service says so.
-    pub fn post_reads(&self, path: &str) -> bool {
-        let path = path.split('?').next().unwrap_or(path);
-        self.read_posts.iter().any(|p| path_matches(p, path))
+    /// This POST only reads data, the service says so. Where everything goes to one address, what it says is the
+    /// method in the body (`/jeeApi.php#cmd::all`), and nothing may be said beside it.
+    pub fn post_reads(&self, path: &str, told: &Value) -> bool {
+        let bare = path.split('?').next().unwrap_or(path);
+        let method = told["body"]["method"].as_str();
+        let alone = bare == path && told["query"].as_object().is_none_or(|q| q.is_empty());
+        self.read_posts.iter().any(|p| match p.split_once('#') {
+            Some((p, reads)) => alone && method == Some(reads) && path_matches(p, bare),
+            None => path_matches(p, bare),
+        })
+    }
+
+    /// This GET only reads data. Where a service lists those that do, an address written in any other way counts
+    /// as a change.
+    pub fn get_reads(&self, path: &str) -> bool {
+        if matches!(self.auth, Auth::Body { .. }) {
+            return false;
+        }
+        if self.read_gets.is_empty() {
+            return true;
+        }
+        let bare = path.split('?').next().unwrap_or(path);
+        let plain = |b: u8| b.is_ascii_alphanumeric() || matches!(b, b'/' | b'_' | b'-');
+        bare.bytes().all(plain) && self.read_gets.iter().any(|p| path_matches(p, bare))
     }
 }
 
@@ -540,6 +572,8 @@ pub(crate) fn short(text: &str, max: usize) -> String {
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
+    use serde_json::json;
+
     use super::*;
 
     #[test]
@@ -693,12 +727,75 @@ mod tests {
     fn a_post_reads_only_where_the_service_says_so() {
         let mut t = Setup::Custom(custom()).target(&[]).unwrap();
         t.read_posts = vec!["/v1/databases/{id}/query".into(), "/v1/search".into()];
-        assert!(t.post_reads("/v1/search"));
-        assert!(t.post_reads("/v1/databases/abc/query"));
-        assert!(!t.post_reads("/v1/databases/abc"));
-        assert!(!t.post_reads("/v1/databases//query"));
-        assert!(!t.post_reads("/v1/databases/a/b/query"));
-        assert!(!t.post_reads("/v1/pages"));
+        let t = |path: &str| t.post_reads(path, &Value::Null);
+        assert!(t("/v1/search"));
+        assert!(t("/v1/databases/abc/query"));
+        assert!(!t("/v1/databases/abc"));
+        assert!(!t("/v1/databases//query"));
+        assert!(!t("/v1/databases/a/b/query"));
+        assert!(!t("/v1/pages"));
+    }
+
+    #[test]
+    fn where_everything_goes_to_one_address_the_body_says_whether_it_reads() {
+        let mut t = Setup::Custom(custom()).target(&[]).unwrap();
+        t.read_posts = vec!["/api.php#cmd::all".into()];
+        let asks = |body: Value| json!({ "method": "POST", "path": "/api.php", "body": body });
+        assert!(t.post_reads("/api.php", &asks(json!({ "method": "cmd::all" }))));
+        for other in [
+            json!({ "method": "cmd::execCmd" }),
+            json!([{ "method": "cmd::all" }, { "method": "cmd::execCmd" }]),
+            json!("{\"method\":\"cmd::all\"}"),
+            json!({}),
+            Value::Null,
+        ] {
+            assert!(!t.post_reads("/api.php", &asks(other.clone())), "{other}");
+        }
+        let all = json!({ "method": "cmd::all" });
+        assert!(!t.post_reads("/api.php?type=scenario", &asks(all.clone())));
+        assert!(!t.post_reads("/other.php", &asks(all.clone())));
+        let beside = json!({ "query": { "type": "scenario" }, "body": all });
+        assert!(!t.post_reads("/api.php", &beside));
+    }
+
+    #[test]
+    fn a_get_that_is_not_known_to_read_counts_as_a_change() {
+        let mut t = Setup::Custom(custom()).target(&[]).unwrap();
+        assert!(t.get_reads("/devices/1/on"), "as everywhere else");
+        t.read_gets = vec![
+            "/devices".into(),
+            "/devices/{id}".into(),
+            "/devices/{id}/events".into(),
+        ];
+        for path in ["/devices", "/devices/12", "/devices/12/events", "/devices?a=1"] {
+            assert!(t.get_reads(path), "{path}");
+        }
+        for path in [
+            "/devices/12/unlock",
+            "/devices/12/events/../unlock",
+            "/devices/%2e%2e",
+            "/devices/12%2Funlock",
+            "/devices/12;x",
+            "/devices//events",
+            "/modes/1",
+        ] {
+            assert!(!t.get_reads(path), "{path}");
+        }
+        // No key could be put on it.
+        t.read_gets.clear();
+        t.auth = Auth::Body {
+            pointer: "/key".into(),
+        };
+        assert!(!t.get_reads("/devices"));
+    }
+
+    #[test]
+    fn a_key_in_the_body_is_for_ready_made_services() {
+        let mut c = custom();
+        c.auth = Auth::Body {
+            pointer: "/params/apikey".into(),
+        };
+        assert!(Setup::Custom(c).target(&[]).is_err());
     }
 
     #[test]

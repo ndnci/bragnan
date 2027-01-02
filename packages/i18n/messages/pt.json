@@ -13801,7 +13801,8 @@
       "general": "Geral",
       "installed": "Aplicações instaladas",
       "pages": "Páginas",
-      "spaces": "Espaços partilhados"
+      "spaces": "Espaços partilhados",
+      "home": "Casa"
     },
     "names": {
       "addresses_create": "Criar um endereço",
@@ -13993,7 +13994,9 @@
       "change_space_people": "Escolher quem está num espaço partilhado",
       "find_things": "Encontrar algo pelo seu endereço ou nome",
       "delete_things": "Eliminar coisas",
-      "addresses_remove": "Remover um endereço"
+      "addresses_remove": "Remover um endereço",
+      "home_devices": "Ver a casa",
+      "home_command": "Comandar a casa"
     },
     "about": {
       "addresses_create": "Cria um alias ou um endereço temporário que lhe entrega.",
@@ -14185,7 +14188,9 @@
       "change_space_people": "Convida pessoas para um espaço partilhado, altera o que podem fazer nele ou remove-as.",
       "find_things": "Diz o que está por trás de um endereço do Bragnan que cola, ou encontra o que tem pelo nome.",
       "delete_things": "Elimina o que pedir para eliminar: itens do cofre, automações, tabelas, páginas, competências, ficheiros…",
-      "addresses_remove": "Remove um dos seus aliases ou endereços temporários."
+      "addresses_remove": "Remove um dos seus aliases ou endereços temporários.",
+      "home_devices": "Diz como estão agora as luzes, as persianas, o aquecimento, as fechaduras e os sensores da sua casa.",
+      "home_command": "Liga, abre, aquece, tranca ou reproduz o que pedir na sua casa."
     },
     "details": {
       "addresses_create": "Cria um endereço no domínio deste servidor que entrega no seu principal: um alias com o nome que quiser, ou um endereço temporário com um nome aleatório, para um registo, por exemplo. Um temporário deixa de receber após o tempo definido, de uma hora a {$addressDays} dias. Aprova cada endereço antes de existir.",
@@ -14377,7 +14382,9 @@
       "change_space_people": "Convida pessoas pelo endereço de e-mail, altera a função de alguém num espaço, remove alguém ou cancela um convite. Pergunta-lhe a cada vez, com cada nome e cada função, mesmo numa conversa em que aceita tudo de antemão. Funciona apenas nos espaços que administra. Um e-mail com uma ligação é enviado a cada pessoa convidada; Bragnan nunca vê essa ligação. Nunca torna alguém proprietário e nunca faz isso a partir de uma automação.",
       "find_things": "Cole o endereço de algo no Bragnan, ou dê o seu nome: um item do cofre, um ficheiro, uma tarefa, uma tabela, uma página, uma automação, uma competência, uma aplicação. O Bragnan lê que tipo de coisa é, o seu nome, alguns factos como o seu estado ou o seu tamanho, e o que o utiliza. Nunca lê a palavra-passe ou a chave de um item do cofre, e vê apenas o que pode abrir. Não altera nada.",
       "delete_things": "Elimina o que pedir, uma coisa ou várias de uma vez: itens do cofre, automações, tabelas ou as suas colunas, páginas, pessoas, competências, pacotes e aplicações, definitivamente. Ficheiros e pastas vão para o lixo, onde pode restaurá-los. Vê primeiro o nome de cada coisa e o que a utiliza, e responde a cada vez; para um item do cofre, nenhuma definição responde por si. Se um deles não puder ser eliminado, nenhum será. O que uma aplicação guarda permanece, caso a instale novamente. Um item que vem do seu gestor de palavras-passe, ou que alguém partilhou consigo, nunca é eliminado.",
-      "addresses_remove": "Remove um alias ou um endereço temporário no domínio deste Bragnan, definitivamente: não recebe mais nada a partir de então, e o que recebeu permanece. Responde a cada vez. O seu endereço principal contém a sua caixa de correio, por isso só você o pode remover, em O meu Bragnan, Endereços."
+      "addresses_remove": "Remove um alias ou um endereço temporário no domínio deste Bragnan, definitivamente: não recebe mais nada a partir de então, e o que recebeu permanece. Responde a cada vez. O seu endereço principal contém a sua caixa de correio, por isso só você o pode remover, em O meu Bragnan, Endereços.",
+      "home_devices": "Lê como estão agora os dispositivos de uma casa, divisão por divisão, quando pergunta algo sobre ela. Vê apenas as casas que lhe estão abertas, e nunca um dispositivo oculto nelas. Nada muda na sua casa.",
+      "home_command": "Comanda as luzes, tomadas, persianas, aquecimento, fechaduras, música e cenas de uma casa que lhe está aberta, se tiver permissão para comandá-la. Pergunta primeiro, com o nome de cada dispositivo, a menos que decida de outra forma aqui. Destrancar e abrir uma garagem, uma porta ou um portão pergunta-lhe todas as vezes, mesmo numa conversa em que aceita tudo de antemão. Atenção a uma cena, um script ou um botão: o que ele faz é decidido no seu próprio sistema, e o Bragnan não sabe se ele abre algo. Nunca liga um sistema, organiza uma divisão ou deixa alguém entrar."
     }
   },
   "notFound": {
@@ -15870,7 +15877,7 @@
       },
       "feature_accept_all": {
         "name": "Aceitar tudo",
-        "about": "As pessoas podem parar as perguntas numa conversa: o assistente age então sem perguntar primeiro. Continua a perguntar antes de pagar, de eliminar uma entrada do cofre ou de alterar as definições da instância, e quando uma página tenta manipulá-lo.",
+        "about": "As pessoas podem parar as perguntas numa conversa: o assistente age então sem perguntar primeiro. Continua a perguntar antes de pagar, de eliminar uma entrada do cofre ou de alterar as definições da instância, e quando uma página tenta manipulá-lo. Pergunta sempre antes de abrir uma fechadura, uma porta ou uma garagem da casa.",
         "value_on": "Ativado: cada pessoa pode ativá-lo numa conversa",
         "value_off": "Desativado: o assistente pergunta em todas as conversas, conforme escolhido em Autonomia"
       },
@@ -18222,7 +18229,7 @@
     "title": "Aceitar tudo",
     "hint": "Nesta conversa, o Bragnan deixa de perguntar antes de agir, e o que está à sua espera avança de imediato.",
     "chip": "Tudo aceite",
-    "about": "Nesta conversa, o Bragnan envia, altera e elimina sem lhe perguntar primeiro. Ele ainda pergunta antes de pagar, de eliminar uma entrada do seu cofre, de convidar ou remover alguém de um espaço partilhado ou de alterar as definições da instância, e quando uma página tenta orientá-lo.",
+    "about": "Nesta conversa, o Bragnan envia, altera e elimina sem lhe perguntar primeiro. Ele ainda pergunta antes de pagar, de eliminar uma entrada do seu cofre, de convidar ou remover alguém de um espaço partilhado ou de alterar as definições da instância, e quando uma página tenta orientá-lo. Pergunta sempre antes de abrir uma fechadura, uma porta ou uma garagem da casa.",
     "remove": "Perguntar-me novamente",
     "offAbout": "A partir da próxima ação, o Bragnan pergunta-lhe antes de agir nesta conversa.",
     "shared": "Outras pessoas escrevem nesta conversa: o que é feito ali é aceite uma coisa de cada vez.",

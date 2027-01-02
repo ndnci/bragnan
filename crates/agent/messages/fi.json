@@ -436,5 +436,21 @@
   "made_the_shared_space": "Jaettu tila ”{name}” luotu.",
   "invited_to_the_space": "Tilaan ”{space}” kutsuttu: {n}.",
   "changed_who_is_in_the_space": "Muutettu, ketkä ovat tilassa ”{space}”.",
-  "put_the_page_back": "Sivu ”{page}” palautettu ennalleen."
+  "put_the_page_back": "Sivu ”{page}” palautettu ennalleen.",
+  "looked_at_the_devices_of": "Katsottu laitteita ”{name}”.",
+  "home_turn_on": "Kytke päälle kohteessa ”{home}”",
+  "home_turn_off": "Kytke pois päältä kohteessa ”{home}”",
+  "home_set_level": "Aseta arvoon {n} % kohteessa ”{home}”",
+  "home_set_degrees": "Aseta arvoon {n}° kohteessa ”{home}”",
+  "home_open": "Avaa kohteessa ”{home}”",
+  "home_close": "Sulje kohteessa ”{home}”",
+  "home_stop": "Pysäytä kohteessa ”{home}”",
+  "home_lock": "Lukitse kohteessa ”{home}”",
+  "home_unlock": "Avaa lukitus kohteessa ”{home}”",
+  "home_start": "Käynnistä kohteessa ”{home}”",
+  "home_play": "Toista kohteessa ”{home}”",
+  "home_pause": "Keskeytä kohteessa ”{home}”",
+  "home_what_names": "{what}: {names}",
+  "home_somebody_could_come_in": "Joku voisi tulla sisään. Sinulta kysytään joka kerta.",
+  "home_nothing_was_asked": "Kodilta ei pyydetty mitään."
 }

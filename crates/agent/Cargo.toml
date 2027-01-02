@@ -33,6 +33,7 @@ bragnan-notify.workspace = true
 bragnan-views.workspace = true
 bragnan-office.workspace = true
 pulldown-cmark.workspace = true
+percent-encoding = "2.3.2"
 bragnan-db.workspace = true
 bragnan-queue.workspace = true
 bragnan-vault.workspace = true

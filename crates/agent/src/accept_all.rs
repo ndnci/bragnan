@@ -43,6 +43,7 @@ pub async fn on(tx: &mut Tx, root: Uuid) -> Result<bool, Error> {
 /// - what gives the assistant more than it has: a feature, a setting of the instance;
 /// - what only the person can do: taking the browser over;
 /// - who gets in a shared space, or out of it: somebody else would read what is there (ADR-0292);
+/// - a way into their home: a lock, a garage, a door (ADR-0310);
 /// - an entry of the vault that would be gone: it may be the only way into an account;
 /// - what stands alone, such as a secret on its way out or a text made to steer the assistant (ADR-0196), and what
 ///   the person's own rules and checks ask about: `reason` and `asks_by_rule` say so.
@@ -64,6 +65,9 @@ pub fn covers(
             crate::tools::browser::HANDOVER,
             crate::tools::things::DELETE,
             crate::tools::spaces::PEOPLE,
+            crate::tools::homes::COMMAND,
+            crate::tools::apis::WRITE,
+            "call_api",
         ]
         .contains(&def.name),
         Some(Stake::Reveal | Stake::Erase) | None => true,

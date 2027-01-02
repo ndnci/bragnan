@@ -436,5 +436,21 @@
   "made_the_shared_space": "“{name}” adlı paylaşılan alan oluşturuldu.",
   "invited_to_the_space": "“{space}” alanına davet edildi: {n}.",
   "changed_who_is_in_the_space": "“{space}” alanındaki kişiler değiştirildi.",
-  "put_the_page_back": "“{page}” sayfası eski haline getirildi."
+  "put_the_page_back": "“{page}” sayfası eski haline getirildi.",
+  "looked_at_the_devices_of": "“{name}” cihazlarına bakıldı.",
+  "home_turn_on": "“{home}” içinde aç (çalıştır)",
+  "home_turn_off": "“{home}” içinde kapat (durdur)",
+  "home_set_level": "“{home}” içinde %{n} olarak ayarla",
+  "home_set_degrees": "“{home}” içinde {n}° olarak ayarla",
+  "home_open": "“{home}” içinde aç",
+  "home_close": "“{home}” içinde kapat",
+  "home_stop": "“{home}” içinde durdur",
+  "home_lock": "“{home}” içinde kilitle",
+  "home_unlock": "“{home}” içinde kilidini aç",
+  "home_start": "“{home}” içinde başlat",
+  "home_play": "“{home}” içinde oynat",
+  "home_pause": "“{home}” içinde duraklat",
+  "home_what_names": "{what}: {names}",
+  "home_somebody_could_come_in": "Birisi içeri girebilir. Her seferinde size sorulur.",
+  "home_nothing_was_asked": "Evden hiçbir şey istenmedi."
 }

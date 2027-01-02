@@ -436,5 +436,21 @@
   "made_the_shared_space": "أُنشئت المساحة المشتركة “{name}”.",
   "invited_to_the_space": "دُعِيَ إلى “{space}”: {n}.",
   "changed_who_is_in_the_space": "غُيِّر من هم في “{space}”.",
-  "put_the_page_back": "أُعيدت الصفحة “{page}” إلى ما كانت عليه."
+  "put_the_page_back": "أُعيدت الصفحة “{page}” إلى ما كانت عليه.",
+  "looked_at_the_devices_of": "تم النظر إلى أجهزة “{name}”.",
+  "home_turn_on": "تشغيل في “{home}”",
+  "home_turn_off": "إيقاف التشغيل في “{home}”",
+  "home_set_level": "ضبط على {n} % في “{home}”",
+  "home_set_degrees": "ضبط على {n}° في “{home}”",
+  "home_open": "فتح في “{home}”",
+  "home_close": "إغلاق في “{home}”",
+  "home_stop": "إيقاف الحركة في “{home}”",
+  "home_lock": "قفل في “{home}”",
+  "home_unlock": "فتح القفل في “{home}”",
+  "home_start": "بدء في “{home}”",
+  "home_play": "تشغيل الوسائط في “{home}”",
+  "home_pause": "إيقاف مؤقت في “{home}”",
+  "home_what_names": "{what}: {names}",
+  "home_somebody_could_come_in": "قد يدخل شخص ما. يتم طلب ذلك في كل مرة.",
+  "home_nothing_was_asked": "لم يتم طلب أي شيء من المنزل."
 }
