@@ -532,7 +532,7 @@ impl Caller<'_> {
         let request = Request {
             method: Some(method),
             path,
-            query: args.get("query"),
+            query: args.get("query").filter(|q| !q.is_null()),
             headers,
             body,
             max: self.most,

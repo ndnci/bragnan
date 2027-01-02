@@ -388,7 +388,7 @@ impl Device {
 
     /// As a home shows it: with its room, and what was said of it there.
     fn placed(mut self, hub: i16, rooms: &Rooms, said: &HashMap<&str, &Arranged>, commands: bool) -> Self {
-        self.room = rooms.get(&self.id).cloned();
+        self.room = rooms.get(&self.id).cloned().or(self.room);
         self.id = format!("{hub}/{}", self.id);
         if let Some(said) = said.get(self.id.as_str()) {
             if let Some(name) = &said.name {

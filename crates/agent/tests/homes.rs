@@ -5,7 +5,8 @@
 use std::sync::{Arc, Mutex};
 
 use axum::extract::{Path, State};
-use axum::routing::{get, post};
+use axum::http::{HeaderMap, Method, StatusCode};
+use axum::routing::{any, get, post};
 use axum::{Json, Router};
 use bragnan_agent::approvals::{self, Remember};
 use bragnan_agent::executor::execute;
@@ -65,12 +66,21 @@ struct House {
     home: Uuid,
 }
 
+/// The key of every system here.
+const KEY: &str = "ha-1234567890abcdef";
+
+/// Serves `system` on this computer, and says where.
+async fn serve(system: Router) -> String {
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let origin = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move { axum::serve(listener, system).await });
+    origin
+}
+
 impl House {
     async fn new() -> Self {
         let asked = Asked::default();
-        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-        let origin = format!("http://{}", listener.local_addr().unwrap());
-        let house = Router::new()
+        let system = Router::new()
             .route("/api/states", get(states))
             .route("/api/services/{domain}/{service}", post(service))
             .route(
@@ -78,8 +88,12 @@ impl House {
                 post(|| async { r#"[["Kitchen", ["light.kitchen"]], ["Garage", ["cover.garage"]]]"# }),
             )
             .with_state(asked.clone());
-        tokio::spawn(async move { axum::serve(listener, house).await });
+        let origin = serve(system).await;
+        Self::with("homeassistant", &origin, "", asked).await
+    }
 
+    /// A home whose only system is this ready-made one, at `origin` followed by `path`.
+    async fn with(service: &str, origin: &str, path: &str, asked: Asked) -> Self {
         let db = fresh_db().await;
         let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
         let ws = sqlx::query_scalar("SELECT id FROM workspaces WHERE created_by = $1")
@@ -94,7 +108,7 @@ impl House {
             name: "House".into(),
             metadata: json!({}),
             tags: vec![],
-            fields: Zeroizing::new(json!({ "key": "ha-1234567890abcdef" }).to_string()),
+            fields: Zeroizing::new(json!({ "key": KEY }).to_string()),
             expires_at: None,
             rotate_after: None,
         };
@@ -102,8 +116,8 @@ impl House {
             .await
             .unwrap();
         let setup: Setup = Setup::Service {
-            service: "homeassistant".into(),
-            address: Some(origin.clone()),
+            service: service.into(),
+            address: Some(format!("{origin}{path}")),
         };
         let system = New {
             name: "House",
@@ -116,7 +130,7 @@ impl House {
         homes::add_hub(&mut tx, home, system.id).await.unwrap();
         tx.commit().await.unwrap();
         Self {
-            registry: Registry::builtin().with_apis(vec![origin].into()),
+            registry: Registry::builtin().with_apis(vec![origin.to_owned()].into()),
             db,
             ada,
             asked,
@@ -361,4 +375,191 @@ async fn only_what_is_open_to_the_person_is_read_and_commanded() {
         told.contains("no home here yet") && !told.contains("cottage"),
         "{told}"
     );
+}
+
+fn signed(headers: &HeaderMap) -> bool {
+    headers
+        .get("authorization")
+        .is_some_and(|v| v == &format!("Bearer {KEY}"))
+}
+
+/// A hub that opens a lock for any request at the right address, a GET included.
+async fn hubitat() -> House {
+    async fn devices(headers: HeaderMap) -> Result<Json<Value>, StatusCode> {
+        if !signed(&headers) {
+            return Err(StatusCode::UNAUTHORIZED);
+        }
+        let commands = |all: &[&str]| all.iter().map(|c| json!({ "command": c })).collect::<Vec<_>>();
+        Ok(Json(json!([
+            { "id": "12", "label": "Hall", "room": "Entrance", "capabilities": ["Switch", "SwitchLevel"],
+              "attributes": { "switch": "off", "level": "50" }, "commands": commands(&["on", "off", "setLevel"]) },
+            { "id": "13", "label": "Front door", "capabilities": ["Lock"],
+              "attributes": { "lock": "locked" }, "commands": commands(&["lock", "unlock"]) },
+        ])))
+    }
+    async fn order(
+        State(asked): State<Asked>,
+        Path((device, order)): Path<(String, String)>,
+        method: Method,
+        headers: HeaderMap,
+    ) -> StatusCode {
+        if !signed(&headers) {
+            return StatusCode::UNAUTHORIZED;
+        }
+        asked.lock().unwrap().push(format!("{method} {device} {order}"));
+        StatusCode::OK
+    }
+    let asked = Asked::default();
+    let hub = Router::new()
+        .route("/apps/api/4/devices/all", get(devices))
+        .route("/apps/api/4/devices/{device}/{*order}", any(order))
+        .with_state(asked.clone());
+    let origin = serve(hub).await;
+    House::with("hubitat", &origin, "/apps/api/4", asked).await
+}
+
+/// One address, a key in the body, and every answer with a status of 200.
+async fn jeedom() -> House {
+    async fn rpc(State(asked): State<Asked>, Json(body): Json<Value>) -> Json<Value> {
+        let answer =
+            |key: &str, value: Value| Json(json!({ "jsonrpc": "2.0", "id": body["id"], key: value }));
+        if body["params"]["apikey"] != KEY {
+            return answer("error", json!({ "code": -32001, "message": "No access" }));
+        }
+        let command = |id: u64, eq: u64, generic: &str, kind: &str, value: Value| {
+            json!({ "id": id, "eqLogic_id": eq, "generic_type": generic, "name": "x", "type": kind,
+                "subType": "other", "unite": "", "configuration": [], "currentValue": value })
+        };
+        match body["method"].as_str().unwrap_or_default() {
+            "eqLogic::all" => answer(
+                "result",
+                json!([
+                    { "id": 1, "name": "Lamp", "object_id": 1, "isEnable": 1 },
+                    { "id": 2, "name": "Front door", "object_id": 1, "isEnable": 1 },
+                ]),
+            ),
+            "cmd::all" => answer(
+                "result",
+                json!([
+                    command(1, 1, "LIGHT_STATE", "info", json!(0)),
+                    command(2, 1, "LIGHT_ON", "action", Value::Null),
+                    command(3, 1, "LIGHT_OFF", "action", Value::Null),
+                    command(4, 2, "LOCK_STATE", "info", json!(1)),
+                    command(5, 2, "LOCK_OPEN", "action", Value::Null),
+                    command(6, 2, "LOCK_CLOSE", "action", Value::Null),
+                ]),
+            ),
+            "jeeObject::all" => answer("result", json!([{ "id": 1, "name": "Living room" }])),
+            // The lamp is broken when it is turned off.
+            "cmd::execCmd" if body["params"]["id"] == 3 => answer(
+                "error",
+                json!({ "code": -32500, "message": "The device did not answer" }),
+            ),
+            method => {
+                asked
+                    .lock()
+                    .unwrap()
+                    .push(format!("{method} {}", body["params"]["id"]));
+                answer("result", Value::Null)
+            }
+        }
+    }
+    let asked = Asked::default();
+    let system = Router::new()
+        .route("/core/api/jeeApi.php", post(rpc))
+        .with_state(asked.clone());
+    let origin = serve(system).await;
+    House::with("jeedom", &origin, "", asked).await
+}
+
+#[tokio::test]
+async fn a_system_whose_get_opens_a_door_is_commanded_by_its_devices_only() {
+    let house = hubitat().await;
+    for tool in ["home_command", "api_write", "api_read"] {
+        house.allows(tool).await;
+    }
+    house.request(&[(LOOK, json!({}))], Remember::Once).await;
+    let told = house.told(LOOK).await;
+    assert!(
+        told.contains("Hall [1/12]: off") && told.contains("Front door [1/13]: locked"),
+        "{told}"
+    );
+
+    let level = json!({ "devices": ["Hall"], "action": "level", "value": 30 });
+    let asked = house
+        .request(
+            &[command(&["Hall"], "on"), ("home_command", level)],
+            Remember::Once,
+        )
+        .await;
+    assert!(asked.is_empty(), "{asked:?}");
+    assert_eq!(house.done(), ["POST 12 on", "POST 12 setLevel/30"]);
+
+    let asked = house
+        .request(&[command(&["Front door"], "unlock")], Remember::Once)
+        .await;
+    assert_eq!(asked.len(), 1, "{asked:?}");
+    assert_eq!(house.done(), ["POST 13 unlock"]);
+
+    // By its address, as a reading or as a change, nothing is opened, whatever was allowed.
+    for path in [
+        "/devices/13/unlock",
+        "/devices/13/%75nlock",
+        "/devices/12/../13/unlock",
+    ] {
+        let read = json!({ "api": "house", "method": "GET", "path": path });
+        let write = json!({ "api": "house", "method": "POST", "path": path });
+        house
+            .request(&[("api_read", read), ("api_write", write)], Remember::Once)
+            .await;
+        assert!(house.done().is_empty(), "{path}");
+    }
+    assert!(house.told("api_write").await.contains("home_command"));
+}
+
+#[tokio::test]
+async fn a_system_with_one_address_is_read_and_says_when_it_refuses() {
+    let house = jeedom().await;
+    for tool in ["home_command", "api_write", "api_read"] {
+        house.allows(tool).await;
+    }
+    house.request(&[(LOOK, json!({}))], Remember::Once).await;
+    let told = house.told(LOOK).await;
+    assert!(
+        told.contains("Living room") && told.contains("Lamp [1/1:light]: off") && !told.contains(KEY),
+        "{told}"
+    );
+    assert!(
+        house
+            .request(&[command(&["Lamp"], "on")], Remember::Once)
+            .await
+            .is_empty()
+    );
+    assert_eq!(house.done(), ["cmd::execCmd 2"]);
+    // A refusal with a status of 200 is a refusal.
+    house.request(&[command(&["Lamp"], "off")], Remember::Once).await;
+    let told = house.told("home_command").await;
+    assert!(told.contains("The device did not answer"), "{told}");
+
+    let asked = house
+        .request(&[command(&["Front door"], "unlock")], Remember::Once)
+        .await;
+    assert_eq!(asked.len(), 1, "{asked:?}");
+    assert_eq!(house.done(), ["cmd::execCmd 5"]);
+
+    // The same address by the general tools: what reads does, what commands does not.
+    let by_hand = |method: &str| {
+        let body = json!({ "jsonrpc": "2.0", "id": "1", "method": method, "params": { "id": 5 } });
+        json!({ "api": "house", "method": "POST", "path": "/jeeApi.php", "body": body })
+    };
+    house
+        .request(&[("api_read", by_hand("eqLogic::all"))], Remember::Once)
+        .await;
+    assert!(house.told("api_read").await.contains("Front door"));
+    for tool in ["api_read", "api_write"] {
+        house
+            .request(&[(tool, by_hand("cmd::execCmd"))], Remember::Once)
+            .await;
+        assert!(house.done().is_empty(), "{tool}");
+    }
 }
