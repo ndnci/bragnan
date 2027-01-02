@@ -72,6 +72,7 @@ const AT_ONCE: readonly TileKind[] = [
   "spending",
   "health",
   "bank",
+  "memories",
   "server",
   "terminal",
 ];
