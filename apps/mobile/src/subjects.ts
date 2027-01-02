@@ -63,6 +63,7 @@ export function wayTo(about: {
   if (kind === "memory") return (r) => r.push("/memory");
   if (kind === "health") return (r) => r.push("/health");
   if (kind === "proposal") return (r) => r.push("/inbox");
+  if (kind === "settings" && id === "people") return (r) => r.push("/spaces");
   if (kind === "settings" && id?.startsWith("import")) return (r) => r.push("/import");
   if (kind === "github" && url?.startsWith("https://"))
     return () => void Linking.openURL(url).catch(() => undefined);

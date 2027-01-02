@@ -4,27 +4,39 @@ import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-n
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFormatter, useTranslations } from "use-intl";
-import { useSpaces, useThreads, type Space, type SpaceThread } from "@/spaces";
+import { useShared, useThreads, type Space, type SpaceThread } from "@/spaces";
+import { useMyInvitations } from "@/people";
 import { useFailure } from "@/ui/failure";
 import { Icon } from "@/ui/icons";
 import { AboveKeyboard, Note, Notice, Screen } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { FromMenu, ListMenu, useWayBack } from "@/ui/ListMenu";
+import { Members } from "@/ui/spaces/Members";
+import { MyInvitations } from "@/ui/spaces/MyInvitations";
 import { SpaceAutomations } from "@/ui/spaces/SpaceAutomations";
+import { SpaceSettings } from "@/ui/spaces/SpaceSettings";
 import { WriteInSpace } from "@/ui/spaces/WriteInSpace";
 import { useTheme } from "@/ui/theme";
 import { Text } from "@/ui/Text";
+
+/** What is in a space. */
+type Page = "conversations" | "automations" | "members" | "settings";
 
 export default function Spaces() {
   const { space: chosen } = useLocalSearchParams<{ space?: string }>();
   const t = useTranslations("shared.spaces");
   const theme = useTheme();
-  const spaces = useSpaces();
-  const space = spaces?.find((w) => w.id === chosen) ?? (spaces?.length === 1 ? spaces[0] : undefined);
-  if (space) return <OneSpace space={space} />;
+  const shared = useShared();
+  const invited = useMyInvitations();
+  const spaces = shared?.spaces;
+  // The only one is opened at once, unless an invitation waits for an answer above it.
+  const alone = spaces?.length === 1 && invited.isFetched && !invited.data?.length;
+  const space = spaces?.find((w) => w.id === chosen) ?? (alone ? spaces[0] : undefined);
+  if (space) return <OneSpace space={space} talks={!!shared?.talks} />;
   return (
     <Screen>
       <Stack.Screen options={{ title: t("title") }} />
+      <MyInvitations />
       <Note>{t("intro")}</Note>
       {!spaces && <SkeletonRows />}
       {spaces?.length === 0 && (
@@ -70,19 +82,22 @@ function SpaceCard({ space }: { space: Space }) {
   );
 }
 
-function OneSpace({ space }: { space: Space }) {
+function OneSpace({ space, talks }: { space: Space; talks: boolean }) {
   const t = useTranslations("shared.spaces");
+  const tp = useTranslations("shared.people");
   const theme = useTheme();
   const router = useRouter();
   const failure = useFailure();
-  const threads = useThreads(space.id);
-  const [view, setView] = useState<"conversations" | "automations" | null>(null);
+  const threads = useThreads(talks ? space.id : undefined);
+  const [view, setView] = useState<Page | null>(null);
   useWayBack(view && (() => setView(null)));
   const list = useRef<ComponentRef<typeof ScrollView>>(null);
   const first = threads.data?.[0]?.id;
   // The last one written in goes up to the top.
   useEffect(() => list.current?.scrollTo({ y: 0 }), [first]);
   const open = (id: string) => router.push({ pathname: "/thread/[id]", params: { id } });
+  const nameOf = (v: Page) =>
+    v === "members" ? tp("membersShort") : v === "settings" ? tp("settings") : t(`views.${v}`);
   if (!view)
     return (
       <Screen>
@@ -90,8 +105,14 @@ function OneSpace({ space }: { space: Space }) {
         <ListMenu
           label={space.name}
           pages={[
-            { id: "conversations", label: t("views.conversations"), icon: "chat" },
-            { id: "automations", label: t("views.automations"), icon: "bolt" },
+            ...(talks
+              ? ([
+                  { id: "conversations", label: nameOf("conversations"), icon: "chat" },
+                  { id: "automations", label: nameOf("automations"), icon: "bolt" },
+                ] as const)
+              : []),
+            { id: "members", label: nameOf("members"), icon: "people" },
+            { id: "settings", label: nameOf("settings"), icon: "settings" },
           ]}
           onOpen={setView}
         />
@@ -100,10 +121,11 @@ function OneSpace({ space }: { space: Space }) {
   return (
     <SafeAreaView edges={["bottom"]} style={[styles.whole, { backgroundColor: theme.bg }]}>
       <Stack.Screen options={{ title: space.name }} />
-      <FromMenu label={space.name} name={t(`views.${view}`)} onBack={() => setView(null)} />
-      {view === "automations" ? (
-        <SpaceAutomations space={space} onOpen={open} />
-      ) : (
+      <FromMenu label={space.name} name={nameOf(view)} onBack={() => setView(null)} />
+      {view === "automations" && <SpaceAutomations space={space} onOpen={open} />}
+      {view === "members" && <Members space={space} />}
+      {view === "settings" && <SpaceSettings space={space} />}
+      {view === "conversations" && (
         <AboveKeyboard>
           <ScrollView
             ref={list}

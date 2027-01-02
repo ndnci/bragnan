@@ -134,6 +134,10 @@ impl Handler for Purge {
                     .await
                     .map_err(|e| JobError::Retryable(e.to_string()))?
                     .rows_affected();
+            // Invitations nobody answered in time (ADR-0302).
+            bragnan_notify::invitation::expired(pool)
+                .await
+                .map_err(|e| JobError::Retryable(e.message))?;
             // Links to answers that are over, with the copy each held (ADR-0158).
             let answer_links = bragnan_agent::answer_links::sweep(pool)
                 .await

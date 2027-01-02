@@ -5039,7 +5039,8 @@
         "shared": "Une page partagée avec vous"
       },
       "space": {
-        "answered": "Réponse dans un espace partagé"
+        "answered": "Réponse dans un espace partagé",
+        "invited": "Invitation dans un espace partagé"
       }
     },
     "allRead": "Vous avez tout lu.",
@@ -7407,7 +7408,27 @@
     "emailed": "envoyé par e-mail {date}",
     "emailedHelp": "La dernière fois que Bragnan a envoyé le lien",
     "notEmailed": "non envoyé par e-mail",
-    "notEmailedHelp": "Le lien a seulement été affiché à la personne qui l’a créé."
+    "notEmailedHelp": "Le lien a seulement été affiché à la personne qui l’a créé.",
+    "inviteTo": "Inviter quelqu’un dans {name}",
+    "inviteShort": "Inviter",
+    "inviteBy": "Comment vous les invitez",
+    "byAccount": "Quelqu’un d’ici",
+    "byEmail": "Par e-mail",
+    "person": "Qui",
+    "personAbout": "Les personnes qui ont un compte sur cette instance. Elles sont prévenues dans Bragnan et ne rejoignent que si elles acceptent.",
+    "personChoose": "Choisir quelqu’un",
+    "personNone": "Aucune personne de ce nom parmi celles que vous pouvez inviter. Invitez-la par e-mail.",
+    "nobodyToFind": "Il n’y a personne ici que vous pouvez inviter par son nom. Invitez-les par e-mail : cela fonctionne aussi pour ceux qui ont un compte.",
+    "alreadyInvited": "invitation déjà envoyée",
+    "accountInvited": "L’invitation est envoyée à {name} dans Bragnan.",
+    "settings": "Paramètres",
+    "settingsOf": "Paramètres de {name}",
+    "membersShort": "Membres",
+    "onlyManagers": "Seuls les propriétaires et les administrateurs de cet espace peuvent modifier ses paramètres.",
+    "shareLink": "Partager le lien",
+    "toldHere": "annoncée dans Bragnan",
+    "toldHereHelp": "Cette personne a un compte ici : l’invitation l’attend dans Mon Bragnan, Personnes. Son adresse e-mail reste masquée.",
+    "expiresAccountHelp": "Après cette date, cette personne ne peut plus accepter. Invitez-la à nouveau pour recommencer."
   },
   "invite": {
     "title": "Vous êtes invité",
@@ -15417,6 +15438,14 @@
         "value_pink": "Rose",
         "value_grey": "Gris"
       },
+      "people_found": {
+        "name": "Qui peut être invité par son nom",
+        "about": "Qui une personne trouve lorsqu’elle invite quelqu’un dans un espace partagé qu’elle gère. Elle voit les noms et les images, jamais les adresses e-mail. Un rôle qui trouve des comptes, ou qui s’occupe des personnes, trouve tout le monde. L’invitation par e-mail fonctionne toujours.",
+        "value_invited": "Ceux qu’elle a invités ici et les membres des espaces qu’elle a créés",
+        "value_spaces": "Aussi les membres de chaque espace partagé dont elle fait partie",
+        "value_everyone": "Tous ceux qui ont un compte sur cette instance",
+        "value_nobody": "Personne : uniquement par e-mail"
+      },
       "feature_morning_brief": {
         "name": "Résumé matinal",
         "about": "Chaque personne peut demander un résumé de sa journée, à l’heure de son choix. Rien n’est envoyé à quelqu’un qui ne l’a pas activé.",
@@ -15939,6 +15968,10 @@
       "write": {
         "name": "Ajouter et modifier des choses",
         "help": "Ajouter, modifier et supprimer ses fichiers, tâches, événements, souvenirs, mots de passe, skills et espaces. Sans cela, la personne ne fait que lire."
+      },
+      "find_people": {
+        "name": "Trouver des comptes",
+        "help": "Trouver par son nom toute personne ayant un compte ici lors d’une invitation dans un espace partagé qu’elle gère. Les adresses e-mail restent masquées. Sans cette capacité, ceux qu’elle trouve dépendent d’un paramètre de Membres."
       },
       "automations": {
         "name": "Automatisations",
@@ -17230,6 +17263,11 @@
       "what": "Vous ne pourrez plus vous connecter à Bragnan avec elle.",
       "do": "Supprimer"
     },
+    "invitationHere": {
+      "title": "Révoquer l’invitation de {name} ?",
+      "what": "Cette personne ne peut plus l’accepter.",
+      "do": "Révoquer"
+    },
     "invitationToMe": {
       "title": "Refuser l’invitation à {place} ?",
       "what": "Pour rejoindre plus tard, vous devrez être invité à nouveau.",
@@ -17944,6 +17982,11 @@
       "answers": "Ouvre la conversation où cette automatisation écrit. Vous pouvez y poursuivre l’échange.",
       "inBrief": "Pour vous seulement. Votre résumé matinal vous dit ce qu’elle répond, au lieu d’une notification à part. Si le résumé ne vient pas, la notification arrive. Désactivé, elle arrive seule.",
       "notInBrief": "Pour vous seulement. Elle vous envoie sa propre notification. Activé, c’est votre résumé matinal qui vous dit ce qu’elle répond, même si vous aviez désactivé ses notifications."
+    },
+    "people": {
+      "invite": "Quelqu’un qui a un compte ici, par son nom, ou n’importe qui par son adresse e-mail. La personne ne rejoint que si elle accepte.",
+      "byEmail": "Bragnan crée un lien pour son adresse, qu’il envoie ou que vous lui donnez. Cela fonctionne aussi pour quelqu’un sans compte.",
+      "settings": "Qui peut choisir le modèle dans cet espace et les instructions que Bragnan y suit."
     }
   },
   "asGoal": {

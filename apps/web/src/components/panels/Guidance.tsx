@@ -32,7 +32,7 @@ type Guidance = Schemas["GuidanceView"];
 export function GuidanceLine({ place, name }: { place: GuidancePlace; name: string }) {
   const t = useTranslations("guidance");
   const tips = useTranslations("tips");
-  const tw = useTranslations("workspaces");
+  const tp = useTranslations("people");
   const tc = useTranslations();
   const guidance = useGuidance(place);
   const [editing, setEditing] = useState(false);
@@ -61,7 +61,7 @@ export function GuidanceLine({ place, name }: { place: GuidancePlace; name: stri
         )}
         {g.model_problem && <Notice tone="warn">{t("modelOff", { model: g.model ?? "" })}</Notice>}
       </div>
-      <DisabledReason reason={g.can_change ? null : tw("onlyManagers")} info={tips(`guidance.${place.kind}`)}>
+      <DisabledReason reason={g.can_change ? null : tp("onlyManagers")} info={tips(`guidance.${place.kind}`)}>
         <Button
           size="compact-xs"
           variant="subtle"

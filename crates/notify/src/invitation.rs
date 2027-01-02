@@ -2,9 +2,11 @@
 //! Bragnan: it says who invites, to what, for how long, and that it can be ignored.
 
 use bragnan_core::Error;
-use bragnan_db::{Db, Scope, db_err, sqlx};
+use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
 use bragnan_vault::Envelope;
+use uuid::Uuid;
 
+use crate::clip;
 use crate::email::{Email, Mailer, SmtpMailer};
 use crate::outgoing::Outgoing;
 use crate::text::{fill, texts};
@@ -49,6 +51,48 @@ pub async fn send(
         .await
         .err()
         .map(|e| e.code()))
+}
+
+/// Says it in Bragnan to whoever is invited, when they have an account here (ADR-0302). In the transaction of whoever
+/// just invited them: they share no space yet, so the database checks the invitation itself.
+pub async fn tell(tx: &mut Tx, invitation: Uuid) -> Result<(), Error> {
+    let Some((locale, space, by)): Option<(String, String, String)> = sqlx::query_as(
+        "SELECT a.locale, i.workspace_name, i.invited_by_name FROM app_invited_account($1) a
+         JOIN invitations i ON i.id = $1 WHERE i.workspace_name IS NOT NULL",
+    )
+    .bind(invitation)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?
+    else {
+        return Ok(());
+    };
+    let t = texts(&locale);
+    let title = fill(t.space_invited, &[("name", &by), ("space", &space)]);
+    sqlx::query("SELECT app_notify_invited($1, $2, $3)")
+        .bind(invitation)
+        .bind(clip(title.trim(), 300))
+        .bind(t.space_invited_body)
+        .execute(&mut **tx)
+        .await
+        .map(|_| ())
+        .map_err(db_err)
+}
+
+/// Invitations whose days are over: they wait for no answer any more.
+pub async fn expired<'e, E>(exec: E) -> Result<u64, Error>
+where
+    E: sqlx::Executor<'e, Database = sqlx::Postgres>,
+{
+    sqlx::query(
+        "UPDATE notifications n SET settled = true, next_reminder_at = NULL, read_at = coalesce(n.read_at, now())
+           FROM invitations i
+          WHERE i.expires_at <= now() AND n.dedup_key = 'space.invited:' || i.id AND NOT n.settled",
+    )
+    .execute(exec)
+    .await
+    .map(|r| r.rows_affected())
+    .map_err(db_err)
 }
 
 /// `link` opens the invitation, for `days` days.

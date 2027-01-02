@@ -5,6 +5,9 @@
 //! - The link carries a one-time token (`bgi_…`, 7 days, hashed). A new person opens it and creates
 //!   their account (the email is the invited one); an existing account accepts while signed in.
 //!   Nobody is added to a workspace without accepting.
+//! - Somebody who has an account can be invited by name ([`find`], [`create_for`]), among those the
+//!   setting of the instance and the role let the person find (ADR-0302). They accept in the app:
+//!   no link is given, and whoever invites them never reads their address.
 //! - Only the token's hash is kept, so a link cannot be shown twice: [`renew`] makes another one,
 //!   and the one before stops working. Sending it by email is up to the caller, which has the
 //!   instance's outgoing email.
@@ -12,12 +15,14 @@
 //!   can leave. A workspace always keeps an owner, and personal workspaces have no other members.
 
 use bragnan_core::access::Capability;
+use bragnan_core::config::PeopleFound;
 use bragnan_core::{Error, ErrorKind, redact::Secret, token};
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err};
 use serde::Serialize;
 use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
+use crate::avatar::Avatar;
 use crate::name::PersonName;
 use crate::session::{self, IssuedSession, SessionKind, SessionMeta};
 use crate::{bootstrap, password, validate};
@@ -92,7 +97,10 @@ async fn my_role(tx: &mut Tx, scope: Scope, workspace_id: Uuid) -> Result<(Role,
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
 pub struct Invitation {
     pub id: Uuid,
-    pub email: String,
+    /// None for somebody chosen by name, for who may not read their address: `invitee_name` says who it is.
+    pub email: Option<String>,
+    pub invitee_id: Option<Uuid>,
+    pub invitee_name: Option<String>,
     pub workspace_id: Option<Uuid>,
     pub workspace_name: Option<String>,
     pub role: String,
@@ -111,9 +119,21 @@ pub struct Invitation {
 }
 
 const SELECT: &str =
-    "SELECT i.id, i.email::text AS email, i.workspace_id, i.workspace_name, i.role::text AS role,
+    "SELECT i.id,
+        CASE WHEN i.invitee_id IS NULL OR i.invitee_id = app_user() OR app_can('people') THEN i.email::text END AS email,
+        i.invitee_id, i.invitee_name, i.workspace_id, i.workspace_name, i.role::text AS role,
         CASE WHEN app_can('people') THEN i.role_id END AS account_role_id, i.invited_by_name, i.expires_at, i.accepted_at, i.emailed_at, i.created_at
    FROM invitations i";
+
+impl Invitation {
+    /// Who is invited, as whoever invited them may read it.
+    pub fn whom(&self) -> &str {
+        self.email
+            .as_deref()
+            .or(self.invitee_name.as_deref())
+            .unwrap_or_default()
+    }
+}
 
 pub struct NewInvitation {
     pub invitation: Invitation,
@@ -149,15 +169,7 @@ pub async fn create(
     match workspace_id {
         None if !manages_people => return Err(Capability::People.refusal()),
         None => {}
-        Some(ws) => {
-            let (mine, kind) = my_role(tx, scope, ws).await?;
-            if kind == "personal" {
-                return Err(Error::field("workspace_id", "invalid"));
-            }
-            if !matches!(mine, Role::Owner | Role::Admin) {
-                return Err(Error::forbidden());
-            }
-        }
+        Some(ws) => runs(tx, scope, ws).await?,
     }
     if let Some(r) = account_role {
         if !manages_people {
@@ -199,6 +211,134 @@ pub async fn create(
             return Err(Error::field("email", "already_member"));
         }
     }
+    let issued = token::issue(PREFIX);
+    let id = insert(
+        tx,
+        scope,
+        &email,
+        workspace_id,
+        role,
+        account_role,
+        None,
+        &issued.hash,
+        existing.is_some(),
+    )
+    .await?;
+    Ok(NewInvitation {
+        invitation: one(tx, id).await?,
+        token: issued.plaintext,
+    })
+}
+
+/// Somebody the person may invite without their address.
+#[derive(Debug, Clone, Serialize)]
+pub struct Found {
+    pub id: Uuid,
+    pub display_name: String,
+    pub avatar: Avatar,
+    /// An invitation into this space already waits for them.
+    pub invited: bool,
+}
+
+/// Id, name, drawn avatar, when their picture changed, and whether an invitation waits.
+type FoundRow = (Uuid, String, Option<String>, Option<OffsetDateTime>, bool);
+
+/// The accounts the person may invite into a space they run: ten at most, the newest first, whose name holds `query`.
+/// `among` is the setting of the instance; the database also looks at the role, and decides (ADR-0302).
+pub async fn find(
+    tx: &mut Tx,
+    scope: Scope,
+    workspace_id: Uuid,
+    among: PeopleFound,
+    query: &str,
+) -> Result<Vec<Found>, Error> {
+    runs(tx, scope, workspace_id).await?;
+    let query: String = query.trim().chars().take(120).collect();
+    let rows: Vec<FoundRow> = sqlx::query_as(
+        "SELECT id, display_name, avatar_drawn, picture_at, invited FROM app_find_people($1, $2, $3)",
+    )
+    .bind(workspace_id)
+    .bind(among.as_str())
+    .bind(query)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(rows
+        .into_iter()
+        .map(|(id, display_name, drawn, at, invited)| Found {
+            avatar: Avatar::of_found(id, workspace_id, drawn, at),
+            id,
+            display_name,
+            invited,
+        })
+        .collect())
+}
+
+/// Refuses who does not run the shared space.
+async fn runs(tx: &mut Tx, scope: Scope, workspace_id: Uuid) -> Result<(), Error> {
+    let (mine, kind) = my_role(tx, scope, workspace_id).await?;
+    if kind == "personal" {
+        return Err(Error::field("workspace_id", "invalid"));
+    }
+    if !matches!(mine, Role::Owner | Role::Admin) {
+        return Err(Error::forbidden());
+    }
+    Ok(())
+}
+
+/// Invites somebody who has an account here, chosen by name. They accept in the app: no link is given, since it would
+/// say their address. An account that the person does not find is answered as one that does not exist.
+pub async fn create_for(
+    tx: &mut Tx,
+    scope: Scope,
+    workspace_id: Uuid,
+    among: PeopleFound,
+    user_id: Uuid,
+    role: Role,
+) -> Result<Invitation, Error> {
+    if role == Role::Owner {
+        return Err(Error::field("role", "invalid"));
+    }
+    runs(tx, scope, workspace_id).await?;
+    let found: Option<(String, String)> =
+        sqlx::query_as("SELECT email, display_name FROM app_found_person($1, $2, $3)")
+            .bind(workspace_id)
+            .bind(among.as_str())
+            .bind(user_id)
+            .fetch_optional(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    let (email, name) = found.ok_or_else(|| Error::field("user_id", "not_found"))?;
+    // Nobody is given this link; the table wants one for each invitation.
+    let issued = token::issue(PREFIX);
+    let id = insert(
+        tx,
+        scope,
+        &email,
+        Some(workspace_id),
+        role,
+        None,
+        Some((user_id, &name)),
+        &issued.hash,
+        true,
+    )
+    .await?;
+    one(tx, id).await
+}
+
+/// Writes an invitation that was allowed.
+#[allow(clippy::too_many_arguments)]
+async fn insert(
+    tx: &mut Tx,
+    scope: Scope,
+    email: &str,
+    workspace_id: Option<Uuid>,
+    role: Role,
+    account_role: Option<Uuid>,
+    invitee: Option<(Uuid, &str)>,
+    token_hash: &[u8],
+    existing_account: bool,
+) -> Result<Uuid, Error> {
     let pending: i64 = sqlx::query_scalar(
         "SELECT count(*) FROM invitations WHERE invited_by = $1 AND accepted_at IS NULL AND revoked_at IS NULL
            AND expires_at > now()",
@@ -218,29 +358,30 @@ pub async fn create(
         "UPDATE invitations SET revoked_at = now()
          WHERE email = $1 AND workspace_id IS NOT DISTINCT FROM $2 AND accepted_at IS NULL AND revoked_at IS NULL",
     )
-    .bind(&email)
+    .bind(email)
     .bind(workspace_id)
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
-    let issued = token::issue(PREFIX);
     let id = bragnan_core::ids::new_id();
     sqlx::query(
         "INSERT INTO invitations (id, tenant_id, invited_by, email, token_hash, workspace_id, role, expires_at,
-                                  workspace_name, invited_by_name, role_id)
+                                  workspace_name, invited_by_name, role_id, invitee_id, invitee_name)
          VALUES ($1, $2, $3, $4, $5, $6, $7::member_role, $8,
                  (SELECT name FROM workspaces WHERE id = $6), (SELECT display_name FROM users WHERE id = $3),
-                 coalesce($9, app_default_role()))",
+                 coalesce($9, app_default_role()), $10, $11)",
     )
     .bind(id)
     .bind(scope.tenant_id)
     .bind(scope.user_id)
-    .bind(&email)
-    .bind(&issued.hash)
+    .bind(email)
+    .bind(token_hash)
     .bind(workspace_id)
     .bind(role.as_str())
     .bind(OffsetDateTime::now_utc() + INVITE_TTL)
     .bind(account_role)
+    .bind(invitee.map(|(id, _)| id))
+    .bind(invitee.map(|(_, name)| name))
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -251,14 +392,11 @@ pub async fn create(
             "invitation.created",
             "invitation",
             id,
-            serde_json::json!({ "workspace_id": workspace_id, "role": role.as_str(), "existing_account": existing.is_some() }),
+            serde_json::json!({ "workspace_id": workspace_id, "role": role.as_str(), "existing_account": existing_account }),
         ),
     )
     .await?;
-    Ok(NewInvitation {
-        invitation: one(tx, id).await?,
-        token: issued.plaintext,
-    })
+    Ok(id)
 }
 
 async fn one(tx: &mut Tx, id: Uuid) -> Result<Invitation, Error> {
@@ -286,6 +424,8 @@ pub async fn renew(
          FROM invitations i
          WHERE i.id = $1 AND i.accepted_at IS NULL AND i.revoked_at IS NULL AND i.expires_at > now()
            AND i.email <> (SELECT email FROM users WHERE id = $2)
+           -- Somebody chosen by name has no link: it would say their address.
+           AND i.invitee_id IS NULL
          FOR UPDATE OF i",
     )
     .bind(id)

@@ -8,8 +8,9 @@ anyone's data. ([ADR-0073](../architecture/adr/0073-team-use.md))
 ## Shared spaces and roles
 
 A shared space is made in **My Bragnan → People → New shared space**, and people join it with an
-invitation, sent by email or as a link you give them. Your personal space is never in the list of an invitation:
-nobody else can join it. Each member has a role in the space:
+invitation: press **Invite** in the card of the space, then choose somebody who has an account here, or write an
+email address ([Inviting into a space](profile-and-spaces.md#inviting-into-a-space)). Your personal space is never
+in the list of an invitation: nobody else can join it. Each member has a role in the space:
 
 | Role | Can |
 |---|---|
@@ -20,6 +21,17 @@ nobody else can join it. Each member has a role in the space:
 The role in a space and the role on the instance are two things. The role on the instance says what a
 person may do and use everywhere, Administration included ([Roles](roles.md)); the role in a space says
 what they may do in that space only.
+
+### Who can be invited by name
+
+Somebody who invites finds accounts by name. So that nobody lists everyone who has an account here, a person finds only those they
+invited, and the members of the spaces they made. They see a name and a picture, never an email address.
+
+- **Administration → Members → Who can be invited by name** changes it for everyone: also the members of all their shared spaces, everyone,
+  or nobody.
+- **A role that finds accounts** finds everyone, whatever that setting says: the owners, administrators and managers have it, and
+  [a role of your own](roles.md) can have it without opening anything of Administration.
+- **Inviting by email always works**, for somebody who has an account too.
 
 ## Sharing a document
 

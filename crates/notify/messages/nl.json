@@ -1,6 +1,8 @@
 {
   "open_link": "Open Bragnan: {url}",
   "page_shared": "{name} heeft deze pagina met je gedeeld.",
+  "space_invited": "{name} nodigt je uit voor {space}",
+  "space_invited_body": "Ga akkoord om lid te worden van deze gedeelde ruimte, of weiger. Er verandert niets totdat je antwoordt.",
   "space_answered": "{name} vroeg: {asked}",
   "space_paused": "{name} heeft deze gepauzeerd: hij antwoordt in een gedeelde ruimte die door deze persoon wordt beheerd. Je kunt hem hervatten in Automatiseringen.",
   "email_footer": "Je ontvangt deze e-mail omdat e-mailmeldingen aan staan. Wijzig dit in Mijn Bragnan, Meldingen.",

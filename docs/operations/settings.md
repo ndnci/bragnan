@@ -195,6 +195,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Together AI, to train small models: key, the most for everyone over thirty days | `BRAGNAN_TOGETHER_API_KEY_FILE`, `BRAGNAN_TOGETHER_MONTHLY_USD` |
 | A LocalAI that trains small models: address, key | `BRAGNAN_TUNING_LOCALAI_URL`, `BRAGNAN_TUNING_LOCALAI_KEY_FILE` |
 | Traces for a tracking tool (`off`, `langfuse` or `otlp`), its address, the project and the secret key of Langfuse, or the header that opens another tool and its value ([Traces](traces.md)) | `BRAGNAN_TRACES`, `BRAGNAN_TRACES_URL`, `BRAGNAN_TRACES_LANGFUSE_PROJECT`, `BRAGNAN_TRACES_LANGFUSE_KEY_FILE`, `BRAGNAN_TRACES_HEADER`, `BRAGNAN_TRACES_HEADER_VALUE_FILE` |
+| Who a person finds by name when they invite into a shared space ([Who can be invited by name](../guide/team.md#who-can-be-invited-by-name)) (`invited`: those they invited and the members of the spaces they made; `spaces`: also the members of every space they are in; `everyone`; `nobody`; `invited` by default) | `BRAGNAN_PEOPLE_FOUND` |
 | Versions offered | `BRAGNAN_UPDATE_CHANNEL` |
 | Updates that install themselves (`none`, `patch`, `minor` or `all`), the hour (`0` to `23`) | `BRAGNAN_AUTO_UPDATES`, `BRAGNAN_AUTO_UPDATE_HOUR` |
 | Whether this installation is counted (`on` or `off`; nothing is sent until someone answers), a starting value that the app can change ([what is sent](install-count.md)) | `BRAGNAN_INSTALL_COUNT` |

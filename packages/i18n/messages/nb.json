@@ -5039,7 +5039,8 @@
         "shared": "En side delt med deg"
       },
       "space": {
-        "answered": "Svar i et delt område"
+        "answered": "Svar i et delt område",
+        "invited": "Invitasjon til et delt rom"
       }
     },
     "allRead": "Du har lest alt.",
@@ -7407,7 +7408,27 @@
     "emailed": "sendt på e-post {date}",
     "emailedHelp": "Siste gang Bragnan sendte lenken",
     "notEmailed": "ikke sendt på e-post",
-    "notEmailedHelp": "Lenken ble bare vist til den som laget den."
+    "notEmailedHelp": "Lenken ble bare vist til den som laget den.",
+    "inviteTo": "Inviter noen til {name}",
+    "inviteShort": "Inviter",
+    "inviteBy": "Hvordan du inviterer dem",
+    "byAccount": "Noen her",
+    "byEmail": "Via e-post",
+    "person": "Hvem",
+    "personAbout": "Personer som har en konto på denne instansen. De får beskjed i Bragnan, og blir med bare hvis de godtar.",
+    "personChoose": "Velg noen",
+    "personNone": "Ingen med dette navnet blant dem du kan invitere. Inviter dem via e-post.",
+    "nobodyToFind": "Det er ingen her du kan invitere ved navn. Inviter dem via e-post: det fungerer også for dem som har en konto.",
+    "alreadyInvited": "allerede invitert",
+    "accountInvited": "{name} er invitert. De får beskjed i Bragnan.",
+    "settings": "Innstillinger",
+    "settingsOf": "Innstillinger for {name}",
+    "membersShort": "Medlemmer",
+    "onlyManagers": "Bare eierne og administratorene av dette rommet kan endre innstillingene.",
+    "shareLink": "Del lenken",
+    "toldHere": "får beskjed i Bragnan",
+    "toldHereHelp": "De har en konto her: invitasjonen venter på dem i Min Bragnan, Personer. E-postadressen deres forblir skjult.",
+    "expiresAccountHelp": "Etter denne datoen kan de ikke lenger godta. Inviter dem på nytt for å starte på nytt."
   },
   "invite": {
     "title": "Du er invitert",
@@ -15417,6 +15438,14 @@
         "value_pink": "Rosa",
         "value_grey": "Grå"
       },
+      "people_found": {
+        "name": "Hvem som kan inviteres ved navn",
+        "about": "Hvem en person finner når de inviterer noen til et delt rom de administrerer. De ser navn og bilder, aldri e-postadresser. En rolle som finner kontoer, eller som har ansvar for personer, finner alle. Invitasjon via e-post fungerer alltid.",
+        "value_invited": "De de har invitert hit, og medlemmene av rommene de har opprettet",
+        "value_spaces": "Også medlemmene av alle delte rom de er i",
+        "value_everyone": "Alle med en konto på denne instansen",
+        "value_nobody": "Ingen: bare via e-post"
+      },
       "feature_morning_brief": {
         "name": "Morgenbriefing",
         "about": "Hver person kan be om et sammendrag av dagen sin, på det tidspunktet de velger. Ingenting sendes til noen som ikke har slått den på.",
@@ -15939,6 +15968,10 @@
       "write": {
         "name": "Legge til og endre ting",
         "help": "Legge til, endre og slette deres filer, oppgaver, hendelser, minner, passord, ferdigheter og rom. Uten det kan de bare lese."
+      },
+      "find_people": {
+        "name": "Finne kontoer",
+        "help": "Finn hvem som helst med en konto her ved navn når de inviterer til et delt rom de administrerer. E-postadresser forblir skjulte. Uten dette er hvem de finner en innstilling under Medlemmer."
       },
       "automations": {
         "name": "Automatiseringer",
@@ -17230,6 +17263,11 @@
       "what": "Du kan ikke lenger logge inn på Bragnan med den.",
       "do": "Fjern"
     },
+    "invitationHere": {
+      "title": "Tilbakekalle invitasjonen til {name}?",
+      "what": "De kan ikke lenger godta den.",
+      "do": "Tilbakekall"
+    },
     "invitationToMe": {
       "title": "Avslå invitasjonen til {place}?",
       "what": "For å bli med senere må du bli invitert på nytt.",
@@ -17944,6 +17982,11 @@
       "answers": "Åpner samtalen der denne automatiseringen skriver. Du kan fortsette den der.",
       "inBrief": "Bare for deg. Morgenbriefingen din forteller hva den svarer, i stedet for et eget varsel. Kommer ikke briefingen, kommer varselet. Slått av kommer den for seg selv.",
       "notInBrief": "Bare for deg. Den sender deg sitt eget varsel. Slått på er det morgenbriefingen din som forteller hva den svarer, også om du hadde slått av varslene fra den."
+    },
+    "people": {
+      "invite": "Noen som har en konto her, ved navnet sitt, eller hvem som helst via e-postadressen sin. De blir med bare hvis de godtar.",
+      "byEmail": "Bragnan lager en lenke for adressen deres, som den sender, eller som du gir dem. Den fungerer også for noen uten konto.",
+      "settings": "Hvem som kan velge modellen i dette rommet, og instruksjonene Bragnan følger der."
     }
   },
   "asGoal": {

@@ -5,7 +5,7 @@
 use axum::{
     Json,
     body::Body,
-    extract::{Path, State},
+    extract::{Path, Query, State},
     http::{HeaderValue, StatusCode, header},
     response::{IntoResponse, Response},
 };
@@ -17,7 +17,7 @@ use bragnan_identity::{
 };
 use serde::Deserialize;
 use tokio::sync::Semaphore;
-use utoipa::ToSchema;
+use utoipa::{IntoParams, ToSchema};
 use uuid::Uuid;
 
 use crate::{
@@ -112,8 +112,24 @@ pub async fn user_picture(
     State(state): State<AppState>,
     Authed(ctx): Authed,
     Path(id): Path<Uuid>,
+    Query(of): Query<PictureOf>,
 ) -> ApiResult<Response> {
-    Ok(serve(avatar::picture(&state.db, ctx.scope(), id).await?)?)
+    let seen = avatar::picture(&state.db, ctx.scope(), id).await;
+    let picture = match (seen, of.space) {
+        (Err(e), Some(space)) if e.kind == ErrorKind::NotFound => {
+            avatar::picture_of_found(&state.db, ctx.scope(), space, state.cfg.people_found, id).await?
+        }
+        (seen, _) => seen?,
+    };
+    Ok(serve(picture)?)
+}
+
+#[derive(Deserialize, IntoParams)]
+#[into_params(parameter_in = Query)]
+pub struct PictureOf {
+    /// A shared space somebody is being invited into: its owners and administrators see the picture of who they may
+    /// invite (`findPeople`).
+    pub space: Option<Uuid>,
 }
 
 #[derive(Deserialize, ToSchema)]

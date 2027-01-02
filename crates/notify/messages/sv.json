@@ -1,6 +1,8 @@
 {
   "open_link": "Öppna Bragnan: {url}",
   "page_shared": "{name} har delat den här sidan med dig.",
+  "space_invited": "{name} bjuder in dig till {space}",
+  "space_invited_body": "Acceptera för att gå med i detta delade utrymme, eller avböj. Inget ändras förrän du svarar.",
   "space_answered": "{name} frågade: {asked}",
   "space_paused": "{name} pausade den: den svarar i ett delat utrymme som personen sköter. Du kan låta den fortsätta i Automatiseringar.",
   "email_footer": "Du får detta e-postmeddelande eftersom e-postaviseringar är påslagna. Ändra det i Min Bragnan, Aviseringar.",

@@ -53,6 +53,9 @@ capabilities! {
     Ask = "ask", false;
     /// Add and change what they keep: files, tasks, memory, spaces.
     Write = "write", false;
+    /// Find every account when inviting into a shared space, without seeing its address (ADR-0302).
+    /// It makes nobody an administrator: their assistant is not freer, and they open no screen of Administration.
+    FindPeople = "find_people", false;
     /// Work that runs by itself.
     Automations = "automations", false;
     /// Long requests, with the larger limits of deep research (ADR-0098).

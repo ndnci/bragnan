@@ -5039,7 +5039,8 @@
         "shared": "En sida som delats med dig"
       },
       "space": {
-        "answered": "Svar i ett delat utrymme"
+        "answered": "Svar i ett delat utrymme",
+        "invited": "Inbjudan till ett delat utrymme"
       }
     },
     "allRead": "Du har läst allt.",
@@ -7407,7 +7408,27 @@
     "emailed": "skickad via e-post {date}",
     "emailedHelp": "Senaste gången Bragnan skickade länken",
     "notEmailed": "inte skickad via e-post",
-    "notEmailedHelp": "Länken visades bara för den som skapade den."
+    "notEmailedHelp": "Länken visades bara för den som skapade den.",
+    "inviteTo": "Bjud in någon till {name}",
+    "inviteShort": "Bjud in",
+    "inviteBy": "Hur du bjuder in dem",
+    "byAccount": "Någon här",
+    "byEmail": "Via e-post",
+    "person": "Vem",
+    "personAbout": "Personer som har ett konto på den här instansen. De får besked i Bragnan och går med endast om de accepterar.",
+    "personChoose": "Välj någon",
+    "personNone": "Ingen med det här namnet bland dem du kan bjuda in. Bjud in dem via e-post.",
+    "nobodyToFind": "Det finns ingen här som du kan bjuda in vid namn. Bjud in dem via e-post: det fungerar även för dem som har ett konto.",
+    "alreadyInvited": "redan inbjuden",
+    "accountInvited": "{name} är inbjuden. De får besked i Bragnan.",
+    "settings": "Inställningar",
+    "settingsOf": "Inställningar för {name}",
+    "membersShort": "Medlemmar",
+    "onlyManagers": "Endast ägarna och administratörerna av det här utrymmet kan ändra dess inställningar.",
+    "shareLink": "Dela länken",
+    "toldHere": "får besked i Bragnan",
+    "toldHereHelp": "De har ett konto här: inbjudan väntar på dem i Mitt Bragnan, Personer. Deras e-postadress förblir dold.",
+    "expiresAccountHelp": "Efter detta datum kan de inte längre acceptera. Bjud in dem igen för att börja om."
   },
   "invite": {
     "title": "Du är inbjuden",
@@ -15417,6 +15438,14 @@
         "value_pink": "Rosa",
         "value_grey": "Grå"
       },
+      "people_found": {
+        "name": "Vilka som kan bjudas in vid namn",
+        "about": "Vilka en person hittar när de bjuder in någon till ett delat utrymme som de hanterar. De ser namn och bilder, aldrig e-postadresser. En roll som hittar konton, eller som tar hand om personer, hittar alla. Att bjuda in via e-post fungerar alltid.",
+        "value_invited": "De som de har bjudit in här, och medlemmarna i de utrymmen de har skapat",
+        "value_spaces": "Även medlemmarna i varje delat utrymme de är med i",
+        "value_everyone": "Alla med ett konto på den här instansen",
+        "value_nobody": "Ingen: endast via e-post"
+      },
       "feature_morning_brief": {
         "name": "Morgonbriefing",
         "about": "Varje person kan be om en sammanfattning av sin dag, vid den tid de väljer. Ingenting skickas till någon som inte har slagit på den.",
@@ -15939,6 +15968,10 @@
       "write": {
         "name": "Lägga till och ändra saker",
         "help": "Lägga till, ändra och ta bort sina filer, uppgifter, händelser, minnen, lösenord, färdigheter och utrymmen. Utan det kan de bara läsa."
+      },
+      "find_people": {
+        "name": "Hitta konton",
+        "help": "Hitta vem som helst med ett konto här vid namn när de bjuder in till ett delat utrymme som de hanterar. E-postadresser förblir dolda. Utan detta är vilka de hittar en inställning under Medlemmar."
       },
       "automations": {
         "name": "Automatiseringar",
@@ -17230,6 +17263,11 @@
       "what": "Du kan inte längre logga in på Bragnan med den.",
       "do": "Ta bort"
     },
+    "invitationHere": {
+      "title": "Återkalla inbjudan till {name}?",
+      "what": "De kan inte längre acceptera den.",
+      "do": "Återkalla"
+    },
     "invitationToMe": {
       "title": "Avböj inbjudan till {place}?",
       "what": "För att gå med senare måste du bli inbjuden igen.",
@@ -17944,6 +17982,11 @@
       "answers": "Öppnar konversationen där denna automatisering skriver. Du kan fortsätta med den där.",
       "inBrief": "Bara för dig. Din morgonbriefing berättar vad den svarar, i stället för en egen avisering. Kommer inte briefingen så kommer aviseringen. Avstängt kommer den för sig.",
       "notInBrief": "Bara för dig. Den skickar dig en egen avisering. Påslaget är det din morgonbriefing som berättar vad den svarar, även om du hade stängt av dess aviseringar."
+    },
+    "people": {
+      "invite": "Någon som har ett konto här, via namn, eller vem som helst via e-postadress. De går med bara om de accepterar.",
+      "byEmail": "Bragnan skapar en länk till deras adress, som den skickar eller som du ger dem. Det fungerar även för någon utan ett konto.",
+      "settings": "Vem som får välja modellen i det här utrymmet, och de instruktioner Bragnan följer där."
     }
   },
   "asGoal": {

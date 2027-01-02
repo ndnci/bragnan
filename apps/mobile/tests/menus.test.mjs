@@ -20,6 +20,7 @@ const SIDE_BY_SIDE = {
   "ui/pages/fields.tsx": "a field of a form",
   "ui/pages/files.tsx": "a field of a form",
   "ui/pages/moreFields.tsx": "a field of a form",
+  "ui/spaces/Invite.tsx": "by name or by email: what one invitation is made of",
 };
 /** Tabs made by hand. */
 const TABS_BY_HAND = { "ui/answer/texts.tsx": "what an answer says in tabs: a part of a text, not a menu" };

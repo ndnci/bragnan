@@ -14,6 +14,7 @@ export const CAPABILITIES = [
   // To use it.
   "ask",
   "write",
+  "find_people",
   "automations",
   "deep_research",
   "code",

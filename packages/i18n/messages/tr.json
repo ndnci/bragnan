@@ -5039,7 +5039,8 @@
         "shared": "Sizinle paylaşılan bir sayfa"
       },
       "space": {
-        "answered": "Paylaşılan bir alanda yanıt"
+        "answered": "Paylaşılan bir alanda yanıt",
+        "invited": "Paylaşılan bir alana davet"
       }
     },
     "allRead": "Her şeyi okudunuz.",
@@ -7407,7 +7408,27 @@
     "emailed": "{date} tarihinde e-posta ile gönderildi",
     "emailedHelp": "Bragnan'ın bağlantıyı en son gönderdiği zaman",
     "notEmailed": "e-posta ile gönderilmedi",
-    "notEmailedHelp": "Bağlantı yalnızca onu oluşturan kişiye gösterildi."
+    "notEmailedHelp": "Bağlantı yalnızca onu oluşturan kişiye gösterildi.",
+    "inviteTo": "{name} alanına birini davet et",
+    "inviteShort": "Davet et",
+    "inviteBy": "Nasıl davet edeceksiniz",
+    "byAccount": "Buradan biri",
+    "byEmail": "E-posta ile",
+    "person": "Kim",
+    "personAbout": "Bu örnekte hesabı olan kişiler. Bragnan'da bilgilendirilirler ve yalnızca kabul ederlerse katılırlar.",
+    "personChoose": "Birini seçin",
+    "personNone": "Davet edebileceğiniz kişiler arasında bu isimde kimse yok. Onu e-posta ile davet edin.",
+    "nobodyToFind": "Burada adıyla davet edebileceğiniz kimse yok. Onu e-posta ile davet edin: bu, hesabı olanlar için de işe yarar.",
+    "alreadyInvited": "zaten davet edildi",
+    "accountInvited": "{name} davet edildi. Bragnan'da bilgilendirilecek.",
+    "settings": "Ayarlar",
+    "settingsOf": "{name} ayarları",
+    "membersShort": "Üyeler",
+    "onlyManagers": "Bu alanın ayarlarını yalnızca sahipleri ve yöneticileri değiştirebilir.",
+    "shareLink": "Bağlantıyı paylaş",
+    "toldHere": "Bragnan'da bilgilendirildi",
+    "toldHereHelp": "Burada bir hesabı var: davet onu Benim Bragnan'ım, Kişiler bölümünde bekliyor. E-posta adresi gizli kalır.",
+    "expiresAccountHelp": "Bu tarihten sonra artık kabul edemez. Baştan başlamak için onu yeniden davet edin."
   },
   "invite": {
     "title": "Davet edildiniz",
@@ -15417,6 +15438,14 @@
         "value_pink": "Pembe",
         "value_grey": "Gri"
       },
+      "people_found": {
+        "name": "Adıyla kimler davet edilebilir",
+        "about": "Bir kişi, yönettiği paylaşılan bir alana birini davet ettiğinde kimleri bulur. Adları ve resimleri görür, e-posta adreslerini asla görmez. Hesapları bulan veya kişilerle ilgilenen bir rol herkesi bulur. E-posta ile davet etmek her zaman işe yarar.",
+        "value_invited": "Buraya davet ettiği kişiler ve oluşturduğu alanların üyeleri",
+        "value_spaces": "Ayrıca bulunduğu her paylaşılan alanın üyeleri",
+        "value_everyone": "Bu örnekte hesabı olan herkes",
+        "value_nobody": "Kimse: yalnızca e-posta ile"
+      },
       "feature_morning_brief": {
         "name": "Sabah özeti",
         "about": "Her kişi, seçtiği zamanda gününün bir özetini isteyebilir. Açmayan birine hiçbir şey gönderilmez.",
@@ -15939,6 +15968,10 @@
       "write": {
         "name": "Ekleyin ve değiştirin",
         "help": "Dosyalarını, görevlerini, etkinliklerini, anılarını, parolalarını, becerilerini ve alanlarını ekleme, değiştirme ve silme. Olmadan sadece okurlar."
+      },
+      "find_people": {
+        "name": "Hesapları bulma",
+        "help": "Yönettiği paylaşılan bir alana davet ederken burada hesabı olan herkesi adıyla bulun. E-posta adresleri gizli kalır. Bu olmadan, kimleri bulabileceği Üyeler ayarıdır."
       },
       "automations": {
         "name": "Otomasyonlar",
@@ -17230,6 +17263,11 @@
       "what": "Artık Bragnan'a bununla giriş yapamazsınız.",
       "do": "Kaldırın"
     },
+    "invitationHere": {
+      "title": "{name} daveti iptal edilsin mi?",
+      "what": "Artık daveti kabul edemez.",
+      "do": "İptal et"
+    },
     "invitationToMe": {
       "title": "{place} daveti reddedilsin mi?",
       "what": "Daha sonra katılmak için tekrar davet edilmeniz gerekir.",
@@ -17944,6 +17982,11 @@
       "answers": "Bu otomasyonun yazdığı konuşmayı açar. Orada devam edebilirsiniz.",
       "inBrief": "Yalnızca sizin için. Ayrı bir bildirim yerine, ne yanıtladığını sabah özetiniz söyler. Özet gelmezse bildirim gelir. Kapalıyken ayrı gelir.",
       "notInBrief": "Yalnızca sizin için. Size ayrı bir bildirim gönderir. Açıldığında, bildirimlerini kapatmış olsanız bile ne yanıtladığını sabah özetiniz söyler."
+    },
+    "people": {
+      "invite": "Burada hesabı olan birini adıyla veya herhangi birini e-posta adresiyle davet edebilirsiniz. Yalnızca kabul ederlerse katılırlar.",
+      "byEmail": "Bragnan, o kişinin adresi için bir bağlantı oluşturur; bu bağlantıyı ya kendisi gönderir ya da siz o kişiye verirsiniz. Hesabı olmayan biri için de çalışır.",
+      "settings": "Bu alanda modeli kimin seçebileceği ve Bragnan'ın orada izleyeceği talimatlar."
     }
   },
   "asGoal": {

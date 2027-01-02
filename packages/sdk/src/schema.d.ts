@@ -12759,6 +12759,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/workspaces/{id}/findable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The accounts of this instance that the caller may invite into a shared space they run: ten at most, never with
+         *     their address. Whom they find depends on the setting `people_found` and on their role (`find_people`).
+         */
+        get: operations["findPeople"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/workspaces/{id}/guidance": {
         parameters: {
             query?: never;
@@ -12786,6 +12806,23 @@ export interface paths {
         /** Shows a symbol or the first letter of a workspace, in a colour (its owners and administrators). */
         put: operations["setWorkspaceIcon"];
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workspaces/{id}/invitations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Invites somebody who has an account here into a shared space. They are told in the app, and join once they accept. */
+        post: operations["invitePerson"];
         delete?: never;
         options?: never;
         head?: never;
@@ -18060,6 +18097,15 @@ export interface components {
             /** Format: date-time */
             until: string;
         };
+        /** @description Somebody who may be invited by name. */
+        FoundPerson: {
+            avatar: components["schemas"]["Avatar"];
+            display_name: string;
+            /** Format: uuid */
+            id: string;
+            /** @description An invitation into this space already waits for them. */
+            invited: boolean;
+        };
         FoundPlace: {
             address: string;
             /** Format: double */
@@ -19078,7 +19124,8 @@ export interface components {
             account_role_id?: string | null;
             /** Format: date-time */
             created_at: string;
-            email: string;
+            /** @description None for somebody who was chosen by name, unless they are the caller or the role of the caller has `people`. */
+            email?: string | null;
             /**
              * Format: date-time
              * @description When its link was last sent by email.
@@ -19089,6 +19136,12 @@ export interface components {
             /** Format: uuid */
             id: string;
             invited_by_name?: string | null;
+            /**
+             * Format: uuid
+             * @description The account that was chosen by name, and its name then. It has no link: the person accepts in the app.
+             */
+            invitee_id?: string | null;
+            invitee_name?: string | null;
             /** @description `admin`, `member` or `viewer` in the workspace. */
             role: string;
             /** Format: uuid */
@@ -19116,6 +19169,15 @@ export interface components {
         };
         InvitationToken: {
             token: string;
+        };
+        InvitePerson: {
+            /** @description `admin`, `member` (default) or `viewer`. */
+            role?: string | null;
+            /**
+             * Format: uuid
+             * @description One of `findPeople`.
+             */
+            user_id: string;
         };
         /** @description A card, as the person and the assistant see it: never its number. */
         IssuedCard: {
@@ -60742,6 +60804,46 @@ export interface operations {
             };
         };
     };
+    findPeople: {
+        parameters: {
+            query?: {
+                /** @description Part of a name; without it, the accounts made last. */
+                q?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoundPerson"][];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getSpaceGuidance: {
         parameters: {
             query?: never;
@@ -60866,6 +60968,63 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    invitePerson: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InvitePerson"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Invitation"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

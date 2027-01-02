@@ -6,13 +6,14 @@ import { Alert } from "@/components/Alert";
 import { IconUserCheck, IconUserOff, IconUserShield } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { ADMINISTRATION, useRoleDescription, useRoleName } from "@/lib/access";
+import { ADMINISTRATION, can, useRoleDescription, useRoleName } from "@/lib/access";
 import { useAccounts, useMe, useRoles, useSetAccountActive, useSetAccountRole } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useRelativeTime } from "@/lib/time";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { RoleSelect } from "../RoleSelect";
+import { OptionCard } from "./OptionsSettings";
 import { Card, ListSkeleton, useNotify } from "./ui";
 
 type Account = Schemas["Account"];
@@ -24,6 +25,16 @@ type Role = Schemas["Role"];
  * refused, signed out everywhere, data kept) and reactivates it; they never see what a person keeps.
  */
 export function AccountsSettings() {
+  const { data: me } = useMe();
+  return (
+    <div className="flex flex-col gap-4">
+      <Accounts />
+      {can(me?.role, "features") && <OptionCard id="found" />}
+    </div>
+  );
+}
+
+function Accounts() {
   const t = useTranslations("accounts");
   const accounts = useAccounts();
   const { data: me } = useMe();

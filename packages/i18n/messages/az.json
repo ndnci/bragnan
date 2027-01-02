@@ -5039,7 +5039,8 @@
         "shared": "Sizinlə paylaşılan səhifə"
       },
       "space": {
-        "answered": "Paylaşılan məkanda cavab"
+        "answered": "Paylaşılan məkanda cavab",
+        "invited": "Paylaşılan məkana dəvət"
       }
     },
     "allRead": "Hər şeyi oxumusunuz.",
@@ -7407,7 +7408,27 @@
     "emailed": "{date} tarixində e-poçtla göndərildi",
     "emailedHelp": "Bragnanın linki son dəfə göndərdiyi vaxt",
     "notEmailed": "e-poçtla göndərilməyib",
-    "notEmailedHelp": "Link yalnız onu yaradan şəxsə göstərildi."
+    "notEmailedHelp": "Link yalnız onu yaradan şəxsə göstərildi.",
+    "inviteTo": "Kimsəni {name} məkanına dəvət et",
+    "inviteShort": "Dəvət et",
+    "inviteBy": "Onu necə dəvət edirsiniz",
+    "byAccount": "Burada olan biri",
+    "byEmail": "E-poçtla",
+    "person": "Kim",
+    "personAbout": "Bu instansiyada hesabı olan insanlar. Onlara Bragnan-da məlumat verilir və yalnız qəbul etsələr qoşulurlar.",
+    "personChoose": "Kimsə seçin",
+    "personNone": "Dəvət edə biləcəyiniz şəxslər arasında bu adda heç kim yoxdur. Onu e-poçtla dəvət edin.",
+    "nobodyToFind": "Burada adla dəvət edə biləcəyiniz heç kim yoxdur. Onu e-poçtla dəvət edin: bu, hesabı olanlar üçün də işləyir.",
+    "alreadyInvited": "artıq dəvət edilib",
+    "accountInvited": "{name} dəvət edildi. Onlara Bragnan-da məlumat verilir.",
+    "settings": "Parametrlər",
+    "settingsOf": "{name} parametrləri",
+    "membersShort": "Üzvlər",
+    "onlyManagers": "Bu məkanın parametrlərini yalnız sahibləri və administratorları dəyişə bilər.",
+    "shareLink": "Linki paylaş",
+    "toldHere": "Bragnan-da məlumat verilir",
+    "toldHereHelp": "Burada hesabı var: dəvət onu Mənim Bragnan, İnsanlar bölməsində gözləyir. E-poçt ünvanı gizli qalır.",
+    "expiresAccountHelp": "Bu tarixdən sonra onlar artıq qəbul edə bilməyəcəklər. Yenidən başlamaq üçün onları təkrar dəvət edin."
   },
   "invite": {
     "title": "Siz dəvət olunmusunuz",
@@ -15417,6 +15438,14 @@
         "value_pink": "Çəhrayı",
         "value_grey": "Boz"
       },
+      "people_found": {
+        "name": "Adla kimləri dəvət etmək olar",
+        "about": "Bir şəxs idarə etdiyi paylaşılan məkana kimsəni dəvət edərkən kimləri tapır. Onlar adları və şəkilləri görür, heç vaxt e-poçt ünvanlarını görmürlər. Hesabları tapan və ya insanlara baxan rol hamını tapır. E-poçtla dəvət etmək həmişə işləyir.",
+        "value_invited": "Buraya dəvət etdikləri və yaratdıqları məkanların üzvləri",
+        "value_spaces": "Həmçinin olduqları hər paylaşılan məkanın üzvləri",
+        "value_everyone": "Bu instansiyada hesabı olan hər kəs",
+        "value_nobody": "Heç kim: yalnız e-poçtla"
+      },
       "feature_morning_brief": {
         "name": "Səhər brifinqi",
         "about": "Hər kəs öz gününün xülasəsini, seçdiyi vaxtda istəyə bilər. Onu yandırmayan birinə heç nə göndərilmir.",
@@ -15939,6 +15968,10 @@
       "write": {
         "name": "Şeylər əlavə edin və dəyişin",
         "help": "Fayllarını, tapşırıqlarını, hadisələrini, xatirələrini, şifrələrini, bacarıqlarını və iş sahələrini əlavə edin, dəyişin və silin. Onsuz, yalnız oxuyurlar."
+      },
+      "find_people": {
+        "name": "Hesabların tapılması",
+        "help": "İdarə etdikləri paylaşılan məkana dəvət edərkən burada hesabı olan hər kəsi adla tapın. E-poçt ünvanları gizli qalır. Bu olmadan, kimləri tapa biləcəkləri Üzvlər parametri ilə müəyyən edilir."
       },
       "automations": {
         "name": "Avtomatlaşdırmalar",
@@ -17230,6 +17263,11 @@
       "what": "Artıq onunla Bragnan-a daxil ola bilməzsiniz.",
       "do": "Sil"
     },
+    "invitationHere": {
+      "title": "{name} dəvətini ləğv etmək?",
+      "what": "Onlar artıq onu qəbul edə bilməyəcəklər.",
+      "do": "Ləğv et"
+    },
     "invitationToMe": {
       "title": "{place} dəvətini rədd etmək?",
       "what": "Daha sonra qoşulmaq üçün yenidən dəvət olunmalısınız.",
@@ -17944,6 +17982,11 @@
       "answers": "Bu avtomatlaşdırmanın yazdığı söhbəti açır. Orada davam edə bilərsiniz.",
       "inBrief": "Yalnız sizin üçün. Ayrıca bildiriş əvəzinə nə cavab verdiyini səhər brifinqiniz deyir. Brifinq gəlməsə, bildiriş gəlir. Söndürüləndə ayrıca gəlir.",
       "notInBrief": "Yalnız sizin üçün. Sizə ayrıca bildiriş göndərir. Yandırılanda, bildirişlərini söndürmüş olsanız belə, nə cavab verdiyini səhər brifinqiniz deyir."
+    },
+    "people": {
+      "invite": "Burada hesabı olan birini adı ilə və ya hər kəsi e-poçt ünvanı ilə dəvət edə bilərsiniz. Onlar yalnız qəbul etdikdə qoşulurlar.",
+      "byEmail": "Bragnan onların ünvanı üçün bir keçid yaradır, onu göndərir və ya siz onlara verirsiniz. Bu, hesabı olmayan biri üçün də işləyir.",
+      "settings": "Bu məkanda modeli kimin seçə biləcəyi və Bragnan-ın orada izlədiyi təlimatlar."
     }
   },
   "asGoal": {

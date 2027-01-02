@@ -10,7 +10,9 @@ const AUTOMATIONS = /^\/api\/v1\/workspaces\/([^/]+)\/automations(?:\/([^/]+)\/(
 const SPACES = `${V1}/workspaces`;
 const LIST = /^\/api\/v1\/workspaces\/([^/]+)\/threads$/;
 const ONE = /^\/api\/v1\/threads\/([^/]+)(\/mark)?$/;
+const INVITATIONS = `${V1}/invitations`;
 const MINUTE = 60_000;
+const DAY = 24 * 60;
 /** How long an answer of the demo takes to be written. */
 const ANSWERED_IN = 2_500;
 const TITLE = 120;
@@ -59,6 +61,15 @@ const MEALS: Line[] = [
   ],
 ];
 
+/** Who has an account on the server of the demo and is not in the space yet: name, drawn face. */
+const ACCOUNTS: [id: string, name: string, drawn: string][] = [
+  ["0198c0de-0000-7000-8000-0000000000a1", "Grace Martin", "f4"],
+  ["0198c0de-0000-7000-8000-0000000000a2", "Leo Fontaine", "m1"],
+  ["0198c0de-0000-7000-8000-0000000000a3", "Maya Stone", "f1"],
+  ["0198c0de-0000-7000-8000-0000000000a4", "Omar Haddad", "m4"],
+  ["0198c0de-0000-7000-8000-0000000000a5", "Sofia Rossi", "f3"],
+];
+
 const time = (iso: unknown) => Date.parse(String(iso));
 
 export class DemoSpaces {
@@ -99,6 +110,7 @@ export class DemoSpaces {
       this.state.make("WorkspaceModelChoiceDto", { can_manage: true, choice: { mode: "all", models: [] } }),
     );
     this.state.put(`${at}/knowledge`, this.state.make("KnowledgeBase", { access: "manage", documents: [] }));
+    this.state.put(INVITATIONS, []);
     this.begin("The roof", ROOF, { unread: true, told: true });
     this.begin("The garden in August", GARDEN);
     const answers = this.begin(MENU, MEALS, { automatic: true, told: true });
@@ -198,6 +210,40 @@ export class DemoSpaces {
     ];
   }
 
+  /** The invitations that wait, those of the recording aside. */
+  private sent(): Item[] {
+    const sent = this.state.entries.get(`GET ${INVITATIONS}`)?.body;
+    return (Array.isArray(sent) ? (sent as unknown[]) : []).filter(isItem);
+  }
+
+  /** Who can be invited into the space, by name. */
+  private findable(asked: URLSearchParams): Item[] {
+    const q = (asked.get("q") ?? "").trim().toLowerCase();
+    const sent = this.sent();
+    return ACCOUNTS.filter(([, name]) => name.toLowerCase().includes(q)).map(([id, display_name, drawn]) => ({
+      id,
+      display_name,
+      avatar: { drawn, picture_url: null },
+      invited: sent.some((i) => i.invitee_id === id),
+    }));
+  }
+
+  private invite(input: Item): Item | Refused {
+    const one = ACCOUNTS.find(([id]) => id === input.user_id);
+    if (!one || this.sent().some((i) => i.invitee_id === one[0])) return new Refused("user_id", "invalid");
+    const made = this.state.make("Invitation", {
+      invitee_id: one[0],
+      invitee_name: one[1],
+      workspace_id: this.space,
+      workspace_name: HOUSE.name,
+      role: input.role ?? "member",
+      invited_by_name: this.user().display_name,
+      expires_at: this.ago(-7 * DAY),
+    });
+    this.state.file(INVITATIONS, made);
+    return made;
+  }
+
   private user(): Item {
     const user = this.state.object(`${V1}/me`)?.user;
     return isItem(user) ? user : {};
@@ -264,7 +310,9 @@ export class DemoSpaces {
   /** Whether a request is answered here: the conversations and the automations of the spaces, and who is in the shared one. */
   has(method: string, path: string): boolean {
     if (/\/threads(\/|$)/.test(path) || AUTOMATIONS.test(path)) return true;
+    if (this.space !== "" && path === `${V1}/workspaces/${this.space}/invitations`) return true;
     if (method !== "GET") return false;
+    if (this.space !== "" && path === `${V1}/workspaces/${this.space}/findable`) return true;
     return path === SPACES || (this.space !== "" && path === `${V1}/workspaces/${this.space}/members`);
   }
 
@@ -281,6 +329,8 @@ export class DemoSpaces {
   answer(method: string, url: URL, input: Item): unknown {
     if (method === "GET" && url.pathname === SPACES) return this.found(url.searchParams);
     if (method === "GET" && url.pathname === `${V1}/workspaces/${this.space}/members`) return this.members();
+    if (url.pathname === `${V1}/workspaces/${this.space}/findable`) return this.findable(url.searchParams);
+    if (url.pathname === `${V1}/workspaces/${this.space}/invitations`) return this.invite(input);
     const automations = AUTOMATIONS.exec(url.pathname);
     if (automations) {
       if (automations[1] !== this.space) return automations[2] ? undefined : [];

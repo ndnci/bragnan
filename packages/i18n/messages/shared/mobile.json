@@ -711,7 +711,8 @@
           "shared": "A page shared with you"
         },
         "space": {
-          "answered": "Answer in a shared space"
+          "answered": "Answer in a shared space",
+          "invited": "Invitation into a shared space"
         }
       },
       "places": {
@@ -1227,8 +1228,19 @@
       "save": "Save",
       "chipOn": "Bragnan follows instructions in this topic. Read or change them.",
       "chipOff": "Say how Bragnan must answer in this topic, from now on.",
+      "facts": {
+        "model": "answers with {model}",
+        "files": "{count, plural, one {# file} other {# files}}",
+        "tools": "{count, plural, one {without # tool} other {without # tools}}"
+      },
+      "write": "Write them",
+      "edit": "Change",
       "wordsAbout": "In your own words. They apply to every request of this topic, after those you gave for everything. What you ask in a message comes first.",
-      "example": "Answer in English, in short sentences. Prices are always without tax."
+      "example": "Answer in English, in short sentences. Prices are always without tax.",
+      "wordsAboutSpace": "For the Bragnan of every member, when they work in this space or write in its groups. They say how to answer: they never make it send, buy or delete anything, and each member’s own wishes come first.",
+      "exampleSpace": "We say “you” politely to customers. Quote the page of the manual you used.",
+      "noneSpace": "The Bragnan of each member answers here as everywhere else.",
+      "spaceInfo": "What the Bragnan of each member follows when they work in this space. Only its owners and administrators change it."
     },
     "usual": {
       "keep": "Keep for the next ones",
@@ -3904,6 +3916,103 @@
         }
       }
     },
+    "people": {
+      "forMe": "Invitations for you",
+      "invitedYou": "{name} invites you to {place} as {role}.",
+      "thisInstance": "this instance",
+      "accept": "Accept",
+      "decline": "Decline",
+      "roleOf": "Role of {name}",
+      "leave": "Leave",
+      "removeWho": "Remove {name}",
+      "roles": {
+        "owner": "Owner",
+        "admin": "Admin",
+        "member": "Member",
+        "viewer": "Viewer"
+      },
+      "rolesInfo": {
+        "owner": "Runs this space: can do everything in it and choose its admins.",
+        "admin": "Invites people, gives them roles and changes what is in this space.",
+        "member": "Sees and changes what is in this space.",
+        "viewer": "Sees what is in this space but cannot change it."
+      },
+      "role": "Role",
+      "email": "Their email",
+      "createLink": "Create invitation link",
+      "linkHelp": "Send this link to them. It will not be shown again.",
+      "sent": "Waiting invitations",
+      "expires": "expires {date}",
+      "revoke": "Revoke",
+      "sendEmail": "Send them the link by email",
+      "sendEmailHelp": "From this server’s outgoing email, in your language. You see the link too.",
+      "sendInvitation": "Send the invitation",
+      "emailSent": "The invitation was sent to {email}.",
+      "emailNotSent": "The email was not sent",
+      "linkToo": "You can also give them this link yourself. It will not be shown again.",
+      "inviteTo": "Invite someone to {name}",
+      "inviteShort": "Invite",
+      "inviteBy": "How you invite them",
+      "byAccount": "Someone here",
+      "byEmail": "By email",
+      "person": "Who",
+      "personAbout": "People who have an account on this instance. They are told in Bragnan, and join only if they accept.",
+      "personNone": "Nobody by this name among those you can invite. Invite them by email.",
+      "nobodyToFind": "There is nobody here you can invite by name. Invite them by email: it works for those who have an account, too.",
+      "alreadyInvited": "already invited",
+      "toldHere": "told in Bragnan",
+      "settings": "Settings",
+      "membersShort": "Members",
+      "onlyManagers": "Only the owners and admins of this space can change its settings.",
+      "shareLink": "Share the link",
+      "done": "Done",
+      "cancel": "Cancel",
+      "models": {
+        "title": "Choosing a model per message",
+        "info": "For work in this space. Off by default; the instance's setting applies too.",
+        "edit": "Change",
+        "editWho": "Choosing a model in {name}",
+        "summary": {
+          "off": "Off",
+          "all": "Any model",
+          "list": "{count, plural, one {# model} other {# models}}"
+        },
+        "mode": "Who may choose",
+        "modes": {
+          "off": "Nobody",
+          "all": "Everyone, any model they can use",
+          "list": "Everyone, from a list"
+        },
+        "models": "Models that can be chosen",
+        "modelsRequired": "Name at least one model.",
+        "save": "Save"
+      },
+      "sureLeave": {
+        "title": "Leave {place}?",
+        "what": "You no longer see what is shared there. To come back, you would have to be invited again.",
+        "do": "Leave"
+      },
+      "sureRemove": {
+        "title": "Remove {name}?",
+        "what": "They no longer have access to {place}.",
+        "do": "Remove"
+      },
+      "sureRevoke": {
+        "title": "Revoke this invitation?",
+        "what": "Its link no longer works.",
+        "do": "Revoke"
+      },
+      "sureRevokeHere": {
+        "title": "Revoke the invitation of {name}?",
+        "what": "They can no longer accept it.",
+        "do": "Revoke"
+      },
+      "sureDecline": {
+        "title": "Decline the invitation to {place}?",
+        "what": "To join later, you would have to be invited again.",
+        "do": "Decline"
+      }
+    },
     "spaces": {
       "title": "Shared spaces",
       "intro": "In a shared space, several people write to Bragnan in the same conversation, with the files, tasks and tables they share.",
@@ -4948,7 +5057,8 @@
           "shared": "Une page partagée avec vous"
         },
         "space": {
-          "answered": "Réponse dans un espace partagé"
+          "answered": "Réponse dans un espace partagé",
+          "invited": "Invitation dans un espace partagé"
         }
       },
       "places": {
@@ -5464,8 +5574,19 @@
       "save": "Enregistrer",
       "chipOn": "Bragnan suit les instructions de ce sujet. Lisez-les ou modifiez-les.",
       "chipOff": "Dites comment Bragnan doit répondre dans ce sujet, désormais.",
+      "facts": {
+        "model": "répond avec {model}",
+        "files": "{count, plural, one {# fichier} other {# fichiers}}",
+        "tools": "{count, plural, one {sans # outil} other {sans # outils}}"
+      },
+      "write": "Les écrire",
+      "edit": "Modifier",
       "wordsAbout": "Avec vos propres mots. Elles s’appliquent à chaque demande de ce sujet, après celles que vous avez données pour tout. Ce que vous demandez dans un message passe en premier.",
-      "example": "Répondez en anglais, en phrases courtes. Les prix sont toujours hors taxes."
+      "example": "Répondez en anglais, en phrases courtes. Les prix sont toujours hors taxes.",
+      "wordsAboutSpace": "Pour le Bragnan de chaque membre, lorsqu’il travaille dans cet espace ou écrit dans ses groupes. Elles disent comment répondre : elles ne lui font jamais envoyer, acheter ou supprimer quoi que ce soit, et les souhaits propres à chaque membre passent en premier.",
+      "exampleSpace": "On dit « vous » poliment aux clients. Citez la page du manuel que vous avez utilisée.",
+      "noneSpace": "Le Bragnan de chaque membre répond ici comme partout ailleurs.",
+      "spaceInfo": "Ce que suit le Bragnan de chaque membre lorsqu’il travaille dans cet espace. Seuls ses propriétaires et administrateurs le modifient."
     },
     "usual": {
       "keep": "Conserver pour les prochaines",
@@ -8141,6 +8262,103 @@
         }
       }
     },
+    "people": {
+      "forMe": "Invitations pour vous",
+      "invitedYou": "{name} vous invite dans {place} en tant que {role}.",
+      "thisInstance": "cette instance",
+      "accept": "Accepter",
+      "decline": "Refuser",
+      "roleOf": "Rôle de {name}",
+      "leave": "Quitter",
+      "removeWho": "Retirer {name}",
+      "roles": {
+        "owner": "Propriétaire",
+        "admin": "Admin",
+        "member": "Membre",
+        "viewer": "Lecteur"
+      },
+      "rolesInfo": {
+        "owner": "Dirige cet espace : peut tout y faire et choisir ses administrateurs.",
+        "admin": "Invite des personnes, leur donne des rôles et modifie le contenu de cet espace.",
+        "member": "Voit et modifie le contenu de cet espace.",
+        "viewer": "Voit le contenu de cet espace mais ne peut pas le modifier."
+      },
+      "role": "Rôle",
+      "email": "Son e-mail",
+      "createLink": "Créer le lien d’invitation",
+      "linkHelp": "Envoyez-lui ce lien. Il ne sera plus affiché.",
+      "sent": "Invitations en attente",
+      "expires": "expire le {date}",
+      "revoke": "Révoquer",
+      "sendEmail": "Lui envoyer le lien par e-mail",
+      "sendEmailHelp": "Depuis l’e-mail sortant de ce serveur, dans votre langue. Vous voyez aussi le lien.",
+      "sendInvitation": "Envoyer l’invitation",
+      "emailSent": "L’invitation a été envoyée à {email}.",
+      "emailNotSent": "L’e-mail n’a pas été envoyé",
+      "linkToo": "Vous pouvez aussi leur donner ce lien vous-même. Il ne sera plus affiché.",
+      "inviteTo": "Inviter quelqu’un dans {name}",
+      "inviteShort": "Inviter",
+      "inviteBy": "Comment vous les invitez",
+      "byAccount": "Quelqu’un d’ici",
+      "byEmail": "Par e-mail",
+      "person": "Qui",
+      "personAbout": "Les personnes qui ont un compte sur cette instance. Elles sont prévenues dans Bragnan et ne rejoignent que si elles acceptent.",
+      "personNone": "Aucune personne de ce nom parmi celles que vous pouvez inviter. Invitez-la par e-mail.",
+      "nobodyToFind": "Il n’y a personne ici que vous pouvez inviter par son nom. Invitez-les par e-mail : cela fonctionne aussi pour ceux qui ont un compte.",
+      "alreadyInvited": "invitation déjà envoyée",
+      "toldHere": "annoncée dans Bragnan",
+      "settings": "Paramètres",
+      "membersShort": "Membres",
+      "onlyManagers": "Seuls les propriétaires et les administrateurs de cet espace peuvent modifier ses paramètres.",
+      "shareLink": "Partager le lien",
+      "done": "Terminé",
+      "cancel": "Annuler",
+      "models": {
+        "title": "Choix du modèle par message",
+        "info": "Pour le travail dans cet espace. Désactivé par défaut ; le réglage de l’instance s’applique aussi.",
+        "edit": "Modifier",
+        "editWho": "Choix du modèle dans {name}",
+        "summary": {
+          "off": "Désactivé",
+          "all": "Tout modèle",
+          "list": "{count, plural, one {# modèle} other {# modèles}}"
+        },
+        "mode": "Qui peut choisir",
+        "modes": {
+          "off": "Personne",
+          "all": "Tout le monde, tout modèle utilisable",
+          "list": "Tout le monde, dans une liste"
+        },
+        "models": "Modèles qui peuvent être choisis",
+        "modelsRequired": "Indiquez au moins un modèle.",
+        "save": "Enregistrer"
+      },
+      "sureLeave": {
+        "title": "Quitter {place} ?",
+        "what": "Vous ne verrez plus ce qui y est partagé. Pour revenir, vous devrez être invité à nouveau.",
+        "do": "Quitter"
+      },
+      "sureRemove": {
+        "title": "Retirer {name} ?",
+        "what": "Cette personne n’a plus accès à {place}.",
+        "do": "Retirer"
+      },
+      "sureRevoke": {
+        "title": "Révoquer cette invitation ?",
+        "what": "Son lien ne fonctionne plus.",
+        "do": "Révoquer"
+      },
+      "sureRevokeHere": {
+        "title": "Révoquer l’invitation de {name} ?",
+        "what": "Cette personne ne peut plus l’accepter.",
+        "do": "Révoquer"
+      },
+      "sureDecline": {
+        "title": "Refuser l’invitation à {place} ?",
+        "what": "Pour rejoindre plus tard, vous devrez être invité à nouveau.",
+        "do": "Refuser"
+      }
+    },
     "spaces": {
       "title": "Espaces partagés",
       "intro": "Dans un espace partagé, plusieurs personnes écrivent à Bragnan dans la même conversation, avec les fichiers, les tâches et les tableaux qu’elles partagent.",
@@ -9185,7 +9403,8 @@
           "shared": "Una página compartida contigo"
         },
         "space": {
-          "answered": "Respuesta en un espacio compartido"
+          "answered": "Respuesta en un espacio compartido",
+          "invited": "Invitación a un espacio compartido"
         }
       },
       "places": {
@@ -9701,8 +9920,19 @@
       "save": "Guardar",
       "chipOn": "Bragnan sigue las instrucciones de este tema. Léelas o cámbialas.",
       "chipOff": "Di cómo debe responder Bragnan en este tema, de ahora en adelante.",
+      "facts": {
+        "model": "responde con {model}",
+        "files": "{count, plural, one {# archivo} other {# archivos}}",
+        "tools": "{count, plural, one {sin # herramienta} other {sin # herramientas}}"
+      },
+      "write": "Escribirlas",
+      "edit": "Cambiar",
       "wordsAbout": "Con tus propias palabras. Se aplican a cada solicitud de este tema, después de las que diste para todo. Lo que pides en un mensaje va primero.",
-      "example": "Responde en inglés, en frases cortas. Los precios siempre van sin impuestos."
+      "example": "Responde en inglés, en frases cortas. Los precios siempre van sin impuestos.",
+      "wordsAboutSpace": "Para el Bragnan de cada miembro, cuando trabajan en este espacio o escriben en sus grupos. Dicen cómo responder: nunca le hacen enviar, comprar ni eliminar nada, y los deseos propios de cada miembro van primero.",
+      "exampleSpace": "Tratamos de «usted» a los clientes. Cita la página del manual que usaste.",
+      "noneSpace": "El Bragnan de cada miembro responde aquí como en cualquier otro lugar.",
+      "spaceInfo": "Lo que sigue el Bragnan de cada miembro cuando trabaja en este espacio. Solo sus propietarios y administradores lo cambian."
     },
     "usual": {
       "keep": "Mantener para las siguientes",
@@ -12378,6 +12608,103 @@
         }
       }
     },
+    "people": {
+      "forMe": "Invitaciones para ti",
+      "invitedYou": "{name} te invita a {place} como {role}.",
+      "thisInstance": "esta instancia",
+      "accept": "Aceptar",
+      "decline": "Rechazar",
+      "roleOf": "Rol de {name}",
+      "leave": "Salir",
+      "removeWho": "Quitar a {name}",
+      "roles": {
+        "owner": "Propietario",
+        "admin": "Admin",
+        "member": "Miembro",
+        "viewer": "Lector"
+      },
+      "rolesInfo": {
+        "owner": "Dirige este espacio: puede hacer todo en él y elegir a sus administradores.",
+        "admin": "Invita a personas, les da roles y cambia lo que hay en este espacio.",
+        "member": "Ve y cambia lo que hay en este espacio.",
+        "viewer": "Ve lo que hay en este espacio pero no puede cambiarlo."
+      },
+      "role": "Rol",
+      "email": "Su correo",
+      "createLink": "Crear enlace de invitación",
+      "linkHelp": "Envíale este enlace. No se volverá a mostrar.",
+      "sent": "Invitaciones pendientes",
+      "expires": "caduca el {date}",
+      "revoke": "Revocar",
+      "sendEmail": "Enviarles el enlace por correo electrónico",
+      "sendEmailHelp": "Desde el correo saliente de este servidor, en tu idioma. También ves el enlace.",
+      "sendInvitation": "Enviar la invitación",
+      "emailSent": "La invitación fue enviada a {email}.",
+      "emailNotSent": "El correo no fue enviado",
+      "linkToo": "También puedes darles este enlace tú mismo. No se volverá a mostrar.",
+      "inviteTo": "Invitar a alguien a {name}",
+      "inviteShort": "Invitar",
+      "inviteBy": "Cómo lo invitas",
+      "byAccount": "Alguien de aquí",
+      "byEmail": "Por correo electrónico",
+      "person": "Quién",
+      "personAbout": "Personas que tienen una cuenta en esta instancia. Se les avisa en Bragnan y se unen solo si aceptan.",
+      "personNone": "No hay nadie con este nombre entre quienes puedes invitar. Invítalo por correo electrónico.",
+      "nobodyToFind": "No hay nadie aquí a quien puedas invitar por nombre. Invítalo por correo electrónico: también funciona para quienes tienen una cuenta.",
+      "alreadyInvited": "ya invitado",
+      "toldHere": "avisado en Bragnan",
+      "settings": "Configuración",
+      "membersShort": "Miembros",
+      "onlyManagers": "Solo los propietarios y administradores de este espacio pueden cambiar su configuración.",
+      "shareLink": "Compartir el enlace",
+      "done": "Listo",
+      "cancel": "Cancelar",
+      "models": {
+        "title": "Elección del modelo por mensaje",
+        "info": "Para el trabajo en este espacio. Desactivada por defecto; el ajuste de la instancia también se aplica.",
+        "edit": "Cambiar",
+        "editWho": "Elección del modelo en {name}",
+        "summary": {
+          "off": "Desactivada",
+          "all": "Cualquier modelo",
+          "list": "{count, plural, one {# modelo} other {# modelos}}"
+        },
+        "mode": "Quién puede elegir",
+        "modes": {
+          "off": "Nadie",
+          "all": "Todos, cualquier modelo que puedan usar",
+          "list": "Todos, de una lista"
+        },
+        "models": "Modelos que se pueden elegir",
+        "modelsRequired": "Indica al menos un modelo.",
+        "save": "Guardar"
+      },
+      "sureLeave": {
+        "title": "¿Abandonar {place}?",
+        "what": "Ya no ves lo que se comparte allí. Para volver, tendrías que ser invitado de nuevo.",
+        "do": "Abandonar"
+      },
+      "sureRemove": {
+        "title": "¿Eliminar {name}?",
+        "what": "Ya no tienen acceso a {place}.",
+        "do": "Eliminar"
+      },
+      "sureRevoke": {
+        "title": "¿Revocar esta invitación?",
+        "what": "Su enlace ya no funciona.",
+        "do": "Revocar"
+      },
+      "sureRevokeHere": {
+        "title": "¿Revocar la invitación de {name}?",
+        "what": "Ya no podrá aceptarla.",
+        "do": "Revocar"
+      },
+      "sureDecline": {
+        "title": "¿Rechazar la invitación a {place}?",
+        "what": "Para unirte más tarde, tendrías que ser invitado de nuevo.",
+        "do": "Rechazar"
+      }
+    },
     "spaces": {
       "title": "Espacios compartidos",
       "intro": "En un espacio compartido, varias personas le escriben a Bragnan en la misma conversación, con los archivos, tareas y tablas que comparten.",
@@ -13422,7 +13749,8 @@
           "shared": "Una pagina condivisa con te"
         },
         "space": {
-          "answered": "Risposta in uno spazio condiviso"
+          "answered": "Risposta in uno spazio condiviso",
+          "invited": "Invito in uno spazio condiviso"
         }
       },
       "places": {
@@ -13938,8 +14266,19 @@
       "save": "Salva",
       "chipOn": "Bragnan segue le istruzioni di questo argomento. Leggile o modificale.",
       "chipOff": "Di' come Bragnan deve rispondere in questo argomento, d'ora in poi.",
+      "facts": {
+        "model": "risponde con {model}",
+        "files": "{count, plural, one {# file} other {# file}}",
+        "tools": "{count, plural, one {senza # strumento} other {senza # strumenti}}"
+      },
+      "write": "Scrivile",
+      "edit": "Cambia",
       "wordsAbout": "Con parole tue. Si applicano a ogni richiesta di questo argomento, dopo quelle che hai dato per tutto. Ciò che chiedi in un messaggio viene prima.",
-      "example": "Rispondi in inglese, con frasi brevi. I prezzi sono sempre senza tasse."
+      "example": "Rispondi in inglese, con frasi brevi. I prezzi sono sempre senza tasse.",
+      "wordsAboutSpace": "Per il Bragnan di ogni membro, quando lavora in questo spazio o scrive nei suoi gruppi. Dicono come rispondere: non gli fanno mai inviare, comprare o eliminare nulla, e i desideri di ciascun membro vengono prima.",
+      "exampleSpace": "Diamo del lei ai clienti. Cita la pagina del manuale che hai usato.",
+      "noneSpace": "Il Bragnan di ciascun membro risponde qui come altrove.",
+      "spaceInfo": "Ciò che il Bragnan di ciascun membro segue quando lavora in questo spazio. Solo i suoi proprietari e amministratori lo modificano."
     },
     "usual": {
       "keep": "Mantieni per le prossime",
@@ -16615,6 +16954,103 @@
         }
       }
     },
+    "people": {
+      "forMe": "Inviti per te",
+      "invitedYou": "{name} ti invita in {place} come {role}.",
+      "thisInstance": "questa istanza",
+      "accept": "Accetta",
+      "decline": "Rifiuta",
+      "roleOf": "Ruolo di {name}",
+      "leave": "Esci",
+      "removeWho": "Rimuovi {name}",
+      "roles": {
+        "owner": "Proprietario",
+        "admin": "Admin",
+        "member": "Membro",
+        "viewer": "Lettore"
+      },
+      "rolesInfo": {
+        "owner": "Gestisce questo spazio: può fare tutto e scegliere gli amministratori.",
+        "admin": "Invita persone, assegna ruoli e modifica ciò che c’è in questo spazio.",
+        "member": "Vede e modifica ciò che c’è in questo spazio.",
+        "viewer": "Vede ciò che c’è in questo spazio ma non può modificarlo."
+      },
+      "role": "Ruolo",
+      "email": "La sua email",
+      "createLink": "Crea link di invito",
+      "linkHelp": "Invia questo link alla persona. Non verrà mostrato di nuovo.",
+      "sent": "Inviti in attesa",
+      "expires": "scade il {date}",
+      "revoke": "Revoca",
+      "sendEmail": "Invia loro il link per email",
+      "sendEmailHelp": "Dall'email in uscita di questo server, nella tua lingua. Vedi anche il link.",
+      "sendInvitation": "Invia l'invito",
+      "emailSent": "L'invito è stato inviato a {email}.",
+      "emailNotSent": "L'email non è stata inviata",
+      "linkToo": "Puoi anche dare tu stesso questo link alla persona. Non verrà mostrato di nuovo.",
+      "inviteTo": "Invita qualcuno in {name}",
+      "inviteShort": "Invita",
+      "inviteBy": "Come lo inviti",
+      "byAccount": "Qualcuno qui",
+      "byEmail": "Via email",
+      "person": "Chi",
+      "personAbout": "Persone che hanno un account su questa istanza. Vengono avvisate in Bragnan e si uniscono solo se accettano.",
+      "personNone": "Nessuno con questo nome tra coloro che puoi invitare. Invitalo via email.",
+      "nobodyToFind": "Non c'è nessuno qui che puoi invitare per nome. Invitalo via email: funziona anche per chi ha un account.",
+      "alreadyInvited": "già invitato",
+      "toldHere": "avvisato in Bragnan",
+      "settings": "Impostazioni",
+      "membersShort": "Membri",
+      "onlyManagers": "Solo i proprietari e gli amministratori di questo spazio possono modificarne le impostazioni.",
+      "shareLink": "Condividi il link",
+      "done": "Fatto",
+      "cancel": "Annulla",
+      "models": {
+        "title": "Scelta del modello per messaggio",
+        "info": "Per il lavoro in questo spazio. Disattivata per impostazione predefinita; vale anche l'impostazione dell'istanza.",
+        "edit": "Modifica",
+        "editWho": "Scelta del modello in {name}",
+        "summary": {
+          "off": "Disattivata",
+          "all": "Qualsiasi modello",
+          "list": "{count, plural, one {# modello} other {# modelli}}"
+        },
+        "mode": "Chi può scegliere",
+        "modes": {
+          "off": "Nessuno",
+          "all": "Tutti, qualsiasi modello utilizzabile",
+          "list": "Tutti, da un elenco"
+        },
+        "models": "Modelli che si possono scegliere",
+        "modelsRequired": "Indica almeno un modello.",
+        "save": "Salva"
+      },
+      "sureLeave": {
+        "title": "Lasciare {place}?",
+        "what": "Non vedrai più ciò che è condiviso lì. Per tornare, dovresti essere invitato di nuovo.",
+        "do": "Esci"
+      },
+      "sureRemove": {
+        "title": "Rimuovere {name}?",
+        "what": "Non avranno più accesso a {place}.",
+        "do": "Rimuovi"
+      },
+      "sureRevoke": {
+        "title": "Revocare questo invito?",
+        "what": "Il suo link non funziona più.",
+        "do": "Revoca"
+      },
+      "sureRevokeHere": {
+        "title": "Revocare l'invito di {name}?",
+        "what": "Non potrà più accettarlo.",
+        "do": "Revoca"
+      },
+      "sureDecline": {
+        "title": "Rifiutare l'invito a {place}?",
+        "what": "Per partecipare in seguito, dovresti essere invitato di nuovo.",
+        "do": "Rifiuta"
+      }
+    },
     "spaces": {
       "title": "Spazi condivisi",
       "intro": "In uno spazio condiviso, più persone scrivono a Bragnan nella stessa conversazione, con i file, le attività e le tabelle che condividono.",
@@ -17659,7 +18095,8 @@
           "shared": "Eine mit dir geteilte Seite"
         },
         "space": {
-          "answered": "Antwort in einem geteilten Bereich"
+          "answered": "Antwort in einem geteilten Bereich",
+          "invited": "Einladung in einen geteilten Bereich"
         }
       },
       "places": {
@@ -18175,8 +18612,19 @@
       "save": "Speichern",
       "chipOn": "Bragnan folgt den Anweisungen in diesem Thema. Lies oder ändere sie.",
       "chipOff": "Sag, wie Bragnan in diesem Thema von nun an antworten muss.",
+      "facts": {
+        "model": "antwortet mit {model}",
+        "files": "{count, plural, one {# Datei} other {# Dateien}}",
+        "tools": "{count, plural, one {ohne # Werkzeug} other {ohne # Werkzeuge}}"
+      },
+      "write": "Schreibe sie",
+      "edit": "Ändern",
       "wordsAbout": "In deinen eigenen Worten. Sie gelten für jede Anfrage dieses Themas, nach denen, die du für alles angegeben hast. Was du in einer Nachricht fragst, kommt zuerst.",
-      "example": "Antworte auf Englisch, in kurzen Sätzen. Preise sind immer ohne Steuer."
+      "example": "Antworte auf Englisch, in kurzen Sätzen. Preise sind immer ohne Steuer.",
+      "wordsAboutSpace": "Für den Bragnan jedes Mitglieds, wenn es in diesem Arbeitsbereich arbeitet oder in seinen Gruppen schreibt. Sie sagen, wie geantwortet wird: Sie lassen ihn nie etwas senden, kaufen oder löschen, und die eigenen Wünsche jedes Mitglieds kommen zuerst.",
+      "exampleSpace": "Wir siezen Kunden. Zitiere die Seite des Handbuchs, die du verwendet hast.",
+      "noneSpace": "Der Bragnan jedes Mitglieds antwortet hier wie überall sonst.",
+      "spaceInfo": "Was der Bragnan jedes Mitglieds befolgt, wenn es in diesem Arbeitsbereich arbeitet. Nur die Eigentümer und Administratoren ändern sie."
     },
     "usual": {
       "keep": "Für die nächsten behalten",
@@ -20852,6 +21300,103 @@
         }
       }
     },
+    "people": {
+      "forMe": "Einladungen für dich",
+      "invitedYou": "{name} lädt dich als {role} in {place} ein.",
+      "thisInstance": "diese Instanz",
+      "accept": "Annehmen",
+      "decline": "Ablehnen",
+      "roleOf": "Rolle von {name}",
+      "leave": "Verlassen",
+      "removeWho": "{name} entfernen",
+      "roles": {
+        "owner": "Eigentümer",
+        "admin": "Admin",
+        "member": "Mitglied",
+        "viewer": "Betrachter"
+      },
+      "rolesInfo": {
+        "owner": "Leitet diesen Bereich: darf alles darin und bestimmt die Admins.",
+        "admin": "Lädt Personen ein, vergibt Rollen und ändert die Inhalte dieses Bereichs.",
+        "member": "Sieht und ändert die Inhalte dieses Bereichs.",
+        "viewer": "Sieht die Inhalte dieses Bereichs, kann sie aber nicht ändern."
+      },
+      "role": "Rolle",
+      "email": "Deren E-Mail",
+      "createLink": "Einladungslink erstellen",
+      "linkHelp": "Schicke diesen Link an die Person. Er wird nicht noch einmal angezeigt.",
+      "sent": "Offene Einladungen",
+      "expires": "läuft am {date} ab",
+      "revoke": "Widerrufen",
+      "sendEmail": "Sende ihnen den Link per E-Mail",
+      "sendEmailHelp": "Von der ausgehenden E-Mail dieses Servers, in deiner Sprache. Du siehst den Link ebenfalls.",
+      "sendInvitation": "Einladung senden",
+      "emailSent": "Die Einladung wurde an {email} gesendet.",
+      "emailNotSent": "Die E-Mail wurde nicht gesendet",
+      "linkToo": "Du kannst ihnen diesen Link auch selbst geben. Er wird nicht erneut angezeigt.",
+      "inviteTo": "Jemanden zu {name} einladen",
+      "inviteShort": "Einladen",
+      "inviteBy": "Wie du die Person einlädst",
+      "byAccount": "Jemand von hier",
+      "byEmail": "Per E-Mail",
+      "person": "Wer",
+      "personAbout": "Personen, die ein Konto auf dieser Instanz haben. Sie werden in Bragnan benachrichtigt und treten nur bei, wenn sie annehmen.",
+      "personNone": "Niemand mit diesem Namen unter denen, die du einladen kannst. Lade die Person per E-Mail ein.",
+      "nobodyToFind": "Hier gibt es niemanden, den du namentlich einladen kannst. Lade die Person per E-Mail ein: Das funktioniert auch für diejenigen, die ein Konto haben.",
+      "alreadyInvited": "bereits eingeladen",
+      "toldHere": "in Bragnan benachrichtigt",
+      "settings": "Einstellungen",
+      "membersShort": "Mitglieder",
+      "onlyManagers": "Nur die Eigentümer und Admins dieses Bereichs können seine Einstellungen ändern.",
+      "shareLink": "Link teilen",
+      "done": "Fertig",
+      "cancel": "Abbrechen",
+      "models": {
+        "title": "Modellwahl pro Nachricht",
+        "info": "Für die Arbeit in diesem Bereich. Standardmäßig aus; die Einstellung der Instanz gilt ebenfalls.",
+        "edit": "Ändern",
+        "editWho": "Modellwahl in {name}",
+        "summary": {
+          "off": "Aus",
+          "all": "Jedes Modell",
+          "list": "{count, plural, one {# Modell} other {# Modelle}}"
+        },
+        "mode": "Wer wählen darf",
+        "modes": {
+          "off": "Niemand",
+          "all": "Alle, jedes nutzbare Modell",
+          "list": "Alle, aus einer Liste"
+        },
+        "models": "Wählbare Modelle",
+        "modelsRequired": "Gib mindestens ein Modell an.",
+        "save": "Speichern"
+      },
+      "sureLeave": {
+        "title": "{place} verlassen?",
+        "what": "Du siehst nicht mehr, was dort geteilt wird. Um zurückzukehren, müsstest du erneut eingeladen werden.",
+        "do": "Verlassen"
+      },
+      "sureRemove": {
+        "title": "{name} entfernen?",
+        "what": "Sie haben keinen Zugriff mehr auf {place}.",
+        "do": "Entfernen"
+      },
+      "sureRevoke": {
+        "title": "Diese Einladung widerrufen?",
+        "what": "Ihr Link funktioniert nicht mehr.",
+        "do": "Widerrufen"
+      },
+      "sureRevokeHere": {
+        "title": "Einladung von {name} widerrufen?",
+        "what": "Die Person kann sie nicht mehr annehmen.",
+        "do": "Widerrufen"
+      },
+      "sureDecline": {
+        "title": "Einladung zu {place} ablehnen?",
+        "what": "Um später beizutreten, müsstest du erneut eingeladen werden.",
+        "do": "Ablehnen"
+      }
+    },
     "spaces": {
       "title": "Geteilte Bereiche",
       "intro": "In einem geteilten Bereich schreiben mehrere Personen in derselben Unterhaltung an Bragnan, mit den Dateien, Aufgaben und Tabellen, die sie teilen.",
@@ -21896,7 +22441,8 @@
           "shared": "Een pagina die met je is gedeeld"
         },
         "space": {
-          "answered": "Antwoord in een gedeelde ruimte"
+          "answered": "Antwoord in een gedeelde ruimte",
+          "invited": "Uitnodiging voor een gedeelde ruimte"
         }
       },
       "places": {
@@ -22412,8 +22958,19 @@
       "save": "Opslaan",
       "chipOn": "Bragnan volgt instructies in dit onderwerp. Lees of wijzig ze.",
       "chipOff": "Zeg hoe Bragnan in dit onderwerp moet antwoorden, vanaf nu.",
+      "facts": {
+        "model": "antwoordt met {model}",
+        "files": "{count, plural, one {# bestand} other {# bestanden}}",
+        "tools": "{count, plural, one {zonder # hulpmiddel} other {zonder # hulpmiddelen}}"
+      },
+      "write": "Schrijven",
+      "edit": "Wijzigen",
       "wordsAbout": "In je eigen woorden. Ze gelden voor elk verzoek van dit onderwerp, na die je voor alles hebt gegeven. Wat je in een bericht vraagt, gaat voor.",
-      "example": "Antwoord in het Engels, in korte zinnen. Prijzen zijn altijd zonder btw."
+      "example": "Antwoord in het Engels, in korte zinnen. Prijzen zijn altijd zonder btw.",
+      "wordsAboutSpace": "Voor de Bragnan van elk lid, wanneer dat lid in deze ruimte werkt of in de groepen ervan schrijft. Ze zeggen hoe er geantwoord moet worden: ze zorgen er nooit voor dat het iets verstuurt, koopt of verwijdert, en de eigen wensen van elk lid gaan voor.",
+      "exampleSpace": "We zeggen beleefd “u” tegen klanten. Citeer de pagina van de handleiding die je hebt gebruikt.",
+      "noneSpace": "De Bragnan van elk lid antwoordt hier zoals overal elders.",
+      "spaceInfo": "Wat de Bragnan van elk lid volgt wanneer dat lid in deze ruimte werkt. Alleen de eigenaren en beheerders wijzigen het."
     },
     "usual": {
       "keep": "Bewaren voor de volgende",
@@ -25089,6 +25646,103 @@
         }
       }
     },
+    "people": {
+      "forMe": "Uitnodigingen voor jou",
+      "invitedYou": "{name} nodigt je uit voor {place} als {role}.",
+      "thisInstance": "deze instantie",
+      "accept": "Accepteren",
+      "decline": "Afwijzen",
+      "roleOf": "Rol van {name}",
+      "leave": "Verlaten",
+      "removeWho": "{name} verwijderen",
+      "roles": {
+        "owner": "Eigenaar",
+        "admin": "Beheerder",
+        "member": "Lid",
+        "viewer": "Kijker"
+      },
+      "rolesInfo": {
+        "owner": "Beheert deze ruimte: kan alles doen en de beheerders kiezen.",
+        "admin": "Nodigt mensen uit, geeft hen rollen en wijzigt wat er in deze ruimte staat.",
+        "member": "Ziet en wijzigt wat er in deze ruimte staat.",
+        "viewer": "Ziet wat er in deze ruimte staat, maar kan het niet wijzigen."
+      },
+      "role": "Rol",
+      "email": "Hun e-mail",
+      "createLink": "Uitnodigingslink maken",
+      "linkHelp": "Stuur deze link naar hen. Deze wordt niet opnieuw getoond.",
+      "sent": "Wachtende uitnodigingen",
+      "expires": "verloopt op {date}",
+      "revoke": "Intrekken",
+      "sendEmail": "Stuur ze de link per e-mail",
+      "sendEmailHelp": "Vanuit de uitgaande e-mail van deze server, in jouw taal. Je ziet de link ook.",
+      "sendInvitation": "Verstuur de uitnodiging",
+      "emailSent": "De uitnodiging is verzonden naar {email}.",
+      "emailNotSent": "De e-mail is niet verzonden",
+      "linkToo": "Je kunt ze deze link ook zelf geven. Hij wordt niet opnieuw getoond.",
+      "inviteTo": "Iemand uitnodigen voor {name}",
+      "inviteShort": "Uitnodigen",
+      "inviteBy": "Hoe je hen uitnodigt",
+      "byAccount": "Iemand hier",
+      "byEmail": "Per e-mail",
+      "person": "Wie",
+      "personAbout": "Mensen die een account hebben op deze instantie. Ze worden op de hoogte gebracht in Bragnan en worden alleen lid als ze accepteren.",
+      "personNone": "Niemand met deze naam onder degenen die je kunt uitnodigen. Nodig hen uit per e-mail.",
+      "nobodyToFind": "Er is hier niemand die je bij naam kunt uitnodigen. Nodig hen uit per e-mail: dat werkt ook voor degenen die een account hebben.",
+      "alreadyInvited": "al uitgenodigd",
+      "toldHere": "op de hoogte gebracht in Bragnan",
+      "settings": "Instellingen",
+      "membersShort": "Leden",
+      "onlyManagers": "Alleen de eigenaren en beheerders van deze ruimte kunnen de instellingen ervan wijzigen.",
+      "shareLink": "De link delen",
+      "done": "Gereed",
+      "cancel": "Annuleren",
+      "models": {
+        "title": "Een model kiezen per bericht",
+        "info": "Voor werk in deze ruimte. Standaard uitgeschakeld; de instelling van de instantie is ook van toepassing.",
+        "edit": "Wijzigen",
+        "editWho": "Een model kiezen in {name}",
+        "summary": {
+          "off": "Uit",
+          "all": "Elk model",
+          "list": "{count, plural, one {# model} other {# modellen}}"
+        },
+        "mode": "Wie mag kiezen",
+        "modes": {
+          "off": "Niemand",
+          "all": "Iedereen, elk model dat ze kunnen gebruiken",
+          "list": "Iedereen, uit een lijst"
+        },
+        "models": "Modellen die gekozen kunnen worden",
+        "modelsRequired": "Noem ten minste één model.",
+        "save": "Opslaan"
+      },
+      "sureLeave": {
+        "title": "Verlaten {place}?",
+        "what": "Je ziet niet langer wat daar wordt gedeeld. Om terug te komen, moet je opnieuw worden uitgenodigd.",
+        "do": "Verlaten"
+      },
+      "sureRemove": {
+        "title": "Verwijderen {name}?",
+        "what": "Ze hebben geen toegang meer tot {place}.",
+        "do": "Verwijderen"
+      },
+      "sureRevoke": {
+        "title": "Deze uitnodiging intrekken?",
+        "what": "De link werkt niet meer.",
+        "do": "Intrekken"
+      },
+      "sureRevokeHere": {
+        "title": "De uitnodiging van {name} intrekken?",
+        "what": "Ze kunnen deze niet meer accepteren.",
+        "do": "Intrekken"
+      },
+      "sureDecline": {
+        "title": "Uitnodiging voor {place} afwijzen?",
+        "what": "Om later deel te nemen, moet je opnieuw worden uitgenodigd.",
+        "do": "Afwijzen"
+      }
+    },
     "spaces": {
       "title": "Gedeelde ruimtes",
       "intro": "In een gedeelde ruimte schrijven meerdere mensen naar Bragnan in hetzelfde gesprek, met de bestanden, taken en tabellen die ze delen.",
@@ -26133,7 +26787,8 @@
           "shared": "Uma página partilhada consigo"
         },
         "space": {
-          "answered": "Resposta num espaço partilhado"
+          "answered": "Resposta num espaço partilhado",
+          "invited": "Convite para um espaço partilhado"
         }
       },
       "places": {
@@ -26649,8 +27304,19 @@
       "save": "Guardar",
       "chipOn": "O Bragnan segue as instruções deste tópico. Leia-as ou altere-as.",
       "chipOff": "Diga como o Bragnan deve responder neste tópico, a partir de agora.",
+      "facts": {
+        "model": "responde com {model}",
+        "files": "{count, plural, one {# ficheiro} other {# ficheiros}}",
+        "tools": "{count, plural, one {sem # ferramenta} other {sem # ferramentas}}"
+      },
+      "write": "Escrevê-las",
+      "edit": "Alterar",
       "wordsAbout": "Pelas suas palavras. Aplicam-se a todos os pedidos deste tópico, depois das que deu para tudo. O que pede numa mensagem vem primeiro.",
-      "example": "Responder em inglês, em frases curtas. Os preços são sempre sem imposto."
+      "example": "Responder em inglês, em frases curtas. Os preços são sempre sem imposto.",
+      "wordsAboutSpace": "Para o Bragnan de cada membro, quando trabalha neste espaço ou escreve nos seus grupos. Dizem como responder: nunca o fazem enviar, comprar ou eliminar nada, e os desejos de cada membro vêm primeiro.",
+      "exampleSpace": "Tratamos os clientes por “o senhor” ou “a senhora”. Cite a página do manual que usou.",
+      "noneSpace": "O Bragnan de cada membro responde aqui como em todo o lado.",
+      "spaceInfo": "O que o Bragnan de cada membro segue quando trabalha neste espaço. Apenas os seus proprietários e administradores o alteram."
     },
     "usual": {
       "keep": "Manter para os próximos",
@@ -29326,6 +29992,103 @@
         }
       }
     },
+    "people": {
+      "forMe": "Convites para si",
+      "invitedYou": "{name} convida-o para {place} como {role}.",
+      "thisInstance": "esta instância",
+      "accept": "Aceitar",
+      "decline": "Recusar",
+      "roleOf": "Função de {name}",
+      "leave": "Sair",
+      "removeWho": "Remover {name}",
+      "roles": {
+        "owner": "Proprietário",
+        "admin": "Administrador",
+        "member": "Membro",
+        "viewer": "Visualizador"
+      },
+      "rolesInfo": {
+        "owner": "Administra este espaço: pode fazer tudo nele e escolher os seus administradores.",
+        "admin": "Convida pessoas, atribui-lhes funções e altera o que está neste espaço.",
+        "member": "Vê e altera o que está neste espaço.",
+        "viewer": "Vê o que está neste espaço, mas não pode alterá-lo."
+      },
+      "role": "Função",
+      "email": "E-mail",
+      "createLink": "Criar link de convite",
+      "linkHelp": "Envie este link para a pessoa. Ele não será mostrado novamente.",
+      "sent": "Convites pendentes",
+      "expires": "expira em {date}",
+      "revoke": "Revogar",
+      "sendEmail": "Envie-lhes o link por e-mail",
+      "sendEmailHelp": "Do e-mail de saída deste servidor, no seu idioma. Também vê o link.",
+      "sendInvitation": "Enviar o convite",
+      "emailSent": "O convite foi enviado para {email}.",
+      "emailNotSent": "O e-mail não foi enviado",
+      "linkToo": "Também pode entregar este link pessoalmente. Não será mostrado novamente.",
+      "inviteTo": "Convidar alguém para {name}",
+      "inviteShort": "Convidar",
+      "inviteBy": "Como convidar",
+      "byAccount": "Alguém aqui",
+      "byEmail": "Por e-mail",
+      "person": "Quem",
+      "personAbout": "Pessoas que têm uma conta nesta instância. Elas são avisadas no Bragnan e entram somente se aceitarem.",
+      "personNone": "Ninguém com esse nome entre as pessoas que pode convidar. Convidar por e-mail.",
+      "nobodyToFind": "Não há ninguém aqui que possa convidar pelo nome. Convidar por e-mail: também funciona para quem tem uma conta.",
+      "alreadyInvited": "já convidado",
+      "toldHere": "avisado no Bragnan",
+      "settings": "Definições",
+      "membersShort": "Membros",
+      "onlyManagers": "Só os proprietários e administradores deste espaço podem alterar as suas definições.",
+      "shareLink": "Partilhar o link",
+      "done": "Concluído",
+      "cancel": "Cancelar",
+      "models": {
+        "title": "Escolher um modelo por mensagem",
+        "info": "Para o trabalho neste espaço. Desativado por predefinição; a definição da instância também se aplica.",
+        "edit": "Alterar",
+        "editWho": "Escolher um modelo em {name}",
+        "summary": {
+          "off": "Desativado",
+          "all": "Qualquer modelo",
+          "list": "{count, plural, one {# modelo} other {# modelos}}"
+        },
+        "mode": "Quem pode escolher",
+        "modes": {
+          "off": "Ninguém",
+          "all": "Todos, qualquer modelo que possam usar",
+          "list": "Todos, a partir de uma lista"
+        },
+        "models": "Modelos que podem ser escolhidos",
+        "modelsRequired": "Nomeie pelo menos um modelo.",
+        "save": "Guardar"
+      },
+      "sureLeave": {
+        "title": "Sair de {place}?",
+        "what": "Já não vê o que é partilhado lá. Para voltar, teria de ser convidado novamente.",
+        "do": "Sair"
+      },
+      "sureRemove": {
+        "title": "Remover {name}?",
+        "what": "Já não têm acesso a {place}.",
+        "do": "Remover"
+      },
+      "sureRevoke": {
+        "title": "Revogar este convite?",
+        "what": "O seu link já não funciona.",
+        "do": "Revogar"
+      },
+      "sureRevokeHere": {
+        "title": "Revogar o convite de {name}?",
+        "what": "A pessoa não poderá mais aceitá-lo.",
+        "do": "Revogar"
+      },
+      "sureDecline": {
+        "title": "Recusar o convite para {place}?",
+        "what": "Para entrar mais tarde, teria de ser convidado novamente.",
+        "do": "Recusar"
+      }
+    },
     "spaces": {
       "title": "Espaços partilhados",
       "intro": "Num espaço partilhado, várias pessoas escrevem para Bragnan na mesma conversa, com os ficheiros, tarefas e tabelas que partilham.",
@@ -30370,7 +31133,8 @@
           "shared": "En sida som delats med dig"
         },
         "space": {
-          "answered": "Svar i ett delat utrymme"
+          "answered": "Svar i ett delat utrymme",
+          "invited": "Inbjudan till ett delat utrymme"
         }
       },
       "places": {
@@ -30886,8 +31650,19 @@
       "save": "Spara",
       "chipOn": "Bragnan följer instruktionerna i detta ämne. Läs eller ändra dem.",
       "chipOff": "Säg hur Bragnan måste svara i detta ämne, från och med nu.",
+      "facts": {
+        "model": "svarar med {model}",
+        "files": "{count, plural, one {# fil} other {# filer}}",
+        "tools": "{count, plural, one {utan # verktyg} other {utan # verktyg}}"
+      },
+      "write": "Skriv dem",
+      "edit": "Ändra",
       "wordsAbout": "Med egna ord. De gäller för varje förfrågan i detta ämne, efter dem du gav för allt. Det du ber om i ett meddelande kommer först.",
-      "example": "Svara på engelska, i korta meningar. Priser är alltid utan skatt."
+      "example": "Svara på engelska, i korta meningar. Priser är alltid utan skatt.",
+      "wordsAboutSpace": "För varje medlems Bragnan, när medlemmen arbetar i detta utrymme eller skriver i dess grupper. De säger hur den ska svara: de får den aldrig att skicka, köpa eller radera något, och varje medlems egna önskemål kommer först.",
+      "exampleSpace": "Vi säger ”du” artigt till kunder. Citera sidan i manualen som du använde.",
+      "noneSpace": "Varje medlems Bragnan svarar här som överallt annars.",
+      "spaceInfo": "Vad varje medlems Bragnan följer när medlemmen arbetar i detta utrymme. Endast dess ägare och administratörer ändrar det."
     },
     "usual": {
       "keep": "Behåll för de nästa",
@@ -33563,6 +34338,103 @@
         }
       }
     },
+    "people": {
+      "forMe": "Inbjudningar till dig",
+      "invitedYou": "{name} bjuder in dig till {place} som {role}.",
+      "thisInstance": "denna instans",
+      "accept": "Acceptera",
+      "decline": "Avböj",
+      "roleOf": "Roll för {name}",
+      "leave": "Lämna",
+      "removeWho": "Ta bort {name}",
+      "roles": {
+        "owner": "Ägare",
+        "admin": "Admin",
+        "member": "Medlem",
+        "viewer": "Visare"
+      },
+      "rolesInfo": {
+        "owner": "Driver detta utrymme: kan göra allt i det och välja dess administratörer.",
+        "admin": "Bjuder in personer, ger dem roller och ändrar vad som finns i detta utrymme.",
+        "member": "Ser och ändrar vad som finns i detta utrymme.",
+        "viewer": "Ser vad som finns i detta utrymme men kan inte ändra det."
+      },
+      "role": "Roll",
+      "email": "Deras e-post",
+      "createLink": "Skapa inbjudningslänk",
+      "linkHelp": "Skicka denna länk till dem. Den kommer inte att visas igen.",
+      "sent": "Väntande inbjudningar",
+      "expires": "går ut {date}",
+      "revoke": "Återkalla",
+      "sendEmail": "Skicka dem länken via e-post",
+      "sendEmailHelp": "Från den här serverns utgående e-post, på ditt språk. Du ser länken också.",
+      "sendInvitation": "Skicka inbjudan",
+      "emailSent": "Inbjudan skickades till {email}.",
+      "emailNotSent": "E-postmeddelandet skickades inte",
+      "linkToo": "Du kan också ge dem den här länken själv. Den kommer inte att visas igen.",
+      "inviteTo": "Bjud in någon till {name}",
+      "inviteShort": "Bjud in",
+      "inviteBy": "Hur du bjuder in dem",
+      "byAccount": "Någon här",
+      "byEmail": "Via e-post",
+      "person": "Vem",
+      "personAbout": "Personer som har ett konto på den här instansen. De får besked i Bragnan och går med endast om de accepterar.",
+      "personNone": "Ingen med det här namnet bland dem du kan bjuda in. Bjud in dem via e-post.",
+      "nobodyToFind": "Det finns ingen här som du kan bjuda in vid namn. Bjud in dem via e-post: det fungerar även för dem som har ett konto.",
+      "alreadyInvited": "redan inbjuden",
+      "toldHere": "får besked i Bragnan",
+      "settings": "Inställningar",
+      "membersShort": "Medlemmar",
+      "onlyManagers": "Endast ägarna och administratörerna av det här utrymmet kan ändra dess inställningar.",
+      "shareLink": "Dela länken",
+      "done": "Klar",
+      "cancel": "Avbryt",
+      "models": {
+        "title": "Välja modell per meddelande",
+        "info": "För arbete i detta utrymme. Avstängt som standard; instansens inställning gäller också.",
+        "edit": "Ändra",
+        "editWho": "Välja modell i {name}",
+        "summary": {
+          "off": "Av",
+          "all": "Vilken modell som helst",
+          "list": "{count, plural, one {# modell} other {# modeller}}"
+        },
+        "mode": "Vem får välja",
+        "modes": {
+          "off": "Ingen",
+          "all": "Alla, vilken modell de kan använda",
+          "list": "Alla, från en lista"
+        },
+        "models": "Modeller som kan väljas",
+        "modelsRequired": "Ange minst en modell.",
+        "save": "Spara"
+      },
+      "sureLeave": {
+        "title": "Lämna {place}?",
+        "what": "Du ser inte längre vad som delas där. För att komma tillbaka måste du bli inbjuden igen.",
+        "do": "Lämna"
+      },
+      "sureRemove": {
+        "title": "Ta bort {name}?",
+        "what": "De har inte längre tillgång till {place}.",
+        "do": "Ta bort"
+      },
+      "sureRevoke": {
+        "title": "Återkalla denna inbjudan?",
+        "what": "Dess länk fungerar inte längre.",
+        "do": "Återkalla"
+      },
+      "sureRevokeHere": {
+        "title": "Återkalla inbjudan till {name}?",
+        "what": "De kan inte längre acceptera den.",
+        "do": "Återkalla"
+      },
+      "sureDecline": {
+        "title": "Avböj inbjudan till {place}?",
+        "what": "För att gå med senare måste du bli inbjuden igen.",
+        "do": "Avböj"
+      }
+    },
     "spaces": {
       "title": "Delade utrymmen",
       "intro": "I ett delat utrymme skriver flera personer till Bragnan i samma konversation, med de filer, uppgifter och tabeller som de delar.",
@@ -34607,7 +35479,8 @@
           "shared": "En side delt med dig"
         },
         "space": {
-          "answered": "Svar i et delt rum"
+          "answered": "Svar i et delt rum",
+          "invited": "Invitation til et fælles rum"
         }
       },
       "places": {
@@ -35123,8 +35996,19 @@
       "save": "Gem",
       "chipOn": "Bragnan følger instruktioner i dette emne. Læs eller ændr dem.",
       "chipOff": "Sig, hvordan Bragnan skal svare i dette emne, fra nu af.",
+      "facts": {
+        "model": "svarer med {model}",
+        "files": "{count, plural, one {# fil} other {# filer}}",
+        "tools": "{count, plural, one {uden # værktøj} other {uden # værktøjer}}"
+      },
+      "write": "Skriv dem",
+      "edit": "Ændr",
       "wordsAbout": "Med dine egne ord. De gælder for hver anmodning i dette emne, efter dem, du har givet for alt. Det, du beder om i en besked, kommer først.",
-      "example": "Svar på engelsk i korte sætninger. Priser er altid uden moms."
+      "example": "Svar på engelsk i korte sætninger. Priser er altid uden moms.",
+      "wordsAboutSpace": "For hvert medlems Bragnan, når medlemmet arbejder i dette rum eller skriver i dets grupper. De siger, hvordan den skal svare: de får den aldrig til at sende, købe eller slette noget, og hvert medlems egne ønsker kommer først.",
+      "exampleSpace": "Vi siger “De” høfligt til kunder. Citér den side i manualen, du brugte.",
+      "noneSpace": "Hvert medlems Bragnan svarer her som alle andre steder.",
+      "spaceInfo": "Hvad hvert medlems Bragnan følger, når medlemmet arbejder i dette rum. Kun rummets ejere og administratorer ændrer det."
     },
     "usual": {
       "keep": "Behold til de næste",
@@ -37800,6 +38684,103 @@
         }
       }
     },
+    "people": {
+      "forMe": "Invitationer til dig",
+      "invitedYou": "{name} inviterer dig til {place} som {role}.",
+      "thisInstance": "denne instans",
+      "accept": "Accepter",
+      "decline": "Afvis",
+      "roleOf": "Rolle for {name}",
+      "leave": "Forlad",
+      "removeWho": "Fjern {name}",
+      "roles": {
+        "owner": "Ejer",
+        "admin": "Admin",
+        "member": "Medlem",
+        "viewer": "Læser"
+      },
+      "rolesInfo": {
+        "owner": "Står for dette rum: kan gøre alt i det og vælge dets administratorer.",
+        "admin": "Inviterer personer, giver dem roller og ændrer, hvad der er i dette rum.",
+        "member": "Ser og ændrer, hvad der er i dette rum.",
+        "viewer": "Ser, hvad der er i dette rum, men kan ikke ændre det."
+      },
+      "role": "Rolle",
+      "email": "Deres e-mail",
+      "createLink": "Opret invitationslink",
+      "linkHelp": "Send dette link til dem. Det vil ikke blive vist igen.",
+      "sent": "Ventende invitationer",
+      "expires": "udløber {date}",
+      "revoke": "Tilbagekald",
+      "sendEmail": "Send dem linket via e-mail",
+      "sendEmailHelp": "Fra denne servers udgående e-mail, på dit sprog. Du ser også linket.",
+      "sendInvitation": "Send invitationen",
+      "emailSent": "Invitationen blev sendt til {email}.",
+      "emailNotSent": "E-mailen blev ikke sendt",
+      "linkToo": "Du kan også give dem dette link selv. Det vil ikke blive vist igen.",
+      "inviteTo": "Inviter nogen til {name}",
+      "inviteShort": "Inviter",
+      "inviteBy": "Hvordan du inviterer dem",
+      "byAccount": "Nogen her",
+      "byEmail": "Via e-mail",
+      "person": "Hvem",
+      "personAbout": "Personer, der har en konto på denne instans. De får besked i Bragnan og tilslutter sig kun, hvis de accepterer.",
+      "personNone": "Ingen med dette navn blandt dem, du kan invitere. Inviter dem via e-mail.",
+      "nobodyToFind": "Der er ingen her, du kan invitere ved navn. Inviter dem via e-mail: det virker også for dem, der har en konto.",
+      "alreadyInvited": "allerede inviteret",
+      "toldHere": "får besked i Bragnan",
+      "settings": "Indstillinger",
+      "membersShort": "Medlemmer",
+      "onlyManagers": "Kun ejerne og administratorerne af dette rum kan ændre dets indstillinger.",
+      "shareLink": "Del linket",
+      "done": "Færdig",
+      "cancel": "Annuller",
+      "models": {
+        "title": "Vælg en model pr. besked",
+        "info": "Til arbejde i dette rum. Slået fra som standard; instansens indstilling gælder også.",
+        "edit": "Skift",
+        "editWho": "Valg af model i {name}",
+        "summary": {
+          "off": "Fra",
+          "all": "Enhver model",
+          "list": "{count, plural, one {# model} other {# modeller}}"
+        },
+        "mode": "Hvem må vælge",
+        "modes": {
+          "off": "Ingen",
+          "all": "Alle, enhver model de kan bruge",
+          "list": "Alle, fra en liste"
+        },
+        "models": "Modeller der kan vælges",
+        "modelsRequired": "Angiv mindst én model.",
+        "save": "Gem"
+      },
+      "sureLeave": {
+        "title": "Forlad {place}?",
+        "what": "Du ser ikke længere, hvad der deles der. For at komme tilbage skal du inviteres igen.",
+        "do": "Forlad"
+      },
+      "sureRemove": {
+        "title": "Fjern {name}?",
+        "what": "De har ikke længere adgang til {place}.",
+        "do": "Fjern"
+      },
+      "sureRevoke": {
+        "title": "Tilbagekald denne invitation?",
+        "what": "Dets link virker ikke længere.",
+        "do": "Tilbagekald"
+      },
+      "sureRevokeHere": {
+        "title": "Tilbagekald invitationen til {name}?",
+        "what": "De kan ikke længere acceptere den.",
+        "do": "Tilbagekald"
+      },
+      "sureDecline": {
+        "title": "Afvis invitationen til {place}?",
+        "what": "For at deltage senere skal du inviteres igen.",
+        "do": "Afvis"
+      }
+    },
     "spaces": {
       "title": "Delte rum",
       "intro": "I et fælles rum skriver flere personer til Bragnan i den samme samtale, med de filer, opgaver og tabeller, de deler.",
@@ -38844,7 +39825,8 @@
           "shared": "En side delt med deg"
         },
         "space": {
-          "answered": "Svar i et delt område"
+          "answered": "Svar i et delt område",
+          "invited": "Invitasjon til et delt rom"
         }
       },
       "places": {
@@ -39360,8 +40342,19 @@
       "save": "Lagre",
       "chipOn": "Bragnan følger instruksjonene i dette emnet. Les eller endre dem.",
       "chipOff": "Si hvordan Bragnan må svare i dette emnet, fra nå av.",
+      "facts": {
+        "model": "svarer med {model}",
+        "files": "{count, plural, one {# fil} other {# filer}}",
+        "tools": "{count, plural, one {uten # verktøy} other {uten # verktøy}}"
+      },
+      "write": "Skriv dem",
+      "edit": "Endre",
       "wordsAbout": "Med egne ord. De gjelder for hver forespørsel i dette emnet, etter dem du ga for alt. Det du ber om i en melding, kommer først.",
-      "example": "Svar på engelsk, i korte setninger. Priser er alltid uten skatt."
+      "example": "Svar på engelsk, i korte setninger. Priser er alltid uten skatt.",
+      "wordsAboutSpace": "For Bragnan til hvert medlem, når de jobber i dette området eller skriver i gruppene. De sier hvordan den skal svare: de får den aldri til å sende, kjøpe eller slette noe, og hvert medlems egne ønsker kommer først.",
+      "exampleSpace": "Vi sier «De» til kunder. Oppgi siden i håndboken du brukte.",
+      "noneSpace": "Bragnan til hvert medlem svarer her som alle andre steder.",
+      "spaceInfo": "Hva Bragnan for hvert medlem følger når de arbeider i dette området. Bare eierne og administratorene endrer det."
     },
     "usual": {
       "keep": "Behold for de neste",
@@ -42037,6 +43030,103 @@
         }
       }
     },
+    "people": {
+      "forMe": "Invitasjoner til deg",
+      "invitedYou": "{name} inviterer deg til {place} som {role}.",
+      "thisInstance": "denne instansen",
+      "accept": "Godta",
+      "decline": "Avslå",
+      "roleOf": "Rolle for {name}",
+      "leave": "Forlat",
+      "removeWho": "Fjern {name}",
+      "roles": {
+        "owner": "Eier",
+        "admin": "Admin",
+        "member": "Medlem",
+        "viewer": "Leser"
+      },
+      "rolesInfo": {
+        "owner": "Administrerer denne plassen: kan gjøre alt i den og velge dens administratorer.",
+        "admin": "Inviterer personer, gir dem roller og endrer hva som er i denne plassen.",
+        "member": "Ser og endrer hva som er i denne plassen.",
+        "viewer": "Ser hva som er i denne plassen, men kan ikke endre det."
+      },
+      "role": "Rolle",
+      "email": "Deres e-post",
+      "createLink": "Opprett invitasjonslenke",
+      "linkHelp": "Send denne lenken til dem. Den vil ikke vises igjen.",
+      "sent": "Ventende invitasjoner",
+      "expires": "utløper {date}",
+      "revoke": "Tilbakekall",
+      "sendEmail": "Send dem lenken på e-post",
+      "sendEmailHelp": "Fra denne serverens utgående e-post, på ditt språk. Du ser lenken også.",
+      "sendInvitation": "Send invitasjonen",
+      "emailSent": "Invitasjonen ble sendt til {email}.",
+      "emailNotSent": "E-posten ble ikke sendt",
+      "linkToo": "Du kan også gi dem denne lenken selv. Den vil ikke vises igjen.",
+      "inviteTo": "Inviter noen til {name}",
+      "inviteShort": "Inviter",
+      "inviteBy": "Hvordan du inviterer dem",
+      "byAccount": "Noen her",
+      "byEmail": "Via e-post",
+      "person": "Hvem",
+      "personAbout": "Personer som har en konto på denne instansen. De får beskjed i Bragnan, og blir med bare hvis de godtar.",
+      "personNone": "Ingen med dette navnet blant dem du kan invitere. Inviter dem via e-post.",
+      "nobodyToFind": "Det er ingen her du kan invitere ved navn. Inviter dem via e-post: det fungerer også for dem som har en konto.",
+      "alreadyInvited": "allerede invitert",
+      "toldHere": "får beskjed i Bragnan",
+      "settings": "Innstillinger",
+      "membersShort": "Medlemmer",
+      "onlyManagers": "Bare eierne og administratorene av dette rommet kan endre innstillingene.",
+      "shareLink": "Del lenken",
+      "done": "Ferdig",
+      "cancel": "Avbryt",
+      "models": {
+        "title": "Velge en modell per melding",
+        "info": "For arbeid i dette området. Av som standard; instansens innstilling gjelder også.",
+        "edit": "Endre",
+        "editWho": "Velge en modell i {name}",
+        "summary": {
+          "off": "Av",
+          "all": "Enhver modell",
+          "list": "{count, plural, one {# modell} other {# modeller}}"
+        },
+        "mode": "Hvem kan velge",
+        "modes": {
+          "off": "Ingen",
+          "all": "Alle, hvilken som helst modell de kan bruke",
+          "list": "Alle, fra en liste"
+        },
+        "models": "Modeller som kan velges",
+        "modelsRequired": "Oppgi minst én modell.",
+        "save": "Lagre"
+      },
+      "sureLeave": {
+        "title": "Forlat {place}?",
+        "what": "Du ser ikke lenger hva som deles der. For å komme tilbake må du bli invitert på nytt.",
+        "do": "Forlat"
+      },
+      "sureRemove": {
+        "title": "Fjern {name}?",
+        "what": "De har ikke lenger tilgang til {place}.",
+        "do": "Fjern"
+      },
+      "sureRevoke": {
+        "title": "Tilbakekall denne invitasjonen?",
+        "what": "Lenken fungerer ikke lenger.",
+        "do": "Tilbakekall"
+      },
+      "sureRevokeHere": {
+        "title": "Tilbakekalle invitasjonen til {name}?",
+        "what": "De kan ikke lenger godta den.",
+        "do": "Tilbakekall"
+      },
+      "sureDecline": {
+        "title": "Avslå invitasjonen til {place}?",
+        "what": "For å bli med senere må du bli invitert på nytt.",
+        "do": "Avslå"
+      }
+    },
     "spaces": {
       "title": "Delte områder",
       "intro": "I et delt rom skriver flere personer til Bragnan i samme samtale, med filene, oppgavene og tabellene de deler.",
@@ -43081,7 +44171,8 @@
           "shared": "Kanssasi jaettu sivu"
         },
         "space": {
-          "answered": "Vastaus jaetussa tilassa"
+          "answered": "Vastaus jaetussa tilassa",
+          "invited": "Kutsu jaettuun tilaan"
         }
       },
       "places": {
@@ -43597,8 +44688,19 @@
       "save": "Tallenna",
       "chipOn": "Bragnan noudattaa tämän aiheen ohjeita. Lue tai muuta niitä.",
       "chipOff": "Kerro, miten Bragnanin on vastattava tässä aiheessa tästä eteenpäin.",
+      "facts": {
+        "model": "vastaa mallilla {model}",
+        "files": "{count, plural, one {# tiedosto} other {# tiedostoa}}",
+        "tools": "{count, plural, one {ilman # työkalua} other {ilman # työkalua}}"
+      },
+      "write": "Kirjoita ne",
+      "edit": "Muuta",
       "wordsAbout": "Omin sanoin. Ne koskevat jokaista tämän aiheen pyyntöä kaikkea varten antamiesi ohjeiden jälkeen. Viestissä pyytämäsi tulee ensin.",
-      "example": "Vastaa englanniksi lyhyin lausein. Hinnat ovat aina ilman veroa."
+      "example": "Vastaa englanniksi lyhyin lausein. Hinnat ovat aina ilman veroa.",
+      "wordsAboutSpace": "Jokaisen jäsenen Bragnanille, kun hän työskentelee tässä tilassa tai kirjoittaa sen ryhmiin. Ne kertovat, miten vastata: ne eivät koskaan saa sitä lähettämään, ostamaan tai poistamaan mitään, ja kunkin jäsenen omat toiveet tulevat ensin.",
+      "exampleSpace": "Sanomme asiakkaille kohteliaasti ”te”. Lainaa käyttämäsi käsikirjan sivu.",
+      "noneSpace": "Kunkin jäsenen Bragnan vastaa täällä kuten kaikkialla muuallakin.",
+      "spaceInfo": "Mitä kunkin jäsenen Bragnan noudattaa, kun hän työskentelee tässä tilassa. Vain sen omistajat ja ylläpitäjät muuttavat sitä."
     },
     "usual": {
       "keep": "Säilytä seuraaville",
@@ -46274,6 +47376,103 @@
         }
       }
     },
+    "people": {
+      "forMe": "Kutsut sinulle",
+      "invitedYou": "{name} kutsuu sinut paikkaan {place} roolissa {role}.",
+      "thisInstance": "tämä instanssi",
+      "accept": "Hyväksy",
+      "decline": "Hylkää",
+      "roleOf": "{name}:n rooli",
+      "leave": "Poistu",
+      "removeWho": "Poista {name}",
+      "roles": {
+        "owner": "Omistaja",
+        "admin": "Ylläpitäjä",
+        "member": "Jäsen",
+        "viewer": "Katselija"
+      },
+      "rolesInfo": {
+        "owner": "Hallinnoi tätä tilaa: voi tehdä kaiken siinä ja valita sen ylläpitäjät.",
+        "admin": "Kutsuu ihmisiä, antaa heille rooleja ja muuttaa tämän tilan sisältöä.",
+        "member": "Näkee ja muuttaa tämän tilan sisältöä.",
+        "viewer": "Näkee tämän tilan sisällön, mutta ei voi muuttaa sitä."
+      },
+      "role": "Rooli",
+      "email": "Heidän sähköpostinsa",
+      "createLink": "Luo kutsulinkki",
+      "linkHelp": "Lähetä tämä linkki heille. Sitä ei näytetä uudelleen.",
+      "sent": "Odottavat kutsut",
+      "expires": "vanhenee {date}",
+      "revoke": "Peruuta",
+      "sendEmail": "Lähetä heille linkki sähköpostitse",
+      "sendEmailHelp": "Tämän palvelimen lähtevästä sähköpostista, omalla kielelläsi. Näet myös linkin.",
+      "sendInvitation": "Lähetä kutsu",
+      "emailSent": "Kutsu lähetettiin osoitteeseen {email}.",
+      "emailNotSent": "Sähköpostia ei lähetetty",
+      "linkToo": "Voit myös antaa tämän linkin itse henkilölle. Sitä ei näytetä uudelleen.",
+      "inviteTo": "Kutsu joku tilaan {name}",
+      "inviteShort": "Kutsu",
+      "inviteBy": "Miten kutsut hänet",
+      "byAccount": "Joku täällä",
+      "byEmail": "Sähköpostitse",
+      "person": "Kuka",
+      "personAbout": "Ihmiset, joilla on tili tällä instanssilla. Heille ilmoitetaan Bragnanissa, ja he liittyvät vain, jos he hyväksyvät.",
+      "personNone": "Kutsuttaviesi joukossa ei ole ketään tällä nimellä. Kutsu hänet sähköpostitse.",
+      "nobodyToFind": "Täällä ei ole ketään, jonka voisit kutsua nimeltä. Kutsu hänet sähköpostitse: se toimii myös niille, joilla on tili.",
+      "alreadyInvited": "jo kutsuttu",
+      "toldHere": "ilmoitettu Bragnanissa",
+      "settings": "Asetukset",
+      "membersShort": "Jäsenet",
+      "onlyManagers": "Vain tämän tilan omistajat ja ylläpitäjät voivat muuttaa sen asetuksia.",
+      "shareLink": "Jaa linkki",
+      "done": "Tehty",
+      "cancel": "Peruuta",
+      "models": {
+        "title": "Mallin valinta viestiä kohden",
+        "info": "Työskentelyyn tässä tilassa. Oletuksena pois päältä; instanssin asetus koskee myös.",
+        "edit": "Muuta",
+        "editWho": "Mallin valinta tilassa {name}",
+        "summary": {
+          "off": "Pois päältä",
+          "all": "Mikä tahansa malli",
+          "list": "{count, plural, one {# malli} other {# mallia}}"
+        },
+        "mode": "Kuka voi valita",
+        "modes": {
+          "off": "Ei kukaan",
+          "all": "Kaikki, mikä tahansa malli, jota he voivat käyttää",
+          "list": "Kaikki, listasta"
+        },
+        "models": "Mallit, jotka voidaan valita",
+        "modelsRequired": "Nimeä vähintään yksi malli.",
+        "save": "Tallenna"
+      },
+      "sureLeave": {
+        "title": "Poistutko paikasta {place}?",
+        "what": "Et enää näe, mitä siellä jaetaan. Palaaksesi sinut pitäisi kutsua uudelleen.",
+        "do": "Poistu"
+      },
+      "sureRemove": {
+        "title": "Poistatko {name}?",
+        "what": "Heillä ei ole enää pääsyä paikkaan {place}.",
+        "do": "Poista"
+      },
+      "sureRevoke": {
+        "title": "Perutko tämän kutsun?",
+        "what": "Sen linkki ei enää toimi.",
+        "do": "Peru"
+      },
+      "sureRevokeHere": {
+        "title": "Peruutetaanko {name}:n kutsu?",
+        "what": "Hän ei voi enää hyväksyä sitä.",
+        "do": "Peruuta"
+      },
+      "sureDecline": {
+        "title": "Hylkäätkö kutsun paikkaan {place}?",
+        "what": "Liittyäksesi myöhemmin, sinut pitäisi kutsua uudelleen.",
+        "do": "Hylkää"
+      }
+    },
     "spaces": {
       "title": "Jaetut tilat",
       "intro": "Jaetussa tilassa useat ihmiset kirjoittavat Bragnanille samassa keskustelussa, jakamiensa tiedostojen, tehtävien ja taulukoiden kanssa.",
@@ -47318,7 +48517,8 @@
           "shared": "与您共享的页面"
         },
         "space": {
-          "answered": "共享空间中的回答"
+          "answered": "共享空间中的回答",
+          "invited": "邀请加入共享空间"
         }
       },
       "places": {
@@ -47834,8 +49034,19 @@
       "save": "保存",
       "chipOn": "Bragnan 遵循此主题中的指令。阅读或更改它们。",
       "chipOff": "说明 Bragnan 从此以后在此主题中必须如何回答。",
+      "facts": {
+        "model": "使用 {model} 回答",
+        "files": "{count, plural, one {# 个文件} other {# 个文件}}",
+        "tools": "{count, plural, one {不使用 # 个工具} other {不使用 # 个工具}}"
+      },
+      "write": "撰写",
+      "edit": "更改",
       "wordsAbout": "用您自己的话。它们适用于此主题的每个请求，位于您为所有内容给出的指令之后。您在消息中提出的要求优先。",
-      "example": "用英语回答，句子简短。价格始终不含税。"
+      "example": "用英语回答，句子简短。价格始终不含税。",
+      "wordsAboutSpace": "适用于每位成员的 Bragnan，当他们在该空间中工作或在其群组中发言时。它们说明如何回答：绝不会让它发送、购买或删除任何内容，并且每位成员自己的意愿优先。",
+      "exampleSpace": "我们对客户礼貌地使用“您”。引用您使用的手册页面。",
+      "noneSpace": "每位成员的 Bragnan 在这里和其他地方一样回答。",
+      "spaceInfo": "每位成员的 Bragnan 在此空间中工作时所遵循的内容。只有空间的所有者和管理员可以更改。"
     },
     "usual": {
       "keep": "保留给后续请求",
@@ -50511,6 +51722,103 @@
         }
       }
     },
+    "people": {
+      "forMe": "给您的邀请",
+      "invitedYou": "{name} 邀请您加入 {place}，角色为 {role}。",
+      "thisInstance": "此实例",
+      "accept": "接受",
+      "decline": "拒绝",
+      "roleOf": "{name} 的角色",
+      "leave": "离开",
+      "removeWho": "移除 {name}",
+      "roles": {
+        "owner": "所有者",
+        "admin": "管理员",
+        "member": "成员",
+        "viewer": "查看者"
+      },
+      "rolesInfo": {
+        "owner": "管理此空间：可以执行所有操作并选择管理员。",
+        "admin": "邀请人员，分配角色并更改此空间中的内容。",
+        "member": "查看并更改此空间中的内容。",
+        "viewer": "查看此空间中的内容，但无法更改。"
+      },
+      "role": "角色",
+      "email": "他们的邮箱",
+      "createLink": "创建邀请链接",
+      "linkHelp": "将此链接发送给对方。该链接将不再显示。",
+      "sent": "待处理的邀请",
+      "expires": "有效期至 {date}",
+      "revoke": "撤销",
+      "sendEmail": "通过电子邮件向他们发送链接",
+      "sendEmailHelp": "通过此服务器的外发电子邮件，使用您的语言发送。您也会看到该链接。",
+      "sendInvitation": "发送邀请",
+      "emailSent": "邀请已发送至 {email}。",
+      "emailNotSent": "电子邮件未发送",
+      "linkToo": "您也可以亲自将此链接交给他们。该链接将不再显示。",
+      "inviteTo": "邀请某人加入 {name}",
+      "inviteShort": "邀请",
+      "inviteBy": "邀请方式",
+      "byAccount": "此处的某人",
+      "byEmail": "通过电子邮件",
+      "person": "邀请谁",
+      "personAbout": "在此实例上拥有账户的人。他们会在 Bragnan 中收到通知，只有接受后才会加入。",
+      "personNone": "在你可以邀请的人中，没有叫这个名字的人。请通过电子邮件邀请他们。",
+      "nobodyToFind": "此处没有你可以按姓名邀请的人。请通过电子邮件邀请：这对拥有账户的人也有效。",
+      "alreadyInvited": "已邀请",
+      "toldHere": "已在 Bragnan 中通知",
+      "settings": "设置",
+      "membersShort": "成员",
+      "onlyManagers": "只有此空间的所有者和管理员才能更改其设置。",
+      "shareLink": "分享链接",
+      "done": "完成",
+      "cancel": "取消",
+      "models": {
+        "title": "每条消息选择模型",
+        "info": "用于此空间的工作。默认关闭；实例的设置也适用。",
+        "edit": "更改",
+        "editWho": "在{name}中选择模型",
+        "summary": {
+          "off": "关闭",
+          "all": "任何模型",
+          "list": "{count} 个模型"
+        },
+        "mode": "谁可以选择",
+        "modes": {
+          "off": "无人",
+          "all": "所有人，可使用任何模型",
+          "list": "所有人，从列表中选择"
+        },
+        "models": "可选择的模型",
+        "modelsRequired": "至少命名一个模型。",
+        "save": "保存"
+      },
+      "sureLeave": {
+        "title": "离开 {place}？",
+        "what": "您将无法再看到其中共享的内容。如需回来，您需要再次被邀请。",
+        "do": "离开"
+      },
+      "sureRemove": {
+        "title": "移除 {name}？",
+        "what": "他们将无法再访问 {place}。",
+        "do": "移除"
+      },
+      "sureRevoke": {
+        "title": "撤销此邀请？",
+        "what": "其链接将失效。",
+        "do": "撤销"
+      },
+      "sureRevokeHere": {
+        "title": "撤销对 {name} 的邀请？",
+        "what": "他们将无法再接受该邀请。",
+        "do": "撤销"
+      },
+      "sureDecline": {
+        "title": "拒绝加入 {place} 的邀请？",
+        "what": "如需稍后加入，您需要再次被邀请。",
+        "do": "拒绝"
+      }
+    },
     "spaces": {
       "title": "共享空间",
       "intro": "在共享空间中，多个人可以在同一个对话中给 Bragnan 发消息，并使用他们共享的文件、任务和表格。",
@@ -51555,7 +52863,8 @@
           "shared": "あなたと共有されたページ"
         },
         "space": {
-          "answered": "共有スペースでの回答"
+          "answered": "共有スペースでの回答",
+          "invited": "共有スペースへの招待"
         }
       },
       "places": {
@@ -52071,8 +53380,19 @@
       "save": "保存",
       "chipOn": "Bragnan はこのトピックの指示に従います。指示を読むか変更してください。",
       "chipOff": "これからこのトピックで Bragnan がどう答えるべきかを指定します。",
+      "facts": {
+        "model": "{model}で回答",
+        "files": "{count, plural, other {#ファイル}}",
+        "tools": "{count, plural, other {#ツールなし}}"
+      },
+      "write": "書く",
+      "edit": "変更",
       "wordsAbout": "自分の言葉で。このトピックのすべてのリクエストに適用され、全体に与えた指示の後に続きます。メッセージで尋ねたことが優先されます。",
-      "example": "英語で短い文で回答してください。価格は常に税抜きです。"
+      "example": "英語で短い文で回答してください。価格は常に税抜きです。",
+      "wordsAboutSpace": "各メンバーのBragnanがこのスペースで作業したりグループに書き込んだりするときに適用されます。回答方法を指定します：送信、購入、削除をさせることは決してなく、各メンバー自身の希望が優先されます。",
+      "exampleSpace": "お客様には丁寧に「あなた」を使います。使用したマニュアルのページを引用してください。",
+      "noneSpace": "各メンバーのBragnanはここでも他の場所と同じように回答します。",
+      "spaceInfo": "このスペースで各メンバーのBragnanが作業するときに従う内容です。変更できるのはオーナーと管理者のみです。"
     },
     "usual": {
       "keep": "次のリクエスト用に保持する",
@@ -54748,6 +56068,103 @@
         }
       }
     },
+    "people": {
+      "forMe": "あなたへの招待",
+      "invitedYou": "{name} があなたを {place} に {role} として招待しています。",
+      "thisInstance": "このインスタンス",
+      "accept": "承認",
+      "decline": "辞退",
+      "roleOf": "{name} の役割",
+      "leave": "退出",
+      "removeWho": "{name} を削除",
+      "roles": {
+        "owner": "所有者",
+        "admin": "管理者",
+        "member": "メンバー",
+        "viewer": "閲覧者"
+      },
+      "rolesInfo": {
+        "owner": "このスペースを運営：すべての操作が可能で、管理者を選ぶことができます。",
+        "admin": "人を招待し、役割を割り当て、このスペースの内容を変更します。",
+        "member": "このスペースの内容を表示・変更できます。",
+        "viewer": "このスペースの内容を表示できますが、変更はできません。"
+      },
+      "role": "役割",
+      "email": "相手のメールアドレス",
+      "createLink": "招待リンクを作成",
+      "linkHelp": "このリンクを相手に送信してください。このリンクは再度表示されません。",
+      "sent": "招待待ち",
+      "expires": "{date} に期限切れ",
+      "revoke": "取り消し",
+      "sendEmail": "メールでその人にリンクを送信します",
+      "sendEmailHelp": "このサーバーの送信メールから、あなたの言語で送信されます。あなたにもリンクが表示されます。",
+      "sendInvitation": "招待状を送信します",
+      "emailSent": "招待状は{email}に送信されました。",
+      "emailNotSent": "メールは送信されませんでした",
+      "linkToo": "このリンクを自分で相手に渡すこともできます。このリンクは再度表示されません。",
+      "inviteTo": "{name}に誰かを招待する",
+      "inviteShort": "招待",
+      "inviteBy": "招待方法",
+      "byAccount": "このインスタンスのユーザー",
+      "byEmail": "メールで",
+      "person": "対象者",
+      "personAbout": "このインスタンスにアカウントを持つ人々です。Bragnanで通知され、承諾した場合のみ参加します。",
+      "personNone": "招待できる人の中にこの名前の人はいません。メールで招待してください。",
+      "nobodyToFind": "名前で招待できる人はここにいません。メールで招待してください。アカウントを持つ人にも有効です。",
+      "alreadyInvited": "招待済み",
+      "toldHere": "Bragnanで通知済み",
+      "settings": "設定",
+      "membersShort": "メンバー",
+      "onlyManagers": "このスペースの設定を変更できるのは、オーナーと管理者のみです。",
+      "shareLink": "リンクを共有",
+      "done": "完了",
+      "cancel": "キャンセル",
+      "models": {
+        "title": "メッセージごとのモデル選択",
+        "info": "このスペースでの作業用。デフォルトではオフ。インスタンスの設定も適用されます。",
+        "edit": "変更",
+        "editWho": "{name} でのモデル選択",
+        "summary": {
+          "off": "オフ",
+          "all": "任意のモデル",
+          "list": "{count, plural, one {# モデル} other {# モデル}}"
+        },
+        "mode": "選択できるユーザー",
+        "modes": {
+          "off": "なし",
+          "all": "全員（使用可能なすべてのモデル）",
+          "list": "全員（リストから選択）"
+        },
+        "models": "選択可能なモデル",
+        "modelsRequired": "少なくとも1つのモデルを指定してください。",
+        "save": "保存"
+      },
+      "sureLeave": {
+        "title": "{place}を退出しますか？",
+        "what": "そこで共有されているものが見えなくなります。戻るには、再度招待される必要があります。",
+        "do": "退出"
+      },
+      "sureRemove": {
+        "title": "{name}を削除しますか？",
+        "what": "{place}へのアクセスができなくなります。",
+        "do": "削除"
+      },
+      "sureRevoke": {
+        "title": "この招待を取り消しますか？",
+        "what": "そのリンクは機能しなくなります。",
+        "do": "取り消し"
+      },
+      "sureRevokeHere": {
+        "title": "{name}の招待を取り消しますか？",
+        "what": "この招待は承諾できなくなります。",
+        "do": "取り消す"
+      },
+      "sureDecline": {
+        "title": "{place}への招待を辞退しますか？",
+        "what": "後で参加するには、再度招待される必要があります。",
+        "do": "辞退"
+      }
+    },
     "spaces": {
       "title": "共有スペース",
       "intro": "共有スペースでは、複数の人が同じ会話でBragnanに書き込み、共有しているファイル、タスク、テーブルを使います。",
@@ -55792,7 +57209,8 @@
           "shared": "나와 공유된 페이지"
         },
         "space": {
-          "answered": "공유 공간에서의 답변"
+          "answered": "공유 공간에서의 답변",
+          "invited": "공유 공간으로의 초대"
         }
       },
       "places": {
@@ -56308,8 +57726,19 @@
       "save": "저장",
       "chipOn": "Bragnan이 이 주제의 지침을 따릅니다. 읽거나 변경하세요.",
       "chipOff": "이 주제에서 Bragnan이 앞으로 어떻게 답해야 하는지 말하세요.",
+      "facts": {
+        "model": "{model}(으)로 답변",
+        "files": "{count, plural, one {파일 #개} other {파일 #개}}",
+        "tools": "{count, plural, one {도구 #개 없이} other {도구 #개 없이}}"
+      },
+      "write": "작성하기",
+      "edit": "변경",
       "wordsAbout": "직접 작성하세요. 모든 것에 대해 지정한 지침 다음으로 이 주제의 모든 요청에 적용됩니다. 메시지에서 요청한 내용이 우선합니다.",
-      "example": "영어로 짧은 문장으로 답변하세요. 가격은 항상 세금 별도입니다."
+      "example": "영어로 짧은 문장으로 답변하세요. 가격은 항상 세금 별도입니다.",
+      "wordsAboutSpace": "모든 구성원의 Bragnan이 이 공간에서 작업하거나 그룹에 글을 쓸 때 적용됩니다. 답변 방식을 지정하며, 전송·구매·삭제를 절대 지시하지 않으며, 각 구성원의 개별 요청이 우선합니다.",
+      "exampleSpace": "고객에게는 정중하게 “you”라고 말합니다. 사용한 매뉴얼의 페이지를 인용하세요.",
+      "noneSpace": "각 구성원의 Bragnan은 여기서도 다른 곳과 동일하게 답변합니다.",
+      "spaceInfo": "각 구성원의 Bragnan이 이 공간에서 작업할 때 따르는 내용입니다. 소유자와 관리자만 변경할 수 있습니다."
     },
     "usual": {
       "keep": "다음 요청에도 유지",
@@ -58985,6 +60414,103 @@
         }
       }
     },
+    "people": {
+      "forMe": "나를 위한 초대",
+      "invitedYou": "{name}님이 {place}에 {role}(으)로 초대했습니다.",
+      "thisInstance": "이 인스턴스",
+      "accept": "수락",
+      "decline": "거절",
+      "roleOf": "{name}의 역할",
+      "leave": "나가기",
+      "removeWho": "{name} 제거",
+      "roles": {
+        "owner": "소유자",
+        "admin": "관리자",
+        "member": "구성원",
+        "viewer": "뷰어"
+      },
+      "rolesInfo": {
+        "owner": "이 공간을 운영합니다: 모든 작업을 수행하고 관리자를 선택할 수 있습니다.",
+        "admin": "사람을 초대하고 역할을 부여하며 이 공간의 내용을 변경합니다.",
+        "member": "이 공간의 내용을 보고 변경할 수 있습니다.",
+        "viewer": "이 공간의 내용을 볼 수 있지만 변경할 수 없습니다."
+      },
+      "role": "역할",
+      "email": "이메일",
+      "createLink": "초대 링크 생성",
+      "linkHelp": "이 링크를 상대방에게 보내세요. 다시 표시되지 않습니다.",
+      "sent": "보류 중인 초대",
+      "expires": "{date}에 만료",
+      "revoke": "취소",
+      "sendEmail": "이메일로 링크 보내기",
+      "sendEmailHelp": "이 서버의 발신 이메일을 통해 귀하의 언어로 전송됩니다. 링크도 함께 확인할 수 있습니다.",
+      "sendInvitation": "초대장 보내기",
+      "emailSent": "{email}로 초대장이 전송되었습니다.",
+      "emailNotSent": "이메일이 전송되지 않았습니다.",
+      "linkToo": "직접 이 링크를 상대방에게 전달할 수도 있습니다. 이 링크는 다시 표시되지 않습니다.",
+      "inviteTo": "{name}에 초대하기",
+      "inviteShort": "초대",
+      "inviteBy": "초대 방법",
+      "byAccount": "이곳의 사용자",
+      "byEmail": "이메일로",
+      "person": "대상",
+      "personAbout": "이 인스턴스에 계정이 있는 사람들입니다. Bragnan에서 알림을 받으며, 수락한 경우에만 참여합니다.",
+      "personNone": "초대할 수 있는 사람 중 이 이름을 가진 사람이 없습니다. 이메일로 초대하세요.",
+      "nobodyToFind": "이름으로 초대할 수 있는 사람이 이곳에 없습니다. 이메일로 초대하세요. 계정이 있는 사람에게도 작동합니다.",
+      "alreadyInvited": "이미 초대됨",
+      "toldHere": "Bragnan에서 알림 받음",
+      "settings": "설정",
+      "membersShort": "멤버",
+      "onlyManagers": "이 공간의 소유자와 관리자만 설정을 변경할 수 있습니다.",
+      "shareLink": "링크 공유",
+      "done": "완료",
+      "cancel": "취소",
+      "models": {
+        "title": "메시지별 모델 선택",
+        "info": "이 공간에서의 작업용입니다. 기본적으로 꺼져 있으며, 인스턴스 설정도 적용됩니다.",
+        "edit": "변경",
+        "editWho": "{name}에서 모델 선택",
+        "summary": {
+          "off": "꺼짐",
+          "all": "모든 모델",
+          "list": "{count, plural, one {#개 모델} other {#개 모델}}"
+        },
+        "mode": "선택할 수 있는 사람",
+        "modes": {
+          "off": "없음",
+          "all": "모든 사람, 사용 가능한 모든 모델",
+          "list": "모든 사람, 목록에서 선택"
+        },
+        "models": "선택 가능한 모델",
+        "modelsRequired": "최소 하나의 모델을 입력하세요.",
+        "save": "저장"
+      },
+      "sureLeave": {
+        "title": "{place}에서 나갈까요?",
+        "what": "더 이상 공유된 내용을 볼 수 없습니다. 돌아오려면 다시 초대를 받아야 합니다.",
+        "do": "나가기"
+      },
+      "sureRemove": {
+        "title": "{name}을(를) 제거할까요?",
+        "what": "더 이상 {place}에 접근할 수 없습니다.",
+        "do": "제거"
+      },
+      "sureRevoke": {
+        "title": "이 초대를 취소할까요?",
+        "what": "링크가 더 이상 작동하지 않습니다.",
+        "do": "취소"
+      },
+      "sureRevokeHere": {
+        "title": "{name}님의 초대를 취소하시겠습니까?",
+        "what": "더 이상 초대를 수락할 수 없습니다.",
+        "do": "취소"
+      },
+      "sureDecline": {
+        "title": "{place} 초대를 거절할까요?",
+        "what": "나중에 참여하려면 다시 초대를 받아야 합니다.",
+        "do": "거절"
+      }
+    },
     "spaces": {
       "title": "공유 공간",
       "intro": "공유 공간에서는 여러 사람이 같은 대화에서 Bragnan에게 글을 쓰며, 공유하는 파일, 작업, 표를 함께 사용합니다.",
@@ -60029,7 +61555,8 @@
           "shared": "صفحة مشتركة معك"
         },
         "space": {
-          "answered": "رد في مساحة مشتركة"
+          "answered": "رد في مساحة مشتركة",
+          "invited": "دعوة إلى مساحة مشتركة"
         }
       },
       "places": {
@@ -60545,8 +62072,19 @@
       "save": "حفظ",
       "chipOn": "يتبع Bragnan التعليمات في هذا الموضوع. اقرأها أو غيّرها.",
       "chipOff": "قل كيف يجب أن يجيب Bragnan في هذا الموضوع، من الآن فصاعدًا.",
+      "facts": {
+        "model": "يجيب باستخدام {model}",
+        "files": "{count, plural, zero {# ملف} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}",
+        "tools": "{count, plural, zero {بدون # أداة} one {بدون أداة واحدة} two {بدون أداتين} few {بدون # أدوات} many {بدون # أداة} other {بدون # أداة}}"
+      },
+      "write": "كتابتها",
+      "edit": "تغيير",
       "wordsAbout": "بكلماتك الخاصة. تنطبق على كل طلب في هذا الموضوع، بعد تلك التي أعطيتها لكل شيء. ما تطلبه في رسالة يأتي أولًا.",
-      "example": "أجب بالإنجليزية، بجمل قصيرة. الأسعار دائمًا بدون ضريبة."
+      "example": "أجب بالإنجليزية، بجمل قصيرة. الأسعار دائمًا بدون ضريبة.",
+      "wordsAboutSpace": "لـ Bragnan الخاص بكل عضو، عندما يعمل في هذه المساحة أو يكتب في مجموعاتها. تحدد كيفية الإجابة: لا تجعله يرسل أو يشتري أو يحذف أي شيء أبدًا، ورغبات كل عضو تأتي أولًا.",
+      "exampleSpace": "نقول “أنت” بأدب للعملاء. اذكر صفحة الدليل التي استخدمتها.",
+      "noneSpace": "يجيب Bragnan الخاص بكل عضو هنا كما في كل مكان آخر.",
+      "spaceInfo": "ما يتبعه Bragnan لكل عضو عند العمل في هذه المساحة. لا يغيّره إلا مالكوها والمسؤولون عنها."
     },
     "usual": {
       "keep": "الاحتفاظ بها للطلبات التالية",
@@ -63222,6 +64760,103 @@
         }
       }
     },
+    "people": {
+      "forMe": "دعوات لك",
+      "invitedYou": "{name} يدعوك إلى {place} كـ {role}.",
+      "thisInstance": "هذه النسخة",
+      "accept": "قبول",
+      "decline": "رفض",
+      "roleOf": "دور {name}",
+      "leave": "مغادرة",
+      "removeWho": "إزالة {name}",
+      "roles": {
+        "owner": "مالك",
+        "admin": "مدير",
+        "member": "عضو",
+        "viewer": "مشاهد"
+      },
+      "rolesInfo": {
+        "owner": "يدير هذه المساحة: يمكنه فعل كل شيء فيها واختيار المشرفين عليها.",
+        "admin": "يدعو الأشخاص، ويمنحهم الأدوار، ويغير ما في هذه المساحة.",
+        "member": "يرى ويغير ما في هذه المساحة.",
+        "viewer": "يرى ما في هذه المساحة لكن لا يمكنه تغييره."
+      },
+      "role": "الدور",
+      "email": "بريدهم الإلكتروني",
+      "createLink": "إنشاء رابط الدعوة",
+      "linkHelp": "أرسل هذا الرابط إليهم. لن يظهر مرة أخرى.",
+      "sent": "الدعوات المعلقة",
+      "expires": "ينتهي في {date}",
+      "revoke": "إلغاء",
+      "sendEmail": "أرسل لهم الرابط عبر البريد الإلكتروني",
+      "sendEmailHelp": "من البريد الإلكتروني الصادر لهذا الخادم، بلغتك. سترى الرابط أيضًا.",
+      "sendInvitation": "أرسل الدعوة",
+      "emailSent": "تم إرسال الدعوة إلى {email}.",
+      "emailNotSent": "لم يتم إرسال البريد الإلكتروني",
+      "linkToo": "يمكنك أيضًا إعطائهم هذا الرابط بنفسك. لن يتم عرضه مرة أخرى.",
+      "inviteTo": "دعوة شخص ما إلى {name}",
+      "inviteShort": "دعوة",
+      "inviteBy": "كيف تدعوهم",
+      "byAccount": "شخص هنا",
+      "byEmail": "عبر البريد الإلكتروني",
+      "person": "من",
+      "personAbout": "الأشخاص الذين لديهم حساب على هذا المثيل. يتم إخبارهم في Bragnan، ولا ينضمون إلا إذا قبلوا.",
+      "personNone": "لا يوجد أحد بهذا الاسم بين من يمكنك دعوتهم. ادعهم عبر البريد الإلكتروني.",
+      "nobodyToFind": "لا يوجد هنا أحد يمكنك دعوته بالاسم. ادعهم عبر البريد الإلكتروني: فهو يعمل أيضًا مع من لديهم حساب.",
+      "alreadyInvited": "تمت دعوتهم بالفعل",
+      "toldHere": "تم إخبارهم في Bragnan",
+      "settings": "الإعدادات",
+      "membersShort": "الأعضاء",
+      "onlyManagers": "فقط مالكو هذه المساحة والمشرفون عليها يمكنهم تغيير إعداداتها.",
+      "shareLink": "مشاركة الرابط",
+      "done": "تم",
+      "cancel": "إلغاء",
+      "models": {
+        "title": "اختيار نموذج لكل رسالة",
+        "info": "للعمل في هذه المساحة. معطل افتراضيًا؛ ينطبق إعداد النسخة أيضًا.",
+        "edit": "تغيير",
+        "editWho": "اختيار نموذج في {name}",
+        "summary": {
+          "off": "معطل",
+          "all": "أي نموذج",
+          "list": "{count, plural, zero {# نماذج} one {# نموذج} two {# نموذجان} few {# نماذج} many {# نموذجاً} other {# نموذج}}"
+        },
+        "mode": "من يمكنه الاختيار",
+        "modes": {
+          "off": "لا أحد",
+          "all": "الجميع، أي نموذج يمكنهم استخدامه",
+          "list": "الجميع، من قائمة"
+        },
+        "models": "النماذج التي يمكن اختيارها",
+        "modelsRequired": "اذكر نموذجًا واحدًا على الأقل.",
+        "save": "حفظ"
+      },
+      "sureLeave": {
+        "title": "مغادرة {place}؟",
+        "what": "لم تعد ترى ما تتم مشاركته هناك. للعودة، ستحتاج إلى دعوة مرة أخرى.",
+        "do": "مغادرة"
+      },
+      "sureRemove": {
+        "title": "إزالة {name}؟",
+        "what": "لم يعد لديهم حق الوصول إلى {place}.",
+        "do": "إزالة"
+      },
+      "sureRevoke": {
+        "title": "إلغاء هذه الدعوة؟",
+        "what": "لم يعد رابطها يعمل.",
+        "do": "إلغاء"
+      },
+      "sureRevokeHere": {
+        "title": "إلغاء دعوة {name}؟",
+        "what": "لم يعد بإمكانهم قبولها.",
+        "do": "إلغاء"
+      },
+      "sureDecline": {
+        "title": "رفض الدعوة إلى {place}؟",
+        "what": "للانضمام لاحقًا، ستحتاج إلى دعوة مرة أخرى.",
+        "do": "رفض"
+      }
+    },
     "spaces": {
       "title": "المساحات المشتركة",
       "intro": "في مساحة مشتركة، يكتب عدة أشخاص إلى Bragnan في المحادثة نفسها، مع الملفات والمهام والجداول التي يشاركونها.",
@@ -64266,7 +65901,8 @@
           "shared": "आपके साथ साझा किया गया एक पृष्ठ"
         },
         "space": {
-          "answered": "साझा स्थान में उत्तर"
+          "answered": "साझा स्थान में उत्तर",
+          "invited": "साझा स्पेस में आमंत्रण"
         }
       },
       "places": {
@@ -64782,8 +66418,19 @@
       "save": "सहेजें",
       "chipOn": "Bragnan इस विषय में निर्देशों का पालन करता है। उन्हें पढ़ें या बदलें।",
       "chipOff": "बताएं कि अब से इस विषय में Bragnan को कैसे उत्तर देना चाहिए।",
+      "facts": {
+        "model": "{model} से उत्तर देता है",
+        "files": "{count, plural, one {# फ़ाइल} other {# फ़ाइलें}}",
+        "tools": "{count, plural, one {# उपकरण के बिना} other {# उपकरणों के बिना}}"
+      },
+      "write": "उन्हें लिखें",
+      "edit": "बदलें",
       "wordsAbout": "अपने शब्दों में। ये इस विषय के हर अनुरोध पर लागू होते हैं, उनके बाद जो आपने सब कुछ के लिए दिए हैं। संदेश में आप जो पूछते हैं वह पहले आता है।",
-      "example": "अंग्रेज़ी में, छोटे वाक्यों में उत्तर दें। कीमतें हमेशा कर के बिना होती हैं।"
+      "example": "अंग्रेज़ी में, छोटे वाक्यों में उत्तर दें। कीमतें हमेशा कर के बिना होती हैं।",
+      "wordsAboutSpace": "हर सदस्य के Bragnan के लिए, जब वे इस स्पेस में काम करते हैं या इसके समूहों में लिखते हैं। ये बताते हैं कि उत्तर कैसे देना है: ये कभी भी उससे कुछ भी भेजने, खरीदने या हटाने का काम नहीं करवाते, और हर सदस्य की अपनी इच्छाएँ पहले आती हैं।",
+      "exampleSpace": "हम ग्राहकों को विनम्रता से “आप” कहते हैं। आपने जिस मैनुअल के पृष्ठ का उपयोग किया है, उसे उद्धृत करें।",
+      "noneSpace": "हर सदस्य का Bragnan यहाँ हर जगह की तरह उत्तर देता है।",
+      "spaceInfo": "इस स्पेस में काम करते समय प्रत्येक सदस्य का Bragnan किन बातों का पालन करता है। केवल इसके मालिक और प्रशासक इसे बदलते हैं।"
     },
     "usual": {
       "keep": "अगले अनुरोधों के लिए रखें",
@@ -67459,6 +69106,103 @@
         }
       }
     },
+    "people": {
+      "forMe": "आपके लिए निमंत्रण",
+      "invitedYou": "{name} आपको {place} में {role} के रूप में आमंत्रित करता है।",
+      "thisInstance": "यह इंस्टेंस",
+      "accept": "स्वीकार करें",
+      "decline": "अस्वीकार करें",
+      "roleOf": "{name} की भूमिका",
+      "leave": "छोड़ें",
+      "removeWho": "{name} को हटाएं",
+      "roles": {
+        "owner": "स्वामी",
+        "admin": "व्यवस्थापक",
+        "member": "सदस्य",
+        "viewer": "दर्शक"
+      },
+      "rolesInfo": {
+        "owner": "इस स्थान का संचालन करता है: इसमें सब कुछ कर सकता है और इसके प्रशासक चुन सकता है।",
+        "admin": "लोगों को आमंत्रित करता है, उन्हें भूमिकाएँ देता है और इस स्थान में क्या है बदलता है।",
+        "member": "इस स्थान में क्या है देखता और बदलता है।",
+        "viewer": "इस स्थान में क्या है देखता है लेकिन इसे बदल नहीं सकता।"
+      },
+      "role": "भूमिका",
+      "email": "उनका ईमेल",
+      "createLink": "आमंत्रण लिंक बनाएं",
+      "linkHelp": "यह लिंक उन्हें भेजें। यह दोबारा नहीं दिखाया जाएगा।",
+      "sent": "प्रतीक्षारत आमंत्रण",
+      "expires": "{date} को समाप्त होता है",
+      "revoke": "रद्द करें",
+      "sendEmail": "उन्हें ईमेल द्वारा लिंक भेजें",
+      "sendEmailHelp": "इस सर्वर के आउटगोइंग ईमेल से, आपकी भाषा में। आप लिंक भी देखते हैं।",
+      "sendInvitation": "निमंत्रण भेजें",
+      "emailSent": "निमंत्रण {email} पर भेज दिया गया।",
+      "emailNotSent": "ईमेल नहीं भेजा गया",
+      "linkToo": "आप उन्हें यह लिंक स्वयं भी दे सकते हैं। यह दोबारा नहीं दिखाया जाएगा।",
+      "inviteTo": "{name} में किसी को आमंत्रित करें",
+      "inviteShort": "आमंत्रित करें",
+      "inviteBy": "आप उन्हें कैसे आमंत्रित करते हैं",
+      "byAccount": "यहाँ कोई व्यक्ति",
+      "byEmail": "ईमेल द्वारा",
+      "person": "कौन",
+      "personAbout": "वे लोग जिनका इस इंस्टेंस पर खाता है। उन्हें Bragnan में सूचित किया जाता है, और वे केवल तब शामिल होते हैं जब वे स्वीकार करते हैं।",
+      "personNone": "जिन्हें आप आमंत्रित कर सकते हैं उनमें इस नाम का कोई नहीं है। उन्हें ईमेल द्वारा आमंत्रित करें।",
+      "nobodyToFind": "यहाँ कोई नहीं है जिसे आप नाम से आमंत्रित कर सकें। उन्हें ईमेल द्वारा आमंत्रित करें: यह उन लोगों के लिए भी काम करता है जिनका खाता है।",
+      "alreadyInvited": "पहले से आमंत्रित",
+      "toldHere": "Bragnan में सूचित",
+      "settings": "सेटिंग्स",
+      "membersShort": "सदस्य",
+      "onlyManagers": "केवल इस स्पेस के मालिक और एडमिन ही इसकी सेटिंग्स बदल सकते हैं।",
+      "shareLink": "लिंक साझा करें",
+      "done": "हो गया",
+      "cancel": "रद्द करें",
+      "models": {
+        "title": "प्रति संदेश मॉडल चुनना",
+        "info": "इस स्थान में काम के लिए। डिफ़ॉल्ट रूप से बंद; इंस्टेंस की सेटिंग भी लागू होती है।",
+        "edit": "बदलें",
+        "editWho": "{name} में मॉडल चुनना",
+        "summary": {
+          "off": "बंद",
+          "all": "कोई भी मॉडल",
+          "list": "{count, plural, one {# मॉडल} other {# मॉडल}}"
+        },
+        "mode": "कौन चुन सकता है",
+        "modes": {
+          "off": "कोई नहीं",
+          "all": "हर कोई, कोई भी मॉडल जो वे उपयोग कर सकते हैं",
+          "list": "हर कोई, एक सूची से"
+        },
+        "models": "मॉडल जो चुने जा सकते हैं",
+        "modelsRequired": "कम से कम एक मॉडल का नाम बताएं।",
+        "save": "सहेजें"
+      },
+      "sureLeave": {
+        "title": "{place} छोड़ें?",
+        "what": "अब आप वहां साझा की गई चीज़ें नहीं देख पाएंगे। वापस आने के लिए, आपको फिर से आमंत्रित किया जाना होगा।",
+        "do": "छोड़ें"
+      },
+      "sureRemove": {
+        "title": "{name} को हटाएं?",
+        "what": "अब उनके पास {place} तक पहुंच नहीं होगी।",
+        "do": "हटाएं"
+      },
+      "sureRevoke": {
+        "title": "यह निमंत्रण रद्द करें?",
+        "what": "इसका लिंक अब काम नहीं करेगा।",
+        "do": "रद्द करें"
+      },
+      "sureRevokeHere": {
+        "title": "{name} का आमंत्रण रद्द करें?",
+        "what": "वे अब इसे स्वीकार नहीं कर सकते।",
+        "do": "रद्द करें"
+      },
+      "sureDecline": {
+        "title": "{place} के निमंत्रण को अस्वीकार करें?",
+        "what": "बाद में शामिल होने के लिए, आपको फिर से आमंत्रित किया जाना होगा।",
+        "do": "अस्वीकार करें"
+      }
+    },
     "spaces": {
       "title": "साझा स्थान",
       "intro": "एक साझा स्पेस में, कई लोग एक ही बातचीत में Bragnan को लिखते हैं, उन फ़ाइलों, कार्यों और तालिकाओं के साथ जो वे साझा करते हैं।",
@@ -68503,7 +70247,8 @@
           "shared": "Sizinlə paylaşılan səhifə"
         },
         "space": {
-          "answered": "Paylaşılan məkanda cavab"
+          "answered": "Paylaşılan məkanda cavab",
+          "invited": "Paylaşılan məkana dəvət"
         }
       },
       "places": {
@@ -69019,8 +70764,19 @@
       "save": "Saxla",
       "chipOn": "Bragnan bu mövzudakı təlimatlara əməl edir. Onları oxuyun və ya dəyişin.",
       "chipOff": "Bragnanın bu mövzuda bundan sonra necə cavab verməli olduğunu deyin.",
+      "facts": {
+        "model": "{model} ilə cavab verir",
+        "files": "{count, plural, one {# fayl} other {# fayl}}",
+        "tools": "{count, plural, one {# alət olmadan} other {# alət olmadan}}"
+      },
+      "write": "Onları yaz",
+      "edit": "Dəyiş",
       "wordsAbout": "Öz sözlərinizlə. Onlar bu mövzunun hər sorğusuna, hər şey üçün verdiyiniz təlimatlardan sonra tətbiq olunur. Mesajda soruşduğunuz şey birinci gəlir.",
-      "example": "İngilis dilində, qısa cümlələrlə cavab ver. Qiymətlər həmişə vergisizdir."
+      "example": "İngilis dilində, qısa cümlələrlə cavab ver. Qiymətlər həmişə vergisizdir.",
+      "wordsAboutSpace": "Hər üzvün Bragnanı üçün, bu iş sahəsində işləyəndə və ya onun qruplarında yazanda. Onlar necə cavab veriləcəyini deyir: heç vaxt onu nəyisə göndərməyə, almağa və ya silməyə məcbur etmir və hər üzvün öz istəkləri birinci gəlir.",
+      "exampleSpace": "Müştərilərə nəzakətlə “siz” deyirik. İstifadə etdiyiniz təlimat kitabçasının səhifəsini göstərin.",
+      "noneSpace": "Hər üzvün Bragnanı burada hər yerdə olduğu kimi cavab verir.",
+      "spaceInfo": "Hər üzvün Bragnanının bu iş sahəsində işləyərkən nəyə əməl etdiyi. Yalnız onun sahibləri və administratorları bunu dəyişir."
     },
     "usual": {
       "keep": "Növbəti sorğular üçün saxla",
@@ -71696,6 +73452,103 @@
         }
       }
     },
+    "people": {
+      "forMe": "Sizin üçün dəvətlər",
+      "invitedYou": "{name} sizi {place} yerinə {role} kimi dəvət edir.",
+      "thisInstance": "bu nüsxə",
+      "accept": "Qəbul et",
+      "decline": "Rədd et",
+      "roleOf": "{name} rolu",
+      "leave": "Tərk et",
+      "removeWho": "{name} sil",
+      "roles": {
+        "owner": "Sahib",
+        "admin": "Admin",
+        "member": "Üzv",
+        "viewer": "İzləyici"
+      },
+      "rolesInfo": {
+        "owner": "Bu məkanı idarə edir: orada hər şeyi edə bilər və onun adminlərini seçə bilər.",
+        "admin": "İnsanları dəvət edir, onlara rollar verir və bu məkandakıları dəyişir.",
+        "member": "Bu məkandakıları görür və dəyişir.",
+        "viewer": "Bu məkandakıları görür, lakin dəyişə bilməz."
+      },
+      "role": "Rol",
+      "email": "Onların e-poçtu",
+      "createLink": "Dəvət keçidi yaradın",
+      "linkHelp": "Bu keçidi onlara göndərin. Bir daha göstərilməyəcək.",
+      "sent": "Gözləyən dəvətlər",
+      "expires": "{date} tarixində bitir",
+      "revoke": "Ləğv et",
+      "sendEmail": "Linki onlara e-poçtla göndərin",
+      "sendEmailHelp": "Bu serverin gedən e-poçtundan, sizin dilinizdə. Siz də linki görürsünüz.",
+      "sendInvitation": "Dəvəti göndərin",
+      "emailSent": "Dəvət {email} ünvanına göndərildi.",
+      "emailNotSent": "E-poçt göndərilmədi",
+      "linkToo": "Siz həmçinin bu linki özünüz də verə bilərsiniz. Bir daha göstərilməyəcək.",
+      "inviteTo": "Kimsəni {name} məkanına dəvət et",
+      "inviteShort": "Dəvət et",
+      "inviteBy": "Onu necə dəvət edirsiniz",
+      "byAccount": "Burada olan biri",
+      "byEmail": "E-poçtla",
+      "person": "Kim",
+      "personAbout": "Bu instansiyada hesabı olan insanlar. Onlara Bragnan-da məlumat verilir və yalnız qəbul etsələr qoşulurlar.",
+      "personNone": "Dəvət edə biləcəyiniz şəxslər arasında bu adda heç kim yoxdur. Onu e-poçtla dəvət edin.",
+      "nobodyToFind": "Burada adla dəvət edə biləcəyiniz heç kim yoxdur. Onu e-poçtla dəvət edin: bu, hesabı olanlar üçün də işləyir.",
+      "alreadyInvited": "artıq dəvət edilib",
+      "toldHere": "Bragnan-da məlumat verilir",
+      "settings": "Parametrlər",
+      "membersShort": "Üzvlər",
+      "onlyManagers": "Bu məkanın parametrlərini yalnız sahibləri və administratorları dəyişə bilər.",
+      "shareLink": "Linki paylaş",
+      "done": "Hazırdır",
+      "cancel": "Ləğv et",
+      "models": {
+        "title": "Hər mesaj üçün model seçimi",
+        "info": "Bu məkanda iş üçün. Susmaya görə söndürülüb; nüsxənin parametri də tətbiq olunur.",
+        "edit": "Dəyişdir",
+        "editWho": "{name} məkanında model seçimi",
+        "summary": {
+          "off": "Söndürülüb",
+          "all": "İstənilən model",
+          "list": "{count, plural, one {# model} other {# model}}"
+        },
+        "mode": "Kim seçə bilər",
+        "modes": {
+          "off": "Heç kim",
+          "all": "Hər kəs, istifadə edə biləcəyi istənilən model",
+          "list": "Hər kəs, siyahıdan"
+        },
+        "models": "Seçilə bilən modellər",
+        "modelsRequired": "Ən azı bir model adı qeyd edin.",
+        "save": "Yadda saxla"
+      },
+      "sureLeave": {
+        "title": "{place} tərk edilsin?",
+        "what": "Artıq orada paylaşılanları görmürsünüz. Geri qayıtmaq üçün yenidən dəvət olunmalısınız.",
+        "do": "Tərk et"
+      },
+      "sureRemove": {
+        "title": "{name} silinsin?",
+        "what": "Artıq {place} ünvanına girişi yoxdur.",
+        "do": "Sil"
+      },
+      "sureRevoke": {
+        "title": "Bu dəvət ləğv edilsin?",
+        "what": "Onun linki artıq işləmir.",
+        "do": "Ləğv et"
+      },
+      "sureRevokeHere": {
+        "title": "{name} dəvətini ləğv etmək?",
+        "what": "Onlar artıq onu qəbul edə bilməyəcəklər.",
+        "do": "Ləğv et"
+      },
+      "sureDecline": {
+        "title": "{place} dəvətini rədd etmək?",
+        "what": "Daha sonra qoşulmaq üçün yenidən dəvət olunmalısınız.",
+        "do": "Rədd et"
+      }
+    },
     "spaces": {
       "title": "Paylaşılan məkanlar",
       "intro": "Ortaq məkanda bir neçə nəfər eyni söhbətdə Bragnana yazır, paylaşdıqları fayllar, tapşırıqlar və cədvəllərlə.",
@@ -72740,7 +74593,8 @@
           "shared": "Ձեզ հետ կիսված էջ"
         },
         "space": {
-          "answered": "Պատասխան ընդհանուր տարածքում"
+          "answered": "Պատասխան ընդհանուր տարածքում",
+          "invited": "Հրավեր դեպի ընդհանուր տարածք"
         }
       },
       "places": {
@@ -73256,8 +75110,19 @@
       "save": "Պահել",
       "chipOn": "Bragnan-ը հետևում է այս թեմայի հրահանգներին։ Կարդացեք կամ փոխեք դրանք։",
       "chipOff": "Ասեք, թե ինչպես պետք է Bragnan-ը պատասխանի այս թեմայում այսուհետ։",
+      "facts": {
+        "model": "պատասխանում է {model}-ով",
+        "files": "{count, plural, one {# ֆայլ} other {# ֆայլ}}",
+        "tools": "{count, plural, one {առանց # գործիքի} other {առանց # գործիքների}}"
+      },
+      "write": "Գրեք դրանք",
+      "edit": "Փոխել",
       "wordsAbout": "Ձեր իսկ բառերով։ Դրանք կիրառվում են այս թեմայի յուրաքանչյուր հարցման համար՝ ամեն ինչի համար տրվածներից հետո։ Հաղորդագրության մեջ ձեր հարցումն առաջինն է։",
-      "example": "Պատասխանեք անգլերենով, կարճ նախադասություններով։ Գները միշտ առանց հարկի։"
+      "example": "Պատասխանեք անգլերենով, կարճ նախադասություններով։ Գները միշտ առանց հարկի։",
+      "wordsAboutSpace": "Յուրաքանչյուր անդամի Bragnan-ի համար, երբ նրանք աշխատում են այս տարածքում կամ գրում նրա խմբերում։ Դրանք ասում են, թե ինչպես պատասխանել։ Դրանք երբեք չեն ստիպում նրան ուղարկել, գնել կամ ջնջել որևէ բան, և յուրաքանչյուր անդամի սեփական ցանկություններն առաջինն են։",
+      "exampleSpace": "Հաճախորդներին դիմում ենք «դուք»-ով՝ քաղաքավարի։ Մեջբերեք ձեռնարկի էջը, որն օգտագործել եք։",
+      "noneSpace": "Յուրաքանչյուր անդամի Bragnan-ը այստեղ պատասխանում է ինչպես մնացած բոլոր տեղերում։",
+      "spaceInfo": "Ինչին է հետևում յուրաքանչյուր անդամի Bragnan-ը, երբ նրանք աշխատում են այս տարածքում։ Միայն դրա սեփականատերերն ու ադմինիստրատորներն են փոխում այն։"
     },
     "usual": {
       "keep": "Պահել հաջորդների համար",
@@ -75933,6 +77798,103 @@
         }
       }
     },
+    "people": {
+      "forMe": "Հրավերներ ձեզ համար",
+      "invitedYou": "{name} ձեզ հրավիրում է {place} որպես {role}։",
+      "thisInstance": "այս օրինակը",
+      "accept": "Ընդունել",
+      "decline": "Հրաժարվել",
+      "roleOf": "{name}-ի դերը",
+      "leave": "Դուրս գալ",
+      "removeWho": "Հեռացնել {name}-ին",
+      "roles": {
+        "owner": "Սեփականատեր",
+        "admin": "Ադմին",
+        "member": "Անդամ",
+        "viewer": "Դիտորդ"
+      },
+      "rolesInfo": {
+        "owner": "Ղեկավարում է այս տարածքը. կարող է անել ամեն ինչ դրանում և ընտրել նրա ադմինիստրատորներին։",
+        "admin": "Հրավիրում է մարդկանց, տալիս է նրանց դերեր և փոփոխում է այս տարածքի բովանդակությունը։",
+        "member": "Տեսնում և փոփոխում է այս տարածքի բովանդակությունը։",
+        "viewer": "Տեսնում է այս տարածքի բովանդակությունը, բայց չի կարող փոփոխել այն։"
+      },
+      "role": "Դեր",
+      "email": "Նրանց էլ. փոստը",
+      "createLink": "Ստեղծել հրավերի հղում",
+      "linkHelp": "Ուղարկեք այս հղումը նրանց։ Այն այլևս չի ցուցադրվի։",
+      "sent": "Սպասող հրավերներ",
+      "expires": "ժամկետը լրանում է {date}",
+      "revoke": "Հետարկել",
+      "sendEmail": "Ուղարկել նրանց հղումը էլ․ փոստով",
+      "sendEmailHelp": "Այս սերվերի ելքային էլ․ փոստից՝ ձեր լեզվով։ Դուք նաև տեսնում եք հղումը։",
+      "sendInvitation": "Ուղարկել հրավերը",
+      "emailSent": "Հրավերն ուղարկվել է {email} հասցեին։",
+      "emailNotSent": "Էլ․ նամակը չի ուղարկվել",
+      "linkToo": "Դուք կարող եք նաև ինքներդ տալ նրանց այս հղումը։ Այն այլևս չի ցուցադրվի։",
+      "inviteTo": "Հրավիրել ինչ-որ մեկին {name}",
+      "inviteShort": "Հրավիրել",
+      "inviteBy": "Ինչպես եք հրավիրում նրանց",
+      "byAccount": "Ինչ-որ մեկը այստեղից",
+      "byEmail": "Էլ. փոստով",
+      "person": "Ով",
+      "personAbout": "Մարդիկ, ովքեր հաշիվ ունեն այս ինստանսում։ Նրանց տեղեկացնում են Bragnan-ում, և նրանք միանում են միայն եթե ընդունեն։",
+      "personNone": "Այս անունով ոչ ոք չկա նրանց մեջ, ում կարող եք հրավիրել։ Հրավիրեք նրանց էլ. փոստով։",
+      "nobodyToFind": "Այստեղ ոչ ոք չկա, ում կարող եք հրավիրել անունով։ Հրավիրեք նրանց էլ. փոստով։ Դա աշխատում է նաև նրանց համար, ովքեր հաշիվ ունեն։",
+      "alreadyInvited": "արդեն հրավիրված",
+      "toldHere": "տեղեկացված Bragnan-ում",
+      "settings": "Կարգավորումներ",
+      "membersShort": "Անդամներ",
+      "onlyManagers": "Միայն այս տարածքի սեփականատերերը և ադմինները կարող են փոխել դրա կարգավորումները։",
+      "shareLink": "Կիսվել հղումով",
+      "done": "Արված է",
+      "cancel": "Չեղարկել",
+      "models": {
+        "title": "Մոդելի ընտրություն յուրաքանչյուր հաղորդագրության համար",
+        "info": "Այս տարածքում աշխատանքի համար։ Լռելյայն անջատված է; կիրառվում է նաև օրինակի կարգավորումը։",
+        "edit": "Փոխել",
+        "editWho": "Մոդելի ընտրություն {name}-ում",
+        "summary": {
+          "off": "Անջատված",
+          "all": "Ցանկացած մոդել",
+          "list": "{count, plural, one {# մոդել} other {# մոդել}}"
+        },
+        "mode": "Ով կարող է ընտրել",
+        "modes": {
+          "off": "Ոչ ոք",
+          "all": "Բոլորը, ցանկացած մոդել, որը կարող են օգտագործել",
+          "list": "Բոլորը, ցանկից"
+        },
+        "models": "Մոդելներ, որոնք կարելի է ընտրել",
+        "modelsRequired": "Անվանեք առնվազն մեկ մոդել։",
+        "save": "Պահպանել"
+      },
+      "sureLeave": {
+        "title": "Դուրս գալ {place}-ից?",
+        "what": "Այլևս չեք տեսնում այնտեղ կիսվածը։ Վերադառնալու համար պետք է նորից հրավիրվեք։",
+        "do": "Դուրս գալ"
+      },
+      "sureRemove": {
+        "title": "Հեռացնել {name}-ին?",
+        "what": "Նրանք այլևս մուտք չունեն {place}ի։",
+        "do": "Հեռացնել"
+      },
+      "sureRevoke": {
+        "title": "Հետ կանչել այս հրավերը?",
+        "what": "Նրա հղումն այլևս չի աշխատում։",
+        "do": "Հետ կանչել"
+      },
+      "sureRevokeHere": {
+        "title": "Չեղարկե՞լ {name}-ի հրավերը։",
+        "what": "Նրանք այլևս չեն կարող ընդունել այն։",
+        "do": "Չեղարկել"
+      },
+      "sureDecline": {
+        "title": "Մերժել {place}ի հրավերը?",
+        "what": "Հետագայում միանալու համար պետք է նորից հրավիրվեք։",
+        "do": "Մերժել"
+      }
+    },
     "spaces": {
       "title": "Ընդհանուր տարածքներ",
       "intro": "Ընդհանուր տարածքում մի քանի մարդ գրում են Bragnan-ին նույն զրույցում՝ իրենց կիսած ֆայլերով, առաջադրանքներով և աղյուսակներով։",
@@ -76977,7 +78939,8 @@
           "shared": "გვერდი, რომელიც თქვენთან გაზიარებულია"
         },
         "space": {
-          "answered": "პასუხი საერთო სივრცეში"
+          "answered": "პასუხი საერთო სივრცეში",
+          "invited": "მოწვევა საერთო სივრცეში"
         }
       },
       "places": {
@@ -77493,8 +79456,19 @@
       "save": "შენახვა",
       "chipOn": "Bragnan მიჰყვება ამ თემის ინსტრუქციებს. წაიკითხეთ ან შეცვალეთ ისინი.",
       "chipOff": "თქვით, როგორ უნდა უპასუხოს Bragnan-მა ამ თემში ამიერიდან.",
+      "facts": {
+        "model": "პასუხობს {model}-ით",
+        "files": "{count, plural, one {# ფაილი} other {# ფაილი}}",
+        "tools": "{count, plural, one {# ხელსაწყოს გარეშე} other {# ხელსაწყოს გარეშე}}"
+      },
+      "write": "დაწერეთ ისინი",
+      "edit": "შეცვლა",
       "wordsAbout": "თქვენივე სიტყვებით. ისინი ვრცელდება ამ თემის ყველა მოთხოვნაზე, ყველაფრისთვის მოცემული თქვენი ინსტრუქციების შემდეგ. შეტყობინებაში ნათქვამი უპირველესია.",
-      "example": "უპასუხე ინგლისურად, მოკლე წინადადებებით. ფასები ყოველთვის გადასახადის გარეშეა."
+      "example": "უპასუხე ინგლისურად, მოკლე წინადადებებით. ფასები ყოველთვის გადასახადის გარეშეა.",
+      "wordsAboutSpace": "ყველა წევრის Bragnan-ისთვის, როცა ისინი ამ სივრცეში მუშაობენ ან მის ჯგუფებში წერენ. ისინი ამბობენ, როგორ უნდა უპასუხოს: არასოდეს არ აძლევს მას რაიმეს გაგზავნის, ყიდვის ან წაშლის უფლებას და თითოეული წევრის საკუთარი სურვილები უპირველესია.",
+      "exampleSpace": "მომხმარებლებს თავაზიანად ვექცევით „თქვენ“-ით. მიუთითე სახელმძღვანელოს გვერდი, რომელიც გამოიყენე.",
+      "noneSpace": "თითოეული წევრის Bragnan აქ პასუხობს ისე, როგორც ყველგან.",
+      "spaceInfo": "რას მიჰყვება თითოეული წევრის Bragnan, როცა ისინი ამ სივრცეში მუშაობენ. მას მხოლოდ მისი მფლობელები და ადმინისტრატორები ცვლიან."
     },
     "usual": {
       "keep": "შემდგომებისთვის შენახვა",
@@ -80170,6 +82144,103 @@
         }
       }
     },
+    "people": {
+      "forMe": "მოწვევები თქვენთვის",
+      "invitedYou": "{name} გიწვევთ {place}-ში, როგორც {role}.",
+      "thisInstance": "ეს ინსტანცია",
+      "accept": "მიღება",
+      "decline": "უარყოფა",
+      "roleOf": "{name}-ის როლი",
+      "leave": "გამოსვლა",
+      "removeWho": "{name}-ის წაშლა",
+      "roles": {
+        "owner": "მფლობელი",
+        "admin": "ადმინი",
+        "member": "წევრი",
+        "viewer": "მაყურებელი"
+      },
+      "rolesInfo": {
+        "owner": "მართავს ამ სივრცეს: შეუძლია ყველაფერი გააკეთოს მასში და აირჩიოს მისი ადმინისტრატორები.",
+        "admin": "იწვევს ადამიანებს, ანიჭებს მათ როლებს და ცვლის რა არის ამ სივრცეში.",
+        "member": "ხედავს და ცვლის რა არის ამ სივრცეში.",
+        "viewer": "ხედავს რა არის ამ სივრცეში, მაგრამ ვერ ცვლის მას."
+      },
+      "role": "როლი",
+      "email": "მათი ელ.ფოსტა",
+      "createLink": "მოწვევის ბმულის შექმნა",
+      "linkHelp": "გაუგზავნეთ ეს ბმული მათ. ის აღარ გამოჩნდება.",
+      "sent": "მოლოდინში მყოფი მოწვევები",
+      "expires": "ვადა გასდის {date}",
+      "revoke": "გაუქმება",
+      "sendEmail": "გაუგზავნეთ მათ ბმული ელფოსტით",
+      "sendEmailHelp": "ამ სერვერის გამავალი ელფოსტიდან, თქვენს ენაზე. თქვენც ხედავთ ბმულს.",
+      "sendInvitation": "გაგზავნეთ მოწვევა",
+      "emailSent": "მოწვევა გაიგზავნა {email}-ზე.",
+      "emailNotSent": "ელფოსტა არ გაიგზავნა",
+      "linkToo": "თქვენ ასევე შეგიძლიათ თავად მისცეთ მათ ეს ბმული. ის აღარ გამოჩნდება.",
+      "inviteTo": "ვინმეს მოწვევა {name}-ში",
+      "inviteShort": "მოწვევა",
+      "inviteBy": "როგორ მოიწვევთ მათ",
+      "byAccount": "ვინმე აქ",
+      "byEmail": "ელფოსტით",
+      "person": "ვინ",
+      "personAbout": "ადამიანები, რომლებსაც აქვთ ანგარიში ამ ინსტანციაზე. მათ ეცნობებათ Bragnan-ში და შემოგვერთვებიან მხოლოდ იმ შემთხვევაში, თუ მიიღებენ მოწვევას.",
+      "personNone": "ამ სახელით არავინ არის მათ შორის, ვინც შეგიძლიათ მოიწვიოთ. მოიწვიეთ ისინი ელფოსტით.",
+      "nobodyToFind": "აქ არავინ არის, ვინც სახელით შეგიძლიათ მოიწვიოთ. მოიწვიეთ ისინი ელფოსტით: ეს მუშაობს მათთვისაც, ვისაც ანგარიში აქვს.",
+      "alreadyInvited": "უკვე მოწვეულია",
+      "toldHere": "ეცნობება Bragnan-ში",
+      "settings": "პარამეტრები",
+      "membersShort": "წევრები",
+      "onlyManagers": "ამ სივრცის პარამეტრების შეცვლა მხოლოდ მფლობელებსა და ადმინებს შეუძლიათ.",
+      "shareLink": "ბმულის გაზიარება",
+      "done": "მზადაა",
+      "cancel": "გაუქმება",
+      "models": {
+        "title": "მოდელის არჩევა თითოეული შეტყობინებისთვის",
+        "info": "ამ სივრცეში მუშაობისთვის. ნაგულისხმევად გამორთულია; ინსტანციის პარამეტრიც მოქმედებს.",
+        "edit": "შეცვლა",
+        "editWho": "მოდელის არჩევა {name}-ში",
+        "summary": {
+          "off": "გამორთულია",
+          "all": "ნებისმიერი მოდელი",
+          "list": "{count, plural, one {# მოდელი} other {# მოდელი}}"
+        },
+        "mode": "ვის შეუძლია არჩევა",
+        "modes": {
+          "off": "არავის",
+          "all": "ყველას, ნებისმიერი მოდელი, რომლის გამოყენებაც შეუძლიათ",
+          "list": "ყველას, სიიდან"
+        },
+        "models": "მოდელები, რომელთა არჩევაც შესაძლებელია",
+        "modelsRequired": "მიუთითეთ მინიმუმ ერთი მოდელი.",
+        "save": "შენახვა"
+      },
+      "sureLeave": {
+        "title": "დატოვება {place}?",
+        "what": "Bragnan-С?",
+        "do": "Bragnan-С?"
+      },
+      "sureRemove": {
+        "title": "წაშლა {name}?",
+        "what": "მათ აღარ აქვთ წვდომა {place}-ზე.",
+        "do": "Bragnan-С?"
+      },
+      "sureRevoke": {
+        "title": "Bragnan-С?",
+        "what": "Bragnan-С?",
+        "do": "Bragnan-С?"
+      },
+      "sureRevokeHere": {
+        "title": "გააუქმოთ {name}-ის მოწვევა?",
+        "what": "მათ მოწვევის მიღება აღარ შეეძლებათ.",
+        "do": "გაუქმება"
+      },
+      "sureDecline": {
+        "title": "უარის თქმა მოწვევაზე {place}?",
+        "what": "Bragnan-С?",
+        "do": "Bragnan-С?"
+      }
+    },
     "spaces": {
       "title": "საერთო სივრცეები",
       "intro": "საერთო სივრცეში რამდენიმე ადამიანი წერს Bragnan-ს ერთსა და იმავე საუბარში, მათ მიერ გაზიარებული ფაილებით, დავალებებითა და ცხრილებით.",
@@ -81214,7 +83285,8 @@
           "shared": "Sizinle paylaşılan bir sayfa"
         },
         "space": {
-          "answered": "Paylaşılan bir alanda yanıt"
+          "answered": "Paylaşılan bir alanda yanıt",
+          "invited": "Paylaşılan bir alana davet"
         }
       },
       "places": {
@@ -81730,8 +83802,19 @@
       "save": "Kaydet",
       "chipOn": "Bragnan bu konudaki talimatları izler. Okuyun veya değiştirin.",
       "chipOff": "Bragnan'ın bu konuda bundan sonra nasıl yanıt vermesi gerektiğini söyleyin.",
+      "facts": {
+        "model": "{model} ile yanıtlar",
+        "files": "{count, plural, one {# dosya} other {# dosya}}",
+        "tools": "{count, plural, one {# araç olmadan} other {# araç olmadan}}"
+      },
+      "write": "Yazın",
+      "edit": "Değiştir",
       "wordsAbout": "Kendi kelimelerinizle. Bu konunun her isteğine, her şey için verdiğiniz talimatlardan sonra uygulanır. Bir mesajda sorduğunuz şey önce gelir.",
-      "example": "İngilizce, kısa cümlelerle yanıtlayın. Fiyatlar her zaman vergisizdir."
+      "example": "İngilizce, kısa cümlelerle yanıtlayın. Fiyatlar her zaman vergisizdir.",
+      "wordsAboutSpace": "Her üyenin Bragnan'ı için, bu alanda çalıştığında veya gruplarında yazdığında. Nasıl yanıtlanacağını söylerler: asla bir şey göndermesine, satın almasına veya silmesine neden olmazlar ve her üyenin kendi istekleri önce gelir.",
+      "exampleSpace": "Müşterilere “siz” diye nazikçe hitap ederiz. Kullandığınız kılavuzun sayfasını belirtin.",
+      "noneSpace": "Her üyenin Bragnan'ı burada da her yerdeki gibi yanıtlar.",
+      "spaceInfo": "Her üyenin Bragnan'ının bu alanda çalışırken izledikleri. Bunu yalnızca alanın sahipleri ve yöneticileri değiştirir."
     },
     "usual": {
       "keep": "Sonrakiler için sakla",
@@ -84407,6 +86490,103 @@
         }
       }
     },
+    "people": {
+      "forMe": "Sizin için davetler",
+      "invitedYou": "{name} sizi {place} adlı yere {role} olarak davet ediyor.",
+      "thisInstance": "bu örnek",
+      "accept": "Kabul et",
+      "decline": "Reddet",
+      "roleOf": "{name} rolü",
+      "leave": "Ayrıl",
+      "removeWho": "{name} kaldır",
+      "roles": {
+        "owner": "Sahip",
+        "admin": "Yönetici",
+        "member": "Üye",
+        "viewer": "İzleyici"
+      },
+      "rolesInfo": {
+        "owner": "Bu alanı yönetir: her şeyi yapabilir ve yöneticilerini seçebilir.",
+        "admin": "Kişileri davet eder, roller verir ve bu alandaki içeriği değiştirir.",
+        "member": "Bu alandaki içeriği görür ve değiştirir.",
+        "viewer": "Bu alandaki içeriği görür ancak değiştiremez."
+      },
+      "role": "Rol",
+      "email": "E-postası",
+      "createLink": "Davet bağlantısı oluştur",
+      "linkHelp": "Bu bağlantıyı onlara gönderin. Tekrar gösterilmeyecek.",
+      "sent": "Bekleyen davetler",
+      "expires": "{date} tarihinde sona erer",
+      "revoke": "İptal et",
+      "sendEmail": "Onlara bağlantıyı e-posta ile gönderin",
+      "sendEmailHelp": "Bu sunucunun giden e-postasından, sizin dilinizde. Bağlantıyı siz de görürsünüz.",
+      "sendInvitation": "Davetiye gönderin",
+      "emailSent": "Davetiye {email} adresine gönderildi.",
+      "emailNotSent": "E-posta gönderilmedi",
+      "linkToo": "Bu bağlantıyı onlara kendiniz de verebilirsiniz. Bir daha gösterilmeyecek.",
+      "inviteTo": "{name} alanına birini davet et",
+      "inviteShort": "Davet et",
+      "inviteBy": "Nasıl davet edeceksiniz",
+      "byAccount": "Buradan biri",
+      "byEmail": "E-posta ile",
+      "person": "Kim",
+      "personAbout": "Bu örnekte hesabı olan kişiler. Bragnan'da bilgilendirilirler ve yalnızca kabul ederlerse katılırlar.",
+      "personNone": "Davet edebileceğiniz kişiler arasında bu isimde kimse yok. Onu e-posta ile davet edin.",
+      "nobodyToFind": "Burada adıyla davet edebileceğiniz kimse yok. Onu e-posta ile davet edin: bu, hesabı olanlar için de işe yarar.",
+      "alreadyInvited": "zaten davet edildi",
+      "toldHere": "Bragnan'da bilgilendirildi",
+      "settings": "Ayarlar",
+      "membersShort": "Üyeler",
+      "onlyManagers": "Bu alanın ayarlarını yalnızca sahipleri ve yöneticileri değiştirebilir.",
+      "shareLink": "Bağlantıyı paylaş",
+      "done": "Tamam",
+      "cancel": "İptal",
+      "models": {
+        "title": "Mesaj başına model seçme",
+        "info": "Bu alandaki çalışma için. Varsayılan olarak kapalı; örnek ayarı da geçerlidir.",
+        "edit": "Değiştir",
+        "editWho": "{name} içinde model seçme",
+        "summary": {
+          "off": "Kapalı",
+          "all": "Herhangi bir model",
+          "list": "{count, plural, one {# model} other {# model}}"
+        },
+        "mode": "Kimler seçebilir",
+        "modes": {
+          "off": "Hiç kimse",
+          "all": "Herkes, kullanabilecekleri herhangi bir model",
+          "list": "Herkes, bir listeden"
+        },
+        "models": "Seçilebilecek modeller",
+        "modelsRequired": "En az bir model adı verin.",
+        "save": "Kaydet"
+      },
+      "sureLeave": {
+        "title": "{place} terk edilsin mi?",
+        "what": "Orada paylaşılanları artık görmezsiniz. Geri gelmek için tekrar davet edilmeniz gerekir.",
+        "do": "Ayrılın"
+      },
+      "sureRemove": {
+        "title": "{name} kaldırılsın mı?",
+        "what": "Artık {place}'e erişimleri yok.",
+        "do": "Kaldırın"
+      },
+      "sureRevoke": {
+        "title": "Bu davet iptal edilsin mi?",
+        "what": "Bağlantısı artık çalışmaz.",
+        "do": "İptal edin"
+      },
+      "sureRevokeHere": {
+        "title": "{name} daveti iptal edilsin mi?",
+        "what": "Artık daveti kabul edemez.",
+        "do": "İptal et"
+      },
+      "sureDecline": {
+        "title": "{place} daveti reddedilsin mi?",
+        "what": "Daha sonra katılmak için tekrar davet edilmeniz gerekir.",
+        "do": "Reddedin"
+      }
+    },
     "spaces": {
       "title": "Paylaşılan alanlar",
       "intro": "Paylaşılan bir alanda birkaç kişi, paylaştıkları dosyalar, görevler ve tablolarla aynı konuşmada Bragnan'a yazar.",
@@ -85451,7 +87631,8 @@
           "shared": "Страница, которой с вами поделились"
         },
         "space": {
-          "answered": "Ответ в общем пространстве"
+          "answered": "Ответ в общем пространстве",
+          "invited": "Приглашение в общее пространство"
         }
       },
       "places": {
@@ -85967,8 +88148,19 @@
       "save": "Сохранить",
       "chipOn": "Bragnan следует инструкциям в этой теме. Прочитайте или измените их.",
       "chipOff": "Скажите, как Bragnan должен отвечать в этой теме с этого момента.",
+      "facts": {
+        "model": "отвечает с помощью {model}",
+        "files": "{count, plural, one {# файл} few {# файла} many {# файлов} other {# файла}}",
+        "tools": "{count, plural, one {без # инструмента} few {без # инструментов} many {без # инструментов} other {без # инструмента}}"
+      },
+      "write": "Написать их",
+      "edit": "Изменить",
       "wordsAbout": "Своими словами. Они применяются к каждому запросу этой темы после тех, что вы задали для всего. То, что вы просите в сообщении, важнее.",
-      "example": "Отвечайте по-английски, короткими предложениями. Цены всегда без налога."
+      "example": "Отвечайте по-английски, короткими предложениями. Цены всегда без налога.",
+      "wordsAboutSpace": "Для Bragnan каждого участника, когда тот работает в этом пространстве или пишет в его группах. Они определяют, как отвечать: они никогда не заставляют его отправлять, покупать или удалять что-либо, и пожелания каждого участника важнее.",
+      "exampleSpace": "Мы вежливо обращаемся к клиентам на «вы». Указывайте страницу руководства, которую использовали.",
+      "noneSpace": "Bragnan каждого участника отвечает здесь так же, как везде.",
+      "spaceInfo": "Чему следует Bragnan каждого участника, когда тот работает в этом пространстве. Изменяют это только его владельцы и администраторы."
     },
     "usual": {
       "keep": "Сохранить для следующих",
@@ -88644,6 +90836,103 @@
         }
       }
     },
+    "people": {
+      "forMe": "Приглашения для вас",
+      "invitedYou": "{name} приглашает вас в {place} в роли {role}.",
+      "thisInstance": "этот экземпляр",
+      "accept": "Принять",
+      "decline": "Отклонить",
+      "roleOf": "Роль {name}",
+      "leave": "Покинуть",
+      "removeWho": "Удалить {name}",
+      "roles": {
+        "owner": "Владелец",
+        "admin": "Администратор",
+        "member": "Участник",
+        "viewer": "Зритель"
+      },
+      "rolesInfo": {
+        "owner": "Управляет этим пространством: может делать в нём всё и выбирать его администраторов.",
+        "admin": "Приглашает людей, назначает им роли и изменяет содержимое этого пространства.",
+        "member": "Видит и изменяет содержимое этого пространства.",
+        "viewer": "Видит содержимое этого пространства, но не может его изменять."
+      },
+      "role": "Роль",
+      "email": "Его email",
+      "createLink": "Создать ссылку-приглашение",
+      "linkHelp": "Отправьте эту ссылку ему. Она больше не будет показана.",
+      "sent": "Ожидающие приглашения",
+      "expires": "истекает {date}",
+      "revoke": "Отозвать",
+      "sendEmail": "Отправить им ссылку по электронной почте",
+      "sendEmailHelp": "С исходящей почты этого сервера, на вашем языке. Вы тоже видите ссылку.",
+      "sendInvitation": "Отправить приглашение",
+      "emailSent": "Приглашение отправлено на {email}.",
+      "emailNotSent": "Письмо не было отправлено",
+      "linkToo": "Вы также можете передать эту ссылку самостоятельно. Она больше не будет показана.",
+      "inviteTo": "Пригласить кого-нибудь в {name}",
+      "inviteShort": "Пригласить",
+      "inviteBy": "Как вы приглашаете",
+      "byAccount": "Кого-то отсюда",
+      "byEmail": "По электронной почте",
+      "person": "Кого",
+      "personAbout": "Люди, у которых есть учётная запись на этом экземпляре. Им сообщают в Bragnan, и они присоединяются, только если примут приглашение.",
+      "personNone": "Среди тех, кого вы можете пригласить, нет никого с таким именем. Пригласите этого человека по электронной почте.",
+      "nobodyToFind": "Здесь нет никого, кого вы можете пригласить по имени. Пригласите этого человека по электронной почте: это работает и для тех, у кого есть учётная запись.",
+      "alreadyInvited": "уже приглашён",
+      "toldHere": "сообщено в Bragnan",
+      "settings": "Настройки",
+      "membersShort": "Участники",
+      "onlyManagers": "Только владельцы и администраторы этого пространства могут менять его настройки.",
+      "shareLink": "Поделиться ссылкой",
+      "done": "Готово",
+      "cancel": "Отмена",
+      "models": {
+        "title": "Выбор модели для каждого сообщения",
+        "info": "Для работы в этом пространстве. По умолчанию отключено; также применяются настройки экземпляра.",
+        "edit": "Изменить",
+        "editWho": "Выбор модели в {name}",
+        "summary": {
+          "off": "Отключено",
+          "all": "Любая модель",
+          "list": "{count, plural, one {# модель} few {# модели} many {# моделей} other {# модели}}"
+        },
+        "mode": "Кто может выбирать",
+        "modes": {
+          "off": "Никто",
+          "all": "Все, любую доступную модель",
+          "list": "Все, из списка"
+        },
+        "models": "Модели, которые можно выбрать",
+        "modelsRequired": "Укажите хотя бы одну модель.",
+        "save": "Сохранить"
+      },
+      "sureLeave": {
+        "title": "Покинуть {place}?",
+        "what": "Вы больше не будете видеть то, чем там делятся. Чтобы вернуться, вас нужно будет снова пригласить.",
+        "do": "Покинуть"
+      },
+      "sureRemove": {
+        "title": "Удалить {name}?",
+        "what": "Они больше не будут иметь доступ к {place}.",
+        "do": "Удалить"
+      },
+      "sureRevoke": {
+        "title": "Отозвать это приглашение?",
+        "what": "Его ссылка больше не будет работать.",
+        "do": "Отозвать"
+      },
+      "sureRevokeHere": {
+        "title": "Отозвать приглашение для {name}?",
+        "what": "Приглашение больше нельзя будет принять.",
+        "do": "Отозвать"
+      },
+      "sureDecline": {
+        "title": "Отклонить приглашение в {place}?",
+        "what": "Чтобы присоединиться позже, вас нужно будет снова пригласить.",
+        "do": "Отклонить"
+      }
+    },
     "spaces": {
       "title": "Общие пространства",
       "intro": "В общем пространстве несколько человек пишут ассистенту Bragnan в одном разговоре, с файлами, задачами и таблицами, которыми они делятся.",
@@ -89688,7 +91977,8 @@
           "shared": "Сторінка, якою з вами поділилися"
         },
         "space": {
-          "answered": "Відповідь у спільному просторі"
+          "answered": "Відповідь у спільному просторі",
+          "invited": "Запрошення до спільного простору"
         }
       },
       "places": {
@@ -90204,8 +92494,19 @@
       "save": "Зберегти",
       "chipOn": "Bragnan дотримується інструкцій у цій темі. Прочитати або змінити їх.",
       "chipOff": "Скажіть, як Bragnan має відповідати в цій темі відтепер.",
+      "facts": {
+        "model": "відповідає за допомогою {model}",
+        "files": "{count, plural, one {# файл} few {# файли} many {# файлів} other {# файлу}}",
+        "tools": "{count, plural, one {без # інструмента} few {без # інструментів} many {без # інструментів} other {без # інструмента}}"
+      },
+      "write": "Напишіть їх",
+      "edit": "Змінити",
       "wordsAbout": "Своїми словами. Вони застосовуються до кожного запиту цієї теми після тих, що ви дали для всього. Те, що ви просите в повідомленні, має пріоритет.",
-      "example": "Відповідайте англійською, короткими реченнями. Ціни завжди без податку."
+      "example": "Відповідайте англійською, короткими реченнями. Ціни завжди без податку.",
+      "wordsAboutSpace": "Для Bragnan кожного учасника, коли учасники працюють у цьому просторі або пишуть у його групах. Ці інструкції визначають, як відповідати: вони ніколи не змушують його надсилати, купувати або видаляти щось, і власні побажання кожного учасника мають пріоритет.",
+      "exampleSpace": "Ми звертаємося до клієнтів на «ви». Цитуйте сторінку посібника, яку використали.",
+      "noneSpace": "Bragnan кожного учасника відповідає тут так само, як і всюди.",
+      "spaceInfo": "Те, чого дотримується Bragnan кожного учасника, коли учасники працюють у цьому просторі. Змінюють це лише його власники та адміністратори."
     },
     "usual": {
       "keep": "Зберегти для наступних",
@@ -92879,6 +95180,103 @@
           "what": "Її адреса перестане працювати для всіх. Якщо ви знову опублікуєте сторінку в інтернеті, вона отримає іншу адресу.",
           "do": "Прибрати з інтернету"
         }
+      }
+    },
+    "people": {
+      "forMe": "Запрошення для вас",
+      "invitedYou": "{name} запрошує вас до {place} як {role}.",
+      "thisInstance": "цей екземпляр",
+      "accept": "Прийняти",
+      "decline": "Відхилити",
+      "roleOf": "Роль {name}",
+      "leave": "Покинути",
+      "removeWho": "Видалити {name}",
+      "roles": {
+        "owner": "Власник",
+        "admin": "Адмін",
+        "member": "Учасник",
+        "viewer": "Переглядач"
+      },
+      "rolesInfo": {
+        "owner": "Керує цим простором: може робити все в ньому та обирати його адміністраторів.",
+        "admin": "Запрошує людей, надає їм ролі та змінює вміст цього простору.",
+        "member": "Бачить і змінює вміст цього простору.",
+        "viewer": "Бачить вміст цього простору, але не може його змінювати."
+      },
+      "role": "Роль",
+      "email": "Їхня електронна пошта",
+      "createLink": "Створити посилання для запрошення",
+      "linkHelp": "Надішліть це посилання цій людині. Воно більше не буде показане.",
+      "sent": "Очікувані запрошення",
+      "expires": "діє до {date}",
+      "revoke": "Відкликати",
+      "sendEmail": "Надіслати їм посилання електронною поштою",
+      "sendEmailHelp": "З вихідної пошти цього сервера, вашою мовою. Ви також бачите посилання.",
+      "sendInvitation": "Надіслати запрошення",
+      "emailSent": "Запрошення надіслано на {email}.",
+      "emailNotSent": "Електронний лист не надіслано",
+      "linkToo": "Ви також можете передати їм це посилання самостійно. Воно більше не буде показано.",
+      "inviteTo": "Запросити когось до {name}",
+      "inviteShort": "Запросити",
+      "inviteBy": "Як ви їх запрошуєте",
+      "byAccount": "Хтось із цього сервісу",
+      "byEmail": "Електронною поштою",
+      "person": "Хто",
+      "personAbout": "Люди, які мають обліковий запис на цьому сервері. Їм повідомляють у Bragnan, і вони приєднуються, лише якщо погодяться.",
+      "personNone": "Серед тих, кого ви можете запросити, немає нікого з таким ім’ям. Запросіть їх електронною поштою.",
+      "nobodyToFind": "Тут немає нікого, кого ви можете запросити за ім’ям. Запросіть їх електронною поштою: це працює й для тих, хто має обліковий запис.",
+      "alreadyInvited": "уже запрошено",
+      "toldHere": "повідомлено в Bragnan",
+      "settings": "Налаштування",
+      "membersShort": "Учасники",
+      "onlyManagers": "Лише власники та адміністратори цього простору можуть змінювати його налаштування.",
+      "shareLink": "Поділитися посиланням",
+      "done": "Готово",
+      "cancel": "Скасувати",
+      "models": {
+        "title": "Вибір моделі для кожного повідомлення",
+        "info": "Для роботи в цьому просторі. Вимкнено за замовчуванням; також застосовується налаштування екземпляра.",
+        "edit": "Змінити",
+        "editWho": "Вибір моделі в {name}",
+        "summary": {
+          "off": "Вимкнено",
+          "all": "Будь-яка модель",
+          "list": "{count, plural, one {# модель} few {# моделі} many {# моделей} other {# моделі}}"
+        },
+        "mode": "Хто може вибирати",
+        "modes": {
+          "off": "Ніхто",
+          "all": "Усі, будь-яку модель, яку вони можуть використовувати",
+          "list": "Усі, зі списку"
+        },
+        "models": "Моделі, які можна вибрати",
+        "modelsRequired": "Вкажіть принаймні одну модель.",
+        "save": "Зберегти"
+      },
+      "sureLeave": {
+        "title": "Покинути {place}?",
+        "what": "Ви більше не бачите, що там поширюється. Щоб повернутися, вас мають запросити знову.",
+        "do": "Покинути"
+      },
+      "sureRemove": {
+        "title": "Видалити {name}?",
+        "what": "Вони більше не мають доступу до {place}.",
+        "do": "Видалити"
+      },
+      "sureRevoke": {
+        "title": "Відкликати це запрошення?",
+        "what": "Його посилання більше не працює.",
+        "do": "Відкликати"
+      },
+      "sureRevokeHere": {
+        "title": "Відкликати запрошення для {name}?",
+        "what": "Вони більше не зможуть його прийняти.",
+        "do": "Відкликати"
+      },
+      "sureDecline": {
+        "title": "Відхилити запрошення до {place}?",
+        "what": "Щоб приєднатися пізніше, вас мають запросити знову.",
+        "do": "Відхилити"
       }
     },
     "spaces": {

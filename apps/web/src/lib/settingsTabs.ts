@@ -288,7 +288,7 @@ export const settingsTabs: SettingsTab[] = [
     panel: "admin",
     needs: "people",
     icon: IconUserCog,
-    search: ["accounts"],
+    search: ["accounts", "options.units.people_found"],
   },
   {
     id: "subscription",

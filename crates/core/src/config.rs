@@ -302,6 +302,49 @@ pub enum DictationBy {
     Provider,
 }
 
+/// Whom a person finds by name when they invite into a shared space they run (ADR-0302). A role with `find_people` or
+/// `people` finds everyone, whatever this says.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum PeopleFound {
+    /// Those they invited here, and the members of the spaces they made.
+    #[default]
+    Invited,
+    /// Also the members of every space they are in.
+    Spaces,
+    Everyone,
+    /// Nobody: people are invited by their address.
+    Nobody,
+}
+
+impl PeopleFound {
+    pub const ALL: &'static [&'static str] = &["invited", "spaces", "everyone", "nobody"];
+
+    /// Its name in the settings and for the database.
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            PeopleFound::Invited => "invited",
+            PeopleFound::Spaces => "spaces",
+            PeopleFound::Everyone => "everyone",
+            PeopleFound::Nobody => "nobody",
+        }
+    }
+
+    fn read(get: impl Fn(&str) -> Option<String>) -> Result<Self, ConfigError> {
+        Ok(match get("BRAGNAN_PEOPLE_FOUND").as_deref().map(str::trim) {
+            None | Some("" | "invited") => PeopleFound::Invited,
+            Some("spaces") => PeopleFound::Spaces,
+            Some("everyone") => PeopleFound::Everyone,
+            Some("nobody") => PeopleFound::Nobody,
+            Some(_) => {
+                return Err(ConfigError::Invalid {
+                    key: "BRAGNAN_PEOPLE_FOUND",
+                    reason: format!("must be one of {}", Self::ALL.join(", ")),
+                });
+            }
+        })
+    }
+}
+
 impl Dictation {
     pub const BY: &'static [&'static str] = &["device", "server", "provider"];
 
@@ -526,6 +569,8 @@ pub struct Config {
     /// Whether private conversations have a card among the others (`BRAGNAN_PRIVATE_LISTED`, `on` or `off`):
     /// each person can still hide theirs.
     pub private_listed: bool,
+    /// Whom people find by name when they invite (ADR-0302).
+    pub people_found: PeopleFound,
     /// Whether people may have their devices listen for a phrase (`BRAGNAN_WAKE_PHRASE`, `on` or `off`).
     pub wake_phrase: bool,
     /// What writes down what people say, for who chose nothing (ADR-0287).
@@ -1907,6 +1952,7 @@ impl Config {
             }
         };
         let dictation = Dictation::read(&get)?;
+        let people_found = PeopleFound::read(&get)?;
         let wake_phrase = match get("BRAGNAN_WAKE_PHRASE").as_deref().map(str::trim) {
             None | Some("" | "on") => true,
             Some("off") => false,
@@ -2309,6 +2355,7 @@ impl Config {
             memory_daily,
             private_hours,
             private_listed,
+            people_found,
             wake_phrase,
             dictation,
             features,

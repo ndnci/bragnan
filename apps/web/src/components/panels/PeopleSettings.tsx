@@ -1,8 +1,10 @@
 "use client";
 
+import { useDebouncedValue } from "@mantine/hooks";
 import { Anchor, Button, Checkbox, Loader, SegmentedControl, TextInput, Tooltip } from "@mantine/core";
 import { Alert } from "@/components/Alert";
 import {
+  IconBell,
   IconClock,
   IconCopy,
   IconLink,
@@ -13,6 +15,7 @@ import {
   IconPencil,
   IconPlus,
   IconRefresh,
+  IconSettings,
   IconUser,
   IconUserPlus,
   IconUsersGroup,
@@ -25,6 +28,8 @@ import {
   useAcceptMyInvitation,
   useCreateInvitation,
   useCreateWorkspace,
+  useFoundPeople,
+  useInvitePerson,
   useMe,
   useMyInvitations,
   useNotificationSettings,
@@ -35,6 +40,7 @@ import {
   useSentInvitations,
   useSetMemberRole,
   useWorkspaceMembers,
+  type FoundPerson,
   type Invitation,
   type NewInvitation,
 } from "@/lib/api";
@@ -45,6 +51,7 @@ import { useSure } from "@/lib/useSure";
 import { Avatar } from "../Avatar";
 import { DisabledReason, Fact, InfoBadge, SubmitButton, Explained } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
+import { Notice } from "../Notice";
 import { GuidanceLine } from "./Guidance";
 import { WorkspaceModelChoice } from "./ModelChoiceSettings";
 import { WorkspaceIcon, useWorkspaceLabel } from "../WorkspaceIcon";
@@ -57,6 +64,9 @@ const ROLES = ["admin", "member", "viewer"] as const;
 const card = "flex flex-col gap-3 rounded-2xl border border-line bg-bg p-4";
 
 type Workspace = WorkspaceLook;
+
+/** Who an invitation is for: the name of somebody who was found here, whose address stays theirs. */
+const whom = (i: Invitation) => i.invitee_name ?? i.email ?? "";
 
 /**
  * People (B-012): the personal workspace and the shared ones, their names, icons, members and
@@ -251,7 +261,12 @@ export function Space({ workspace, me }: { workspace: Workspace; me: string }) {
   const tw = useTranslations("workspaces");
   const label = useWorkspaceLabel();
   const notify = useNotify();
+  const tips = useTranslations("tips.people");
   const [editing, setEditing] = useState(false);
+  const [setting, setSetting] = useState(false);
+  const [inviting, setInviting] = useState(false);
+  // Each time it is opened, the window begins again.
+  const [times, setTimes] = useState(0);
   const name = label(workspace);
   const personal = workspace.kind === "personal";
   const members = useWorkspaceMembers(personal ? "" : workspace.id);
@@ -282,25 +297,72 @@ export function Space({ workspace, me }: { workspace: Workspace; me: string }) {
         {!personal && (
           <span className="text-xs text-muted">{t("yourRole", { role: t(`roles.${workspace.role}`) })}</span>
         )}
-        <DisabledReason className="ms-auto inline-flex" reason={canManage ? null : tw("onlyManagers")}>
-          <Button
-            size="compact-xs"
-            variant="subtle"
-            color="gray"
-            leftSection={<IconPencil size={14} aria-hidden="true" />}
-            aria-label={tw("editWho", { name })}
-            disabled={!canManage}
-            onClick={() => setEditing(true)}
-          >
-            {tw("edit")}
-          </Button>
-        </DisabledReason>
+        <span className="ms-auto flex flex-wrap items-center gap-1">
+          {!personal && canManage && (
+            <Explained info={tips("invite")}>
+              <Button
+                size="compact-xs"
+                variant="light"
+                leftSection={<IconUserPlus size={14} aria-hidden="true" />}
+                aria-label={t("inviteTo", { name })}
+                onClick={() => {
+                  setTimes(times + 1);
+                  setInviting(true);
+                }}
+              >
+                {t("inviteShort")}
+              </Button>
+            </Explained>
+          )}
+          {!personal && (
+            <Explained info={tips("settings")}>
+              <Button
+                size="compact-xs"
+                variant="subtle"
+                color="gray"
+                leftSection={<IconSettings size={14} aria-hidden="true" />}
+                aria-label={t("settingsOf", { name })}
+                onClick={() => setSetting(true)}
+              >
+                {t("settings")}
+              </Button>
+            </Explained>
+          )}
+          <DisabledReason reason={canManage ? null : tw("onlyManagers")}>
+            <Button
+              size="compact-xs"
+              variant="subtle"
+              color="gray"
+              leftSection={<IconPencil size={14} aria-hidden="true" />}
+              aria-label={tw("editWho", { name })}
+              disabled={!canManage}
+              onClick={() => setEditing(true)}
+            >
+              {tw("edit")}
+            </Button>
+          </DisabledReason>
+        </span>
       </div>
       <FormModal opened={editing} onClose={() => setEditing(false)} title={tw("editWho", { name })} size="md">
         <WorkspaceForm workspace={workspace} onDone={() => setEditing(false)} />
       </FormModal>
-      {!personal && <WorkspaceModelChoice workspace={workspace} />}
-      {!personal && <GuidanceLine place={{ kind: "space", id: workspace.id }} name={name} />}
+      {!personal && (
+        <FormModal
+          opened={setting}
+          onClose={() => setSetting(false)}
+          title={t("settingsOf", { name })}
+          size="lg"
+        >
+          {!canManage && <Notice>{t("onlyManagers")}</Notice>}
+          <div className="flex flex-col gap-4 [&>:first-child]:border-t-0 [&>:first-child]:pt-0">
+            <WorkspaceModelChoice workspace={workspace} />
+            <GuidanceLine place={{ kind: "space", id: workspace.id }} name={name} />
+          </div>
+        </FormModal>
+      )}
+      {!personal && canManage && (
+        <InviteWindow key={times} space={workspace} opened={inviting} onClose={() => setInviting(false)} />
+      )}
       {personal ? null : members.isLoading ? (
         <Loader size="xs" />
       ) : (
@@ -387,6 +449,164 @@ export function Space({ workspace, me }: { workspace: Workspace; me: string }) {
   );
 }
 
+/** Inviting into one space (ADR-0302): somebody who has an account here, found by name, or anybody by their address. */
+function InviteWindow({
+  space,
+  opened,
+  onClose,
+}: {
+  space: Workspace;
+  opened: boolean;
+  onClose: () => void;
+}) {
+  const t = useTranslations("people");
+  const me = useMe().data;
+  const byEmail = useNotificationSettings().data?.available.email;
+  const [by, setBy] = useState<"account" | "email">("account");
+  const [created, setCreated] = useState<NewInvitation | null>(null);
+  return (
+    <FormModal
+      opened={opened}
+      onClose={onClose}
+      title={t("inviteTo", { name: space.name })}
+      guarded={created !== null}
+    >
+      {created ? (
+        <CreatedLink created={created} onDone={onClose} />
+      ) : (
+        <div className="flex flex-col gap-4">
+          <SegmentedControl
+            fullWidth
+            aria-label={t("inviteBy")}
+            value={by}
+            onChange={(v) => setBy(v === "email" ? "email" : "account")}
+            data={[
+              { value: "account", label: t("byAccount") },
+              { value: "email", label: t("byEmail") },
+            ]}
+          />
+          {by === "account" ? (
+            <InviteAccount space={space} onDone={onClose} onEmail={() => setBy("email")} />
+          ) : (
+            <InviteForm
+              space={space}
+              shared={[space]}
+              instanceAdmin={!!me && can(me.role, "people")}
+              byEmail={byEmail}
+              setsUpEmail={!!me && can(me.role, "connections")}
+              onCreated={setCreated}
+              onCancel={onClose}
+            />
+          )}
+        </div>
+      )}
+    </FormModal>
+  );
+}
+
+/** Somebody of this instance, by name: whom it finds is decided by the server, and their address is never shown. */
+function InviteAccount({
+  space,
+  onDone,
+  onEmail,
+}: {
+  space: Workspace;
+  onDone: () => void;
+  onEmail: () => void;
+}) {
+  const t = useTranslations("people");
+  const tips = useTranslations("tips.people");
+  const tc = useTranslations();
+  const notify = useNotify();
+  const invite = useInvitePerson(space.id);
+  const [search, setSearch] = useState("");
+  const [q] = useDebouncedValue(search.trim(), 300);
+  const found = useFoundPeople(space.id, q);
+  const [chosen, setChosen] = useState<FoundPerson | null>(null);
+  const [role, setRole] = useState<string>("member");
+  const errs = fieldErrors(invite.error, tc);
+  const people = found.data ?? [];
+  const nobody = found.isSuccess && !found.isPlaceholderData && !q && people.length === 0;
+  const options = [
+    // What was chosen stays in the list while something else is looked for.
+    ...(chosen && !q && !people.some((p) => p.id === chosen.id) ? [chosen] : []),
+    ...people,
+  ].map((p) => ({
+    value: p.id,
+    label: p.display_name,
+    icon: <Avatar name={p.display_name} avatar={p.avatar} size={22} />,
+    hint: p.invited ? t("alreadyInvited") : undefined,
+    disabled: p.invited,
+  }));
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!chosen) return;
+    invite.mutate(
+      { user_id: chosen.id, role },
+      {
+        onSuccess: () => {
+          notify.saved(t("accountInvited", { name: chosen.display_name }));
+          onDone();
+        },
+      },
+    );
+  };
+  if (found.isLoading) return <PanelSkeleton rows={2} />;
+  return (
+    <form className="flex flex-col gap-3" onSubmit={submit} aria-label={t("byAccount")}>
+      {nobody ? (
+        <Notice>{t("nobodyToFind")}</Notice>
+      ) : (
+        <>
+          <Select
+            data-autofocus
+            label={t("person")}
+            description={t("personAbout")}
+            placeholder={t("personChoose")}
+            required
+            value={chosen?.id ?? null}
+            data={options}
+            filter={() => true}
+            searchValue={search}
+            onSearchChange={setSearch}
+            searching={q !== search.trim() || found.isPlaceholderData}
+            nothingFoundMessage={found.isError ? errorMessage(found.error, tc) : t("personNone")}
+            onChange={(id) =>
+              setChosen(people.find((p) => p.id === id) ?? (id === chosen?.id ? chosen : null))
+            }
+            error={errs.user_id && t("personNone")}
+          />
+          <Select
+            label={t("role")}
+            description={t(`rolesInfo.${role}`)}
+            value={role}
+            data={ROLES.map((r) => ({ value: r, label: t(`roles.${r}`) }))}
+            allowDeselect={false}
+            onChange={(v) => setRole(v ?? "member")}
+            error={errs.role}
+          />
+        </>
+      )}
+      {invite.error && !Object.keys(errs).length && (
+        <Alert color="red" variant="light">
+          {errorMessage(invite.error, tc)}
+        </Alert>
+      )}
+      <FormActions onCancel={onDone}>
+        {nobody ? (
+          <Explained info={tips("byEmail")}>
+            <Button onClick={onEmail}>{t("byEmail")}</Button>
+          </Explained>
+        ) : (
+          <SubmitButton loading={invite.isPending} disabled={!chosen}>
+            {t("inviteShort")}
+          </SubmitButton>
+        )}
+      </FormActions>
+    </form>
+  );
+}
+
 /** What the window of invitations is about: a new one, or another link for one that waits. */
 type Asked = { kind: "new" } | { kind: "link"; invitation: Invitation };
 
@@ -412,7 +632,8 @@ export function Invitations({
   // Kept while the window closes, so that its words do not change under the eyes.
   const [asked, setAsked] = useState<Asked>({ kind: "new" });
   const [created, setCreated] = useState<NewInvitation | null>(null);
-  const canInvite = instanceAdmin || shared.length > 0;
+  // The space that is alone on its screen has its own button, beside its name.
+  const canInvite = !only && (instanceAdmin || shared.length > 0);
   const waiting = (sent.data ?? []).filter((i) => !only || shared.some((w) => w.id === i.workspace_id));
   if (!canInvite && !waiting.length) return null;
   const ask = (what: Asked, done: NewInvitation | null = null) => {
@@ -449,7 +670,7 @@ export function Invitations({
       <FormModal
         opened={opened}
         onClose={close}
-        title={asked.kind === "new" ? t("invite") : t("newLinkFor", { email: asked.invitation.email })}
+        title={asked.kind === "new" ? t("invite") : t("newLinkFor", { email: whom(asked.invitation) })}
         guarded={created !== null}
       >
         {created ? (
@@ -520,6 +741,7 @@ function SendByEmail({
 }
 
 function InviteForm({
+  space,
   shared,
   instanceAdmin,
   byEmail,
@@ -528,6 +750,8 @@ function InviteForm({
   onCreated,
   onCancel,
 }: {
+  /** Into this one: nothing is asked about where. */
+  space?: Workspace;
   shared: Workspace[];
   instanceAdmin: boolean;
   byEmail: boolean | undefined;
@@ -540,15 +764,16 @@ function InviteForm({
   const tc = useTranslations();
   const create = useCreateInvitation();
   const [email, setEmail] = useState("");
-  const [place, setPlace] = useState(shared[0]?.id ?? "");
+  // An account alone, when the person may make one: whoever is invited is in no space that was not chosen.
+  const [place, setPlace] = useState(space?.id ?? (instanceAdmin ? "" : (shared[0]?.id ?? "")));
   const [role, setRole] = useState<string>("member");
   const [send, setSend] = useState(true);
   const roles = useRoles(instanceAdmin).data?.roles;
   const [accountRole, setAccountRole] = useState<string | null>(null);
   const member = roles?.find((r) => r.key === "member" && r.givable);
   const places = [
-    ...shared.map((w) => ({ value: w.id, label: w.name })),
     ...(instanceAdmin ? [{ value: "", label: t("accountOnly") }] : []),
+    ...shared.map((w) => ({ value: w.id, label: w.name })),
   ];
   const sending = send && byEmail === true;
   const errs = fieldErrors(create.error, tc);
@@ -578,15 +803,17 @@ function InviteForm({
         onChange={(e) => setEmail(e.currentTarget.value)}
         error={errs.email}
       />
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Select
-          label={t("place")}
-          value={place}
-          data={places}
-          allowDeselect={false}
-          onChange={(v) => setPlace(v ?? "")}
-          error={errs.workspace_id}
-        />
+      <div className={space ? "grid gap-3" : "grid gap-3 sm:grid-cols-2"}>
+        {!space && (
+          <Select
+            label={t("place")}
+            value={place}
+            data={places}
+            allowDeselect={false}
+            onChange={(v) => setPlace(v ?? "")}
+            error={errs.workspace_id}
+          />
+        )}
         {place && (
           <Select
             label={t("role")}
@@ -676,7 +903,7 @@ function CreatedLink({ created, onDone }: { created: NewInvitation; onDone: () =
   const errors = useTranslations("errors.fields");
   const channels = useTranslations("notificationSettings.channels");
   const notify = useNotify();
-  const { email } = created.invitation;
+  const email = whom(created.invitation);
   const failed = created.email && !created.email.sent;
   const reason = created.email?.reason ?? "";
   return (
@@ -760,7 +987,7 @@ function Sent({
       { id: i.id, send_email: true },
       {
         onSuccess: (done) =>
-          done.email?.sent ? notify.saved(t("emailSent", { email: i.email })) : onNotSent(done),
+          done.email?.sent ? notify.saved(t("emailSent", { email: whom(i) })) : onNotSent(done),
         onError: (e) => notify.warn(Object.values(fieldErrors(e, tc))[0] ?? errorMessage(e, tc)),
       },
     );
@@ -773,39 +1000,47 @@ function Sent({
         {waiting.map((i) => (
           <li key={i.id} className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-3">
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-              <span className="min-w-0 break-all text-sm font-medium">{i.email}</span>
+              <span className="min-w-0 break-words text-sm font-medium">{whom(i)}</span>
               <span className="flex flex-wrap items-center gap-1">
-                <DisabledReason reason={byEmail === false ? channels("emailUnavailable") : null}>
-                  <Tooltip label={t("sendAgainHelp")} multiline maw={280} disabled={!byEmail}>
-                    <Button
-                      size="compact-xs"
-                      variant="subtle"
-                      leftSection={<IconMailForward size={14} aria-hidden="true" />}
-                      disabled={!byEmail}
-                      loading={renew.isPending && renew.variables?.id === i.id}
-                      onClick={() => again(i)}
-                    >
-                      {t("sendAgain")}
-                    </Button>
-                  </Tooltip>
-                </DisabledReason>
-                <Explained info={tips("newLink")}>
-                  <Button
-                    size="compact-xs"
-                    variant="subtle"
-                    leftSection={<IconRefresh size={14} aria-hidden="true" />}
-                    onClick={() => onNewLink(i)}
-                  >
-                    {t("newLink")}
-                  </Button>
-                </Explained>
+                {!i.invitee_id && (
+                  <>
+                    <DisabledReason reason={byEmail === false ? channels("emailUnavailable") : null}>
+                      <Tooltip label={t("sendAgainHelp")} multiline maw={280} disabled={!byEmail}>
+                        <Button
+                          size="compact-xs"
+                          variant="subtle"
+                          leftSection={<IconMailForward size={14} aria-hidden="true" />}
+                          disabled={!byEmail}
+                          loading={renew.isPending && renew.variables?.id === i.id}
+                          onClick={() => again(i)}
+                        >
+                          {t("sendAgain")}
+                        </Button>
+                      </Tooltip>
+                    </DisabledReason>
+                    <Explained info={tips("newLink")}>
+                      <Button
+                        size="compact-xs"
+                        variant="subtle"
+                        leftSection={<IconRefresh size={14} aria-hidden="true" />}
+                        onClick={() => onNewLink(i)}
+                      >
+                        {t("newLink")}
+                      </Button>
+                    </Explained>
+                  </>
+                )}
                 <Button
                   size="compact-xs"
                   variant="subtle"
                   color="red"
                   leftSection={<IconX size={14} aria-hidden="true" />}
                   loading={revoke.isPending && revoke.variables === i.id}
-                  onClick={() => void sure("invitation", {}, () => revoke.mutate(i.id))}
+                  onClick={() =>
+                    void sure(i.invitee_id ? "invitationHere" : "invitation", { name: whom(i) }, () =>
+                      revoke.mutate(i.id),
+                    )
+                  }
                 >
                   {t("revoke")}
                 </Button>
@@ -817,10 +1052,14 @@ function Sent({
                   ? t("sentTo", { place: i.workspace_name, role: t(`roles.${i.role}`) })
                   : t("accountOnly")}
               </Fact>
-              <Fact icon={IconClock} info={t("expiresHelp")}>
+              <Fact icon={IconClock} info={t(i.invitee_id ? "expiresAccountHelp" : "expiresHelp")}>
                 {t("expires", { date: day(i.expires_at) })}
               </Fact>
-              {i.emailed_at ? (
+              {i.invitee_id ? (
+                <Fact icon={IconBell} info={t("toldHereHelp")}>
+                  {t("toldHere")}
+                </Fact>
+              ) : i.emailed_at ? (
                 <Fact icon={IconMailCheck} info={t("emailedHelp")}>
                   {t("emailed", { date: day(i.emailed_at) })}
                 </Fact>

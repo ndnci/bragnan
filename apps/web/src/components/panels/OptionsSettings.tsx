@@ -214,6 +214,7 @@ export function OptionCard({ id, only }: OptionsOf) {
     installCount: { title: t("units.install_count.name") },
     backups: { title: t("units.backups.name") },
     home: { title: t("home.title"), intro: t("home.intro") },
+    found: { title: t("units.people_found.name") },
     wake: { title: t("units.wake_phrase.name") },
     dictation: { title: t("units.dictation.name") },
     models: { title: t("models.title"), intro: t("models.intro") },

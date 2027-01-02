@@ -5039,7 +5039,8 @@
         "shared": "Een pagina die met je is gedeeld"
       },
       "space": {
-        "answered": "Antwoord in een gedeelde ruimte"
+        "answered": "Antwoord in een gedeelde ruimte",
+        "invited": "Uitnodiging voor een gedeelde ruimte"
       }
     },
     "allRead": "Je hebt alles gelezen.",
@@ -7407,7 +7408,27 @@
     "emailed": "verzonden per e-mail {date}",
     "emailedHelp": "De laatste keer dat Bragnan de link heeft verzonden",
     "notEmailed": "niet verzonden per e-mail",
-    "notEmailedHelp": "De link is alleen getoond aan degene die hem heeft gemaakt."
+    "notEmailedHelp": "De link is alleen getoond aan degene die hem heeft gemaakt.",
+    "inviteTo": "Iemand uitnodigen voor {name}",
+    "inviteShort": "Uitnodigen",
+    "inviteBy": "Hoe je hen uitnodigt",
+    "byAccount": "Iemand hier",
+    "byEmail": "Per e-mail",
+    "person": "Wie",
+    "personAbout": "Mensen die een account hebben op deze instantie. Ze worden op de hoogte gebracht in Bragnan en worden alleen lid als ze accepteren.",
+    "personChoose": "Iemand kiezen",
+    "personNone": "Niemand met deze naam onder degenen die je kunt uitnodigen. Nodig hen uit per e-mail.",
+    "nobodyToFind": "Er is hier niemand die je bij naam kunt uitnodigen. Nodig hen uit per e-mail: dat werkt ook voor degenen die een account hebben.",
+    "alreadyInvited": "al uitgenodigd",
+    "accountInvited": "{name} is uitgenodigd. Ze worden op de hoogte gebracht in Bragnan.",
+    "settings": "Instellingen",
+    "settingsOf": "Instellingen van {name}",
+    "membersShort": "Leden",
+    "onlyManagers": "Alleen de eigenaren en beheerders van deze ruimte kunnen de instellingen ervan wijzigen.",
+    "shareLink": "De link delen",
+    "toldHere": "op de hoogte gebracht in Bragnan",
+    "toldHereHelp": "Ze hebben hier een account: de uitnodiging wacht op hen in Mijn Bragnan, Mensen. Hun e-mailadres blijft verborgen.",
+    "expiresAccountHelp": "Na deze datum kunnen ze niet meer accepteren. Nodig hen opnieuw uit om opnieuw te beginnen."
   },
   "invite": {
     "title": "Je bent uitgenodigd",
@@ -15417,6 +15438,14 @@
         "value_pink": "Roze",
         "value_grey": "Grijs"
       },
+      "people_found": {
+        "name": "Wie bij naam kan worden uitgenodigd",
+        "about": "Wie iemand vindt wanneer die iemand uitnodigt voor een gedeelde ruimte die diegene beheert. Ze zien namen en afbeeldingen, nooit e-mailadressen. Een rol die accounts vindt, of die voor mensen zorgt, vindt iedereen. Uitnodigen per e-mail werkt altijd.",
+        "value_invited": "Degenen die ze hier hebben uitgenodigd, en de leden van de ruimtes die ze hebben gemaakt",
+        "value_spaces": "Ook de leden van elke gedeelde ruimte waar ze in zitten",
+        "value_everyone": "Iedereen met een account op deze instantie",
+        "value_nobody": "Niemand: alleen per e-mail"
+      },
       "feature_morning_brief": {
         "name": "Ochtendbriefing",
         "about": "Elke persoon kan een samenvatting van hun dag vragen, op het tijdstip dat zij kiezen. Er wordt niets verzonden naar iemand die het niet heeft ingeschakeld.",
@@ -15939,6 +15968,10 @@
       "write": {
         "name": "Dingen toevoegen en wijzigen",
         "help": "Toevoegen, wijzigen en verwijderen van hun bestanden, taken, gebeurtenissen, herinneringen, wachtwoorden, vaardigheden en ruimtes. Zonder dit kunnen ze alleen lezen."
+      },
+      "find_people": {
+        "name": "Accounts vinden",
+        "help": "Iedereen met een account hier bij naam vinden bij het uitnodigen voor een gedeelde ruimte die ze beheren. E-mailadressen blijven verborgen. Zonder deze mogelijkheid is wie ze vinden een instelling van Leden."
       },
       "automations": {
         "name": "Automatiseringen",
@@ -17230,6 +17263,11 @@
       "what": "Je kunt er niet meer mee inloggen bij Bragnan.",
       "do": "Verwijderen"
     },
+    "invitationHere": {
+      "title": "De uitnodiging van {name} intrekken?",
+      "what": "Ze kunnen deze niet meer accepteren.",
+      "do": "Intrekken"
+    },
     "invitationToMe": {
       "title": "Uitnodiging voor {place} afwijzen?",
       "what": "Om later deel te nemen, moet je opnieuw worden uitgenodigd.",
@@ -17944,6 +17982,11 @@
       "answers": "Opent het gesprek waar deze automatisering schrijft. Je kunt het daar voortzetten.",
       "inBrief": "Alleen voor jou. Je ochtendbriefing vertelt wat ze antwoordt, in plaats van een eigen melding. Komt de briefing niet, dan komt de melding. Uitgezet komt ze apart.",
       "notInBrief": "Alleen voor jou. Ze stuurt je een eigen melding. Aangezet vertelt je ochtendbriefing wat ze antwoordt, ook als je haar meldingen had uitgezet."
+    },
+    "people": {
+      "invite": "Iemand die hier een account heeft, op naam, of iedereen via hun e-mailadres. Ze worden alleen lid als ze accepteren.",
+      "byEmail": "Bragnan maakt een link voor hun adres, die het verstuurt of die jij aan hen geeft. Het werkt ook voor iemand zonder account.",
+      "settings": "Wie het model in deze ruimte mag kiezen, en de instructies die Bragnan daar volgt."
     }
   },
   "asGoal": {

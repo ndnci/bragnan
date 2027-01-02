@@ -161,7 +161,7 @@ export function ModelChoiceAdmin() {
 /** A shared space's choice policy, in its card (People): read by members, changed by managers. */
 export function WorkspaceModelChoice({ workspace }: { workspace: WorkspaceLook }) {
   const t = useTranslations("modelChoice.workspace");
-  const tw = useTranslations("workspaces");
+  const tp = useTranslations("people");
   const label = useWorkspaceLabel();
   const choice = useWorkspaceModelChoice(workspace.id);
   const [editing, setEditing] = useState(false);
@@ -179,7 +179,7 @@ export function WorkspaceModelChoice({ workspace }: { workspace: WorkspaceLook }
         <span className="text-muted"> · {summary}</span>
         <span className="block text-xs text-muted">{t("info")}</span>
       </span>
-      <DisabledReason reason={can_manage ? null : tw("onlyManagers")}>
+      <DisabledReason reason={can_manage ? null : tp("onlyManagers")}>
         <Button
           size="compact-xs"
           variant="subtle"

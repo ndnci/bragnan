@@ -18,7 +18,7 @@ import {
 import type { Schemas } from "@bragnan/sdk";
 import { stagesOf, type StageState } from "@bragnan/client/stages";
 import { subjectOf } from "@bragnan/client/tools";
-import { TopicInstructions, useTopicGuidance } from "./TopicInstructions";
+import { Instructions, useGuidance } from "./Instructions";
 import { useCardsDown, useFoundRequests, usePutAway, type Opened } from "@/board";
 import { Icon } from "./icons";
 import { Button, Field, Note, Notice } from "./kit";
@@ -249,7 +249,7 @@ export function TopicChip({ id, title, onLeave }: { id: string; title: string; o
   const t = useTranslations("cards.held");
   const tg = useTranslations("shared.guidance");
   const theme = useTheme();
-  const guidance = useTopicGuidance(id);
+  const guidance = useGuidance({ kind: "topic", id });
   const [open, setOpen] = useState(false);
   const written = !!guidance.data?.updated_at;
   return (
@@ -271,7 +271,7 @@ export function TopicChip({ id, title, onLeave }: { id: string; title: string; o
           {tg("title")}
         </Text>
       </Pressable>
-      <TopicInstructions topic={id} title={title} open={open} onClose={() => setOpen(false)} />
+      <Instructions place={{ kind: "topic", id }} title={title} open={open} onClose={() => setOpen(false)} />
       <Pressable accessibilityRole="button" accessibilityLabel={t("leave")} hitSlop={10} onPress={onLeave}>
         <Text style={[styles.cross, { color: theme.accent }]}>×</Text>
       </Pressable>

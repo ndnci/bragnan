@@ -9,15 +9,24 @@ export type SpaceThread = Schemas["SpaceThread"];
 export type Said = Schemas["SpaceThreadSaid"];
 export type SpaceAutomation = Schemas["SpaceAutomation"];
 
-/** Those the person shares with others, while their conversations are on; nothing until it is known. */
-export function useSpaces(): Space[] | null {
+/** Those the person shares with others, and whether their conversations are on; nothing until it is known. */
+export function useShared(): { spaces: Space[]; talks: boolean } | null {
   const api = useApi();
   const { instance } = useApp();
   const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) });
   if (!me.data) return null;
-  if (!me.data.features?.includes("space_threads")) return [];
-  if (me.data.user.preferences.hidden_features?.includes("space_threads")) return [];
-  return me.data.workspaces.filter((w) => w.kind !== "personal");
+  const { features, user, workspaces } = me.data;
+  return {
+    spaces: workspaces.filter((w) => w.kind !== "personal"),
+    talks:
+      !!features?.includes("space_threads") && !user.preferences.hidden_features?.includes("space_threads"),
+  };
+}
+
+/** Those where conversations are on; nothing until it is known. */
+export function useSpaces(): Space[] | null {
+  const shared = useShared();
+  return shared && (shared.talks ? shared.spaces : []);
 }
 
 export function useThreads(space: string | undefined) {

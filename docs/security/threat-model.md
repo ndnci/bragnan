@@ -752,6 +752,22 @@ longer is, a tie by someone else or to a space of others;
 `crates/agent/tests/chat_files.rs`: a chat that is not linked, a file too large, a full storage, what waits
 seen by nobody else; `crates/channels` tests that each app reads only direct messages of one person and escapes answers.
 
+### Somebody with an account who wants to know who else has one
+
+A guest, or an account somebody took over, lists the people of the instance through the search of an invitation, tries email addresses in it to
+learn which have an account, or invites the same person again and again.
+
+**Controls**
+- The search is a function of the database, `app_find_people` (ADR-0302): it takes a space that the caller runs, and gives ten accounts at most, among
+  those the setting `people_found` and the role of the caller allow. By default: those they invited and the members of the spaces they made.
+- It gives a name and a picture, never an address, and compares what is typed with the addresses only for a role that reads them already (`people`).
+- Inviting an account checks the same list again: an identifier guessed or kept from before is refused as if nobody had it. The picture of somebody found is
+  served under the same condition.
+- Each invitation counts in the limit of the emails of invitations. It puts nobody in a space: the account accepts or declines.
+
+**Tests**: `crates/api/tests/people_found.rs`: what a member, a guest and an administrator find with each setting, an account that is not found
+invited by its identifier, a space of somebody else.
+
 ### Somebody in a shared space who wants what is another member's
 
 The members of a space write to the assistant in the same conversation (ADR-0271), and everybody reads the answers. One of them asks for the

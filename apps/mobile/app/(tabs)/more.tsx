@@ -4,7 +4,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
 import { usePagesHere } from "@/pages";
-import { useSpaces } from "@/spaces";
+import { useMyInvitations } from "@/people";
+import { useShared } from "@/spaces";
 import { useApi, useApp } from "@/state";
 import { useInMenus } from "@/ui/composer/message";
 import { Icon } from "@/ui/icons";
@@ -32,10 +33,12 @@ export default function More() {
   const hidden: string[] = me.data?.user.preferences.hidden_features ?? [];
   const waysOut = useInMenus("ways_out");
   const pages = usePagesHere();
-  const spaces = useSpaces();
+  const shared = useShared();
+  const invited = !!useMyInvitations().data?.length;
   const items = [
     ...(pages ? [{ icon: "pages" as const, label: tg("menu"), go: () => router.push("/pages") }] : []),
-    ...(spaces?.length
+    // Somebody who is invited into their first space finds the invitation there.
+    ...(shared?.spaces.length || invited
       ? [{ icon: "people" as const, label: tq("title"), go: () => router.push("/spaces") }]
       : []),
     // An older instance has none, and an administrator can turn them off.
