@@ -33,8 +33,8 @@ describe("the fictional account", () => {
       ]),
     ]);
     // The tables, the pages, the spaces and what fills the days are not recorded: the demo makes them itself, with these words.
-    const { tables, pages, life, spaces, ...recorded } = fiction;
-    for (const [name, words] of Object.entries({ tables, pages, life, spaces })) {
+    const { tables, pages, life, spaces, home, ...recorded } = fiction;
+    for (const [name, words] of Object.entries({ tables, pages, life, spaces, home })) {
       // The places of the map are beside its search, the API beside what it answers.
       const made = [name, "around", "values"]
         .map((file) => readFileSync(join(__dirname, `../../../packages/demo/src/${file}.ts`), "utf8"))

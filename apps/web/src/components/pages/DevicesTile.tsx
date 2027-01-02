@@ -310,7 +310,7 @@ function One({
         <div className="flex items-center gap-2.5">{head}</div>
       )}
       {(has("open") || has("close")) && (
-        <div className="flex gap-1.5">
+        <div className="flex justify-center gap-1.5">
           {has("open") && round("open", IconArrowBarToUp)}
           {has("stop") && round("stop", IconPlayerStop)}
           {has("close") && round("close", IconArrowBarToDown)}
@@ -343,7 +343,11 @@ function One({
         </div>
       )}
       {device.kind === "climate" && (has("on") || has("off")) && (
-        <DisabledReason reason={off} info={t(active ? "does.off" : "does.on", { name: device.name })}>
+        <DisabledReason
+          reason={off}
+          info={t(active ? "does.off" : "does.on", { name: device.name })}
+          className="inline-flex self-center"
+        >
           <Button
             size="compact-xs"
             variant="subtle"

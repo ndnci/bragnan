@@ -398,7 +398,7 @@ const styles = StyleSheet.create({
   name: { fontSize: 14, lineHeight: 19, fontWeight: "500" },
   said: { fontSize: 12, lineHeight: 17 },
   figure: { fontSize: 16, lineHeight: 22, fontWeight: "600", fontVariant: ["tabular-nums"] },
-  buttons: { flexDirection: "row", alignItems: "center", gap: 7 },
+  buttons: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 7 },
   between: { justifyContent: "space-between" },
   round: { width: 36, height: 36, borderRadius: 10, alignItems: "center", justifyContent: "center" },
   turn: { alignSelf: "center", paddingHorizontal: 10, paddingVertical: 4 },
