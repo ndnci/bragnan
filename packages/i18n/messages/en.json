@@ -19230,6 +19230,7 @@
       "dutyHint": "Take out the bins",
       "people": "Who takes turns",
       "peopleAbout": "Write a name, then Enter. Type @ to choose somebody who has an account here: Bragnan tells them when it is their turn. Drag a name to change its place. Without a group, two people at least.",
+      "peopleAboutPhone": "Write a name, then Enter. Type @ to choose somebody who has an account here: Bragnan tells them when it is their turn. Press a name to change its place. Without a group, two people at least.",
       "nameHint": "Name or @",
       "addName": "Add “{name}”",
       "addNameAbout": "Without an account: Bragnan tells them nothing",

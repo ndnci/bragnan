@@ -19230,6 +19230,7 @@
       "dutyHint": "De vuilnisbakken buitenzetten",
       "people": "Wie doen er om de beurt",
       "peopleAbout": "Typ een naam en druk op Enter. Typ @ om iemand te kiezen die hier een account heeft: Bragnan laat hen weten wanneer het hun beurt is. Sleep een naam om de volgorde te wijzigen. Zonder groep minimaal twee mensen.",
+      "peopleAboutPhone": "Typ een naam en druk op Enter. Typ @ om iemand te kiezen die hier een account heeft: Bragnan laat hen weten wanneer het hun beurt is. Druk op een naam om de plaats ervan te wijzigen. Zonder groep zijn er minstens twee mensen nodig.",
       "nameHint": "Naam of @",
       "addName": "“{name}” toevoegen",
       "addNameAbout": "Zonder account: Bragnan laat hen niets weten",

@@ -19230,6 +19230,7 @@
       "dutyHint": "Çöpü dışarı çıkarmak",
       "people": "Sırayla kimler yapar",
       "peopleAbout": "Bir isim yazın, ardından Enter'a basın. Burada hesabı olan birini seçmek için @ yazın: sırası geldiğinde Bragnan onlara haber verir. Yerini değiştirmek için bir ismi sürükleyin. Grup olmadan en az iki kişi gerekir.",
+      "peopleAboutPhone": "Bir isim yazın, ardından Enter'a basın. Burada hesabı olan birini seçmek için @ yazın: Bragnan sırası geldiğinde ona haber verir. Yerini değiştirmek için bir isme basın. Grup olmadan en az iki kişi gerekir.",
       "nameHint": "İsim veya @",
       "addName": "“{name}” ekle",
       "addNameAbout": "Hesabı olmadan: Bragnan onlara hiçbir şey söylemez",

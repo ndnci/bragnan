@@ -19230,6 +19230,7 @@
       "dutyHint": "Sortir les poubelles",
       "people": "Qui participe",
       "peopleAbout": "Écrivez un nom, puis appuyez sur Entrée. Tapez @ pour choisir quelqu’un qui a un compte ici : Bragnan prévient cette personne quand c’est son tour. Faites glisser un nom pour changer sa place. Sans groupe, il faut au moins deux personnes.",
+      "peopleAboutPhone": "Écrivez un nom, puis appuyez sur Entrée. Tapez @ pour choisir quelqu’un qui a un compte ici : Bragnan prévient cette personne quand c’est son tour. Appuyez sur un nom pour changer sa place. Sans groupe, il faut au moins deux personnes.",
       "nameHint": "Nom ou @",
       "addName": "Ajouter « {name} »",
       "addNameAbout": "Sans compte : Bragnan ne prévient pas cette personne",

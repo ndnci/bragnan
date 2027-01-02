@@ -1,5 +1,5 @@
 /** Who takes turns (ADR-0308), as on the web: everyone of the page or of a space, and people, one badge each, in their order. */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 import { ITEM_WORDS, type TileConfig, type TileItem } from "@bragnan/client/pages";
@@ -37,6 +37,7 @@ export function PeopleField({ page, was, config, onChange }: Part & { page: stri
   const tp = useTranslations("pick");
   const theme = useTheme();
   const offered = usePagePeople(page);
+  const field = useRef<TextInput>(null);
   const [typed, setTyped] = useState("");
   /** Found by a search: the list of everyone may not have them. */
   const [picked, setPicked] = useState<PagePerson[]>([]);
@@ -121,7 +122,11 @@ export function PeopleField({ page, was, config, onChange }: Part & { page: stri
       )}
       <View style={styles.field}>
         <Label>{t("people")}</Label>
-        <View style={[styles.box, { borderColor: theme.line, backgroundColor: theme.surface }]}>
+        <Pressable
+          accessible={false}
+          onPress={() => field.current?.focus()}
+          style={[styles.box, { borderColor: theme.line, backgroundColor: theme.surface }]}
+        >
           {chosen.map((p, i) => (
             <PersonBadge
               key={`${i}:${p.user ?? p.id ?? p.text}`}
@@ -132,6 +137,7 @@ export function PeopleField({ page, was, config, onChange }: Part & { page: stri
             />
           ))}
           <TextInput
+            ref={field}
             accessibilityLabel={t("people")}
             placeholder={t("nameHint")}
             placeholderTextColor={theme.muted}
@@ -147,7 +153,7 @@ export function PeopleField({ page, was, config, onChange }: Part & { page: stri
             }}
             style={[styles.typed, { color: theme.text }]}
           />
-        </View>
+        </Pressable>
       </View>
       {sought && (
         <View style={[styles.list, { borderColor: theme.line, backgroundColor: theme.surface }]}>
@@ -191,7 +197,7 @@ export function PeopleField({ page, was, config, onChange }: Part & { page: stri
           )}
         </View>
       )}
-      <Note>{t("peopleAbout")}</Note>
+      <Note>{t("peopleAboutPhone")}</Note>
       {people.length > MOST_PEOPLE && <Notice>{tl("many", { max: MOST_PEOPLE })}</Notice>}
       {people.some((p) => p.text.length > ITEM_WORDS) && <Notice>{tl("long", { max: ITEM_WORDS })}</Notice>}
       {stranger && <Notice>{t("nobody", { name: stranger.text })}</Notice>}
@@ -309,7 +315,7 @@ function PersonBadge({
 const styles = StyleSheet.create({
   field: { gap: 6 },
   box: {
-    minHeight: 92,
+    minHeight: 52,
     flexDirection: "row",
     flexWrap: "wrap",
     alignItems: "center",
@@ -319,7 +325,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 9,
   },
-  typed: { flexGrow: 1, minWidth: 130, height: 34, fontSize: 16, padding: 0 },
+  typed: { flexGrow: 1, minWidth: 130, height: 34, fontSize: 16, padding: 0, paddingStart: 2 },
   brought: { gap: 6 },
   badges: { flexDirection: "row", flexWrap: "wrap", gap: 7 },
   badge: {

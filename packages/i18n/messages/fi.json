@@ -19230,6 +19230,7 @@
       "dutyHint": "Vie roskat",
       "people": "Ketkä vuorottelevat",
       "peopleAbout": "Kirjoita nimi ja paina Enter. Kirjoita @ valitaksesi jonkun, jolla on täällä tili: Bragnan kertoo hänelle, kun on hänen vuoronsa. Vedä nimeä muuttaaksesi sen paikkaa. Ilman ryhmää tarvitaan vähintään kaksi ihmistä.",
+      "peopleAboutPhone": "Kirjoita nimi ja paina Enter. Kirjoita @ valitaksesi jonkun, jolla on täällä tili: Bragnan kertoo heille, kun on heidän vuoronsa. Paina nimeä muuttaaksesi sen paikkaa. Ilman ryhmää tarvitaan vähintään kaksi ihmistä.",
       "nameHint": "Nimi tai @",
       "addName": "Lisää ”{name}”",
       "addNameAbout": "Ilman tiliä: Bragnan ei kerro hänelle mitään",

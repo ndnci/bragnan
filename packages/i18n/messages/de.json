@@ -19230,6 +19230,7 @@
       "dutyHint": "Den Müll rausbringen",
       "people": "Wer ist abwechselnd dran",
       "peopleAbout": "Namen eingeben, dann Enter. @ tippen, um jemanden mit einem Konto hier auszuwählen: Bragnan sagt der Person Bescheid, wenn sie an der Reihe ist. Einen Namen ziehen, um seine Position zu ändern. Ohne Gruppe mindestens zwei Personen.",
+      "peopleAboutPhone": "Namen eingeben, dann Enter. @ tippen, um jemanden mit einem Konto hier auszuwählen: Bragnan sagt der Person Bescheid, wenn sie an der Reihe ist. Auf einen Namen tippen, um seine Position zu ändern. Ohne Gruppe mindestens zwei Personen.",
       "nameHint": "Name oder @",
       "addName": "„{name}“ hinzufügen",
       "addNameAbout": "Ohne Konto: Bragnan sagt der Person nichts",

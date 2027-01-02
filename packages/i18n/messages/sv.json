@@ -19230,6 +19230,7 @@
       "dutyHint": "Ta ut soporna",
       "people": "Vilka som turas om",
       "peopleAbout": "Skriv ett namn och tryck sedan på Enter. Skriv @ för att välja någon som har ett konto här: Bragnan säger till dem när det är deras tur. Dra ett namn för att ändra dess plats. Utan en grupp krävs minst två personer.",
+      "peopleAboutPhone": "Skriv ett namn och tryck sedan på Enter. Skriv @ för att välja någon som har ett konto här: Bragnan säger till dem när det är deras tur. Tryck på ett namn för att ändra dess plats. Utan grupp krävs minst två personer.",
       "nameHint": "Namn eller @",
       "addName": "Lägg till ”{name}”",
       "addNameAbout": "Utan konto: Bragnan säger inget till dem",

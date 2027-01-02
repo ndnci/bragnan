@@ -19230,6 +19230,7 @@
       "dutyHint": "倒垃圾",
       "people": "谁轮流",
       "peopleAbout": "输入姓名，然后按回车。输入 @ 选择在此处拥有账户的人：轮到他们时，Bragnan 会通知他们。拖动姓名可更改其位置。如果没有分组，至少需要两个人。",
+      "peopleAboutPhone": "输入姓名，然后按 Enter。输入 @ 可选择在此有账户的人：轮到他们时，Bragnan 会通知他们。点击姓名可更改其位置。没有群组时，至少需要两个人。",
       "nameHint": "姓名或 @",
       "addName": "添加“{name}”",
       "addNameAbout": "没有账户：Bragnan 不会通知他们",

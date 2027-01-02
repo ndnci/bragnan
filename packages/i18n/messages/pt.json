@@ -19230,6 +19230,7 @@
       "dutyHint": "Levar o lixo para fora",
       "people": "Quem se reveza",
       "peopleAbout": "Escreva um nome e prima Enter. Introduza @ para escolher alguém que tem uma conta aqui: Bragnan avisa quando for a vez dessa pessoa. Arraste um nome para mudar a sua posição. Sem um grupo, pelo menos duas pessoas.",
+      "peopleAboutPhone": "Escreva um nome e prima Enter. Escreva @ para escolher alguém que tenha uma conta aqui: Bragnan avisa quando for a vez dessa pessoa. Prima um nome para mudar a sua posição. Sem grupo, são necessárias pelo menos duas pessoas.",
       "nameHint": "Nome ou @",
       "addName": "Adicionar “{name}”",
       "addNameAbout": "Sem conta: Bragnan não avisa essa pessoa de nada",

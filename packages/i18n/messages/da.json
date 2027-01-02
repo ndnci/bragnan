@@ -19230,6 +19230,7 @@
       "dutyHint": "Tag skraldet ud",
       "people": "Hvem skiftes",
       "peopleAbout": "Skriv et navn, og tryk på Enter. Skriv @ for at vælge en person, der har en konto her: Bragnan siger til dem, når det er deres tur. Træk i et navn for at ændre dets plads. Uden en gruppe kræves mindst to personer.",
+      "peopleAboutPhone": "Skriv et navn, og tryk derefter Enter. Skriv @ for at vælge en person, der har en konto her: Bragnan fortæller dem, når det er deres tur. Tryk på et navn for at ændre dets placering. Uden en gruppe kræves mindst to personer.",
       "nameHint": "Navn eller @",
       "addName": "Tilføj “{name}”",
       "addNameAbout": "Uden en konto: Bragnan siger intet til dem",

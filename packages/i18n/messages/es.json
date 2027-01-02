@@ -19230,6 +19230,7 @@
       "dutyHint": "Sacar la basura",
       "people": "Quién se turna",
       "peopleAbout": "Escribe un nombre y pulsa Enter. Escribe @ para elegir a alguien que tenga una cuenta aquí: Bragnan les avisa cuando les toca el turno. Arrastra un nombre para cambiar su posición. Sin un grupo, al menos dos personas.",
+      "peopleAboutPhone": "Escribe un nombre y pulsa Enter. Escribe @ para elegir a alguien que tenga una cuenta aquí: Bragnan le avisa cuando le toca. Pulsa un nombre para cambiar su posición. Sin grupo, se necesitan al menos dos personas.",
       "nameHint": "Nombre o @",
       "addName": "Añadir «{name}»",
       "addNameAbout": "Sin cuenta: Bragnan no les avisa de nada",
