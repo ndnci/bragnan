@@ -25,8 +25,8 @@
     "use-intl": "4.16.2"
   },
   "devDependencies": {
-    "@noble/curves": "2.5.0",
-    "@types/react": "19.3.3",
+    "@noble/curves": "2.5.2",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@wxt-dev/module-react": "1.2.2",
     "typescript": "6.0.3",
