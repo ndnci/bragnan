@@ -564,6 +564,8 @@ use crate::{error, routes};
         routes::pages::delete_tile,
         routes::pages::change_item,
         routes::pages::habits,
+        routes::pages::people,
+        routes::pages::turn_notices,
         routes::pages::arrange,
         routes::pages::versions,
         routes::pages::restore,

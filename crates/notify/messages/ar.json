@@ -11,6 +11,8 @@
   "birthday_today": "عيد ميلاد {name} اليوم",
   "birthday_soon": "عيد ميلاد {name} بعد أسبوع",
   "birthday_age": "{name} يبلغ من العمر {age}.",
+  "turn_yours": "دورك: {duty}",
+  "turn_yours_after": "{page}. بعدك: {name}.",
   "test_title": "إشعار اختبار",
   "test_body": "تصل إليك الإشعارات هنا.",
   "outgoing_title": "يمكن لـ Bragnan إرسال البريد الإلكتروني",

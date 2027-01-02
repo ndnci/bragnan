@@ -2330,7 +2330,8 @@
       "value_needed": "Andere Daten werden aus diesen berechnet. Ändere zuerst deren Formel.",
       "not_in_space": "Diese Datei befindet sich in deinem eigenen Bereich. Lege sie zuerst in den geteilten Bereich: Dann können alle sie lesen.",
       "in_a_space": "Diese Unterhaltung wird von allen in einem geteilten Bereich gelesen. Führe sie dort weiter.",
-      "after_brief": "Sie antwortet nach deinem Morgenbriefing, das sie deshalb nicht enthalten kann. Stelle das Briefing zuerst auf eine spätere Uhrzeit."
+      "after_brief": "Sie antwortet nach deinem Morgenbriefing, das sie deshalb nicht enthalten kann. Stelle das Briefing zuerst auf eine spätere Uhrzeit.",
+      "several": "Mehrere Personen haben diesen Namen: Wähle eine aus der Liste."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -5044,6 +5045,9 @@
       "space": {
         "answered": "Antwort in einem geteilten Bereich",
         "invited": "Einladung in einen geteilten Bereich"
+      },
+      "turn": {
+        "yours": "Du bist dran"
       }
     },
     "allRead": "Du hast alles gelesen.",
@@ -14257,7 +14261,7 @@
       "copy_data": "Kopiert eine ganze Liste eines Dienstes, den du in APIs verbunden hast, wie eine Notion-Datenbank oder eine Airtable-Tabelle, in eine deiner Tabellen. Es liest die erste Seite, bevor es beginnt, dann arbeitet dieser Server im Hintergrund weiter, langsam genug für den Dienst. Nach einem Fehler macht er bei der letzten Zeile weiter, und keine Zeile wird doppelt hinzugefügt. Es ist eine Kopie: Spätere Änderungen im Dienst kommen nicht mit. Im Dienst wird nichts geschrieben oder gelöscht, und dein Schlüssel geht nirgendwo anders hin. In einem gemeinsamen Bereich sehen die anderen die Zeilen.",
       "list_data_copies": "Liest die Liste deiner eigenen Kopien: von welchem Dienst, in welche Tabelle, wie viele Zeilen, worauf sie wartet und was nicht behalten werden konnte. Es ändert nichts.",
       "list_pages": "Liest die Namen deiner Seiten und für eine Seite, was jedes Widget zeigt: seine Art, seinen Titel, die ersten Wörter einer Notiz oder einer angehefteten Antwort. Es ändert nichts und sieht niemals die Seiten von jemand anderem.",
-      "change_page": "Erstellt eine Seite, gibt ihr einen anderen Namen, ein anderes Symbol oder eine andere Farbe, legt eines deiner Bilder oder ein fertiges Foto dahinter oder entfernt es und fügt Widgets hinzu, ändert oder entfernt sie, wenn du darum bittest. Wenn andere die Seite sehen, wirst du zuerst gefragt. Was die Seite zuvor war, bleibt {$pageVersionDays} Tage lang in ihrem Verlauf, und du oder Bragnan können sie wiederherstellen. Das Löschen einer Seite ist eine andere Aktion, die jedes Mal nachfragt. Sie kann dort nichts anzeigen, was du selbst nicht öffnen könntest.",
+      "change_page": "Erstellt eine Seite, gibt ihr einen anderen Namen, ein anderes Symbol oder eine andere Farbe, legt eines deiner Bilder oder ein fertiges Foto dahinter oder nimmt es weg und fügt Widgets hinzu, ändert oder entfernt sie, wenn du darum bittest. Wenn andere die Seite sehen oder ein Widget Personen, die hier ein Konto haben, an die Reihe bringt und sie dann benachrichtigt werden, wirst du zuerst gefragt. Was die Seite zuvor war, bleibt {$pageVersionDays} Tage lang in ihrem Verlauf, und du oder Bragnan kann es wiederherstellen. Das Löschen einer Seite ist eine andere Aktion, die dich jedes Mal fragt. Sie kann dort nichts zeigen, was du selbst nicht öffnen könntest.",
       "change_page_data": "Erstellt, ändert oder löscht die Daten, die die Widgets deiner Seiten gemeinsam nutzen, wie eine Gästezahl, ein Datum, eine Stadt oder eine aus einer Tabelle berechnete Summe, wenn du danach fragst. Es kann auch einen Lesevorgang in einer von dir verbundenen API mit deinem Schlüssel ausführen, während du eine Seite geöffnet hast, die sie anzeigt: Wenn du gewählt hast, vor dem Lesen einer API gefragt zu werden, wartet es, bis du auf Jetzt lesen drückst. Jedes Widget, das sie verwendet, zieht mit, auf allen deinen Seiten. Wenn andere eine dieser Seiten sehen, wirst du zuerst gefragt. Daten, die es löscht, sind endgültig weg. Auf einer Seite, die jemand mit dir teilt, ändert es nur den Wert der Daten, wenn du diese Seite ändern darfst.",
       "list_spaces": "Liest die Namen deiner gemeinsamen Bereiche, wer mit E-Mail-Adresse und Rolle darin ist, sowie die Einladungen, die auf eine Antwort warten. Es ändert nichts.",
       "change_space": "Erstellt einen gemeinsamen Bereich, in dem nur du bist, oder gibt einem Bereich, den du leitest, einen neuen Namen. Alle in einem Bereich sehen seinen Namen, daher fragt Bragnan dich bei einem neuen Namen zuerst, bevor es handelt. Es löscht niemals einen Bereich: Das tust du auf dessen Bildschirm.",
@@ -16697,6 +16701,7 @@
       "memory_tidy_one": "Ein Gedächtnis durchsuchen",
       "models_refresh": "Erneutes Einlesen, welche Modelle deine Dienste anbieten",
       "notify_deliver": "Senden von Benachrichtigungen",
+      "pages_turns": "Personen benachrichtigen, die an der Reihe sind",
       "people_birthdays": "Suchen nach Geburtstagen",
       "robot_step": "Trainieren eines Roboters",
       "sandbox_build_image": "Vorbereiten eines Kits",
@@ -17999,7 +18004,9 @@
       "rework": "Sag in deinen eigenen Worten, was sich auf dieser Seite ändern soll. Bragnan bereitet die Anfrage vor, und nichts ändert sich, bis du sie sendest.",
       "pictureNext": "Geht weiter zu dem, was hinter der Seite liegt: ein kostenloses Foto oder ein eigenes Bild. Es kann auch später in den Einstellungen der Seite gewählt werden.",
       "writeNow": "Bragnan schreibt sofort einen neuen Text. Er wird auf das angerechnet, was dieses Widget in einem Monat kosten darf; die nächsten Male bleiben wie sie sind.",
-      "writeAgain": "Bragnan schreibt diesen Text ab seinem nächsten Mal erneut, innerhalb seines Limits für den Monat."
+      "writeAgain": "Bragnan schreibt diesen Text ab seinem nächsten Mal erneut, innerhalb seines Limits für den Monat.",
+      "turnQuiet": "Bragnan sagt dir nicht mehr Bescheid, wenn du bei diesem Widget an der Reihe bist. Du nimmst weiterhin teil, und für die anderen ändert sich nichts.",
+      "turnTell": "Bragnan sagt dir Bescheid, wenn du an der Reihe bist, dort, wo dich deine Benachrichtigungen erreichen."
     },
     "tryWebhook": "Startet die Automatisierung, als hätte der Dienst gerade aufgerufen. Was sie tut, ist echt: Eine Nachricht wird gesendet, eine Anfrage kostet ihren Preis.",
     "letSignIn": "Beendet dieses Warten: Der nächste Versuch wird sofort angenommen. Die Zählung beginnt wieder bei null.",
@@ -19222,7 +19229,19 @@
       "duty": "Was zu tun ist",
       "dutyHint": "Den Müll rausbringen",
       "people": "Wer ist abwechselnd dran",
-      "peopleAbout": "Ein Name pro Zeile, in ihrer Reihenfolge. Mindestens zwei.",
+      "peopleAbout": "Namen eingeben, dann Enter. @ tippen, um jemanden mit einem Konto hier auszuwählen: Bragnan sagt der Person Bescheid, wenn sie an der Reihe ist. Einen Namen ziehen, um seine Position zu ändern. Ohne Gruppe mindestens zwei Personen.",
+      "peopleAboutPhone": "Namen eingeben, dann Enter. @ tippen, um jemanden mit einem Konto hier auszuwählen: Bragnan sagt der Person Bescheid, wenn sie an der Reihe ist. Auf einen Namen tippen, um seine Position zu ändern. Ohne Gruppe mindestens zwei Personen.",
+      "nameHint": "Name oder @",
+      "addName": "„{name}“ hinzufügen",
+      "addNameAbout": "Ohne Konto: Bragnan sagt der Person nichts",
+      "change": "{name}: verschieben oder entfernen",
+      "earlier": "Einen Platz nach vorn",
+      "later": "Einen Platz nach hinten",
+      "takeOff": "Entfernen",
+      "takeOffWho": "{name} entfernen",
+      "byGroup": "Nimmt über eine Gruppe teil und nicht mehr, wenn die Person sie verlässt.",
+      "gone": "{name} hat hier kein offenes Konto mehr oder kann diese Seite nicht mehr öffnen: Die Person ist nicht an der Reihe. Wenn sie zurückkommt, kommt auch ihr Platz zurück.",
+      "nobodyLeft": "Niemand ist mehr an der Reihe: Diese Konten sind geschlossen oder können diese Seite nicht mehr öffnen. Wähle andere Personen in den Einstellungen dieses Widgets.",
       "rhythm": "Die Reihe geht an die Person danach",
       "rhythms": {
         "day": "Nach einigen Tagen",
@@ -19249,7 +19268,22 @@
       "didDone": "Erledigt von {name}.",
       "didSkip": "{name} setzt diesmal aus.",
       "didSwap": "{name} hat mit {other} getauscht.",
-      "undo": "Rückgängig"
+      "undo": "Rückgängig",
+      "groups": "Ganze Gruppen",
+      "groupsAbout": "Wer später beitritt, nimmt ebenfalls teil, und wer austritt, nicht mehr. Alle, die diese Seite öffnen können, sehen ihre Namen.",
+      "noGroup": "Keine: nur die Namen unten",
+      "everyonePage": "Alle, die diese Seite öffnen können",
+      "everyoneSpace": "Alle in {space}",
+      "brought": "Über diese Gruppen:",
+      "ofPage": "Auf dieser Seite",
+      "choose": "Personen, die an die Reihe kommen können",
+      "searching": "Suche läuft",
+      "noneFound": "Niemand mit diesem Namen hier. Ohne das @ kannst du jeden Namen schreiben.",
+      "nobody": "{name}: Wähle jemanden aus der Liste oder schreibe den Namen ohne das @.",
+      "told": "Bragnan sagt dir Bescheid, wenn du an der Reihe bist.",
+      "untold": "Bragnan sagt dir nicht Bescheid, wenn du an der Reihe bist.",
+      "quiet": "Nicht mehr benachrichtigen",
+      "tell": "Benachrichtigen"
     },
     "buttons": {
       "title": "Schaltflächen",

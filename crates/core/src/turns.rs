@@ -86,6 +86,8 @@ impl Order {
         let people: Vec<String> = config["items"]
             .as_array()?
             .iter()
+            // Their account is closed or out of reach: they take no turn until they are back (ADR-0308).
+            .filter(|i| i["gone"] != true)
             .filter_map(|i| i["id"].as_str().map(str::to_owned))
             .collect();
         (!people.is_empty()).then_some(Self {
@@ -223,7 +225,10 @@ mod tests {
             .as_array()
             .unwrap()
             .iter()
-            .map(|p| json!({ "id": p, "text": p }))
+            .map(|p| {
+                let gone = c["gone"].as_array().is_some_and(|g| g.contains(p));
+                json!({ "id": p, "text": p, "gone": gone })
+            })
             .collect();
         json!({ "text": "The bins", "items": people, "every": c["every"], "each": c["each"], "turn": c["turn"] })
     }

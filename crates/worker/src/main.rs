@@ -513,6 +513,7 @@ impl Process {
         ))
         .register(bragnan_worker::notify_jobs::Deliver { channels })
         .register(bragnan_worker::notify_jobs::Birthdays)
+        .register(bragnan_worker::notify_jobs::Turns)
         .register(bragnan_worker::task_jobs::Alone {
             on: cfg.features.has(bragnan_tasks::alone::FEATURE),
         })

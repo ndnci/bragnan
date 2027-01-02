@@ -11,6 +11,8 @@
   "birthday_today": "Сьогодні день народження {name}",
   "birthday_soon": "День народження {name} через тиждень",
   "birthday_age": "{name} виповнюється {age}.",
+  "turn_yours": "Ваша черга: {duty}",
+  "turn_yours_after": "{page}. Після вас: {name}.",
   "test_title": "Тестове сповіщення",
   "test_body": "Сповіщення надходять до вас сюди.",
   "outgoing_title": "Bragnan може надсилати електронні листи",

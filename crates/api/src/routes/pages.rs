@@ -2,7 +2,7 @@
 
 use axum::{
     Json,
-    extract::{Path, State},
+    extract::{Path, Query, State},
     http::{HeaderValue, StatusCode, header},
     response::Response,
 };
@@ -13,10 +13,11 @@ use bragnan_identity::avatar::StoredPicture;
 use bragnan_pages::habits::Habits;
 use bragnan_pages::history::{self, Version};
 use bragnan_pages::items::ItemRequest;
+use bragnan_pages::people::PagePeople;
 use bragnan_pages::picture::{self, PictureRequest, Stored};
 use bragnan_pages::{self as pages, FEATURE, Page, PageRequest, Place, TileRequest};
 use serde::Deserialize;
-use utoipa::ToSchema;
+use utoipa::{IntoParams, ToSchema};
 use uuid::Uuid;
 
 use crate::{
@@ -188,6 +189,52 @@ pub async fn habits(
     let days = pages::habits::days(&mut tx, id, tile).await?;
     commit(tx).await?;
     Ok(Json(days))
+}
+
+#[derive(Deserialize, IntoParams)]
+#[into_params(parameter_in = Query)]
+pub struct PeopleQuery {
+    /// What their name holds.
+    pub q: Option<String>,
+}
+
+/// Whom a widget of turns can name (ADR-0308): who can open the page, and those of the shared spaces of its owner that the
+/// caller is in. Nobody for who only sees the page.
+#[utoipa::path(get, operation_id = "listPagePeople", path = "/api/v1/pages/{id}/people", tag = "pages",
+    params(("id" = Uuid, Path), PeopleQuery),
+    responses((status = 200, body = PagePeople), (status = 404, body = Problem)))]
+pub async fn people(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Query(q): Query<PeopleQuery>,
+) -> ApiResult<Json<PagePeople>> {
+    let mut tx = open(&state, &ctx).await?;
+    pages::get(&mut tx, id).await?;
+    let people = pages::people::offered(&mut tx, id, q.q.as_deref().unwrap_or_default()).await?;
+    commit(tx).await?;
+    Ok(Json(people))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct PageTurnNoticesRequest {
+    pub on: bool,
+}
+
+/// The caller, who takes turns in a widget, wants to be told of theirs, or no longer (ADR-0308).
+#[utoipa::path(put, operation_id = "setPageTurnNotices", path = "/api/v1/pages/{id}/tiles/{tile_id}/turn-notices", tag = "pages",
+    params(("id" = Uuid, Path), ("tile_id" = Uuid, Path)), request_body = PageTurnNoticesRequest,
+    responses((status = 200, body = Page), (status = 404, body = Problem)))]
+pub async fn turn_notices(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path((id, tile)): Path<(Uuid, Uuid)>,
+    Json(req): Json<PageTurnNoticesRequest>,
+) -> ApiResult<Json<Page>> {
+    let mut tx = open(&state, &ctx).await?;
+    let page = pages::people::tell_me(&mut tx, id, tile, req.on).await?;
+    commit(tx).await?;
+    Ok(Json(page))
 }
 
 #[derive(Deserialize, ToSchema)]

@@ -19,6 +19,8 @@ export interface PickOption {
   note?: string;
   /** Cannot be chosen; its note says why. */
   disabled?: boolean;
+  /** What shows it, before its name. */
+  mark?: ReactNode;
 }
 
 /** A field that opens a list: one answer, or several with `many`. `titled`: its label is above it, where what is chosen does not say it. */
@@ -107,6 +109,7 @@ export function PickList({
               onPress={() => onPick(o.value)}
               style={[styles.option, { borderColor: theme.line }]}
             >
+              {o.mark}
               <View style={styles.said}>
                 <Text
                   style={[styles.text, { color: on ? theme.accent : o.disabled ? theme.muted : theme.text }]}

@@ -2330,7 +2330,8 @@
       "value_needed": "Annan data beräknas från denna. Ändra dess formel först.",
       "not_in_space": "Den här filen finns i ditt eget utrymme. Lägg den i det delade utrymmet först: då kommer alla att läsa den.",
       "in_a_space": "Den här konversationen läses av alla i ett delat utrymme. Fortsätt den där.",
-      "after_brief": "Den svarar efter din morgonbriefing, som därför inte kan ha den med. Ställ först in briefingen på en senare tid."
+      "after_brief": "Den svarar efter din morgonbriefing, som därför inte kan ha den med. Ställ först in briefingen på en senare tid.",
+      "several": "Flera personer har det här namnet: välj en i listan."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -5044,6 +5045,9 @@
       "space": {
         "answered": "Svar i ett delat utrymme",
         "invited": "Inbjudan till ett delat utrymme"
+      },
+      "turn": {
+        "yours": "Din tur"
       }
     },
     "allRead": "Du har läst allt.",
@@ -14257,7 +14261,7 @@
       "copy_data": "Kopierar en hel lista från en tjänst du anslutit i API:er, till exempel en Notion-databas eller en Airtable-tabell, till en av dina tabeller. Den läser den första sidan innan den börjar, sedan fortsätter servern i bakgrunden, tillräckligt långsamt för tjänsten. Efter ett fel fortsätter den från den sista raden, och ingen rad läggs till två gånger. Det är en kopia: senare ändringar i tjänsten kommer inte med. Inget skrivs eller raderas i tjänsten, och din nyckel går ingen annanstans. I ett delat utrymme ser de andra raderna.",
       "list_data_copies": "Läser listan över dina egna kopior: från vilken tjänst, till vilken tabell, hur många rader, vad den väntar på, och vad som inte kunde sparas. Den ändrar inget.",
       "list_pages": "Läser namnen på dina sidor och, för en sida, vad varje widget visar: dess typ, dess titel, de första orden i en anteckning eller i ett fäst svar. Det ändrar ingenting och ser aldrig någon annans sidor.",
-      "change_page": "Skapar en sida, ger den ett annat namn, en annan symbol eller färg, lägger en av dina bilder eller ett färdigt foto bakom den eller tar bort det, och lägger till, ändrar eller tar bort dess widgetar, när du ber om det. När andra ser sidan tillfrågas du först. Det sidan var tidigare finns kvar i dess historik i {$pageVersionDays} dagar, och du eller Bragnan kan återställa den. Att radera en sida är en annan åtgärd, som frågar dig varje gång. Den kan inte visa något där som du själv inte kunde öppna.",
+      "change_page": "Skapar en sida, ger den ett annat namn, en annan symbol eller färg, lägger en av dina bilder eller ett färdigt foto bakom den eller tar bort det, och lägger till, ändrar eller tar bort dess widgetar, när du ber om det. När andra ser sidan, eller när en widget ger turer till personer som har ett konto här, som sedan får besked om dem, frågas du först. Det som sidan var tidigare finns kvar i dess historik i {$pageVersionDays} dagar, och du eller Bragnan kan återställa det. Att radera en sida är en annan åtgärd, som frågar dig varje gång. Den kan inte visa något där som du själv inte kunde öppna.",
       "change_page_data": "Skapar, ändrar eller raderar data som widgetarna på dina sidor delar, till exempel ett antal gäster, ett datum, en stad eller en summa beräknad från en tabell, när du ber om det. Den kan också läsa en gång i ett API som du har anslutit, med din nyckel, medan du har en sida öppen som visar den: om du valde att bli tillfrågad innan ett API läses, väntar den tills du trycker på Läs nu. Varje widget som använder den följer med, på alla dina sidor. När andra ser en av dessa sidor blir du tillfrågad först. Data som den raderar är borta för alltid. På en sida som någon delar med dig ändrar den bara vad datan är värd, när du får ändra den sidan.",
       "list_spaces": "Läser namnen på dina delade utrymmen, vilka som är i dem med deras e-postadress och roll, och inbjudningarna som väntar på svar. Det ändrar ingenting.",
       "change_space": "Skapar ett delat utrymme med bara dig i det, eller ger ett nytt namn till ett som du styr över. Alla i ett utrymme ser dess namn, så ett nytt namn frågar dig först, precis som Bragnan frågar innan det agerar. Det raderar aldrig ett utrymme: det gör du på dess skärm.",
@@ -16697,6 +16701,7 @@
       "memory_tidy_one": "Ser över ett minne",
       "models_refresh": "Läser igen vilka modeller dina tjänster erbjuder",
       "notify_deliver": "Skickar aviseringar",
+      "pages_turns": "Att säga till folk att det är deras tur",
       "people_birthdays": "Letar efter födelsedagar",
       "robot_step": "Tränar en robot",
       "sandbox_build_image": "Förbereder ett kit",
@@ -17999,7 +18004,9 @@
       "rework": "Säg med egna ord vad som ska ändras på den här sidan. Bragnan förbereder förfrågan, och ingenting ändras förrän du skickar den.",
       "pictureNext": "Går vidare till det som finns bakom sidan: ett gratis foto eller en egen bild. Det kan också väljas senare, i sidans inställningar.",
       "writeNow": "Bragnan skriver en ny text direkt. Det räknas in i vad den här widgeten får kosta i månaden; de kommande gångerna förblir oförändrade.",
-      "writeAgain": "Bragnan skriver den här texten igen från nästa gång och framåt, inom sin gräns för månaden."
+      "writeAgain": "Bragnan skriver den här texten igen från nästa gång och framåt, inom sin gräns för månaden.",
+      "turnQuiet": "Bragnan säger inte längre till dig när det är din tur på den här widgeten. Du deltar fortfarande, och inget ändras för de andra.",
+      "turnTell": "Bragnan säger till dig när det är din tur, där dina aviseringar når dig."
     },
     "tryWebhook": "Startar automatiseringen som om tjänsten just hade anropat. Det den gör är på riktigt: ett meddelande skickas, en förfrågan kostar sitt pris.",
     "letSignIn": "Avslutar denna väntan: nästa försök godtas direkt. Räknaren börjar om från noll.",
@@ -19222,7 +19229,19 @@
       "duty": "Vad som ska göras",
       "dutyHint": "Ta ut soporna",
       "people": "Vilka som turas om",
-      "peopleAbout": "Ett namn per rad, i deras ordning. Minst två.",
+      "peopleAbout": "Skriv ett namn och tryck sedan på Enter. Skriv @ för att välja någon som har ett konto här: Bragnan säger till dem när det är deras tur. Dra ett namn för att ändra dess plats. Utan en grupp krävs minst två personer.",
+      "peopleAboutPhone": "Skriv ett namn och tryck sedan på Enter. Skriv @ för att välja någon som har ett konto här: Bragnan säger till dem när det är deras tur. Tryck på ett namn för att ändra dess plats. Utan grupp krävs minst två personer.",
+      "nameHint": "Namn eller @",
+      "addName": "Lägg till ”{name}”",
+      "addNameAbout": "Utan konto: Bragnan säger inget till dem",
+      "change": "{name}: flytta eller ta bort",
+      "earlier": "Flytta tidigare",
+      "later": "Flytta senare",
+      "takeOff": "Ta bort",
+      "takeOffWho": "Ta bort {name}",
+      "byGroup": "Deltar via en grupp och gör det inte längre när de lämnar den.",
+      "gone": "{name} har inte längre ett öppet konto här, eller kan inte längre öppna den här sidan: ingen tur tillhör dem. Om de kommer tillbaka gör deras plats det också.",
+      "nobodyLeft": "Ingen turas om längre: dessa konton är stängda, eller kan inte längre öppna den här sidan. Välj andra personer i inställningarna för den här widgeten.",
       "rhythm": "Turen går till den som kommer efter",
       "rhythms": {
         "day": "Efter några dagar",
@@ -19249,7 +19268,22 @@
       "didDone": "Gjord av {name}.",
       "didSkip": "{name} hoppar över den här turen.",
       "didSwap": "{name} bytte med {other}.",
-      "undo": "Ångra"
+      "undo": "Ångra",
+      "groups": "Hela grupper",
+      "groupsAbout": "Den som går med senare deltar också, och den som lämnar deltar inte längre. Alla som kan öppna den här sidan ser deras namn.",
+      "noGroup": "Ingen: bara namnen nedan",
+      "everyonePage": "Alla som kan öppna den här sidan",
+      "everyoneSpace": "Alla i {space}",
+      "brought": "Via dessa grupper:",
+      "ofPage": "På den här sidan",
+      "choose": "Personer som kan ta turer",
+      "searching": "Söker",
+      "noneFound": "Ingen med det namnet här. Utan @ kan du skriva vilket namn som helst.",
+      "nobody": "{name}: välj någon i listan, eller skriv namnet utan @.",
+      "told": "Bragnan säger till dig när det är din tur.",
+      "untold": "Bragnan säger inte till dig när det är din tur.",
+      "quiet": "Sluta säga till mig",
+      "tell": "Säg till mig"
     },
     "buttons": {
       "title": "Knappar",

@@ -2330,7 +2330,8 @@
       "value_needed": "D’autres données sont calculées à partir de celle-ci. Modifiez d’abord sa formule.",
       "not_in_space": "Ce fichier est dans votre espace personnel. Placez-le d’abord dans l’espace partagé : tout le monde pourra le lire.",
       "in_a_space": "Cette conversation est lue par tout le monde dans un espace partagé. Poursuivez-la dans cet espace.",
-      "after_brief": "Elle répond après votre résumé matinal, qui ne peut donc pas la donner. Réglez d’abord le résumé à une heure plus tardive."
+      "after_brief": "Elle répond après votre résumé matinal, qui ne peut donc pas la donner. Réglez d’abord le résumé à une heure plus tardive.",
+      "several": "Plusieurs personnes portent ce nom : choisissez-en une dans la liste."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée.",
     "demo": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
@@ -5044,6 +5045,9 @@
       "space": {
         "answered": "Réponse dans un espace partagé",
         "invited": "Invitation dans un espace partagé"
+      },
+      "turn": {
+        "yours": "À votre tour"
       }
     },
     "allRead": "Vous avez tout lu.",
@@ -14257,7 +14261,7 @@
       "copy_data": "Copie toute une liste d’un service que vous avez connecté dans APIs, comme une base de données Notion ou une table Airtable, dans l’une de vos tables. Il lit la première page avant de commencer, puis ce serveur continue en arrière-plan, assez lentement pour le service. Après une erreur, il reprend à partir de la dernière ligne, et aucune ligne n’est ajoutée deux fois. C’est une seule copie : les modifications ultérieures dans le service ne sont pas reprises. Rien n’est écrit ni supprimé dans le service, et votre clé ne va nulle part ailleurs. Dans un espace partagé, les autres voient les lignes.",
       "list_data_copies": "Lit la liste de vos propres copies : de quel service, dans quelle table, combien de lignes, ce qu’elle attend, et ce qui n’a pas pu être conservé. Cela ne modifie rien.",
       "list_pages": "Lit les noms de vos pages et, pour l’une d’elles, ce que montre chaque widget : son type, son titre, les premiers mots d’une note ou d’une réponse épinglée. Il ne change rien et ne voit jamais les pages de quelqu’un d’autre.",
-      "change_page": "Crée une page, lui donne un autre nom, symbole ou couleur, place l’une de vos images ou une photo toute prête derrière elle ou la retire, et ajoute, modifie ou supprime ses widgets, lorsque vous le demandez. Lorsque d’autres personnes voient la page, vous êtes consulté en premier. Ce qu’était la page auparavant reste dans son Historique pendant {$pageVersionDays} jours, et vous ou Bragnan pouvez le restaurer. Supprimer une page est une autre action, qui vous demande confirmation à chaque fois. Elle ne peut y afficher quoi que ce soit que vous ne puissiez ouvrir vous-même.",
+      "change_page": "Crée une page, lui donne un autre nom, symbole ou couleur, place l’une de vos images ou une photo prête derrière elle ou l’en retire, et ajoute, modifie ou supprime ses widgets, lorsque vous le demandez. Lorsque d’autres voient la page, ou lorsqu’un widget donne un tour à des personnes qui ont un compte ici et qui en seront prévenues, on vous demande d’abord. Ce que la page était auparavant reste dans son Historique pendant {$pageVersionDays} jours, et vous ou Bragnan pouvez le rétablir. Supprimer une page est une autre action, qui vous demande votre accord à chaque fois. Elle ne peut y montrer rien que vous ne pourriez pas ouvrir vous-même.",
       "change_page_data": "Crée, modifie ou supprime les données que les widgets de vos pages partagent, comme un nombre d’invités, une date, une ville ou un total calculé à partir d’un tableau, lorsque vous le demandez. Une donnée peut aussi être lue dans une API que vous avez connectée, avec votre clé, pendant que vous avez une page ouverte qui l’affiche : si vous avez choisi qu’on vous demande avant de lire une API, elle attend que vous appuyiez sur Lire maintenant. Chaque widget qui l’utilise suit, sur toutes vos pages. Lorsque d’autres voient une de ces pages, on vous demande d’abord. Les données qu’il supprime sont perdues définitivement. Sur une page que quelqu’un partage avec vous, il ne change que la valeur des données, lorsque vous pouvez modifier cette page.",
       "list_spaces": "Lit les noms de vos espaces partagés, les personnes qui en font partie avec leur adresse e-mail et leur rôle, ainsi que les invitations en attente de réponse. Il ne modifie rien.",
       "change_space": "Crée un espace partagé où vous êtes seul, ou donne un nouveau nom à un espace que vous administrez. Toutes les personnes d’un espace voient son nom, c’est pourquoi un nouveau nom vous est d’abord demandé, comme Bragnan le fait avant d’agir. Il ne supprime jamais un espace : vous le faites depuis son écran.",
@@ -16697,6 +16701,7 @@
       "memory_tidy_one": "Examiner une mémoire",
       "models_refresh": "Relecture des modèles que vos services offrent",
       "notify_deliver": "Envoi des notifications",
+      "pages_turns": "Prévenir les personnes dont c’est le tour",
       "people_birthdays": "Recherche des anniversaires",
       "robot_step": "Entraînement d’un robot",
       "sandbox_build_image": "Préparation d’un kit",
@@ -17999,7 +18004,9 @@
       "rework": "Dites avec vos propres mots ce qui devrait changer sur cette page. Bragnan prépare la demande, et rien ne change tant que vous ne l’envoyez pas.",
       "pictureNext": "Passe à ce qui se trouve derrière la page : une photo gratuite ou une de vos photos. Elle peut aussi être choisie plus tard, dans les réglages de la page.",
       "writeNow": "Bragnan écrit un nouveau texte tout de suite. Cela compte dans ce que ce widget peut coûter par mois ; les fois suivantes restent inchangées.",
-      "writeAgain": "Bragnan reprend l’écriture de ce texte à sa prochaine échéance, dans la limite du mois."
+      "writeAgain": "Bragnan reprend l’écriture de ce texte à sa prochaine échéance, dans la limite du mois.",
+      "turnQuiet": "Bragnan ne vous prévient plus lorsque votre tour arrive sur ce widget. Vous participez toujours, et rien ne change pour les autres.",
+      "turnTell": "Bragnan vous prévient lorsque votre tour arrive, là où vos notifications vous parviennent."
     },
     "tryWebhook": "Lancez l’automatisation comme si le service venait d’appeler. Ce qu’elle fait est réel : un message est envoyé, une demande coûte son prix.",
     "letSignIn": "Met fin à cette attente : la prochaine tentative est acceptée immédiatement. Le compteur repart de zéro.",
@@ -19222,7 +19229,19 @@
       "duty": "Ce qu’il y a à faire",
       "dutyHint": "Sortir les poubelles",
       "people": "Qui participe",
-      "peopleAbout": "Un nom par ligne, dans leur ordre. Au moins deux.",
+      "peopleAbout": "Écrivez un nom, puis appuyez sur Entrée. Tapez @ pour choisir quelqu’un qui a un compte ici : Bragnan prévient cette personne quand c’est son tour. Faites glisser un nom pour changer sa place. Sans groupe, il faut au moins deux personnes.",
+      "peopleAboutPhone": "Écrivez un nom, puis appuyez sur Entrée. Tapez @ pour choisir quelqu’un qui a un compte ici : Bragnan prévient cette personne quand c’est son tour. Appuyez sur un nom pour changer sa place. Sans groupe, il faut au moins deux personnes.",
+      "nameHint": "Nom ou @",
+      "addName": "Ajouter « {name} »",
+      "addNameAbout": "Sans compte : Bragnan ne prévient pas cette personne",
+      "change": "{name} : déplacer ou retirer",
+      "earlier": "Avancer d’une place",
+      "later": "Reculer d’une place",
+      "takeOff": "Retirer",
+      "takeOffWho": "Retirer {name}",
+      "byGroup": "Cette personne participe grâce à un groupe, et n’y participe plus si elle le quitte.",
+      "gone": "{name} n’a plus de compte ouvert ici, ou ne peut plus ouvrir cette page : son tour est sauté. Si cette personne revient, elle retrouve sa place.",
+      "nobodyLeft": "Plus personne ne participe : ces comptes sont fermés, ou ne peuvent plus ouvrir cette page. Choisissez d’autres personnes dans les réglages de ce widget.",
       "rhythm": "Le tour passe à la personne suivante",
       "rhythms": {
         "day": "Au bout de quelques jours",
@@ -19249,7 +19268,22 @@
       "didDone": "Fait par {name}.",
       "didSkip": "{name} passe ce tour.",
       "didSwap": "{name} a échangé avec {other}.",
-      "undo": "Annuler"
+      "undo": "Annuler",
+      "groups": "Groupes entiers",
+      "groupsAbout": "Qui arrive plus tard participe aussi, et qui part ne participe plus. Tous ceux qui peuvent ouvrir cette page voient leurs noms.",
+      "noGroup": "Aucun : seulement les noms ci-dessous",
+      "everyonePage": "Tous ceux qui peuvent ouvrir cette page",
+      "everyoneSpace": "Tout le monde dans {space}",
+      "brought": "Grâce à ces groupes :",
+      "ofPage": "Sur cette page",
+      "choose": "Personnes qui peuvent avoir un tour",
+      "searching": "Recherche en cours",
+      "noneFound": "Personne de ce nom ici. Sans le @, vous pouvez écrire le nom de n’importe qui.",
+      "nobody": "{name} : choisissez quelqu’un dans la liste, ou écrivez le nom sans le @.",
+      "told": "Bragnan vous prévient lorsque c’est votre tour.",
+      "untold": "Bragnan ne vous prévient pas lorsque c’est votre tour.",
+      "quiet": "Ne plus me prévenir",
+      "tell": "Me prévenir"
     },
     "buttons": {
       "title": "Boutons",

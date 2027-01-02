@@ -331,6 +331,7 @@ function TileForm({
     "places",
     "way",
     "items",
+    "with",
     "every",
     "each",
     "turn",
@@ -550,7 +551,7 @@ function TileForm({
         <LinesField kind={kind} config={config} errors={errors} onChange={setConfig} />
       )}
       {kind === "habits" && <HabitFields config={config} error={errors.items} onChange={setConfig} />}
-      {kind === "turns" && <TurnFields config={config} errors={errors} onChange={setConfig} />}
+      {kind === "turns" && <TurnFields page={page} config={config} errors={errors} onChange={setConfig} />}
       {kind === "buttons" && (
         <ButtonFields
           page={page}

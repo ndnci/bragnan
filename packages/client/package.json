@@ -8,6 +8,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./health": "./src/health.ts",
+    "./faces": "./src/faces.ts",
     "./notes": "./src/notes.ts",
     "./together": "./src/together.ts",
     "./highlight": "./src/highlight.ts",

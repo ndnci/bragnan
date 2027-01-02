@@ -8824,6 +8824,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/pages/{id}/people": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Whom a widget of turns can name (ADR-0308): who can open the page, and those of the shared spaces of its owner that the
+         *     caller is in. Nobody for who only sees the page.
+         */
+        get: operations["listPagePeople"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/pages/{id}/picture": {
         parameters: {
             query?: never;
@@ -8993,6 +9013,23 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["changePageItem"];
+        trace?: never;
+    };
+    "/api/v1/pages/{id}/tiles/{tile_id}/turn-notices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** The caller, who takes turns in a widget, wants to be told of theirs, or no longer (ADR-0308). */
+        put: operations["setPageTurnNotices"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/pages/{id}/versions": {
@@ -22186,6 +22223,18 @@ export interface components {
             /** @description The line or the choice, as `config` calls it. */
             item: string;
         };
+        /** @description Whom a widget of turns can name: those who can open the page, and those of the shared spaces of its owner that the caller is in. */
+        PagePeople: {
+            page: components["schemas"]["PagePerson"][];
+            spaces: components["schemas"]["PageSpacePeople"][];
+        };
+        /** @description Somebody who can take turns, or who does. */
+        PagePerson: {
+            avatar: components["schemas"]["PersonLook"];
+            name: string;
+            /** Format: uuid */
+            user: string;
+        };
         /** @description What a page has behind it. */
         PagePicture: {
             blurred: boolean;
@@ -22255,10 +22304,18 @@ export interface components {
             candidates: components["schemas"]["PageShareCandidate"][];
             shares: components["schemas"]["PageShare"][];
         };
+        PageSpacePeople: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            people: components["schemas"]["PagePerson"][];
+        };
         PageTile: {
             colour?: string | null;
             /** @description What to show: `text` and `run_id` of an answer, `text` of a note, `table_id` and `view_id`, `app`, `zone`. */
             config: Record<string, never>;
+            /** @description Of turns: those who take part under their account, as the caller sees them. */
+            faces?: components["schemas"]["PagePerson"][];
             /** Format: int32 */
             h: number;
             /** Format: uuid */
@@ -22269,6 +22326,8 @@ export interface components {
             marks: components["schemas"]["PageMark"][];
             /** @description What the person called it; without it, the name of what it shows. */
             title?: string | null;
+            /** @description Of turns, when the caller takes part under their account (ADR-0308): whether they are told of their turns. */
+            told?: boolean | null;
             /** Format: int32 */
             w: number;
             /**
@@ -22300,6 +22359,9 @@ export interface components {
             kind?: string | null;
             /** @description An empty one takes it off. */
             title?: string | null;
+        };
+        PageTurnNoticesRequest: {
+            on: boolean;
         };
         PageValue: {
             /** @description What the caller may do with it: `own`, `change` what it is worth, or only `see` it. */
@@ -22508,6 +22570,11 @@ export interface components {
              * @description Next birthday (today included); `None` without day and month.
              */
             next_birthday?: string | null;
+        };
+        /** @description What shows somebody: their picture, else a drawn avatar, else their initials (neither set). */
+        PersonLook: {
+            drawn?: string | null;
+            picture_url?: string | null;
         };
         PersonPage: {
             /** @description What the caller may do with it: `own`, `change`, or only `see`. */
@@ -50562,6 +50629,38 @@ export interface operations {
             };
         };
     };
+    listPagePeople: {
+        parameters: {
+            query?: {
+                /** @description What their name holds. */
+                q?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagePeople"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     setPagePicture: {
         parameters: {
             query?: never;
@@ -51183,6 +51282,40 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    setPageTurnNotices: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                tile_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PageTurnNoticesRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PersonPage"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

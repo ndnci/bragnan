@@ -1055,7 +1055,9 @@ enum PageCmd {
         /// measure=sum:Price, and against= for the numbers across of a scatter; for a video or a sound, file=<id> or url=https://…;
         /// for a site, url=; for code of your own, html=widget.html and outside=yes to let it reach other sites;
         /// for a checklist or a poll, item= once for each line; for habits, item=Read or item=Run:3 for three days of a week;
-        /// for turns, text= for what there is to do, item= once for each person, every= (day, week, month or done), each=2,
+        /// for turns, text= for what there is to do, item= once for each person ("item=@Nora Lind" for somebody who has an account
+        /// here, and is told of their turn), group=page for everyone who can open the page, or group=Home for everyone in that shared space,
+        /// every= (day, week, month or done), each=2,
         /// first= for whose turn it is and day= for since when; for an album, folder=<id>;
         /// for news, feed=example.org once for each site; for the conversations of a shared space, space=Home;
         /// for your Home Assistant, device= once for each, by its name or as light.kitchen; for a text that Bragnan keeps up to
@@ -1071,12 +1073,13 @@ enum PageCmd {
         #[arg(value_name = "WIDGET")]
         tile: String,
     },
-    /// Say that a turn is done, pass it to the one after, or exchange it with somebody
+    /// Say that a turn is done, pass it to the one after, or exchange it with somebody. tell and quiet: whether you are
+    /// told when it is your turn
     Turn {
         page: String,
         #[arg(value_name = "WIDGET")]
         tile: String,
-        #[arg(value_parser = ["done", "skip", "swap"])]
+        #[arg(value_parser = ["done", "skip", "swap", "tell", "quiet"])]
         act: String,
         /// Of swap: who takes it, and gives theirs
         #[arg(long, required_if_eq("act", "swap"))]

@@ -1,7 +1,7 @@
 //! The widget that says whose turn it is (ADR-0304): what it keeps, and what a press does to it. How the turns go is in
 //! `bragnan_core::turns`.
 
-use bragnan_core::error::{Error, ErrorKind};
+use bragnan_core::error::Error;
 use bragnan_core::turns::{MAX_COUNT, Order, Rhythm, Swap, Turn, day, rhythm};
 use bragnan_db::{Tx, db_err, sqlx};
 use serde_json::{Map, Value, json};
@@ -9,11 +9,11 @@ use time::Date;
 use uuid::Uuid;
 
 use crate::items::ItemRequest;
-use crate::{Page, Tile, get, hold, items, tiles};
+use crate::{Page, Tile, get, hold, items, people, tiles};
 
 /// People of one widget, the words of what there is to do, and how many days, weeks or months at most.
 pub(crate) const LEAST_PEOPLE: usize = 2;
-pub(crate) const MAX_PEOPLE: usize = 20;
+pub(crate) const MAX_PEOPLE: usize = 50;
 const MAX_DUTY: usize = 120;
 const MAX_EACH: i64 = 31;
 /// Exchanges that are still to come.
@@ -32,8 +32,23 @@ pub(crate) fn checked(given: &Map<String, Value>, today: Date) -> Result<Map<Str
     if duty.chars().count() > MAX_DUTY {
         return Err(Error::field("text", "too_long"));
     }
-    let people = items::checked(given, MAX_PEOPLE)?;
-    if people.len() < LEAST_PEOPLE {
+    let mut people = items::checked(given, MAX_PEOPLE)?;
+    // Who has an account, and came with a group: made sure of before (`crate::people`).
+    for (kept, said) in people
+        .iter_mut()
+        .zip(given["items"].as_array().into_iter().flatten())
+    {
+        for key in ["user", "group", "gone"] {
+            if let Some(v) = said.get(key) {
+                kept[key] = v.clone();
+            }
+        }
+    }
+    let with = given
+        .get("with")
+        .filter(|w| w.as_array().is_some_and(|w| !w.is_empty()));
+    // A group can be one person for now: the others come to it later.
+    if people.len() < if with.is_some() { 1 } else { LEAST_PEOPLE } {
         return Err(Error::field("items", "required"));
     }
     let every = text("every").unwrap_or("week");
@@ -55,7 +70,7 @@ pub(crate) fn checked(given: &Map<String, Value>, today: Date) -> Result<Map<Str
     };
     // By the name of their line, or by what it says: a line that is new has no name yet.
     let named = |who: &str| {
-        let who = who.trim();
+        let who = who.trim().trim_start_matches('@');
         people
             .iter()
             .find(|p| p["id"] == who)
@@ -86,7 +101,10 @@ pub(crate) fn checked(given: &Map<String, Value>, today: Date) -> Result<Map<Str
     let turn = Turn {
         from: from.to_string(),
         first: first
-            .or_else(|| people[0]["id"].as_str())
+            .or_else(|| {
+                let first = people.iter().find(|p| p["gone"] != true);
+                first.unwrap_or(&people[0])["id"].as_str()
+            })
             .unwrap_or_default()
             .to_owned(),
         count: match said["count"].as_i64() {
@@ -103,6 +121,9 @@ pub(crate) fn checked(given: &Map<String, Value>, today: Date) -> Result<Map<Str
     let mut kept = Map::new();
     kept.insert("text".into(), json!(duty));
     kept.insert("items".into(), json!(people));
+    if let Some(with) = with {
+        kept.insert("with".into(), with.clone());
+    }
     kept.insert("every".into(), json!(every));
     kept.insert("each".into(), json!(each));
     kept.insert("turn".into(), json!(turn));
@@ -154,7 +175,8 @@ pub(crate) async fn act(tx: &mut Tx, page: Uuid, id: Uuid, req: &ItemRequest) ->
     }
     let today = items::day_of(tx, req.day.as_deref()).await?;
     let mut order = Order::read(&tile.config)
-        .ok_or_else(|| Error::new(ErrorKind::Internal, "This widget cannot be read."))?;
+        // Nobody takes part any more: there is no turn to pass.
+        .ok_or_else(|| Error::field("turn", "invalid"))?;
     let n = order.now(today);
     // Two people press at once, or one twice: the second one meant a turn that is over.
     if req.item.as_deref().is_some_and(|seen| seen != order.who(n)) {
@@ -184,6 +206,7 @@ pub(crate) async fn act(tx: &mut Tx, page: Uuid, id: Uuid, req: &ItemRequest) ->
         .execute(&mut **tx)
         .await
         .map_err(db_err)?;
+    people::changed(tx, id, &tile.config).await?;
     get(tx, page).await
 }
 

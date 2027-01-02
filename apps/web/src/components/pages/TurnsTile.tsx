@@ -1,20 +1,28 @@
 "use client";
 
-import { Button, Menu, NumberInput, Textarea, TextInput } from "@mantine/core";
-import { IconArrowsExchange, IconCheck, IconPlayerSkipForward } from "@tabler/icons-react";
+import { ActionIcon, Button, Menu, NumberInput, TextInput } from "@mantine/core";
+import {
+  IconArrowsExchange,
+  IconBell,
+  IconBellOff,
+  IconCheck,
+  IconPlayerSkipForward,
+} from "@tabler/icons-react";
 import { useFormatter, useNow, useTranslations } from "next-intl";
 import { useState } from "react";
 import { addDays, utc } from "@bragnan/client/calendar";
-import { ITEM_WORDS, linesOf, type TileConfig, type TileItem } from "@bragnan/client/pages";
+import { type TileConfig, type TileItem } from "@bragnan/client/pages";
 import {
   DUTY_WORDS,
   keyOf,
+  looksOf,
   MOST_EACH,
-  MOST_PEOPLE,
   RHYTHMS,
   rhythmOf,
+  taking,
   turnInForm,
   turnNow,
+  type PersonLook,
   type Rhythm,
   type Turn,
   type TurnNow,
@@ -22,16 +30,19 @@ import {
 import {
   mayChange,
   useChangeItem,
+  useTellTurns,
   useUpdateTile,
   type ItemChange,
   type Page,
   type PageTile,
 } from "@/lib/pages";
 import { useTimeZone, zonedParts } from "@/lib/zoned";
+import { Avatar } from "../Avatar";
 import { DateField } from "../DateField";
 import { Explained } from "../Explain";
 import { useNotify } from "../panels/ui";
 import { Select } from "../Select";
+import { PeopleField } from "./PeopleField";
 
 /** Whose turn it is to do something, and who comes after. Who may change the page says that it is done, passes or exchanges. */
 export function TurnsTile({ page, tile, config }: { page: Page; tile: PageTile; config: TileConfig }) {
@@ -45,7 +56,9 @@ export function TurnsTile({ page, tile, config }: { page: Page; tile: PageTile; 
   /** What the last press of this person did, to take back. */
   const [did, setDid] = useState<{ said: string; before: Turn } | null>(null);
   const now = turnNow(config, today);
-  if (!now || !config.turn) return null;
+  // Everyone who took turns has a closed account, or can no longer open the page.
+  if (!now || !config.turn) return <p className="m-0 pt-1 text-sm text-muted">{t("nobodyLeft")}</p>;
+  const looks = looksOf(tile.faces);
   const who = now.who;
   const act = (turn: "done" | "skip" | "swap", said: string, other?: TileItem) => {
     const before = config.turn!;
@@ -55,7 +68,7 @@ export function TurnsTile({ page, tile, config }: { page: Page; tile: PageTile; 
   const busy = change.isPending || back.isPending;
   return (
     <div className="flex h-full flex-col gap-3 pt-1">
-      <Whose now={now} config={config} today={today} />
+      <Whose now={now} config={config} today={today} looks={looks} />
       {mayChange(page) && (
         <div className="mt-auto flex flex-col gap-2">
           <div className="flex flex-wrap gap-2">
@@ -97,11 +110,14 @@ export function TurnsTile({ page, tile, config }: { page: Page; tile: PageTile; 
               </Explained>
               <Menu.Dropdown>
                 <Menu.Label>{t("with")}</Menu.Label>
-                {(config.items ?? [])
+                {taking(config)
                   .filter((p) => p !== who)
                   .map((p) => (
                     <Menu.Item
                       key={p.id}
+                      leftSection={
+                        <Avatar name={p.text} avatar={p.user ? looks.get(p.user) : null} size={22} />
+                      }
                       onClick={() => act("swap", t("didSwap", { name: who.text, other: p.text }), p)}
                     >
                       <span dir="auto">{p.text}</span>
@@ -109,6 +125,7 @@ export function TurnsTile({ page, tile, config }: { page: Page; tile: PageTile; 
                   ))}
               </Menu.Dropdown>
             </Menu>
+            {tile.told != null && <Told page={page} tile={tile} told={tile.told} />}
           </div>
           <p role="status" className="m-0 flex flex-wrap items-center gap-x-2 text-xs text-muted">
             {did && (
@@ -137,11 +154,62 @@ export function TurnsTile({ page, tile, config }: { page: Page; tile: PageTile; 
           </p>
         </div>
       )}
+      {!mayChange(page) && tile.told != null && (
+        <div className="mt-auto flex">
+          <Told page={page} tile={tile} told={tile.told} />
+        </div>
+      )}
     </div>
   );
 }
 
-function Whose({ now, config, today }: { now: TurnNow; config: TileConfig; today: string }) {
+/** Whoever takes part under their account is told of their turns, until they say otherwise, and again when they want. */
+function Told({ page, tile, told }: { page: Page; tile: PageTile; told: boolean }) {
+  const t = useTranslations("pages.turns");
+  const tips = useTranslations("tips.pages");
+  const tell = useTellTurns(page.id);
+  const notify = useNotify();
+  const Icon = told ? IconBell : IconBellOff;
+  const on = !told;
+  return (
+    <Explained
+      info={
+        <>
+          <strong className="block">{t(told ? "quiet" : "tell")}</strong>
+          {tips(told ? "turnQuiet" : "turnTell")}
+        </>
+      }
+    >
+      <ActionIcon
+        size={30}
+        variant="default"
+        className="ms-auto"
+        aria-label={t(told ? "quiet" : "tell")}
+        loading={tell.isPending}
+        onClick={() =>
+          tell.mutate(
+            { tile: tile.id, on },
+            { onSuccess: () => notify.saved(t(on ? "told" : "untold")), onError: notify.error },
+          )
+        }
+      >
+        <Icon size={15} aria-hidden="true" />
+      </ActionIcon>
+    </Explained>
+  );
+}
+
+function Whose({
+  now,
+  config,
+  today,
+  looks,
+}: {
+  now: TurnNow;
+  config: TileConfig;
+  today: string;
+  looks: Map<string, PersonLook>;
+}) {
   const t = useTranslations("pages.turns");
   const format = useFormatter();
   const day = (d: string) =>
@@ -157,12 +225,7 @@ function Whose({ now, config, today }: { now: TurnNow; config: TileConfig; today
   return (
     <>
       <div className="flex items-center gap-3">
-        <span
-          className="grid size-12 shrink-0 place-items-center rounded-full bg-[color-mix(in_srgb,var(--accent)_16%,transparent)] text-xl font-semibold text-accent"
-          aria-hidden="true"
-        >
-          {[...now.who.text][0]?.toUpperCase()}
-        </span>
+        <Avatar name={now.who.text} avatar={now.who.user ? looks.get(now.who.user) : null} size={48} />
         <div className="min-w-0">
           <p
             className="m-0 text-lg font-semibold leading-tight [overflow-wrap:anywhere]"
@@ -175,10 +238,11 @@ function Whose({ now, config, today }: { now: TurnNow; config: TileConfig; today
         </div>
       </div>
       {now.then.length > 0 && (
-        <ol className="m-0 flex list-none flex-col gap-1 p-0 text-[13px]" aria-label={t("after")}>
+        <ol className="m-0 flex list-none flex-col gap-1.5 p-0 text-[13px]" aria-label={t("after")}>
           {now.then.map(({ who, day: from }) => (
-            <li key={who.id} className="flex items-baseline justify-between gap-3">
-              <span className="min-w-0 truncate" dir="auto">
+            <li key={who.id} className="flex items-center gap-2">
+              <Avatar name={who.text} avatar={who.user ? looks.get(who.user) : null} size={22} />
+              <span className="min-w-0 flex-1 truncate" dir="auto">
                 {who.text}
               </span>
               {from && (
@@ -196,32 +260,26 @@ function Whose({ now, config, today }: { now: TurnNow; config: TileConfig; today
 
 /** What there is to do, who does it in which order, how the turn goes on, and whose it is now. */
 export function TurnFields({
+  page,
   config,
   errors,
   onChange,
 }: {
+  page: Page;
   config: TileConfig;
   errors: Record<string, string>;
   onChange: (config: TileConfig) => void;
 }) {
   const t = useTranslations("pages.turns");
-  const tl = useTranslations("pages.lines");
   const tz = useTimeZone();
   const today = zonedParts(useNow(), tz).date;
   // As it was when the form was opened: until somebody says whose turn it is, it stays that of the same person.
   const [was] = useState(config);
-  const [text, setText] = useState((config.items ?? []).map((i) => i.text).join("\n"));
-  const people = config.items ?? [];
+  const people = taking(config);
   const every = rhythmOf(config);
   const { who, since } = turnInForm(config, was, today);
   const say = (said: Partial<Turn>) =>
     onChange({ ...config, turn: { from: since, ...(who && { first: keyOf(who) }), ...said } });
-  const wrong =
-    people.length > MOST_PEOPLE
-      ? tl("many", { max: MOST_PEOPLE })
-      : people.some((p) => p.text.length > ITEM_WORDS)
-        ? tl("long", { max: ITEM_WORDS })
-        : errors.items;
   return (
     <>
       <TextInput
@@ -233,19 +291,7 @@ export function TurnFields({
         error={errors.text}
         onChange={(e) => onChange({ ...config, text: e.currentTarget.value })}
       />
-      <Textarea
-        label={t("people")}
-        description={t("peopleAbout")}
-        autosize
-        minRows={3}
-        maxRows={12}
-        value={text}
-        error={wrong}
-        onChange={(e) => {
-          setText(e.currentTarget.value);
-          onChange({ ...config, items: linesOf(e.currentTarget.value, was.items) });
-        }}
-      />
+      <PeopleField page={page.id} config={config} was={was} errors={errors} onChange={onChange} />
       <div className="flex flex-wrap items-start gap-3">
         <Select
           className="min-w-44 flex-1"

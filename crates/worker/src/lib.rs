@@ -416,5 +416,16 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
         if let Err(e) = queue.enqueue(birthdays).await {
             tracing::warn!(error = %e, "could not schedule birthday reminders");
         }
+        // Who takes turns on a page, and whose turn began: each person once for each turn.
+        let turns = NewJob::new(
+            DEFAULT_QUEUE,
+            bragnan_pages::people::JOB_KIND,
+            serde_json::json!({}),
+        )
+        .idempotency_key(format!("pages.turns:{}", now.unix_timestamp() / 900))
+        .max_attempts(3);
+        if let Err(e) = queue.enqueue(turns).await {
+            tracing::warn!(error = %e, "could not schedule the turns of the pages");
+        }
     }
 }

@@ -60,6 +60,7 @@ const KINDS = [
   "file.comment",
   "page.shared",
   "space.invited",
+  "turn.yours",
   "person.birthday",
   "person.birthday_soon",
 ] as const;

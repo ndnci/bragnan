@@ -1,5 +1,5 @@
 // What somebody wants to do each day and the days they did, and whose turn it is: ticked, passed and exchanged on the page (ADR-0304).
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { goesAs } from "./play";
 
 /** Only to look at it: where the pictures go, when they are asked for. */
@@ -19,6 +19,8 @@ const added = async (page: Page, kind: RegExp) => {
   await page.getByRole("button", { name: "Add a widget" }).click();
   await page.getByRole("dialog", { name: "Add a widget" }).getByRole("button", { name: kind }).click();
 };
+/** The name of somebody, without the initials that stand for a picture. */
+const named = (who: Locator) => who.locator('[dir="auto"]').first();
 const tile = (page: Page, kind: string) => page.locator(`[data-testid="page-tile"][data-kind="${kind}"]`);
 
 for (const theme of ["light", "dark"] as const)
@@ -45,7 +47,7 @@ for (const theme of ["light", "dark"] as const)
     await turns.getByRole("button", { name: "Swap" }).click();
     await shot(page, `swap-menu-${theme}`);
     const other = page.getByRole("menuitem").last();
-    const name = (await other.textContent())!;
+    const name = (await named(other).textContent())!;
     await other.click();
     await expect(who).toHaveText(name);
 
@@ -72,7 +74,7 @@ for (const theme of ["light", "dark"] as const)
 
     await added(page, /^Whose turn/);
     await window.getByLabel("What there is to do").fill("Mow the lawn");
-    await window.getByLabel("Who takes turns").fill("Nora\nElias\nMia");
+    await window.getByLabel("Who takes turns").fill("Nora, Elias, Mia,");
     await expect(window.getByLabel("Whose turn it is now").first()).toBeVisible();
     await shot(page, `turn-fields-${theme}`);
     await page.setViewportSize({ width: 390, height: 844 });

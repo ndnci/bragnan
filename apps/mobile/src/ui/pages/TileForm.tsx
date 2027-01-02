@@ -440,7 +440,7 @@ function Fields({
         <LinesField kind={kind} config={config} onChange={setConfig} />
       )}
       {kind === "habits" && <HabitFields config={config} onChange={setConfig} />}
-      {kind === "turns" && <TurnFields config={config} onChange={setConfig} />}
+      {kind === "turns" && <TurnFields page={page} config={config} onChange={setConfig} />}
       {kind === "buttons" && <ButtonFields page={page} config={config} onChange={setConfig} />}
       {kind === "album" && <AlbumField config={config} onChange={setConfig} />}
       {kind === "media" && <MediaFields config={config} onChange={setConfig} />}

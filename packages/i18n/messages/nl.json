@@ -2330,7 +2330,8 @@
       "value_needed": "Andere gegevens worden hieruit berekend. Wijzig eerst de formule ervan.",
       "not_in_space": "Dit bestand staat in je eigen ruimte. Zet het eerst in de gedeelde ruimte: iedereen zal het lezen.",
       "in_a_space": "Dit gesprek wordt gelezen door iedereen in een gedeelde ruimte. Ga daar verder.",
-      "after_brief": "Ze antwoordt na je ochtendbriefing, die haar dus niet kan vertellen. Zet de briefing eerst op een later tijdstip."
+      "after_brief": "Ze antwoordt na je ochtendbriefing, die haar dus niet kan vertellen. Zet de briefing eerst op een later tijdstip.",
+      "several": "Meerdere mensen hebben deze naam: kies er een uit de lijst."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -5044,6 +5045,9 @@
       "space": {
         "answered": "Antwoord in een gedeelde ruimte",
         "invited": "Uitnodiging voor een gedeelde ruimte"
+      },
+      "turn": {
+        "yours": "Jouw beurt"
       }
     },
     "allRead": "Je hebt alles gelezen.",
@@ -14257,7 +14261,7 @@
       "copy_data": "Kopieert een hele lijst van een service die je in API's hebt verbonden, zoals een Notion-database of een Airtable-tabel, naar een van je tabellen. Het leest de eerste pagina voordat het begint, daarna gaat deze server op de achtergrond verder, langzaam genoeg voor de service. Na een fout gaat het verder vanaf de laatste rij, en geen rij wordt twee keer toegevoegd. Het is één kopie: latere wijzigingen in de service komen niet mee. Er wordt niets in de service geschreven of verwijderd, en je sleutel gaat nergens anders heen. In een gedeelde ruimte zien de anderen de rijen.",
       "list_data_copies": "Leest de lijst van je eigen kopieën: van welke service, naar welke tabel, hoeveel rijen, waarop het wacht, en wat niet bewaard kon worden. Het wijzigt niets.",
       "list_pages": "Leest de namen van je pagina's en, voor één pagina, wat elke widget toont: het soort, de titel, de eerste woorden van een notitie of van een vastgezet antwoord. Het verandert niets en ziet nooit de pagina's van iemand anders.",
-      "change_page": "Maakt een pagina, geeft deze een andere naam, symbool of kleur, zet een van je afbeeldingen of een kant-en-klare foto erachter of haalt die weg, en voegt widgets toe, wijzigt ze of verwijdert ze, wanneer je daarom vraagt. Wanneer anderen de pagina zien, word je eerst gevraagd. Wat de pagina eerder was, blijft {$pageVersionDays} dagen in de Geschiedenis staan, en jij of Bragnan kan het terugzetten. Een pagina verwijderen is een andere actie, waarvoor je elke keer wordt gevraagd. Er kan daar niets worden getoond wat je zelf niet zou kunnen openen.",
+      "change_page": "Maakt een pagina, geeft die een andere naam, symbool of kleur, zet een van je foto's of een kant-en-klare foto erachter of haalt die weg, en voegt widgets toe, wijzigt ze of verwijdert ze, wanneer je erom vraagt. Wanneer anderen de pagina zien, of wanneer een widget beurten geeft aan mensen die hier een account hebben en die daarvan op de hoogte worden gebracht, word je eerst gevraagd. Wat de pagina eerder was, blijft {$pageVersionDays} dagen in de Geschiedenis staan, en jij of Bragnan kunnen het terugzetten. Een pagina verwijderen is een andere actie, die je elke keer vraagt. Hij kan daar niets tonen wat je zelf niet zou kunnen openen.",
       "change_page_data": "Maakt, wijzigt of verwijdert de gegevens die de widgets van je pagina's delen, zoals een aantal gasten, een datum, een stad of een totaal berekend uit een tabel, wanneer je erom vraagt. Het kan ook één keer worden gelezen in een API die je hebt verbonden, met je sleutel, terwijl je een pagina open hebt die het toont: als je ervoor koos om gevraagd te worden voordat een API wordt gelezen, wacht het tot je op Nu lezen drukt. Elke widget die het gebruikt, volgt het op al je pagina's. Wanneer anderen een van deze pagina's zien, word je eerst gevraagd. Gegevens die het verwijdert, zijn voorgoed weg. Op een pagina die iemand met je deelt, verandert het alleen wat de gegevens waard zijn, wanneer je die pagina mag wijzigen.",
       "list_spaces": "Leest de namen van je gedeelde ruimtes, wie erin zitten met hun e-mailadres en rol, en de uitnodigingen die op een antwoord wachten. Het verandert niets.",
       "change_space": "Maakt een gedeelde ruimte met alleen jou erin, of geeft een nieuwe naam aan een ruimte die je beheert. Iedereen in een ruimte ziet de naam, dus bij een nieuwe naam word je eerst om toestemming gevraagd, terwijl Bragnan eerst vraagt alvorens te handelen. Het verwijdert nooit een ruimte: dat doe je op het scherm ervan.",
@@ -16697,6 +16701,7 @@
       "memory_tidy_one": "Een herinnering bekijken",
       "models_refresh": "Opnieuw lezen welke modellen uw diensten aanbieden",
       "notify_deliver": "Meldingen verzenden",
+      "pages_turns": "Mensen vertellen dat zij aan de beurt zijn",
       "people_birthdays": "Verjaardagen zoeken",
       "robot_step": "Een robot trainen",
       "sandbox_build_image": "Een kit voorbereiden",
@@ -17999,7 +18004,9 @@
       "rework": "Zeg in je eigen woorden wat er op deze pagina moet veranderen. Bragnan bereidt het verzoek voor en er verandert niets tot je het verstuurt.",
       "pictureNext": "Gaat verder naar wat er achter de pagina zit: een gratis foto, of een foto van jou. Het kan ook later worden gekozen, in de instellingen van de pagina.",
       "writeNow": "Bragnan schrijft onmiddellijk een nieuwe tekst. Het telt mee in wat deze widget in een maand mag kosten; de volgende keren blijven zoals ze zijn.",
-      "writeAgain": "Bragnan schrijft deze tekst opnieuw vanaf de volgende keer, binnen de limiet voor de maand."
+      "writeAgain": "Bragnan schrijft deze tekst opnieuw vanaf de volgende keer, binnen de limiet voor de maand.",
+      "turnQuiet": "Bragnan laat je niet meer weten wanneer je aan de beurt bent op deze widget. Je doet nog steeds mee, en er verandert niets voor de anderen.",
+      "turnTell": "Bragnan laat je weten wanneer je aan de beurt bent, waar je meldingen je bereiken."
     },
     "tryWebhook": "Start de automatisering alsof de service zojuist heeft aangeroepen. Wat het doet is echt: er wordt een bericht verzonden, een verzoek kost geld.",
     "letSignIn": "Beëindigt dit wachten: de volgende poging wordt direct geaccepteerd. De telling begint weer bij nul.",
@@ -19222,7 +19229,19 @@
       "duty": "Wat er te doen is",
       "dutyHint": "De vuilnisbakken buitenzetten",
       "people": "Wie doen er om de beurt",
-      "peopleAbout": "Eén naam per regel, in hun volgorde. Minstens twee.",
+      "peopleAbout": "Typ een naam en druk op Enter. Typ @ om iemand te kiezen die hier een account heeft: Bragnan laat hen weten wanneer het hun beurt is. Sleep een naam om de volgorde te wijzigen. Zonder groep minimaal twee mensen.",
+      "peopleAboutPhone": "Typ een naam en druk op Enter. Typ @ om iemand te kiezen die hier een account heeft: Bragnan laat hen weten wanneer het hun beurt is. Druk op een naam om de plaats ervan te wijzigen. Zonder groep zijn er minstens twee mensen nodig.",
+      "nameHint": "Naam of @",
+      "addName": "“{name}” toevoegen",
+      "addNameAbout": "Zonder account: Bragnan laat hen niets weten",
+      "change": "{name}: verplaatsen of verwijderen",
+      "earlier": "Naar voren verplaatsen",
+      "later": "Naar achteren verplaatsen",
+      "takeOff": "Verwijderen",
+      "takeOffWho": "{name} verwijderen",
+      "byGroup": "Neemt deel via een groep en doet dat niet meer zodra die persoon deze verlaat.",
+      "gone": "{name} heeft hier geen actief account meer, of kan deze pagina niet meer openen: het is niet hun beurt. Als die terugkomt, komt hun plek ook terug.",
+      "nobodyLeft": "Niemand is meer aan de beurt: deze accounts zijn gesloten, of kunnen deze pagina niet meer openen. Kies andere mensen in de instellingen van deze widget.",
       "rhythm": "De beurt gaat naar degene die volgt",
       "rhythms": {
         "day": "Na enkele dagen",
@@ -19249,7 +19268,22 @@
       "didDone": "Gedaan door {name}.",
       "didSkip": "{name} slaat deze beurt over.",
       "didSwap": "{name} heeft met {other} geruild.",
-      "undo": "Ongedaan maken"
+      "undo": "Ongedaan maken",
+      "groups": "Hele groepen",
+      "groupsAbout": "Wie later lid wordt, doet ook mee, en wie vertrekt, doet niet meer mee. Iedereen die deze pagina kan openen, ziet hun namen.",
+      "noGroup": "Geen: alleen de namen hieronder",
+      "everyonePage": "Iedereen die deze pagina kan openen",
+      "everyoneSpace": "Iedereen in {space}",
+      "brought": "Via deze groepen:",
+      "ofPage": "Op deze pagina",
+      "choose": "Mensen die aan de beurt kunnen zijn",
+      "searching": "Zoeken",
+      "noneFound": "Niemand met die naam hier. Zonder de @ kun je ieders naam schrijven.",
+      "nobody": "{name}: kies iemand uit de lijst, of schrijf de naam zonder de @.",
+      "told": "Bragnan laat je weten wanneer het jouw beurt is.",
+      "untold": "Bragnan laat je niet weten wanneer het jouw beurt is.",
+      "quiet": "Mij niet meer laten weten",
+      "tell": "Mij laten weten"
     },
     "buttons": {
       "title": "Knoppen",

@@ -184,7 +184,7 @@ export function TileBody({ page, tile, tone }: { page: Page; tile: PageTile; ton
     case "habits":
       return <HabitsTile page={page} tile={tile} config={config} tone={tone} />;
     case "turns":
-      return <TurnsTile page={page} tile={tile} config={config} tone={tone} />;
+      return <TurnsTile page={page} tile={tile} config={config} />;
     case "memories":
       return <MemoriesTile />;
     case "buttons":

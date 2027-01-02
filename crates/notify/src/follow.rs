@@ -77,6 +77,7 @@ pub const KINDS: &[(&str, Follow)] = &[
     ("task.unfinished", Follow::Opened),
     ("task.worked", Follow::Opened),
     ("training.finished", Follow::Opened),
+    ("turn.yours", Follow::Opened),
 ];
 
 /// The rule of a kind.

@@ -8,6 +8,7 @@ use std::collections::BTreeSet;
 use bragnan_core::error::Error;
 use bragnan_db::{Db, Tx, db_err, sqlx};
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 use time::OffsetDateTime;
 use utoipa::ToSchema;
 use uuid::Uuid;
@@ -76,6 +77,13 @@ fn same(a: &Tile, b: &Tile) -> bool {
         let mut config = t.config.clone();
         if let Some(c) = config.as_object_mut().filter(|_| t.kind == "turns") {
             c.remove("turn");
+            // Nor who comes with a group, or whose account was closed: nobody changed the page for that.
+            if let Some(items) = c.get_mut("items").and_then(Value::as_array_mut) {
+                items.retain(|i| i["group"] != true);
+                for i in items.iter_mut().filter_map(Value::as_object_mut) {
+                    i.remove("gone");
+                }
+            }
         }
         config
     };
@@ -328,6 +336,8 @@ mod tests {
                     w: 4,
                     h: 4,
                     marks: vec![],
+                    told: None,
+                    faces: vec![],
                 })
                 .collect(),
         }

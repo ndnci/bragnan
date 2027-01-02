@@ -38,6 +38,28 @@ impl Handler for Deliver {
     }
 }
 
+/// Whose turn it is on a page (ADR-0308): the groups are followed, and each person is told of their turn.
+pub struct Turns;
+
+impl Handler for Turns {
+    fn kind(&self) -> &'static str {
+        bragnan_pages::people::JOB_KIND
+    }
+
+    fn handle(&self, job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
+        Box::pin(async move {
+            let one = job.payload["tile"].as_str().and_then(|t| t.parse().ok());
+            let told = bragnan_pages::people::sweep(ctx.db().system(), time::OffsetDateTime::now_utc(), one)
+                .await
+                .map_err(|e| JobError::Retryable(e.to_string()))?;
+            if told > 0 {
+                tracing::info!(told, "people told of their turn");
+            }
+            Ok(())
+        })
+    }
+}
+
 pub struct Birthdays;
 
 impl Handler for Birthdays {

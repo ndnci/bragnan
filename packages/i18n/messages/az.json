@@ -2330,7 +2330,8 @@
       "value_needed": "Digər məlumatlar bundan hesablanır. Əvvəlcə onun düsturunu dəyişin.",
       "not_in_space": "Bu fayl sizin şəxsi məkanınızdadır. Əvvəlcə onu paylaşılan məkana qoyun: hər kəs oxuyacaq.",
       "in_a_space": "Bu söhbəti paylaşılan məkandakı hər kəs oxuyur. Onu orada davam etdirin.",
-      "after_brief": "Səhər brifinqinizdən sonra cavab verir, ona görə brifinq onu deyə bilmir. Əvvəlcə brifinqi daha gec vaxta qoyun."
+      "after_brief": "Səhər brifinqinizdən sonra cavab verir, ona görə brifinq onu deyə bilmir. Əvvəlcə brifinqi daha gec vaxta qoyun.",
+      "several": "Bir neçə nəfərin bu adı var: siyahıdan birini seçin."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -5044,6 +5045,9 @@
       "space": {
         "answered": "Paylaşılan məkanda cavab",
         "invited": "Paylaşılan məkana dəvət"
+      },
+      "turn": {
+        "yours": "Sizin növbəniz"
       }
     },
     "allRead": "Hər şeyi oxumusunuz.",
@@ -14257,7 +14261,7 @@
       "copy_data": "APIs-də qoşduğunuz xidmətin bütün siyahısını, məsələn Notion verilənlər bazası və ya Airtable cədvəlini, cədvəllərinizdən birinə köçürür. Başlamazdan əvvəl ilk səhifəni oxuyur, sonra bu server xidmət üçün kifayət qədər yavaş, arxa planda davam edir. Xətadan sonra son sətirdən davam edir və heç bir sətir iki dəfə əlavə edilmir. Bu bir köçürmədir: xidmətdə sonrakı dəyişikliklər gəlmir. Xidmətdə heç nə yazılmır və silinmir, açarınız başqa yerə getmir. Paylaşılan məkanda digərləri sətirləri görür.",
       "list_data_copies": "Öz köçürmələrinizin siyahısını oxuyur: hansı xidmətdən, hansı cədvələ, neçə sətir, nəyi gözləyir və nə saxlanıla bilmədi. Heç nəyi dəyişmir.",
       "list_pages": "Səhifələrinizin adlarını və bir səhifə üçün hər vidcetin nə göstərdiyini oxuyur: növünü, başlığını, qeydin və ya bərkidilmiş cavabın ilk sözlərini. Heç nəyi dəyişmir və heç vaxt başqasının səhifələrini görmür.",
-      "change_page": "Siz sorğu verdikdə səhifə yaradır, ona başqa ad, simvol və ya rəng verir, arxasına sizin şəkillərinizdən birini və ya hazır foto qoyur və ya onu götürür, həmçinin onun vidjetlərini əlavə edir, dəyişdirir və ya silir. Başqaları səhifəni gördükdə, əvvəlcə sizdən soruşulur. Səhifənin əvvəlki vəziyyəti {$pageVersionDays} gün ərzində onun Tarixçəsində qalır və siz və ya Bragnan onu geri qaytara bilərsiniz. Səhifəni silmək başqa bir hərəkətdir və hər dəfə sizdən soruşulur. O, orada özünüz aça bilmədiyiniz heç nəyi göstərə bilməz.",
+      "change_page": "Siz istədikdə səhifə yaradır, ona başqa ad, simvol və ya rəng verir, arxasına sizin şəkillərinizdən birini və ya hazır foto qoyur və ya onu götürür, həmçinin vidjetlərini əlavə edir, dəyişdirir və ya silir. Başqaları səhifəni gördükdə və ya vidjet burada hesabı olan insanlara növbə verib onlara xəbər verildikdə, əvvəlcə sizdən soruşulur. Səhifənin əvvəlki vəziyyəti {$pageVersionDays} gün ərzində Tarixçəsində qalır və siz və ya Bragnan onu geri qaytara bilərsiniz. Səhifəni silmək başqa bir əməliyyatdır və hər dəfə sizdən soruşulur. O, orada özünüz aça bilmədiyiniz heç nəyi göstərə bilməz.",
       "change_page_data": "Səhifələrinizin vidjetlərinin paylaşdığı məlumatları, məsələn qonaq sayı, tarix, şəhər və ya cədvəldən hesablanmış cəm, siz istədiyiniz zaman yaradır, dəyişdirir və ya silir. O, həmçinin qoşduğunuz API-də, açarınızla, onu göstərən səhifə açıq olduqda bir oxuma edə bilər: əgər API oxunmazdan əvvəl soruşulmağı seçmisinizsə, o, İndi oxu düyməsini basana qədər gözləyir. Ondan istifadə edən hər bir vidjet bütün səhifələrinizdə onu izləyir. Başqaları bu səhifələrdən birini gördükdə, əvvəlcə sizdən soruşulur. Onun sildiyi məlumat birdəfəlik yox olur. Kiminsə sizinlə paylaşdığı səhifədə, o, yalnız həmin səhifəni dəyişə bildiyiniz zaman məlumatın dəyərini dəyişir.",
       "list_spaces": "Ortaq məkanlarınızın adlarını, orada kimin e-poçt ünvanı və rolu ilə birlikdə olduğunu və cavab gözləyən dəvətləri oxuyur. Heç nəyi dəyişmir.",
       "change_space": "Yalnız sizin olduğunuz ortaq məkan yaradır və ya idarə etdiyiniz məkana yeni ad verir. Məkandakı hər kəs onun adını görür, buna görə yeni ad üçün Bragnan hərəkət etməzdən əvvəl sizdən soruşur. O, heç vaxt məkanı silmir: bunu siz onun ekranında edirsiniz.",
@@ -16697,6 +16701,7 @@
       "memory_tidy_one": "Yaddaşa nəzər salmaq",
       "models_refresh": "Xidmətlərinizin hansı modelləri təklif etdiyinin yenidən oxunması",
       "notify_deliver": "Bildirişlərin göndərilməsi",
+      "pages_turns": "İnsanlara növbənin onlarda olduğunu demək",
       "people_birthdays": "Ad günlərinin axtarılması",
       "robot_step": "Robotun təlimi",
       "sandbox_build_image": "Dəstin hazırlanması",
@@ -17999,7 +18004,9 @@
       "rework": "Bu səhifədə nəyin dəyişməli olduğunu öz sözlərinizlə deyin. Bragnan sorğunu hazırlayır və siz onu göndərənə qədər heç nə dəyişmir.",
       "pictureNext": "Səhifənin arxasındakına keçir: pulsuz foto və ya öz şəkliniz. Sonradan səhifənin parametrlərində də seçilə bilər.",
       "writeNow": "Bragnan dərhal yeni mətn yazır. Bu, bu vidjetin ayda nə qədər xərcləyə biləcəyinə daxildir; növbəti dəfələr olduğu kimi qalır.",
-      "writeAgain": "Bragnan bu mətni növbəti dəfəsindən etibarən, ay üçün limiti daxilində yenidən yazır."
+      "writeAgain": "Bragnan bu mətni növbəti dəfəsindən etibarən, ay üçün limiti daxilində yenidən yazır.",
+      "turnQuiet": "Bragnan bu vidjetdə növbəniz gəldikdə artıq sizə xəbər vermir. Siz yenə də iştirak edirsiniz və başqaları üçün heç nə dəyişmir.",
+      "turnTell": "Bragnan növbəniz gəldikdə, bildirişlərinizin sizə çatdığı yerdə sizə xəbər verir."
     },
     "tryWebhook": "Avtomatlaşdırmanı sanki xidmət indicə zəng edibmiş kimi başladır. Etdiyi şey realdır: mesaj göndərilir, sorğu öz qiymətinə başa gəlir.",
     "letSignIn": "Bu gözləməni bitirir: növbəti cəhd dərhal qəbul edilir. Sayma yenidən sıfırdan başlayır.",
@@ -19222,7 +19229,19 @@
       "duty": "Görüləsi iş",
       "dutyHint": "Zibil qablarını çıxarın",
       "people": "Kimlər növbə ilə",
-      "peopleAbout": "Hər sətirdə bir ad, öz sırası ilə. Ən azı iki.",
+      "peopleAbout": "Ad yazın, sonra Enter basın. Burada hesabı olan birini seçmək üçün @ yazın: Bragnan növbəsi çatanda ona xəbər verir. Yerini dəyişmək üçün adı sürükləyin. Qrup olmadan ən azı iki nəfər.",
+      "peopleAboutPhone": "Ad yazın, sonra Enter basın. Burada hesabı olan birini seçmək üçün @ yazın: Bragnan növbəsi çatanda ona xəbər verir. Yerini dəyişmək üçün adın üzərinə basın. Qrup olmadan ən azı iki nəfər.",
+      "nameHint": "Ad və ya @",
+      "addName": "“{name}” əlavə et",
+      "addNameAbout": "Hesab olmadan: Bragnan ona heç nə demir",
+      "change": "{name}: köçür və ya çıxar",
+      "earlier": "Daha əvvələ köçür",
+      "later": "Daha sonraya köçür",
+      "takeOff": "Çıxar",
+      "takeOffWho": "{name} adlı şəxsi çıxar",
+      "byGroup": "Qrup vasitəsilə iştirak edir və qrupdan ayrıldıqdan sonra artıq iştirak etmir.",
+      "gone": "{name} artıq burada açıq hesaba malik deyil və ya bu səhifəni artıq aça bilmir: növbə onun deyil. Qayıtsa, yeri də qayıdır.",
+      "nobodyLeft": "Artıq heç kim növbə ilə iştirak etmir: bu hesablar bağlanıb və ya bu səhifəni artıq aça bilmirlər. Bu vidjetin parametrlərində başqa şəxsləri seçin.",
       "rhythm": "Növbə sonrakına keçir",
       "rhythms": {
         "day": "Bir neçə gündən sonra",
@@ -19249,7 +19268,22 @@
       "didDone": "{name} tərəfindən edildi.",
       "didSkip": "{name} bu növbəni ötürür.",
       "didSwap": "{name} {other} ilə dəyişdi.",
-      "undo": "Geri al"
+      "undo": "Geri al",
+      "groups": "Bütün qruplar",
+      "groupsAbout": "Sonradan qoşulan da iştirak edir, ayrılan isə artıq iştirak etmir. Bu səhifəni aça bilən hər kəs onların adlarını görür.",
+      "noGroup": "Heç biri: yalnız aşağıdakı adlar",
+      "everyonePage": "Bu səhifəni aça bilən hər kəs",
+      "everyoneSpace": "{space} daxilində hər kəs",
+      "brought": "Bu qruplar vasitəsilə:",
+      "ofPage": "Bu səhifədə",
+      "choose": "Növbə ala bilən insanlar",
+      "searching": "Axtarılır",
+      "noneFound": "Burada bu adda heç kim yoxdur. @ olmadan istənilən şəxsin adını yaza bilərsiniz.",
+      "nobody": "{name}: siyahıdan birini seçin və ya adı @ olmadan yazın.",
+      "told": "Bragnan növbəniz gəldikdə sizə xəbər verir.",
+      "untold": "Bragnan növbəniz gəldikdə sizə xəbər vermir.",
+      "quiet": "Mənə xəbər verməyi dayandır",
+      "tell": "Mənə xəbər ver"
     },
     "buttons": {
       "title": "Düymələr",

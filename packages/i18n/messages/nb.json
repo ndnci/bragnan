@@ -2330,7 +2330,8 @@
       "value_needed": "Andre data beregnes fra dette. Endre formelen først.",
       "not_in_space": "Denne filen er i ditt eget område. Legg den i det delte området først: da vil alle lese den.",
       "in_a_space": "Denne samtalen leses av alle i et delt område. Fortsett den der.",
-      "after_brief": "Den svarer etter morgenbriefingen din, som derfor ikke kan ha den med. Sett først briefingen til et senere tidspunkt."
+      "after_brief": "Den svarer etter morgenbriefingen din, som derfor ikke kan ha den med. Sett først briefingen til et senere tidspunkt.",
+      "several": "Flere personer har dette navnet: velg én i listen."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
@@ -5044,6 +5045,9 @@
       "space": {
         "answered": "Svar i et delt område",
         "invited": "Invitasjon til et delt rom"
+      },
+      "turn": {
+        "yours": "Din tur"
       }
     },
     "allRead": "Du har lest alt.",
@@ -14257,7 +14261,7 @@
       "copy_data": "Kopierer en hel liste fra en tjeneste du har koblet til i API-er, for eksempel en Notion-database eller en Airtable-tabell, til en av tabellene dine. Den leser den første siden før den starter, og deretter fortsetter denne serveren i bakgrunnen, sakte nok for tjenesten. Etter en feil fortsetter den fra den siste raden, og ingen rad legges til to ganger. Det er én kopi: senere endringer i tjenesten kommer ikke med. Ingenting skrives eller slettes i tjenesten, og nøkkelen din havner ingen andre steder. I et delt rom ser de andre radene.",
       "list_data_copies": "Leser listen over dine egne kopier: fra hvilken tjeneste, til hvilken tabell, hvor mange rader, hva den venter på, og hva som ikke kunne beholdes. Den endrer ingenting.",
       "list_pages": "Leser navnene på sidene dine og, for én side, hva hver widget viser: typen, tittelen, de første ordene i et notat eller i et festet svar. Den endrer ingenting og ser aldri sidene til noen andre.",
-      "change_page": "Lager en side, gir den et annet navn, et annet symbol eller en annen farge, legger et av bildene dine eller et ferdig bilde bak den eller fjerner det, og legger til, endrer eller fjerner widgetene på den, når du ber om det. Når andre ser siden, blir du spurt først. Det som var på siden før, blir liggende i historikken i {$pageVersionDays} dager, og du eller Bragnan kan legge det tilbake. Sletting av en side er en annen handling, som spør deg hver gang. Den kan ikke vise noe der som du ikke selv kunne åpne.",
+      "change_page": "Lager en side, gir den et annet navn, symbol eller farge, legger et av bildene dine eller et ferdig bilde bak den eller tar det av, og legger til, endrer eller fjerner widgetene på den, når du ber om det. Når andre ser siden, eller når en widget gir turer til personer som har en konto her, som deretter får beskjed om det, blir du spurt først. Det siden var før, blir liggende i historikken i {$pageVersionDays} dager, og du eller Bragnan kan sette den tilbake. Sletting av en side er en annen handling, som spør deg hver gang. Den kan ikke vise noe der som du ikke selv kunne åpne.",
       "change_page_data": "Lager, endrer eller sletter dataene som widgetene på sidene dine deler, for eksempel et antall gjester, en dato, en by eller en sum beregnet fra en tabell, når du ber om det. Den kan også lese én gang i et API du har koblet til, med nøkkelen din, mens du har en side åpen som viser det: hvis du valgte å bli spurt før et API leses, venter den til du trykker Les nå. Hver widget som bruker det, følger med, på alle sidene dine. Når andre ser en av disse sidene, blir du spurt først. Data den sletter, er borte for godt. På en side som noen deler med deg, endrer den bare hva dataene er verdt, når du har lov til å endre den siden.",
       "list_spaces": "Leser navnene på de delte områdene dine, hvem som er i dem med e-postadresse og rolle, og invitasjonene som venter på svar. Det endrer ingenting.",
       "change_space": "Oppretter et delt område med bare deg i det, eller gir et nytt navn til et du administrerer. Alle i et område ser navnet, så et nytt navn spør deg først, slik Bragnan spør før det handler. Det sletter aldri et område: det gjør du på skjermen for det.",
@@ -16697,6 +16701,7 @@
       "memory_tidy_one": "Ser over et minne",
       "models_refresh": "Leser på nytt hvilke modeller tjenestene dine tilbyr",
       "notify_deliver": "Sender varsler",
+      "pages_turns": "Å si til personer at det er deres tur",
       "people_birthdays": "Ser etter bursdager",
       "robot_step": "Trener en robot",
       "sandbox_build_image": "Forbereder et sett",
@@ -17999,7 +18004,9 @@
       "rework": "Si med egne ord hva som bør endres på denne siden. Bragnan forbereder forespørselen, og ingenting endres før du sender den.",
       "pictureNext": "Går videre til det som er bak siden: et gratis bilde, eller et eget bilde. Det kan også velges senere, i innstillingene for siden.",
       "writeNow": "Bragnan skriver en ny tekst med en gang. Det teller med i det denne widgeten kan koste i en måned; de neste gangene forblir som de er.",
-      "writeAgain": "Bragnan skriver denne teksten på nytt fra neste gang av, innenfor grensen for måneden."
+      "writeAgain": "Bragnan skriver denne teksten på nytt fra neste gang av, innenfor grensen for måneden.",
+      "turnQuiet": "Bragnan sier ikke lenger fra når det er din tur på denne widgeten. Du deltar fortsatt, og ingenting endres for de andre.",
+      "turnTell": "Bragnan sier fra når det er din tur, der varslene dine når deg."
     },
     "tryWebhook": "Starter automatiseringen som om tjenesten nettopp hadde kalt. Det den gjør, er ekte: en melding sendes, en forespørsel koster sin pris.",
     "letSignIn": "Avslutter denne ventingen: neste forsøk godtas med en gang. Tellingen starter på nytt fra null.",
@@ -19222,7 +19229,19 @@
       "duty": "Hva som skal gjøres",
       "dutyHint": "Ta ut søpla",
       "people": "Hvem som bytter på det",
-      "peopleAbout": "Ett navn per linje, i deres rekkefølge. Minst to.",
+      "peopleAbout": "Skriv et navn, og trykk Enter. Skriv @ for å velge noen som har en konto her: Bragnan sier fra til dem når det er deres tur. Dra et navn for å endre plassen. Uten en gruppe må det være minst to personer.",
+      "peopleAboutPhone": "Skriv et navn, og trykk deretter Enter. Skriv @ for å velge noen som har en konto her: Bragnan sier fra til dem når det er deres tur. Trykk på et navn for å endre plasseringen. Uten en gruppe kreves minst to personer.",
+      "nameHint": "Navn eller @",
+      "addName": "Legg til «{name}»",
+      "addNameAbout": "Uten konto: Bragnan sier ingenting til dem",
+      "change": "{name}: flytt eller fjern",
+      "earlier": "Flytt opp",
+      "later": "Flytt ned",
+      "takeOff": "Fjern",
+      "takeOffWho": "Fjern {name}",
+      "byGroup": "Deltar gjennom en gruppe, og gjør det ikke lenger når personen forlater den.",
+      "gone": "{name} har ikke lenger en åpen konto her, eller kan ikke lenger åpne denne siden: det er ikke deres tur. Hvis de kommer tilbake, gjør plassen deres det også.",
+      "nobodyLeft": "Ingen står for tur lenger: disse kontoene er lukket, eller kan ikke lenger åpne denne siden. Velg andre personer i innstillingene for denne widgeten.",
       "rhythm": "Turen går til den neste",
       "rhythms": {
         "day": "Etter noen dager",
@@ -19249,7 +19268,22 @@
       "didDone": "Gjort av {name}.",
       "didSkip": "{name} hopper over denne runden.",
       "didSwap": "{name} byttet med {other}.",
-      "undo": "Angre"
+      "undo": "Angre",
+      "groups": "Hele grupper",
+      "groupsAbout": "Den som blir med senere, deltar også, og den som forlater, deltar ikke lenger. Alle som kan åpne denne siden, ser navnene deres.",
+      "noGroup": "Ingen: bare navnene nedenfor",
+      "everyonePage": "Alle som kan åpne denne siden",
+      "everyoneSpace": "Alle i {space}",
+      "brought": "Gjennom disse gruppene:",
+      "ofPage": "På denne siden",
+      "choose": "Personer som kan stå for tur",
+      "searching": "Søker",
+      "noneFound": "Ingen med det navnet her. Uten @ kan du skrive navnet til hvem som helst.",
+      "nobody": "{name}: velg noen i listen, eller skriv navnet uten @.",
+      "told": "Bragnan sier fra når det er din tur.",
+      "untold": "Bragnan sier ikke fra når det er din tur.",
+      "quiet": "Slutt å si fra til meg",
+      "tell": "Si fra til meg"
     },
     "buttons": {
       "title": "Knapper",

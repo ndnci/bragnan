@@ -62,6 +62,7 @@
     "memory.tidy_one": 600,
     "models.refresh": 300,
     "notify.deliver": 60,
+    "pages.turns": 300,
     "people.birthdays": 60,
     "robot.step": 600,
     "sandbox.build_image": 3600,

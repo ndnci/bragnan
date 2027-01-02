@@ -11,6 +11,8 @@
   "birthday_today": "{name} har fødselsdag i dag",
   "birthday_soon": "{name} har fødselsdag om en uge",
   "birthday_age": "{name} bliver {age} år.",
+  "turn_yours": "Din tur: {duty}",
+  "turn_yours_after": "{page}. Efter dig: {name}.",
   "test_title": "Testnotifikation",
   "test_body": "Notifikationer når dig her.",
   "outgoing_title": "Bragnan kan sende e-mail",

@@ -713,6 +713,9 @@
         "space": {
           "answered": "Answer in a shared space",
           "invited": "Invitation into a shared space"
+        },
+        "turn": {
+          "yours": "Your turn"
         }
       },
       "places": {
@@ -3788,7 +3791,19 @@
         "duty": "What there is to do",
         "dutyHint": "Take out the bins",
         "people": "Who takes turns",
-        "peopleAbout": "One name per line, in their order. Two at least.",
+        "peopleAbout": "Write a name, then Enter. Type @ to choose somebody who has an account here: Bragnan tells them when it is their turn. Drag a name to change its place. Without a group, two people at least.",
+        "peopleAboutPhone": "Write a name, then Enter. Type @ to choose somebody who has an account here: Bragnan tells them when it is their turn. Press a name to change its place. Without a group, two people at least.",
+        "nameHint": "Name or @",
+        "addName": "Add “{name}”",
+        "addNameAbout": "Without an account: Bragnan tells them nothing",
+        "change": "{name}: move or take off",
+        "earlier": "Move earlier",
+        "later": "Move later",
+        "takeOff": "Take off",
+        "takeOffWho": "Take {name} off",
+        "byGroup": "Takes part through a group, and no longer does once they leave it.",
+        "gone": "{name} no longer has an open account here, or can no longer open this page: no turn is theirs. If they come back, so does their place.",
+        "nobodyLeft": "Nobody takes turns any more: these accounts are closed, or can no longer open this page. Choose other people in the settings of this widget.",
         "rhythm": "The turn goes to the one after",
         "rhythms": {
           "day": "After some days",
@@ -3815,7 +3830,22 @@
         "didDone": "Done by {name}.",
         "didSkip": "{name} skips this turn.",
         "didSwap": "{name} swapped with {other}.",
-        "undo": "Undo"
+        "undo": "Undo",
+        "groups": "Whole groups",
+        "groupsAbout": "Whoever joins later takes part too, and whoever leaves no longer does. Everyone who can open this page sees their names.",
+        "noGroup": "None: only the names below",
+        "everyonePage": "Everyone who can open this page",
+        "everyoneSpace": "Everyone in {space}",
+        "brought": "Through these groups:",
+        "ofPage": "On this page",
+        "choose": "People who can take turns",
+        "searching": "Searching",
+        "noneFound": "Nobody by that name here. Without the @, you can write anyone’s name.",
+        "nobody": "{name}: choose somebody in the list, or write the name without the @.",
+        "told": "Bragnan tells you when it is your turn.",
+        "untold": "Bragnan does not tell you when it is your turn.",
+        "quiet": "Stop telling me",
+        "tell": "Tell me"
       },
       "memories": {
         "none": "No picture of this day in earlier years. Your pictures come back here by the date they were taken.",
@@ -4119,7 +4149,9 @@
         "done": "Says that it is done: the turn goes to the next person, and the day is kept.",
         "skip": "The next person takes this turn, and the order goes on from them.",
         "swap": "Somebody else takes this turn, and gives theirs in exchange. The others keep theirs.",
-        "undo": "Puts the turns back as they were before this press."
+        "undo": "Puts the turns back as they were before this press.",
+        "quiet": "Bragnan no longer tells you when your turn comes on this widget. You still take part, and nothing changes for the others.",
+        "tell": "Bragnan tells you when your turn comes, where your notifications reach you."
       },
       "writtenInfo": {
         "again": "Bragnan writes this text again from its next time on, within its limit for the month.",
@@ -5420,6 +5452,9 @@
         "space": {
           "answered": "Réponse dans un espace partagé",
           "invited": "Invitation dans un espace partagé"
+        },
+        "turn": {
+          "yours": "À votre tour"
         }
       },
       "places": {
@@ -8495,7 +8530,19 @@
         "duty": "Ce qu’il y a à faire",
         "dutyHint": "Sortir les poubelles",
         "people": "Qui participe",
-        "peopleAbout": "Un nom par ligne, dans leur ordre. Au moins deux.",
+        "peopleAbout": "Écrivez un nom, puis appuyez sur Entrée. Tapez @ pour choisir quelqu’un qui a un compte ici : Bragnan prévient cette personne quand c’est son tour. Faites glisser un nom pour changer sa place. Sans groupe, il faut au moins deux personnes.",
+        "peopleAboutPhone": "Écrivez un nom, puis appuyez sur Entrée. Tapez @ pour choisir quelqu’un qui a un compte ici : Bragnan prévient cette personne quand c’est son tour. Appuyez sur un nom pour changer sa place. Sans groupe, il faut au moins deux personnes.",
+        "nameHint": "Nom ou @",
+        "addName": "Ajouter « {name} »",
+        "addNameAbout": "Sans compte : Bragnan ne prévient pas cette personne",
+        "change": "{name} : déplacer ou retirer",
+        "earlier": "Avancer d’une place",
+        "later": "Reculer d’une place",
+        "takeOff": "Retirer",
+        "takeOffWho": "Retirer {name}",
+        "byGroup": "Cette personne participe grâce à un groupe, et n’y participe plus si elle le quitte.",
+        "gone": "{name} n’a plus de compte ouvert ici, ou ne peut plus ouvrir cette page : son tour est sauté. Si cette personne revient, elle retrouve sa place.",
+        "nobodyLeft": "Plus personne ne participe : ces comptes sont fermés, ou ne peuvent plus ouvrir cette page. Choisissez d’autres personnes dans les réglages de ce widget.",
         "rhythm": "Le tour passe à la personne suivante",
         "rhythms": {
           "day": "Au bout de quelques jours",
@@ -8522,7 +8569,22 @@
         "didDone": "Fait par {name}.",
         "didSkip": "{name} passe ce tour.",
         "didSwap": "{name} a échangé avec {other}.",
-        "undo": "Annuler"
+        "undo": "Annuler",
+        "groups": "Groupes entiers",
+        "groupsAbout": "Qui arrive plus tard participe aussi, et qui part ne participe plus. Tous ceux qui peuvent ouvrir cette page voient leurs noms.",
+        "noGroup": "Aucun : seulement les noms ci-dessous",
+        "everyonePage": "Tous ceux qui peuvent ouvrir cette page",
+        "everyoneSpace": "Tout le monde dans {space}",
+        "brought": "Grâce à ces groupes :",
+        "ofPage": "Sur cette page",
+        "choose": "Personnes qui peuvent avoir un tour",
+        "searching": "Recherche en cours",
+        "noneFound": "Personne de ce nom ici. Sans le @, vous pouvez écrire le nom de n’importe qui.",
+        "nobody": "{name} : choisissez quelqu’un dans la liste, ou écrivez le nom sans le @.",
+        "told": "Bragnan vous prévient lorsque c’est votre tour.",
+        "untold": "Bragnan ne vous prévient pas lorsque c’est votre tour.",
+        "quiet": "Ne plus me prévenir",
+        "tell": "Me prévenir"
       },
       "memories": {
         "none": "Aucune photo d’un jour comme celui-ci les années précédentes. Vos photos reviennent ici à la date où elles ont été prises.",
@@ -8826,7 +8888,9 @@
         "done": "Indique que c’est fait : le tour passe à la personne suivante et la date est notée.",
         "skip": "La personne suivante prend ce tour, et l’ordre continue à partir d’elle.",
         "swap": "Quelqu’un d’autre prend ce tour et donne le sien en échange. Les autres gardent le leur.",
-        "undo": "Remet les tours tels qu’ils étaient avant cet appui."
+        "undo": "Remet les tours tels qu’ils étaient avant cet appui.",
+        "quiet": "Bragnan ne vous prévient plus lorsque votre tour arrive sur ce widget. Vous participez toujours, et rien ne change pour les autres.",
+        "tell": "Bragnan vous prévient lorsque votre tour arrive, là où vos notifications vous parviennent."
       },
       "writtenInfo": {
         "again": "Bragnan reprend l’écriture de ce texte à sa prochaine échéance, dans la limite du mois.",
@@ -10127,6 +10191,9 @@
         "space": {
           "answered": "Respuesta en un espacio compartido",
           "invited": "Invitación a un espacio compartido"
+        },
+        "turn": {
+          "yours": "Tu turno"
         }
       },
       "places": {
@@ -13202,7 +13269,19 @@
         "duty": "Qué hay que hacer",
         "dutyHint": "Sacar la basura",
         "people": "Quién se turna",
-        "peopleAbout": "Un nombre por línea, en su orden. Al menos dos.",
+        "peopleAbout": "Escribe un nombre y pulsa Enter. Escribe @ para elegir a alguien que tenga una cuenta aquí: Bragnan les avisa cuando les toca el turno. Arrastra un nombre para cambiar su posición. Sin un grupo, al menos dos personas.",
+        "peopleAboutPhone": "Escribe un nombre y pulsa Enter. Escribe @ para elegir a alguien que tenga una cuenta aquí: Bragnan le avisa cuando le toca. Pulsa un nombre para cambiar su posición. Sin grupo, se necesitan al menos dos personas.",
+        "nameHint": "Nombre o @",
+        "addName": "Añadir «{name}»",
+        "addNameAbout": "Sin cuenta: Bragnan no les avisa de nada",
+        "change": "{name}: mover o quitar",
+        "earlier": "Mover antes",
+        "later": "Mover después",
+        "takeOff": "Quitar",
+        "takeOffWho": "Quitar a {name}",
+        "byGroup": "Participa a través de un grupo y deja de hacerlo cuando lo abandona.",
+        "gone": "{name} ya no tiene una cuenta abierta aquí, o ya no puede abrir esta página: no tiene turno. Si vuelve, también vuelve su lugar.",
+        "nobodyLeft": "Ya nadie tiene turnos: estas cuentas están cerradas, o ya no pueden abrir esta página. Elige a otras personas en la configuración de este widget.",
         "rhythm": "El turno pasa a la siguiente persona",
         "rhythms": {
           "day": "Después de unos días",
@@ -13229,7 +13308,22 @@
         "didDone": "Hecho por {name}.",
         "didSkip": "{name} se salta este turno.",
         "didSwap": "{name} se intercambió con {other}.",
-        "undo": "Deshacer"
+        "undo": "Deshacer",
+        "groups": "Grupos completos",
+        "groupsAbout": "Quien se una después también participa, y quien se vaya ya no participa. Todos los que pueden abrir esta página ven sus nombres.",
+        "noGroup": "Ninguno: solo los nombres de abajo",
+        "everyonePage": "Todos los que pueden abrir esta página",
+        "everyoneSpace": "Todos en {space}",
+        "brought": "A través de estos grupos:",
+        "ofPage": "En esta página",
+        "choose": "Personas que pueden tener turnos",
+        "searching": "Buscando",
+        "noneFound": "Nadie con ese nombre aquí. Sin la @, puedes escribir el nombre de cualquiera.",
+        "nobody": "{name}: elige a alguien en la lista, o escribe el nombre sin la @.",
+        "told": "Bragnan te avisa cuando te toca el turno.",
+        "untold": "Bragnan no te avisa cuando te toca el turno.",
+        "quiet": "Dejar de avisarme",
+        "tell": "Avisarme"
       },
       "memories": {
         "none": "No hay ninguna foto de este día en años anteriores. Tus fotos vuelven aquí según la fecha en que se tomaron.",
@@ -13533,7 +13627,9 @@
         "done": "Indica que está hecho: el turno pasa a la siguiente persona y se conserva el día.",
         "skip": "La siguiente persona toma este turno y el orden continúa desde ella.",
         "swap": "Otra persona toma este turno y da el suyo a cambio. Los demás conservan los suyos.",
-        "undo": "Devuelve los turnos a como estaban antes de esta pulsación."
+        "undo": "Devuelve los turnos a como estaban antes de esta pulsación.",
+        "quiet": "Bragnan ya no te avisa cuando te toca el turno en este widget. Sigues participando, y nada cambia para los demás.",
+        "tell": "Bragnan te avisa cuando te toca el turno, donde te lleguen las notificaciones."
       },
       "writtenInfo": {
         "again": "Bragnan vuelve a escribir este texto a partir de su próxima vez, dentro de su límite para el mes.",
@@ -14834,6 +14930,9 @@
         "space": {
           "answered": "Risposta in uno spazio condiviso",
           "invited": "Invito in uno spazio condiviso"
+        },
+        "turn": {
+          "yours": "Tocca a te"
         }
       },
       "places": {
@@ -17909,7 +18008,19 @@
         "duty": "Cosa c'è da fare",
         "dutyHint": "Porta fuori i rifiuti",
         "people": "Chi fa a turno",
-        "peopleAbout": "Un nome per riga, nel loro ordine. Almeno due.",
+        "peopleAbout": "Scrivi un nome, poi premi Invio. Digita @ per scegliere qualcuno che ha un account qui: Bragnan gli dice quando è il suo turno. Trascina un nome per cambiarne la posizione. Senza un gruppo, almeno due persone.",
+        "peopleAboutPhone": "Scrivi un nome, poi premi Invio. Digita @ per scegliere qualcuno che ha un account qui: Bragnan li avvisa quando è il loro turno. Premi un nome per cambiarne la posizione. Senza un gruppo, servono almeno due persone.",
+        "nameHint": "Nome o @",
+        "addName": "Aggiungi «{name}»",
+        "addNameAbout": "Senza un account: Bragnan non gli dice nulla",
+        "change": "{name}: sposta o rimuovi",
+        "earlier": "Sposta prima",
+        "later": "Sposta dopo",
+        "takeOff": "Rimuovi",
+        "takeOffWho": "Rimuovi {name}",
+        "byGroup": "Partecipa tramite un gruppo e smette di partecipare una volta che lo lascia.",
+        "gone": "{name} non ha più un account aperto qui, oppure non può più aprire questa pagina: non ha alcun turno. Se torna, torna anche il suo posto.",
+        "nobodyLeft": "Nessuno fa più turni: questi account sono chiusi, oppure non possono più aprire questa pagina. Scegli altre persone nelle impostazioni di questo widget.",
         "rhythm": "Il turno passa a quello dopo",
         "rhythms": {
           "day": "Dopo alcuni giorni",
@@ -17936,7 +18047,22 @@
         "didDone": "Fatto da {name}.",
         "didSkip": "{name} salta questo turno.",
         "didSwap": "{name} ha scambiato il turno con {other}.",
-        "undo": "Annulla"
+        "undo": "Annulla",
+        "groups": "Gruppi interi",
+        "groupsAbout": "Chi si unisce dopo partecipa anche lui, e chi esce non partecipa più. Tutti coloro che possono aprire questa pagina vedono i loro nomi.",
+        "noGroup": "Nessuno: solo i nomi qui sotto",
+        "everyonePage": "Tutti coloro che possono aprire questa pagina",
+        "everyoneSpace": "Tutti in {space}",
+        "brought": "Tramite questi gruppi:",
+        "ofPage": "Su questa pagina",
+        "choose": "Persone che possono fare i turni",
+        "searching": "Ricerca in corso",
+        "noneFound": "Nessuno con quel nome qui. Senza la @, puoi scrivere il nome di chiunque.",
+        "nobody": "{name}: scegli qualcuno dall'elenco, oppure scrivi il nome senza la @.",
+        "told": "Bragnan ti avvisa quando tocca a te.",
+        "untold": "Bragnan non ti avvisa quando tocca a te.",
+        "quiet": "Smetti di avvisarmi",
+        "tell": "Avvisami"
       },
       "memories": {
         "none": "Nessuna foto di questo giorno negli anni passati. Le tue foto tornano qui in base alla data in cui sono state scattate.",
@@ -18240,7 +18366,9 @@
         "done": "Indica che è fatto: il turno passa alla persona successiva e il giorno viene conservato.",
         "skip": "La persona successiva prende questo turno e l'ordine prosegue da lì.",
         "swap": "Qualcun altro prende questo turno e dà il proprio in cambio. Gli altri mantengono i loro.",
-        "undo": "Riporta i turni a come erano prima di aver premuto."
+        "undo": "Riporta i turni a come erano prima di aver premuto.",
+        "quiet": "Bragnan non ti avvisa più quando tocca a te su questo widget. Continui comunque a partecipare, e per gli altri non cambia nulla.",
+        "tell": "Bragnan ti avvisa quando tocca a te, dove arrivano le tue notifiche."
       },
       "writtenInfo": {
         "again": "Bragnan riscrive questo testo dalla sua prossima volta in poi, entro il suo limite per il mese.",
@@ -19541,6 +19669,9 @@
         "space": {
           "answered": "Antwort in einem geteilten Bereich",
           "invited": "Einladung in einen geteilten Bereich"
+        },
+        "turn": {
+          "yours": "Du bist dran"
         }
       },
       "places": {
@@ -22616,7 +22747,19 @@
         "duty": "Was zu tun ist",
         "dutyHint": "Den Müll rausbringen",
         "people": "Wer ist abwechselnd dran",
-        "peopleAbout": "Ein Name pro Zeile, in ihrer Reihenfolge. Mindestens zwei.",
+        "peopleAbout": "Namen eingeben, dann Enter. @ tippen, um jemanden mit einem Konto hier auszuwählen: Bragnan sagt der Person Bescheid, wenn sie an der Reihe ist. Einen Namen ziehen, um seine Position zu ändern. Ohne Gruppe mindestens zwei Personen.",
+        "peopleAboutPhone": "Namen eingeben, dann Enter. @ tippen, um jemanden mit einem Konto hier auszuwählen: Bragnan sagt der Person Bescheid, wenn sie an der Reihe ist. Auf einen Namen tippen, um seine Position zu ändern. Ohne Gruppe mindestens zwei Personen.",
+        "nameHint": "Name oder @",
+        "addName": "„{name}“ hinzufügen",
+        "addNameAbout": "Ohne Konto: Bragnan sagt der Person nichts",
+        "change": "{name}: verschieben oder entfernen",
+        "earlier": "Einen Platz nach vorn",
+        "later": "Einen Platz nach hinten",
+        "takeOff": "Entfernen",
+        "takeOffWho": "{name} entfernen",
+        "byGroup": "Nimmt über eine Gruppe teil und nicht mehr, wenn die Person sie verlässt.",
+        "gone": "{name} hat hier kein offenes Konto mehr oder kann diese Seite nicht mehr öffnen: Die Person ist nicht an der Reihe. Wenn sie zurückkommt, kommt auch ihr Platz zurück.",
+        "nobodyLeft": "Niemand ist mehr an der Reihe: Diese Konten sind geschlossen oder können diese Seite nicht mehr öffnen. Wähle andere Personen in den Einstellungen dieses Widgets.",
         "rhythm": "Die Reihe geht an die Person danach",
         "rhythms": {
           "day": "Nach einigen Tagen",
@@ -22643,7 +22786,22 @@
         "didDone": "Erledigt von {name}.",
         "didSkip": "{name} setzt diesmal aus.",
         "didSwap": "{name} hat mit {other} getauscht.",
-        "undo": "Rückgängig"
+        "undo": "Rückgängig",
+        "groups": "Ganze Gruppen",
+        "groupsAbout": "Wer später beitritt, nimmt ebenfalls teil, und wer austritt, nicht mehr. Alle, die diese Seite öffnen können, sehen ihre Namen.",
+        "noGroup": "Keine: nur die Namen unten",
+        "everyonePage": "Alle, die diese Seite öffnen können",
+        "everyoneSpace": "Alle in {space}",
+        "brought": "Über diese Gruppen:",
+        "ofPage": "Auf dieser Seite",
+        "choose": "Personen, die an die Reihe kommen können",
+        "searching": "Suche läuft",
+        "noneFound": "Niemand mit diesem Namen hier. Ohne das @ kannst du jeden Namen schreiben.",
+        "nobody": "{name}: Wähle jemanden aus der Liste oder schreibe den Namen ohne das @.",
+        "told": "Bragnan sagt dir Bescheid, wenn du an der Reihe bist.",
+        "untold": "Bragnan sagt dir nicht Bescheid, wenn du an der Reihe bist.",
+        "quiet": "Nicht mehr benachrichtigen",
+        "tell": "Benachrichtigen"
       },
       "memories": {
         "none": "Kein Bild von diesem Tag aus früheren Jahren. Deine Bilder erscheinen hier wieder nach dem Datum, an dem sie aufgenommen wurden.",
@@ -22947,7 +23105,9 @@
         "done": "Meldet, dass es erledigt ist: Die Reihe geht an die nächste Person, und der Tag wird vermerkt.",
         "skip": "Die nächste Person übernimmt diese Reihe, und die Reihenfolge geht von ihr aus weiter.",
         "swap": "Jemand anderes übernimmt diese Reihe und gibt seine im Gegenzug ab. Die anderen behalten ihre.",
-        "undo": "Stellt die Reihenfolge wieder so her, wie sie vor diesem Klick war."
+        "undo": "Stellt die Reihenfolge wieder so her, wie sie vor diesem Klick war.",
+        "quiet": "Bragnan sagt dir nicht mehr Bescheid, wenn du bei diesem Widget an der Reihe bist. Du nimmst weiterhin teil, und für die anderen ändert sich nichts.",
+        "tell": "Bragnan sagt dir Bescheid, wenn du an der Reihe bist, dort, wo dich deine Benachrichtigungen erreichen."
       },
       "writtenInfo": {
         "again": "Bragnan schreibt diesen Text ab seinem nächsten Mal erneut, innerhalb seines Limits für den Monat.",
@@ -24248,6 +24408,9 @@
         "space": {
           "answered": "Antwoord in een gedeelde ruimte",
           "invited": "Uitnodiging voor een gedeelde ruimte"
+        },
+        "turn": {
+          "yours": "Jouw beurt"
         }
       },
       "places": {
@@ -27323,7 +27486,19 @@
         "duty": "Wat er te doen is",
         "dutyHint": "De vuilnisbakken buitenzetten",
         "people": "Wie doen er om de beurt",
-        "peopleAbout": "Eén naam per regel, in hun volgorde. Minstens twee.",
+        "peopleAbout": "Typ een naam en druk op Enter. Typ @ om iemand te kiezen die hier een account heeft: Bragnan laat hen weten wanneer het hun beurt is. Sleep een naam om de volgorde te wijzigen. Zonder groep minimaal twee mensen.",
+        "peopleAboutPhone": "Typ een naam en druk op Enter. Typ @ om iemand te kiezen die hier een account heeft: Bragnan laat hen weten wanneer het hun beurt is. Druk op een naam om de plaats ervan te wijzigen. Zonder groep zijn er minstens twee mensen nodig.",
+        "nameHint": "Naam of @",
+        "addName": "“{name}” toevoegen",
+        "addNameAbout": "Zonder account: Bragnan laat hen niets weten",
+        "change": "{name}: verplaatsen of verwijderen",
+        "earlier": "Naar voren verplaatsen",
+        "later": "Naar achteren verplaatsen",
+        "takeOff": "Verwijderen",
+        "takeOffWho": "{name} verwijderen",
+        "byGroup": "Neemt deel via een groep en doet dat niet meer zodra die persoon deze verlaat.",
+        "gone": "{name} heeft hier geen actief account meer, of kan deze pagina niet meer openen: het is niet hun beurt. Als die terugkomt, komt hun plek ook terug.",
+        "nobodyLeft": "Niemand is meer aan de beurt: deze accounts zijn gesloten, of kunnen deze pagina niet meer openen. Kies andere mensen in de instellingen van deze widget.",
         "rhythm": "De beurt gaat naar degene die volgt",
         "rhythms": {
           "day": "Na enkele dagen",
@@ -27350,7 +27525,22 @@
         "didDone": "Gedaan door {name}.",
         "didSkip": "{name} slaat deze beurt over.",
         "didSwap": "{name} heeft met {other} geruild.",
-        "undo": "Ongedaan maken"
+        "undo": "Ongedaan maken",
+        "groups": "Hele groepen",
+        "groupsAbout": "Wie later lid wordt, doet ook mee, en wie vertrekt, doet niet meer mee. Iedereen die deze pagina kan openen, ziet hun namen.",
+        "noGroup": "Geen: alleen de namen hieronder",
+        "everyonePage": "Iedereen die deze pagina kan openen",
+        "everyoneSpace": "Iedereen in {space}",
+        "brought": "Via deze groepen:",
+        "ofPage": "Op deze pagina",
+        "choose": "Mensen die aan de beurt kunnen zijn",
+        "searching": "Zoeken",
+        "noneFound": "Niemand met die naam hier. Zonder de @ kun je ieders naam schrijven.",
+        "nobody": "{name}: kies iemand uit de lijst, of schrijf de naam zonder de @.",
+        "told": "Bragnan laat je weten wanneer het jouw beurt is.",
+        "untold": "Bragnan laat je niet weten wanneer het jouw beurt is.",
+        "quiet": "Mij niet meer laten weten",
+        "tell": "Mij laten weten"
       },
       "memories": {
         "none": "Geen foto van deze dag in eerdere jaren. Je foto's komen hier terug op de datum waarop ze zijn gemaakt.",
@@ -27654,7 +27844,9 @@
         "done": "Geeft aan dat het klaar is: de beurt gaat naar de volgende persoon en de dag wordt bewaard.",
         "skip": "De volgende persoon neemt deze beurt over en de volgorde gaat vanaf die persoon verder.",
         "swap": "Iemand anders neemt deze beurt over en geeft de eigen beurt in ruil. De anderen houden de hunne.",
-        "undo": "Zet de beurten terug zoals ze waren voordat je hierop drukte."
+        "undo": "Zet de beurten terug zoals ze waren voordat je hierop drukte.",
+        "quiet": "Bragnan laat je niet meer weten wanneer je aan de beurt bent op deze widget. Je doet nog steeds mee, en er verandert niets voor de anderen.",
+        "tell": "Bragnan laat je weten wanneer je aan de beurt bent, waar je meldingen je bereiken."
       },
       "writtenInfo": {
         "again": "Bragnan schrijft deze tekst opnieuw vanaf de volgende keer, binnen de limiet voor de maand.",
@@ -28955,6 +29147,9 @@
         "space": {
           "answered": "Resposta num espaço partilhado",
           "invited": "Convite para um espaço partilhado"
+        },
+        "turn": {
+          "yours": "A sua vez"
         }
       },
       "places": {
@@ -32030,7 +32225,19 @@
         "duty": "O que há para fazer",
         "dutyHint": "Levar o lixo para fora",
         "people": "Quem se reveza",
-        "peopleAbout": "Um nome por linha, na ordem deles. Pelo menos dois.",
+        "peopleAbout": "Escreva um nome e prima Enter. Introduza @ para escolher alguém que tem uma conta aqui: Bragnan avisa quando for a vez dessa pessoa. Arraste um nome para mudar a sua posição. Sem um grupo, pelo menos duas pessoas.",
+        "peopleAboutPhone": "Escreva um nome e prima Enter. Escreva @ para escolher alguém que tenha uma conta aqui: Bragnan avisa quando for a vez dessa pessoa. Prima um nome para mudar a sua posição. Sem grupo, são necessárias pelo menos duas pessoas.",
+        "nameHint": "Nome ou @",
+        "addName": "Adicionar “{name}”",
+        "addNameAbout": "Sem conta: Bragnan não avisa essa pessoa de nada",
+        "change": "{name}: mover ou remover",
+        "earlier": "Mover para antes",
+        "later": "Mover para depois",
+        "takeOff": "Remover",
+        "takeOffWho": "Remover {name}",
+        "byGroup": "Participa através de um grupo e deixa de participar quando o abandona.",
+        "gone": "{name} já não tem uma conta aberta aqui, ou já não consegue abrir esta página: não lhe cabe nenhuma vez. Se essa pessoa voltar, a sua posição também volta.",
+        "nobodyLeft": "Já ninguém tem vez: estas contas estão fechadas, ou já não conseguem abrir esta página. Escolha outras pessoas nas definições deste widget.",
         "rhythm": "A vez passa para o seguinte",
         "rhythms": {
           "day": "Depois de alguns dias",
@@ -32057,7 +32264,22 @@
         "didDone": "Feito por {name}.",
         "didSkip": "{name} salta esta vez.",
         "didSwap": "{name} trocou com {other}.",
-        "undo": "Desfazer"
+        "undo": "Desfazer",
+        "groups": "Grupos inteiros",
+        "groupsAbout": "Quem se juntar mais tarde também participa, e quem sair deixa de participar. Todos os que podem abrir esta página veem os seus nomes.",
+        "noGroup": "Nenhum: apenas os nomes abaixo",
+        "everyonePage": "Todos os que podem abrir esta página",
+        "everyoneSpace": "Todos em {space}",
+        "brought": "Por meio destes grupos:",
+        "ofPage": "Nesta página",
+        "choose": "Pessoas que podem ter a vez",
+        "searching": "A procurar",
+        "noneFound": "Ninguém com esse nome aqui. Sem o @, pode escrever o nome de qualquer pessoa.",
+        "nobody": "{name}: escolha alguém na lista, ou escreva o nome sem o @.",
+        "told": "O Bragnan avisa-o quando chega a sua vez.",
+        "untold": "O Bragnan não o avisa quando chega a sua vez.",
+        "quiet": "Deixar de me avisar",
+        "tell": "Avisar-me"
       },
       "memories": {
         "none": "Nenhuma foto deste dia em anos anteriores. As suas fotos voltam aqui pela data em que foram tiradas.",
@@ -32361,7 +32583,9 @@
         "done": "Diz que está feito: a vez passa para a próxima pessoa, e o dia é mantido.",
         "skip": "A próxima pessoa assume esta vez, e a ordem continua a partir dela.",
         "swap": "Outra pessoa assume esta vez e dá a sua em troca. As demais mantêm as suas.",
-        "undo": "Devolve as vezes ao estado em que estavam antes deste toque."
+        "undo": "Devolve as vezes ao estado em que estavam antes deste toque.",
+        "quiet": "O Bragnan já não o avisa quando chega a sua vez neste widget. Continua a participar, e nada muda para os outros.",
+        "tell": "O Bragnan avisa-o quando chega a sua vez, onde as suas notificações lhe chegam."
       },
       "writtenInfo": {
         "again": "Bragnan reescreve este texto a partir da próxima vez, dentro do limite mensal.",
@@ -33662,6 +33886,9 @@
         "space": {
           "answered": "Svar i ett delat utrymme",
           "invited": "Inbjudan till ett delat utrymme"
+        },
+        "turn": {
+          "yours": "Din tur"
         }
       },
       "places": {
@@ -36737,7 +36964,19 @@
         "duty": "Vad som ska göras",
         "dutyHint": "Ta ut soporna",
         "people": "Vilka som turas om",
-        "peopleAbout": "Ett namn per rad, i deras ordning. Minst två.",
+        "peopleAbout": "Skriv ett namn och tryck sedan på Enter. Skriv @ för att välja någon som har ett konto här: Bragnan säger till dem när det är deras tur. Dra ett namn för att ändra dess plats. Utan en grupp krävs minst två personer.",
+        "peopleAboutPhone": "Skriv ett namn och tryck sedan på Enter. Skriv @ för att välja någon som har ett konto här: Bragnan säger till dem när det är deras tur. Tryck på ett namn för att ändra dess plats. Utan grupp krävs minst två personer.",
+        "nameHint": "Namn eller @",
+        "addName": "Lägg till ”{name}”",
+        "addNameAbout": "Utan konto: Bragnan säger inget till dem",
+        "change": "{name}: flytta eller ta bort",
+        "earlier": "Flytta tidigare",
+        "later": "Flytta senare",
+        "takeOff": "Ta bort",
+        "takeOffWho": "Ta bort {name}",
+        "byGroup": "Deltar via en grupp och gör det inte längre när de lämnar den.",
+        "gone": "{name} har inte längre ett öppet konto här, eller kan inte längre öppna den här sidan: ingen tur tillhör dem. Om de kommer tillbaka gör deras plats det också.",
+        "nobodyLeft": "Ingen turas om längre: dessa konton är stängda, eller kan inte längre öppna den här sidan. Välj andra personer i inställningarna för den här widgeten.",
         "rhythm": "Turen går till den som kommer efter",
         "rhythms": {
           "day": "Efter några dagar",
@@ -36764,7 +37003,22 @@
         "didDone": "Gjord av {name}.",
         "didSkip": "{name} hoppar över den här turen.",
         "didSwap": "{name} bytte med {other}.",
-        "undo": "Ångra"
+        "undo": "Ångra",
+        "groups": "Hela grupper",
+        "groupsAbout": "Den som går med senare deltar också, och den som lämnar deltar inte längre. Alla som kan öppna den här sidan ser deras namn.",
+        "noGroup": "Ingen: bara namnen nedan",
+        "everyonePage": "Alla som kan öppna den här sidan",
+        "everyoneSpace": "Alla i {space}",
+        "brought": "Via dessa grupper:",
+        "ofPage": "På den här sidan",
+        "choose": "Personer som kan ta turer",
+        "searching": "Söker",
+        "noneFound": "Ingen med det namnet här. Utan @ kan du skriva vilket namn som helst.",
+        "nobody": "{name}: välj någon i listan, eller skriv namnet utan @.",
+        "told": "Bragnan säger till dig när det är din tur.",
+        "untold": "Bragnan säger inte till dig när det är din tur.",
+        "quiet": "Sluta säga till mig",
+        "tell": "Säg till mig"
       },
       "memories": {
         "none": "Ingen bild från den här dagen tidigare år. Dina bilder kommer tillbaka hit utifrån datumet de togs.",
@@ -37068,7 +37322,9 @@
         "done": "Säger att det är klart: turen går till nästa person och dagen behålls.",
         "skip": "Nästa person tar den här turen och ordningen fortsätter från den personen.",
         "swap": "Någon annan tar den här turen och ger sin i utbyte. De andra behåller sina.",
-        "undo": "Ställer tillbaka turerna som de var innan den här knapptryckningen."
+        "undo": "Ställer tillbaka turerna som de var innan den här knapptryckningen.",
+        "quiet": "Bragnan säger inte längre till dig när det är din tur på den här widgeten. Du deltar fortfarande, och inget ändras för de andra.",
+        "tell": "Bragnan säger till dig när det är din tur, där dina aviseringar når dig."
       },
       "writtenInfo": {
         "again": "Bragnan skriver den här texten igen från nästa gång och framåt, inom sin gräns för månaden.",
@@ -38369,6 +38625,9 @@
         "space": {
           "answered": "Svar i et delt rum",
           "invited": "Invitation til et fælles rum"
+        },
+        "turn": {
+          "yours": "Din tur"
         }
       },
       "places": {
@@ -41444,7 +41703,19 @@
         "duty": "Hvad der skal gøres",
         "dutyHint": "Tag skraldet ud",
         "people": "Hvem skiftes",
-        "peopleAbout": "Ét navn pr. linje, i deres rækkefølge. Mindst to.",
+        "peopleAbout": "Skriv et navn, og tryk på Enter. Skriv @ for at vælge en person, der har en konto her: Bragnan siger til dem, når det er deres tur. Træk i et navn for at ændre dets plads. Uden en gruppe kræves mindst to personer.",
+        "peopleAboutPhone": "Skriv et navn, og tryk derefter Enter. Skriv @ for at vælge en person, der har en konto her: Bragnan fortæller dem, når det er deres tur. Tryk på et navn for at ændre dets placering. Uden en gruppe kræves mindst to personer.",
+        "nameHint": "Navn eller @",
+        "addName": "Tilføj “{name}”",
+        "addNameAbout": "Uden en konto: Bragnan siger intet til dem",
+        "change": "{name}: flyt eller fjern",
+        "earlier": "Flyt op",
+        "later": "Flyt ned",
+        "takeOff": "Fjern",
+        "takeOffWho": "Fjern {name}",
+        "byGroup": "Deltager via en gruppe og gør det ikke længere, når personen forlader den.",
+        "gone": "{name} har ikke længere en åben konto her eller kan ikke længere åbne denne side: det er ikke deres tur. Hvis de kommer tilbage, gør deres plads det også.",
+        "nobodyLeft": "Ingen tager længere deres tur: disse konti er lukkede eller kan ikke længere åbne denne side. Vælg andre personer i indstillingerne for denne widget.",
         "rhythm": "Turen går til den næste",
         "rhythms": {
           "day": "Efter nogle dage",
@@ -41471,7 +41742,22 @@
         "didDone": "Gjort af {name}.",
         "didSkip": "{name} springer denne tur over.",
         "didSwap": "{name} byttede med {other}.",
-        "undo": "Fortryd"
+        "undo": "Fortryd",
+        "groups": "Hele grupper",
+        "groupsAbout": "Den, der tilslutter sig senere, deltager også, og den, der forlader gruppen, gør det ikke længere. Alle, der kan åbne denne side, ser deres navne.",
+        "noGroup": "Ingen: kun navnene nedenfor",
+        "everyonePage": "Alle, der kan åbne denne side",
+        "everyoneSpace": "Alle i {space}",
+        "brought": "Gennem disse grupper:",
+        "ofPage": "På denne side",
+        "choose": "Personer, der kan tage deres tur",
+        "searching": "Søger",
+        "noneFound": "Ingen med det navn her. Uden @ kan du skrive navnet på hvem som helst.",
+        "nobody": "{name}: vælg en person fra listen, eller skriv navnet uden @.",
+        "told": "Bragnan fortæller dig, når det er din tur.",
+        "untold": "Bragnan fortæller dig ikke, når det er din tur.",
+        "quiet": "Stop med at fortælle mig det",
+        "tell": "Fortæl mig"
       },
       "memories": {
         "none": "Intet billede fra denne dag i tidligere år. Dine billeder kommer tilbage her efter den dato, de blev taget.",
@@ -41775,7 +42061,9 @@
         "done": "Siger, at det er gjort: turen går til den næste person, og dagen gemmes.",
         "skip": "Den næste person tager denne tur, og rækkefølgen fortsætter fra vedkommende.",
         "swap": "En anden tager denne tur og giver sin tur i bytte. De andre beholder deres.",
-        "undo": "Sætter turene tilbage, som de var før dette tryk."
+        "undo": "Sætter turene tilbage, som de var før dette tryk.",
+        "quiet": "Bragnan fortæller dig ikke længere, når det er din tur på denne widget. Du deltager stadig, og intet ændrer sig for de andre.",
+        "tell": "Bragnan fortæller dig, når det er din tur, der hvor dine notifikationer når dig."
       },
       "writtenInfo": {
         "again": "Bragnan skriver denne tekst igen fra dens næste gang, inden for dens grænse for måneden.",
@@ -43076,6 +43364,9 @@
         "space": {
           "answered": "Svar i et delt område",
           "invited": "Invitasjon til et delt rom"
+        },
+        "turn": {
+          "yours": "Din tur"
         }
       },
       "places": {
@@ -46151,7 +46442,19 @@
         "duty": "Hva som skal gjøres",
         "dutyHint": "Ta ut søpla",
         "people": "Hvem som bytter på det",
-        "peopleAbout": "Ett navn per linje, i deres rekkefølge. Minst to.",
+        "peopleAbout": "Skriv et navn, og trykk Enter. Skriv @ for å velge noen som har en konto her: Bragnan sier fra til dem når det er deres tur. Dra et navn for å endre plassen. Uten en gruppe må det være minst to personer.",
+        "peopleAboutPhone": "Skriv et navn, og trykk deretter Enter. Skriv @ for å velge noen som har en konto her: Bragnan sier fra til dem når det er deres tur. Trykk på et navn for å endre plasseringen. Uten en gruppe kreves minst to personer.",
+        "nameHint": "Navn eller @",
+        "addName": "Legg til «{name}»",
+        "addNameAbout": "Uten konto: Bragnan sier ingenting til dem",
+        "change": "{name}: flytt eller fjern",
+        "earlier": "Flytt opp",
+        "later": "Flytt ned",
+        "takeOff": "Fjern",
+        "takeOffWho": "Fjern {name}",
+        "byGroup": "Deltar gjennom en gruppe, og gjør det ikke lenger når personen forlater den.",
+        "gone": "{name} har ikke lenger en åpen konto her, eller kan ikke lenger åpne denne siden: det er ikke deres tur. Hvis de kommer tilbake, gjør plassen deres det også.",
+        "nobodyLeft": "Ingen står for tur lenger: disse kontoene er lukket, eller kan ikke lenger åpne denne siden. Velg andre personer i innstillingene for denne widgeten.",
         "rhythm": "Turen går til den neste",
         "rhythms": {
           "day": "Etter noen dager",
@@ -46178,7 +46481,22 @@
         "didDone": "Gjort av {name}.",
         "didSkip": "{name} hopper over denne runden.",
         "didSwap": "{name} byttet med {other}.",
-        "undo": "Angre"
+        "undo": "Angre",
+        "groups": "Hele grupper",
+        "groupsAbout": "Den som blir med senere, deltar også, og den som forlater, deltar ikke lenger. Alle som kan åpne denne siden, ser navnene deres.",
+        "noGroup": "Ingen: bare navnene nedenfor",
+        "everyonePage": "Alle som kan åpne denne siden",
+        "everyoneSpace": "Alle i {space}",
+        "brought": "Gjennom disse gruppene:",
+        "ofPage": "På denne siden",
+        "choose": "Personer som kan stå for tur",
+        "searching": "Søker",
+        "noneFound": "Ingen med det navnet her. Uten @ kan du skrive navnet til hvem som helst.",
+        "nobody": "{name}: velg noen i listen, eller skriv navnet uten @.",
+        "told": "Bragnan sier fra når det er din tur.",
+        "untold": "Bragnan sier ikke fra når det er din tur.",
+        "quiet": "Slutt å si fra til meg",
+        "tell": "Si fra til meg"
       },
       "memories": {
         "none": "Ingen bilder av denne dagen fra tidligere år. Bildene dine kommer tilbake hit etter datoen de ble tatt.",
@@ -46482,7 +46800,9 @@
         "done": "Sier at det er gjort: turen går til neste person, og dagen blir beholdt.",
         "skip": "Neste person tar denne turen, og rekkefølgen fortsetter fra vedkommende.",
         "swap": "Noen andre tar denne turen og gir sin i bytte. De andre beholder sine.",
-        "undo": "Setter turene tilbake slik de var før dette trykket."
+        "undo": "Setter turene tilbake slik de var før dette trykket.",
+        "quiet": "Bragnan sier ikke lenger fra når det er din tur på denne widgeten. Du deltar fortsatt, og ingenting endres for de andre.",
+        "tell": "Bragnan sier fra når det er din tur, der varslene dine når deg."
       },
       "writtenInfo": {
         "again": "Bragnan skriver denne teksten på nytt fra neste gang av, innenfor grensen for måneden.",
@@ -47783,6 +48103,9 @@
         "space": {
           "answered": "Vastaus jaetussa tilassa",
           "invited": "Kutsu jaettuun tilaan"
+        },
+        "turn": {
+          "yours": "Sinun vuorosi"
         }
       },
       "places": {
@@ -50858,7 +51181,19 @@
         "duty": "Mitä on tehtävä",
         "dutyHint": "Vie roskat",
         "people": "Ketkä vuorottelevat",
-        "peopleAbout": "Yksi nimi per rivi, heidän järjestyksessään. Vähintään kaksi.",
+        "peopleAbout": "Kirjoita nimi ja paina Enter. Kirjoita @ valitaksesi jonkun, jolla on täällä tili: Bragnan kertoo hänelle, kun on hänen vuoronsa. Vedä nimeä muuttaaksesi sen paikkaa. Ilman ryhmää tarvitaan vähintään kaksi ihmistä.",
+        "peopleAboutPhone": "Kirjoita nimi ja paina Enter. Kirjoita @ valitaksesi jonkun, jolla on täällä tili: Bragnan kertoo heille, kun on heidän vuoronsa. Paina nimeä muuttaaksesi sen paikkaa. Ilman ryhmää tarvitaan vähintään kaksi ihmistä.",
+        "nameHint": "Nimi tai @",
+        "addName": "Lisää ”{name}”",
+        "addNameAbout": "Ilman tiliä: Bragnan ei kerro hänelle mitään",
+        "change": "{name}: siirrä tai poista",
+        "earlier": "Siirrä aiemmaksi",
+        "later": "Siirrä myöhemmäksi",
+        "takeOff": "Poista",
+        "takeOffWho": "Poista {name}",
+        "byGroup": "Osallistuu ryhmän kautta eikä enää osallistu, jos lähtee ryhmästä.",
+        "gone": "{name} on menettänyt avoimen tilinsä täällä tai ei voi enää avata tätä sivua: hänellä ei ole vuoroa. Jos hän palaa, myös hänen paikkansa palaa.",
+        "nobodyLeft": "Kukaan ei enää ole vuorossa: nämä tilit on suljettu tai niillä ei voi enää avata tätä sivua. Valitse muita ihmisiä tämän widgetin asetuksista.",
         "rhythm": "Vuoro siirtyy seuraavalle",
         "rhythms": {
           "day": "Joidenkin päivien jälkeen",
@@ -50885,7 +51220,22 @@
         "didDone": "Tehnyt: {name}.",
         "didSkip": "{name} ohittaa tämän vuoron.",
         "didSwap": "{name} vaihtoi paikkaa käyttäjän {other} kanssa.",
-        "undo": "Kumoa"
+        "undo": "Kumoa",
+        "groups": "Kokonaiset ryhmät",
+        "groupsAbout": "Jokainen, joka liittyy myöhemmin, osallistuu myös, eikä kukaan, joka lähtee, enää osallistu. Kaikki, jotka voivat avata tämän sivun, näkevät heidän nimensä.",
+        "noGroup": "Ei mitään: vain alla olevat nimet",
+        "everyonePage": "Kaikki, jotka voivat avata tämän sivun",
+        "everyoneSpace": "Kaikki tilassa {space}",
+        "brought": "Näiden ryhmien kautta:",
+        "ofPage": "Tällä sivulla",
+        "choose": "Ihmiset, jotka voivat ottaa vuoroja",
+        "searching": "Haetaan",
+        "noneFound": "Täällä ei ole ketään tuolla nimellä. Ilman @-merkkiä voit kirjoittaa kenen tahansa nimen.",
+        "nobody": "{name}: valitse joku listasta tai kirjoita nimi ilman @-merkkiä.",
+        "told": "Bragnan kertoo sinulle, kun on sinun vuorosi.",
+        "untold": "Bragnan ei kerro sinulle, kun on sinun vuorosi.",
+        "quiet": "Älä enää kerro minulle",
+        "tell": "Kerro minulle"
       },
       "memories": {
         "none": "Ei kuvaa tästä päivästä aiempina vuosina. Kuvasi palaavat tänne sen mukaan, milloin ne on otettu.",
@@ -51189,7 +51539,9 @@
         "done": "Merkitsee sen tehdyksi: vuoro siirtyy seuraavalle henkilölle ja päivä säilytetään.",
         "skip": "Seuraava henkilö ottaa tämän vuoron, ja järjestys jatkuu hänestä.",
         "swap": "Joku muu ottaa tämän vuoron ja antaa omansa vaihdossa. Muut pitävät omansa.",
-        "undo": "Palauttaa vuorot sellaisiksi kuin ne olivat ennen tätä painallusta."
+        "undo": "Palauttaa vuorot sellaisiksi kuin ne olivat ennen tätä painallusta.",
+        "quiet": "Bragnan ei enää kerro sinulle, kun vuorosi tulee tässä widgetissä. Osallistut edelleen, eikä mikään muutu muiden kohdalla.",
+        "tell": "Bragnan kertoo sinulle, kun vuorosi tulee, sinne minne ilmoituksesi tulevat."
       },
       "writtenInfo": {
         "again": "Bragnan kirjoittaa tämän tekstin uudelleen seuraavasta kerrastaan alkaen kuukauden rajan puitteissa.",
@@ -52490,6 +52842,9 @@
         "space": {
           "answered": "共享空间中的回答",
           "invited": "邀请加入共享空间"
+        },
+        "turn": {
+          "yours": "轮到您了"
         }
       },
       "places": {
@@ -55565,7 +55920,19 @@
         "duty": "要做的事",
         "dutyHint": "倒垃圾",
         "people": "谁轮流",
-        "peopleAbout": "每行一个名字，按顺序排列。至少两个。",
+        "peopleAbout": "输入姓名，然后按回车。输入 @ 选择在此处拥有账户的人：轮到他们时，Bragnan 会通知他们。拖动姓名可更改其位置。如果没有分组，至少需要两个人。",
+        "peopleAboutPhone": "输入姓名，然后按 Enter。输入 @ 可选择在此有账户的人：轮到他们时，Bragnan 会通知他们。点击姓名可更改其位置。没有群组时，至少需要两个人。",
+        "nameHint": "姓名或 @",
+        "addName": "添加“{name}”",
+        "addNameAbout": "没有账户：Bragnan 不会通知他们",
+        "change": "{name}：移动或移除",
+        "earlier": "前移",
+        "later": "后移",
+        "takeOff": "移除",
+        "takeOffWho": "移除 {name}",
+        "byGroup": "通过群组参与，离开群组后便不再参与。",
+        "gone": "{name} 在此处不再有未关闭的账户，或无法再打开此页面：不再有属于他们的轮次。如果他们回来，他们的位置也会恢复。",
+        "nobodyLeft": "不再有人轮流：这些账户已关闭，或无法再打开此页面。请在此小部件的设置中选择其他人。",
         "rhythm": "轮到下一个人",
         "rhythms": {
           "day": "每隔几天",
@@ -55592,7 +55959,22 @@
         "didDone": "由 {name} 完成。",
         "didSkip": "{name} 跳过这一次。",
         "didSwap": "{name} 与 {other} 交换了位置。",
-        "undo": "撤销"
+        "undo": "撤销",
+        "groups": "整个群组",
+        "groupsAbout": "之后加入的人也会参与，离开的人则不再参与。所有能打开此页面的人都能看到他们的名字。",
+        "noGroup": "无：仅以下名字",
+        "everyonePage": "所有能打开此页面的人",
+        "everyoneSpace": "{space} 中的所有人",
+        "brought": "通过以下分组：",
+        "ofPage": "在此页面上",
+        "choose": "可以轮流的人",
+        "searching": "正在搜索",
+        "noneFound": "这里没有叫这个名字的人。不加 @，您可以写任何人的名字。",
+        "nobody": "{name}：请在列表中选择某人，或不加 @ 直接写名字。",
+        "told": "轮到您时，Bragnan 会通知您。",
+        "untold": "轮到您时，Bragnan 不会通知您。",
+        "quiet": "停止通知我",
+        "tell": "通知我"
       },
       "memories": {
         "none": "往年这一天没有照片。您的照片会按拍摄日期回到这里。",
@@ -55896,7 +56278,9 @@
         "done": "表示已完成：轮到下一个人，当天记录保留。",
         "skip": "下一个人接替本轮，顺序从该人继续。",
         "swap": "由另一个人接替本轮，并把自己的轮次交换给对方。其他人的轮次保持不变。",
-        "undo": "将轮次恢复到按下此按钮之前的状态。"
+        "undo": "将轮次恢复到按下此按钮之前的状态。",
+        "quiet": "当此小组件轮到您时，Bragnan 不再通知您。您仍然参与，其他人的情况没有任何变化。",
+        "tell": "当轮到您时，Bragnan 会在您的通知送达处通知您。"
       },
       "writtenInfo": {
         "again": "Bragnan 会从下一次起重新写这段文本，并受其每月限额约束。",
@@ -57197,6 +57581,9 @@
         "space": {
           "answered": "共有スペースでの回答",
           "invited": "共有スペースへの招待"
+        },
+        "turn": {
+          "yours": "あなたの番です"
         }
       },
       "places": {
@@ -60272,7 +60659,19 @@
         "duty": "やること",
         "dutyHint": "ゴミを出す",
         "people": "順番に担当する人",
-        "peopleAbout": "1行に1人、順番に。最低2人。",
+        "peopleAbout": "名前を入力してEnterを押します。@と入力すると、ここにアカウントを持つ人を選べます。Bragnanがその人の番になったときに知らせます。名前をドラッグして順番を変更できます。グループなしの場合は、少なくとも2人必要です。",
+        "peopleAboutPhone": "名前を入力して Enter を押します。@ を入力すると、ここにアカウントを持つ人物を選べます。Bragnan がその人物の順番になったときに知らせます。名前を押すと順番を変更できます。グループがない場合は、少なくとも2人必要です。",
+        "nameHint": "名前または@",
+        "addName": "「{name}」を追加",
+        "addNameAbout": "アカウントなし：Bragnanは何も知らせません",
+        "change": "{name}：移動または外す",
+        "earlier": "前へ移動",
+        "later": "後ろへ移動",
+        "takeOff": "外す",
+        "takeOffWho": "{name}を外す",
+        "byGroup": "グループを通じて参加しています。グループを抜けると、参加も終わります。",
+        "gone": "{name}はここに有効なアカウントを持たなくなったか、このページを開けなくなったため、順番はありません。戻ってきた場合は、順番も戻ります。",
+        "nobodyLeft": "順番を回す人がいなくなりました：これらのアカウントは閉じられているか、このページを開けなくなっています。このウィジェットの設定で別の人を選んでください。",
         "rhythm": "順番は次の人に移ります",
         "rhythms": {
           "day": "数日後",
@@ -60299,7 +60698,22 @@
         "didDone": "{name} が完了しました。",
         "didSkip": "{name} がこの順番をスキップしました。",
         "didSwap": "{name}が{other}と入れ替わりました。",
-        "undo": "元に戻す"
+        "undo": "元に戻す",
+        "groups": "グループ全体",
+        "groupsAbout": "後から参加した人も参加し、離脱した人は参加しなくなります。このページを開ける人全員に名前が表示されます。",
+        "noGroup": "なし：下の名前のみ",
+        "everyonePage": "このページを開ける人全員",
+        "everyoneSpace": "{space}の全員",
+        "brought": "次のグループを通じて：",
+        "ofPage": "このページで",
+        "choose": "順番に参加できる人",
+        "searching": "検索中",
+        "noneFound": "その名前の人はここにいません。@なしで、誰の名前でも書けます。",
+        "nobody": "{name}：リストから誰かを選ぶか、@なしで名前を書いてください。",
+        "told": "あなたの番が来たとき、Bragnanが知らせます。",
+        "untold": "あなたの番が来ても、Bragnanは知らせません。",
+        "quiet": "通知を止める",
+        "tell": "通知する"
       },
       "memories": {
         "none": "過去の年のこの日の写真はありません。写真は撮影日ごとにここに表示されます。",
@@ -60603,7 +61017,9 @@
         "done": "完了したことを示します。順番は次の人に移り、日付は保持されます。",
         "skip": "次の人がこの番を引き受け、そこから順番が続きます。",
         "swap": "別の人がこの番を引き受け、代わりに自分の番を渡します。他の人の番はそのままです。",
-        "undo": "このボタンを押す前の順番に戻します。"
+        "undo": "このボタンを押す前の順番に戻します。",
+        "quiet": "このウィジェットであなたの番が来ても、Bragnanは通知しなくなります。あなたは引き続き参加でき、他の人には何も変わりません。",
+        "tell": "あなたの番が来たとき、通知が届く場所でBragnanが知らせます。"
       },
       "writtenInfo": {
         "again": "Bragnanは次回からこのテキストを月間上限の範囲内で書き直します。",
@@ -61904,6 +62320,9 @@
         "space": {
           "answered": "공유 공간에서의 답변",
           "invited": "공유 공간으로의 초대"
+        },
+        "turn": {
+          "yours": "당신 차례"
         }
       },
       "places": {
@@ -64979,7 +65398,19 @@
         "duty": "할 일",
         "dutyHint": "쓰레기 버리기",
         "people": "번갈아 하는 사람",
-        "peopleAbout": "한 줄에 이름 하나씩, 순서대로. 최소 두 명.",
+        "peopleAbout": "이름을 입력한 후 Enter를 누르세요. @를 입력하면 여기에 계정이 있는 사람을 선택할 수 있습니다. Bragnan이 차례가 되면 그 사람에게 알려줍니다. 이름을 드래그하여 순서를 변경하세요. 그룹이 없으면 최소 두 명이 필요합니다.",
+        "peopleAboutPhone": "이름을 입력한 다음 Enter를 누르세요. @를 입력하면 여기에 계정이 있는 사람을 선택할 수 있습니다. Bragnan이 차례가 되면 해당 사람에게 알려줍니다. 이름을 눌러 순서를 변경하세요. 그룹이 없으면 최소 두 명이 필요합니다.",
+        "nameHint": "이름 또는 @",
+        "addName": "“{name}” 추가",
+        "addNameAbout": "계정 없음: Bragnan이 아무것도 알려주지 않습니다",
+        "change": "{name}: 이동 또는 제거",
+        "earlier": "앞으로 이동",
+        "later": "뒤로 이동",
+        "takeOff": "제거",
+        "takeOffWho": "{name} 제거",
+        "byGroup": "그룹을 통해 참여하며, 그룹에서 나가면 더 이상 참여하지 않습니다.",
+        "gone": "{name}은(는) 더 이상 여기에 열린 계정이 없거나 이 페이지를 더 이상 열 수 없습니다. 차례가 없습니다. 다시 돌아오면 자리도 돌아옵니다.",
+        "nobodyLeft": "더 이상 차례에 참여하는 사람이 없습니다. 이 계정들은 닫혔거나 이 페이지를 더 이상 열 수 없습니다. 이 위젯의 설정에서 다른 사람을 선택하세요.",
         "rhythm": "차례는 다음 사람에게 넘어갑니다",
         "rhythms": {
           "day": "며칠 후",
@@ -65006,7 +65437,22 @@
         "didDone": "{name}님이 완료했습니다.",
         "didSkip": "{name}님이 이번 차례를 건너뜁니다.",
         "didSwap": "{name}님이 {other}님과 자리를 바꿨습니다.",
-        "undo": "실행 취소"
+        "undo": "실행 취소",
+        "groups": "전체 그룹",
+        "groupsAbout": "나중에 가입하는 사람도 참여하고, 떠나는 사람은 더 이상 참여하지 않습니다. 이 페이지를 열 수 있는 모든 사람이 그들의 이름을 볼 수 있습니다.",
+        "noGroup": "없음: 아래 이름만",
+        "everyonePage": "이 페이지를 열 수 있는 모든 사람",
+        "everyoneSpace": "{space}의 모든 사람",
+        "brought": "다음 그룹을 통해:",
+        "ofPage": "이 페이지에서",
+        "choose": "차례를 가질 수 있는 사람",
+        "searching": "검색 중",
+        "noneFound": "이곳에 그런 이름의 사람이 없습니다. @ 없이 누구의 이름이든 쓸 수 있습니다.",
+        "nobody": "{name}: 목록에서 사람을 선택하거나, @ 없이 이름을 쓰세요.",
+        "told": "Bragnan이 당신 차례가 되었을 때 알려줍니다.",
+        "untold": "Bragnan이 당신 차례가 되었을 때 알려주지 않습니다.",
+        "quiet": "알림 끄기",
+        "tell": "알려주세요"
       },
       "memories": {
         "none": "이전 연도의 이 날에 찍은 사진이 없습니다. 사진은 촬영한 날짜에 맞춰 여기에 다시 나타납니다.",
@@ -65310,7 +65756,9 @@
         "done": "완료했다고 표시합니다. 차례가 다음 사람에게 넘어가고, 그 날은 기록됩니다.",
         "skip": "다음 사람이 이번 차례를 가져가고, 순서는 그 사람부터 이어집니다.",
         "swap": "다른 사람이 이번 차례를 가져가고, 대신 자신의 차례를 줍니다. 나머지는 그대로 유지됩니다.",
-        "undo": "이 버튼을 누르기 전의 차례로 되돌립니다."
+        "undo": "이 버튼을 누르기 전의 차례로 되돌립니다.",
+        "quiet": "Bragnan이 이 위젯에서 당신 차례가 되었을 때 더 이상 알려주지 않습니다. 당신은 여전히 참여하며, 다른 사람들에게는 아무 변화가 없습니다.",
+        "tell": "Bragnan이 당신 차례가 되었을 때 알림이 도달하는 곳에서 알려줍니다."
       },
       "writtenInfo": {
         "again": "Bragnan이 다음 번부터 이 텍스트를 다시 쓰며, 한 달 한도 내에서 진행됩니다.",
@@ -66611,6 +67059,9 @@
         "space": {
           "answered": "رد في مساحة مشتركة",
           "invited": "دعوة إلى مساحة مشتركة"
+        },
+        "turn": {
+          "yours": "دورك"
         }
       },
       "places": {
@@ -69686,7 +70137,19 @@
         "duty": "ما يجب فعله",
         "dutyHint": "أخرج القمامة",
         "people": "من يتناوب",
-        "peopleAbout": "اسم واحد في كل سطر، بترتيبهم. اثنان على الأقل.",
+        "peopleAbout": "اكتب اسمًا، ثم اضغط Enter. اكتب @ لاختيار شخص لديه حساب هنا: يخبره Bragnan عندما يحين دوره. اسحب الاسم لتغيير مكانه. بدون مجموعة، شخصان على الأقل.",
+        "peopleAboutPhone": "اكتب اسمًا، ثم اضغط Enter. اكتب @ لاختيار شخص لديه حساب هنا: يُخبره Bragnan عندما يحين دوره. اضغط على اسم لتغيير ترتيبه. بدون مجموعة، يلزم شخصان على الأقل.",
+        "nameHint": "الاسم أو @",
+        "addName": "إضافة “{name}”",
+        "addNameAbout": "بدون حساب: لا يخبره Bragnan بشيء",
+        "change": "{name}: نقل أو إزالة",
+        "earlier": "تقديم مرتبة واحدة",
+        "later": "تأخير مرتبة واحدة",
+        "takeOff": "إزالة",
+        "takeOffWho": "إزالة {name}",
+        "byGroup": "يشارك عبر مجموعة، ويتوقف عن المشاركة إذا غادرها.",
+        "gone": "{name} لم يعد لديه حساب مفتوح هنا، أو لم يعد بإمكانه فتح هذه الصفحة: لا دور له. إذا عاد، يعود مكانه أيضًا.",
+        "nobodyLeft": "لم يعد أحد يتناوب: هذه الحسابات مغلقة، أو لم يعد بإمكانها فتح هذه الصفحة. اختر أشخاصًا آخرين في إعدادات هذه الأداة.",
         "rhythm": "ينتقل الدور إلى التالي",
         "rhythms": {
           "day": "بعد بضعة أيام",
@@ -69713,7 +70176,22 @@
         "didDone": "تم بواسطة {name}.",
         "didSkip": "{name} يتخطى هذا الدور.",
         "didSwap": "قام {name} بالتبديل مع {other}.",
-        "undo": "تراجع"
+        "undo": "تراجع",
+        "groups": "مجموعات كاملة",
+        "groupsAbout": "من ينضم لاحقًا يشارك أيضًا، ومن يغادر لم يعد يشارك. يرى جميع من يمكنهم فتح هذه الصفحة أسماءهم.",
+        "noGroup": "لا شيء: الأسماء أدناه فقط",
+        "everyonePage": "كل من يمكنه فتح هذه الصفحة",
+        "everyoneSpace": "كل من في {space}",
+        "brought": "عبر هذه المجموعات:",
+        "ofPage": "في هذه الصفحة",
+        "choose": "الأشخاص الذين يمكن أن يأتي دورهم",
+        "searching": "جارٍ البحث",
+        "noneFound": "لا أحد بهذا الاسم هنا. بدون @، يمكنك كتابة اسم أي شخص.",
+        "nobody": "{name}: اختر شخصًا من القائمة، أو اكتب الاسم بدون @.",
+        "told": "يخبرك Bragnan عندما يأتي دورك.",
+        "untold": "لا يخبرك Bragnan عندما يأتي دورك.",
+        "quiet": "إيقاف الإبلاغ",
+        "tell": "إبلاغي"
       },
       "memories": {
         "none": "لا توجد صورة لهذا اليوم في السنوات السابقة. تعود صورك إلى هنا حسب تاريخ التقاطها.",
@@ -70017,7 +70495,9 @@
         "done": "يشير إلى أن المهمة تمت: ينتقل الدور إلى الشخص التالي، ويُحتفظ باليوم.",
         "skip": "يتولى الشخص التالي هذا الدور، ويستمر الترتيب من عنده.",
         "swap": "يتولى شخص آخر هذا الدور، ويعطي دوره في المقابل. يحتفظ الآخرون بأدوارهم.",
-        "undo": "يعيد الأدوار كما كانت قبل هذا الضغط."
+        "undo": "يعيد الأدوار كما كانت قبل هذا الضغط.",
+        "quiet": "لم يعد Bragnan يخبرك عندما يأتي دورك على هذا العنصر. ما زلت تشارك، ولا يتغير شيء للآخرين.",
+        "tell": "يخبرك Bragnan عندما يأتي دورك، حيث تصل إليك إشعاراتك."
       },
       "writtenInfo": {
         "again": "يكتب Bragnan هذا النص من جديد بدءًا من موعده التالي، ضمن حده الشهري.",
@@ -71318,6 +71798,9 @@
         "space": {
           "answered": "साझा स्थान में उत्तर",
           "invited": "साझा स्पेस में आमंत्रण"
+        },
+        "turn": {
+          "yours": "आपकी बारी"
         }
       },
       "places": {
@@ -74393,7 +74876,19 @@
         "duty": "क्या करना है",
         "dutyHint": "कूड़ेदान बाहर निकालें",
         "people": "कौन बारी-बारी से करता है",
-        "peopleAbout": "प्रत्येक पंक्ति में एक नाम, उनके क्रम में। कम से कम दो।",
+        "peopleAbout": "एक नाम लिखें, फिर Enter दबाएँ। किसी ऐसे व्यक्ति को चुनने के लिए @ टाइप करें जिसका यहाँ खाता है: Bragnan उन्हें बताता है कि उनकी बारी कब है। स्थान बदलने के लिए नाम को खींचें। समूह के बिना, कम से कम दो लोग।",
+        "peopleAboutPhone": "एक नाम लिखें, फिर Enter दबाएँ। जिनका यहाँ खाता है, उनमें से किसी को चुनने के लिए @ टाइप करें: Bragnan उन्हें बताता है कि उनकी बारी कब है। नाम का स्थान बदलने के लिए उस नाम पर दबाएँ। समूह न हो तो कम से कम दो लोग होने चाहिए।",
+        "nameHint": "नाम या @",
+        "addName": "“{name}” जोड़ें",
+        "addNameAbout": "खाते के बिना: Bragnan उन्हें कुछ नहीं बताता",
+        "change": "{name}: स्थानांतरित करें या हटाएँ",
+        "earlier": "पहले ले जाएँ",
+        "later": "बाद में ले जाएँ",
+        "takeOff": "हटाएँ",
+        "takeOffWho": "{name} को हटाएँ",
+        "byGroup": "समूह के माध्यम से भाग लेते हैं, और उसे छोड़ने के बाद नहीं लेते।",
+        "gone": "{name} का यहाँ अब कोई खुला खाता नहीं है, या वे अब यह पृष्ठ नहीं खोल सकते: उनकी कोई बारी नहीं है। यदि वे वापस आते हैं, तो उनका स्थान भी वापस आ जाता है।",
+        "nobodyLeft": "अब कोई भी बारी नहीं लेता: ये खाते बंद हैं, या वे अब यह पृष्ठ नहीं खोल सकते। इस विजेट की सेटिंग्स में अन्य लोगों को चुनें।",
         "rhythm": "बारी उसके बाद वाले की ओर जाती है",
         "rhythms": {
           "day": "कुछ दिनों के बाद",
@@ -74420,7 +74915,22 @@
         "didDone": "{name} द्वारा किया गया।",
         "didSkip": "{name} इस बारी को छोड़ देता है।",
         "didSwap": "{name} ने {other} के साथ अदला-बदली की।",
-        "undo": "पूर्ववत करें"
+        "undo": "पूर्ववत करें",
+        "groups": "पूरे समूह",
+        "groupsAbout": "जो बाद में जुड़ता है वह भी भाग लेता है, और जो छोड़ देता है वह अब भाग नहीं लेता। जो भी इस पृष्ठ को खोल सकता है, वह उनके नाम देखता है।",
+        "noGroup": "कोई नहीं: केवल नीचे दिए नाम",
+        "everyonePage": "जो भी इस पृष्ठ को खोल सकता है",
+        "everyoneSpace": "{space} में सभी",
+        "brought": "इन समूहों के माध्यम से:",
+        "ofPage": "इस पृष्ठ पर",
+        "choose": "जो लोग बारी ले सकते हैं",
+        "searching": "खोज रहे हैं",
+        "noneFound": "यहाँ उस नाम का कोई नहीं है। @ के बिना, आप किसी का भी नाम लिख सकते हैं।",
+        "nobody": "{name}: सूची में से किसी को चुनें, या @ के बिना नाम लिखें।",
+        "told": "आपकी बारी आने पर Bragnan आपको सूचित करता है।",
+        "untold": "आपकी बारी आने पर Bragnan आपको सूचित नहीं करता।",
+        "quiet": "मुझे बताना बंद करें",
+        "tell": "मुझे बताएँ"
       },
       "memories": {
         "none": "पिछले वर्षों में इस दिन की कोई तस्वीर नहीं। आपकी तस्वीरें जिस दिनांक को ली गई थीं, उसी दिनांक के अनुसार यहाँ वापस आती हैं।",
@@ -74724,7 +75234,9 @@
         "done": "कहता है कि यह हो गया: बारी अगले व्यक्ति की ओर जाती है, और दिन सुरक्षित रहता है।",
         "skip": "अगला व्यक्ति यह बारी लेता है, और क्रम उसी से आगे बढ़ता है।",
         "swap": "कोई और यह बारी लेता है, और बदले में अपनी बारी देता है। बाकी अपनी बारी रखते हैं।",
-        "undo": "बारियों को इस दबाने से पहले जैसी थीं, वैसी वापस कर देता है।"
+        "undo": "बारियों को इस दबाने से पहले जैसी थीं, वैसी वापस कर देता है।",
+        "quiet": "इस विजेट पर आपकी बारी आने पर Bragnan अब आपको सूचित नहीं करेगा। आप फिर भी भाग लेते हैं, और दूसरों के लिए कुछ नहीं बदलता।",
+        "tell": "आपकी बारी आने पर Bragnan आपको सूचित करता है, वहीं जहाँ आपकी सूचनाएँ आप तक पहुँचती हैं।"
       },
       "writtenInfo": {
         "again": "Bragnan इस टेक्स्ट को अगली बार से फिर से लिखेगा, महीने की अपनी सीमा के भीतर।",
@@ -76025,6 +76537,9 @@
         "space": {
           "answered": "Paylaşılan məkanda cavab",
           "invited": "Paylaşılan məkana dəvət"
+        },
+        "turn": {
+          "yours": "Sizin növbəniz"
         }
       },
       "places": {
@@ -79100,7 +79615,19 @@
         "duty": "Görüləsi iş",
         "dutyHint": "Zibil qablarını çıxarın",
         "people": "Kimlər növbə ilə",
-        "peopleAbout": "Hər sətirdə bir ad, öz sırası ilə. Ən azı iki.",
+        "peopleAbout": "Ad yazın, sonra Enter basın. Burada hesabı olan birini seçmək üçün @ yazın: Bragnan növbəsi çatanda ona xəbər verir. Yerini dəyişmək üçün adı sürükləyin. Qrup olmadan ən azı iki nəfər.",
+        "peopleAboutPhone": "Ad yazın, sonra Enter basın. Burada hesabı olan birini seçmək üçün @ yazın: Bragnan növbəsi çatanda ona xəbər verir. Yerini dəyişmək üçün adın üzərinə basın. Qrup olmadan ən azı iki nəfər.",
+        "nameHint": "Ad və ya @",
+        "addName": "“{name}” əlavə et",
+        "addNameAbout": "Hesab olmadan: Bragnan ona heç nə demir",
+        "change": "{name}: köçür və ya çıxar",
+        "earlier": "Daha əvvələ köçür",
+        "later": "Daha sonraya köçür",
+        "takeOff": "Çıxar",
+        "takeOffWho": "{name} adlı şəxsi çıxar",
+        "byGroup": "Qrup vasitəsilə iştirak edir və qrupdan ayrıldıqdan sonra artıq iştirak etmir.",
+        "gone": "{name} artıq burada açıq hesaba malik deyil və ya bu səhifəni artıq aça bilmir: növbə onun deyil. Qayıtsa, yeri də qayıdır.",
+        "nobodyLeft": "Artıq heç kim növbə ilə iştirak etmir: bu hesablar bağlanıb və ya bu səhifəni artıq aça bilmirlər. Bu vidjetin parametrlərində başqa şəxsləri seçin.",
         "rhythm": "Növbə sonrakına keçir",
         "rhythms": {
           "day": "Bir neçə gündən sonra",
@@ -79127,7 +79654,22 @@
         "didDone": "{name} tərəfindən edildi.",
         "didSkip": "{name} bu növbəni ötürür.",
         "didSwap": "{name} {other} ilə dəyişdi.",
-        "undo": "Geri al"
+        "undo": "Geri al",
+        "groups": "Bütün qruplar",
+        "groupsAbout": "Sonradan qoşulan da iştirak edir, ayrılan isə artıq iştirak etmir. Bu səhifəni aça bilən hər kəs onların adlarını görür.",
+        "noGroup": "Heç biri: yalnız aşağıdakı adlar",
+        "everyonePage": "Bu səhifəni aça bilən hər kəs",
+        "everyoneSpace": "{space} daxilində hər kəs",
+        "brought": "Bu qruplar vasitəsilə:",
+        "ofPage": "Bu səhifədə",
+        "choose": "Növbə ala bilən insanlar",
+        "searching": "Axtarılır",
+        "noneFound": "Burada bu adda heç kim yoxdur. @ olmadan istənilən şəxsin adını yaza bilərsiniz.",
+        "nobody": "{name}: siyahıdan birini seçin və ya adı @ olmadan yazın.",
+        "told": "Bragnan növbəniz gəldikdə sizə xəbər verir.",
+        "untold": "Bragnan növbəniz gəldikdə sizə xəbər vermir.",
+        "quiet": "Mənə xəbər verməyi dayandır",
+        "tell": "Mənə xəbər ver"
       },
       "memories": {
         "none": "Əvvəlki illərdə bu günə aid şəkil yoxdur. Şəkilləriniz çəkildiyi tarixə görə buraya qayıdır.",
@@ -79431,7 +79973,9 @@
         "done": "Bunun edildiyini bildirir: növbə növbəti şəxsə keçir və gün saxlanılır.",
         "skip": "Növbəti şəxs bu növbəni götürür və sıra ondan davam edir.",
         "swap": "Başqası bu növbəni götürür və əvəzində öz növbəsini verir. Digərləri öz növbələrini saxlayırlar.",
-        "undo": "Növbələri bu basmadan əvvəlki vəziyyətə qaytarır."
+        "undo": "Növbələri bu basmadan əvvəlki vəziyyətə qaytarır.",
+        "quiet": "Bragnan bu vidjetdə növbəniz gəldikdə artıq sizə xəbər vermir. Siz yenə də iştirak edirsiniz və başqaları üçün heç nə dəyişmir.",
+        "tell": "Bragnan növbəniz gəldikdə, bildirişlərinizin sizə çatdığı yerdə sizə xəbər verir."
       },
       "writtenInfo": {
         "again": "Bragnan bu mətni növbəti dəfəsindən etibarən, ay üçün limiti daxilində yenidən yazır.",
@@ -80732,6 +81276,9 @@
         "space": {
           "answered": "Պատասխան ընդհանուր տարածքում",
           "invited": "Հրավեր դեպի ընդհանուր տարածք"
+        },
+        "turn": {
+          "yours": "Ձեր հերթն է"
         }
       },
       "places": {
@@ -83807,7 +84354,19 @@
         "duty": "Ինչ պետք է անել",
         "dutyHint": "Դուրս հանել աղբամանները",
         "people": "Ովքեր են հերթով",
-        "peopleAbout": "Մեկ անուն մեկ տողում՝ իրենց հերթականությամբ։ Առնվազն երկուսը։",
+        "peopleAbout": "Գրեք անուն, ապա սեղմեք Enter։ Մուտքագրեք @՝ ընտրելու մեկին, ով այստեղ հաշիվ ունի։ Bragnan-ը նրանց կտեղեկացնի, երբ նրանց հերթը լինի։ Քաշեք անունը՝ տեղը փոխելու համար։ Առանց խմբի՝ առնվազն երկու մարդ։",
+        "peopleAboutPhone": "Գրեք անուն, ապա սեղմեք Enter։ Մուտքագրեք @՝ այստեղ հաշիվ ունեցող մեկին ընտրելու համար։ Bragnan-ը նրանց կտեղեկացնի, երբ իրենց հերթը լինի։ Սեղմեք անվան վրա՝ նրա տեղը փոխելու համար։ Առանց խմբի՝ առնվազն երկու մարդ։",
+        "nameHint": "Անուն կամ @",
+        "addName": "Ավելացնել «{name}»",
+        "addNameAbout": "Առանց հաշվի՝ Bragnan-ը նրանց ոչինչ չի ասի։",
+        "change": "{name}՝ տեղափոխել կամ հանել",
+        "earlier": "Տեղափոխել ավելի վաղ",
+        "later": "Տեղափոխել ավելի ուշ",
+        "takeOff": "Հանել",
+        "takeOffWho": "Հանել {name}-ին",
+        "byGroup": "Մասնակցում է խմբի միջոցով և այլևս չի մասնակցում, երբ լքում է այն։",
+        "gone": "{name}-ն այլևս բաց հաշիվ չունի այստեղ կամ այլևս չի կարող բացել այս էջը՝ նրա հերթը չկա։ Եթե վերադառնա, կվերադառնա նաև նրա տեղը։",
+        "nobodyLeft": "Ոչ ոք այլևս հերթով չի մասնակցում՝ այս հաշիվները փակ են կամ այլևս չեն կարող բացել այս էջը։ Ընտրեք այլ մարդկանց այս վիջեթի կարգավորումներում։",
         "rhythm": "Հերթը անցնում է հաջորդին",
         "rhythms": {
           "day": "Որոշ օրերից հետո",
@@ -83834,7 +84393,22 @@
         "didDone": "Կատարել է {name}-ը։",
         "didSkip": "{name}-ը բաց է թողնում այս հերթը։",
         "didSwap": "{name}-ը փոխանակվեց {other}-ի հետ։",
-        "undo": "Հետարկել"
+        "undo": "Հետարկել",
+        "groups": "Ամբողջ խմբերը",
+        "groupsAbout": "Ով ավելի ուշ միանում է, նույնպես մասնակցում է, իսկ ով հեռանում է, այլևս չի մասնակցում։ Բոլորը, ովքեր կարող են բացել այս էջը, տեսնում են նրանց անունները։",
+        "noGroup": "Ոչ մեկը. միայն ստորև նշված անունները",
+        "everyonePage": "Բոլորը, ովքեր կարող են բացել այս էջը",
+        "everyoneSpace": "Բոլորը {space}-ում",
+        "brought": "Այս խմբերի միջոցով՝",
+        "ofPage": "Այս էջում",
+        "choose": "Մարդիկ, ովքեր կարող են հերթով մասնակցել",
+        "searching": "Որոնում",
+        "noneFound": "Այստեղ այդ անունով ոչ ոք չկա։ Առանց @-ի կարող եք գրել ցանկացածի անունը։",
+        "nobody": "{name}. ընտրեք մեկին ցանկից կամ գրեք անունը առանց @-ի։",
+        "told": "Bragnan-ն ձեզ տեղեկացնում է, երբ ձեր հերթն է։",
+        "untold": "Bragnan-ն ձեզ չի տեղեկացնում, երբ ձեր հերթն է։",
+        "quiet": "Դադարեցնել ինձ տեղեկացնելը",
+        "tell": "Տեղեկացնել ինձ"
       },
       "memories": {
         "none": "Նախորդ տարիներին այս օրվա լուսանկար չկա։ Ձեր լուսանկարները վերադառնում են այստեղ՝ ըստ նկարահանման ամսաթվի։",
@@ -84138,7 +84712,9 @@
         "done": "Նշում է, որ կատարված է՝ հերթը անցնում է հաջորդ անձին, և օրը պահպանվում է։",
         "skip": "Հաջորդ անձը վերցնում է այս հերթը, և հերթականությունը շարունակվում է նրանից։",
         "swap": "Ուրիշ մեկը վերցնում է այս հերթը և փոխարենը տալիս իր հերթը։ Մյուսները պահում են իրենց հերթերը։",
-        "undo": "Հերթերը վերադարձնում է այն վիճակին, որում եղել են այս սեղմումից առաջ։"
+        "undo": "Հերթերը վերադարձնում է այն վիճակին, որում եղել են այս սեղմումից առաջ։",
+        "quiet": "Bragnan-ն այլևս ձեզ չի տեղեկացնում, երբ ձեր հերթն է այս վիջեթում։ Դուք դեռ մասնակցում եք, և ուրիշների համար ոչինչ չի փոխվում։",
+        "tell": "Bragnan-ն ձեզ տեղեկացնում է, երբ ձեր հերթն է, այնտեղ, որտեղ ձեր ծանուցումները հասնում են ձեզ։"
       },
       "writtenInfo": {
         "again": "Bragnan-ը վերագրում է այս տեքստը իր հաջորդ անգամից սկսած՝ ամսվա իր սահմանաչափի շրջանակներում։",
@@ -85439,6 +86015,9 @@
         "space": {
           "answered": "პასუხი საერთო სივრცეში",
           "invited": "მოწვევა საერთო სივრცეში"
+        },
+        "turn": {
+          "yours": "თქვენი რიგი"
         }
       },
       "places": {
@@ -88514,7 +89093,19 @@
         "duty": "რა არის გასაკეთებელი",
         "dutyHint": "ნაგვის გატანა",
         "people": "ვინ იცვლება რიგრიგობით",
-        "peopleAbout": "თითო სახელი თითო ხაზზე, მათი თანმიმდევრობით. სულ მცირე ორი.",
+        "peopleAbout": "ჩაწერეთ სახელი, შემდეგ Enter. აკრიფეთ @, რომ აირჩიოთ ვინმე, ვისაც აქ ანგარიში აქვს: Bragnan აცნობებს მათ, როცა მათი რიგი დადგება. გადაათრიეთ სახელი მისი ადგილის შესაცვლელად. ჯგუფის გარეშე — მინიმუმ ორი ადამიანი.",
+        "peopleAboutPhone": "დაწერეთ სახელი, შემდეგ დააჭირეთ Enter-ს. აკრიფეთ @, რომ აირჩიოთ ვინმე, ვისაც აქ ანგარიში აქვს: Bragnan აცნობებს მათ, როცა მათი ჯერი დადგება. დააჭირეთ სახელს მისი ადგილის შესაცვლელად. ჯგუფის გარეშე — მინიმუმ ორი ადამიანი.",
+        "nameHint": "სახელი ან @",
+        "addName": "„{name}“-ის დამატება",
+        "addNameAbout": "ანგარიშის გარეშე: Bragnan მათ არაფერს აცნობებს",
+        "change": "{name}: გადაადგილება ან მოცილება",
+        "earlier": "უფრო ადრე გადატანა",
+        "later": "უფრო გვიან გადატანა",
+        "takeOff": "მოცილება",
+        "takeOffWho": "{name}-ის მოცილება",
+        "byGroup": "მონაწილეობს ჯგუფის მეშვეობით და აღარ მონაწილეობს მას შემდეგ, რაც მას დატოვებს.",
+        "gone": "{name}-ს აქ აღარ აქვს ღია ანგარიში ან ვეღარ ხსნის ამ გვერდს: მას რიგი არ აქვს. თუ დაბრუნდება, მისი ადგილიც დაბრუნდება.",
+        "nobodyLeft": "აღარავინ იღებს რიგს: ეს ანგარიშები დახურულია ან ვეღარ ხსნიან ამ გვერდს. აირჩიეთ სხვა ადამიანები ამ ვიჯეტის პარამეტრებში.",
         "rhythm": "რიგი გადადის შემდეგზე",
         "rhythms": {
           "day": "რამდენიმე დღის შემდეგ",
@@ -88541,7 +89132,22 @@
         "didDone": "გააკეთა {name}-მა.",
         "didSkip": "{name} გამოტოვებს ამ რიგს.",
         "didSwap": "{name} გაცვალა {other}-თან.",
-        "undo": "გაუქმება"
+        "undo": "გაუქმება",
+        "groups": "მთელი ჯგუფები",
+        "groupsAbout": "ვინც მოგვიანებით შემოუერთდება, ისიც მონაწილეობს, ხოლო ვინც დატოვებს, აღარ მონაწილეობს. ყველა, ვისაც ამ გვერდის გახსნა შეუძლია, ხედავს მათ სახელებს.",
+        "noGroup": "არცერთი: მხოლოდ ქვემოთ მოცემული სახელები",
+        "everyonePage": "ყველა, ვისაც ამ გვერდის გახსნა შეუძლია",
+        "everyoneSpace": "ყველა {space}-ში",
+        "brought": "ამ ჯგუფების მეშვეობით:",
+        "ofPage": "ამ გვერდზე",
+        "choose": "ადამიანები, რომლებსაც შეუძლიათ რიგში ჩადგომა",
+        "searching": "მიმდინარეობს ძიება",
+        "noneFound": "ამ სახელით აქ არავინ არის. @-ის გარეშე შეგიძლიათ ნებისმიერის სახელი დაწეროთ.",
+        "nobody": "{name}: აირჩიეთ ვინმე სიიდან, ან დაწერეთ სახელი @-ის გარეშე.",
+        "told": "Bragnan გაცნობებთ, როცა თქვენი რიგი დადგება.",
+        "untold": "Bragnan არ გაცნობებთ, როცა თქვენი რიგი დადგება.",
+        "quiet": "შემატყობინების შეწყვეტა",
+        "tell": "შემატყობინება"
       },
       "memories": {
         "none": "ამ დღის სურათი წინა წლებში არ არის. თქვენი სურათები აქ ბრუნდება გადაღების თარიღის მიხედვით.",
@@ -88845,7 +89451,9 @@
         "done": "ამბობს, რომ დასრულდა: რიგი შემდეგ ადამიანზე გადადის და დღე ინახება.",
         "skip": "შემდეგი ადამიანი იღებს ამ რიგს და თანმიმდევრობა მისგან გრძელდება.",
         "swap": "სხვა ადამიანი იღებს ამ რიგს და თავისას სანაცვლოდ აძლევს. დანარჩენები თავიანთ რიგებს ინარჩუნებენ.",
-        "undo": "რიგებს აბრუნებს იმ მდგომარეობაში, როგორიც ამ დაჭერამდე იყო."
+        "undo": "რიგებს აბრუნებს იმ მდგომარეობაში, როგორიც ამ დაჭერამდე იყო.",
+        "quiet": "Bragnan აღარ გაცნობებთ, როცა ამ ვიჯეტზე თქვენი რიგი დადგება. თქვენ მაინც მონაწილეობთ და სხვებისთვის არაფერი იცვლება.",
+        "tell": "Bragnan გაცნობებთ, როცა თქვენი რიგი დადგება, იქ, სადაც თქვენი შეტყობინებები მოგდით."
       },
       "writtenInfo": {
         "again": "Bragnan ამ ტექსტს ხელახლა დაწერს მისი შემდეგი ჯერიდან, თვიური ლიმიტის ფარგლებში.",
@@ -90146,6 +90754,9 @@
         "space": {
           "answered": "Paylaşılan bir alanda yanıt",
           "invited": "Paylaşılan bir alana davet"
+        },
+        "turn": {
+          "yours": "Sıra sizde"
         }
       },
       "places": {
@@ -93221,7 +93832,19 @@
         "duty": "Yapılacak şey",
         "dutyHint": "Çöpü dışarı çıkarmak",
         "people": "Sırayla kimler yapar",
-        "peopleAbout": "Her satıra bir isim, sıralarına göre. En az iki tane.",
+        "peopleAbout": "Bir isim yazın, ardından Enter'a basın. Burada hesabı olan birini seçmek için @ yazın: sırası geldiğinde Bragnan onlara haber verir. Yerini değiştirmek için bir ismi sürükleyin. Grup olmadan en az iki kişi gerekir.",
+        "peopleAboutPhone": "Bir isim yazın, ardından Enter'a basın. Burada hesabı olan birini seçmek için @ yazın: Bragnan sırası geldiğinde ona haber verir. Yerini değiştirmek için bir isme basın. Grup olmadan en az iki kişi gerekir.",
+        "nameHint": "İsim veya @",
+        "addName": "“{name}” ekle",
+        "addNameAbout": "Hesabı olmadan: Bragnan onlara hiçbir şey söylemez",
+        "change": "{name}: taşı veya çıkar",
+        "earlier": "Daha öne taşı",
+        "later": "Daha sonraya taşı",
+        "takeOff": "Çıkar",
+        "takeOffWho": "{name} kişisini çıkar",
+        "byGroup": "Bir grup aracılığıyla katılır ve gruptan ayrıldığında artık katılmaz.",
+        "gone": "{name} artık burada açık bir hesaba sahip değil veya bu sayfayı artık açamıyor: sırası yok. Geri dönerse yeri de geri gelir.",
+        "nobodyLeft": "Artık kimse sıraya girmiyor: bu hesaplar kapalı veya bu sayfayı artık açamıyor. Bu widget'ın ayarlarından başka kişiler seçin.",
         "rhythm": "Sıra kendisinden sonrakine geçer",
         "rhythms": {
           "day": "Birkaç gün sonra",
@@ -93248,7 +93871,22 @@
         "didDone": "{name} tarafından yapıldı.",
         "didSkip": "{name} bu sırayı atlıyor.",
         "didSwap": "{name}, {other} ile yer değiştirdi.",
-        "undo": "Geri al"
+        "undo": "Geri al",
+        "groups": "Tüm gruplar",
+        "groupsAbout": "Sonradan katılan da katılır, ayrılan artık katılmaz. Bu sayfayı açabilen herkes isimlerini görür.",
+        "noGroup": "Yok: yalnızca aşağıdaki isimler",
+        "everyonePage": "Bu sayfayı açabilen herkes",
+        "everyoneSpace": "{space} içindeki herkes",
+        "brought": "Şu gruplar aracılığıyla:",
+        "ofPage": "Bu sayfada",
+        "choose": "Sıra alabilecek kişiler",
+        "searching": "Aranıyor",
+        "noneFound": "Burada bu isimde kimse yok. @ olmadan herhangi birinin adını yazabilirsiniz.",
+        "nobody": "{name}: listeden birini seçin ya da adı @ olmadan yazın.",
+        "told": "Bragnan sıranız geldiğinde size haber verir.",
+        "untold": "Bragnan sıranız geldiğinde size haber vermez.",
+        "quiet": "Bana haber vermeyi durdur",
+        "tell": "Bana haber ver"
       },
       "memories": {
         "none": "Önceki yıllarda bu güne ait bir resim yok. Resimleriniz çekildikleri tarihe göre burada tekrar görünür.",
@@ -93552,7 +94190,9 @@
         "done": "Bunun yapıldığını söyler: sıra bir sonraki kişiye geçer ve gün korunur.",
         "skip": "Bu sırayı bir sonraki kişi alır ve sıra ondan devam eder.",
         "swap": "Bu sırayı başka biri alır ve karşılığında kendi sırasını verir. Diğerleri kendi sıralarını korur.",
-        "undo": "Sıraları bu basıştan önceki hallerine geri döndürür."
+        "undo": "Sıraları bu basıştan önceki hallerine geri döndürür.",
+        "quiet": "Bragnan bu bileşende sıranız geldiğinde artık size haber vermez. Yine de katılırsınız ve diğerleri için hiçbir şey değişmez.",
+        "tell": "Bragnan sıranız geldiğinde, bildirimlerinizin size ulaştığı yerde size haber verir."
       },
       "writtenInfo": {
         "again": "Bragnan bu metni bir sonraki zamanından itibaren, aylık sınırı dahilinde yeniden yazar.",
@@ -94853,6 +95493,9 @@
         "space": {
           "answered": "Ответ в общем пространстве",
           "invited": "Приглашение в общее пространство"
+        },
+        "turn": {
+          "yours": "Ваша очередь"
         }
       },
       "places": {
@@ -97928,7 +98571,19 @@
         "duty": "Что нужно сделать",
         "dutyHint": "Вынести мусор",
         "people": "Кто ходит по очереди",
-        "peopleAbout": "По одному имени в строке, в их порядке. Не меньше двух.",
+        "peopleAbout": "Введите имя, затем нажмите Enter. Введите @, чтобы выбрать кого-то, у кого здесь есть учётная запись: Bragnan сообщит этому человеку, когда наступит очередь. Перетащите имя, чтобы изменить его место. Без группы нужно как минимум два человека.",
+        "peopleAboutPhone": "Введите имя, затем нажмите Enter. Введите @, чтобы выбрать кого-то, у кого здесь есть учётная запись: Bragnan сообщит этому человеку, когда наступит очередь. Нажмите на имя, чтобы изменить его место. Без группы нужно как минимум два человека.",
+        "nameHint": "Имя или @",
+        "addName": "Добавить «{name}»",
+        "addNameAbout": "Без учётной записи: Bragnan ничего не сообщает этому человеку",
+        "change": "{name}: переместить или убрать",
+        "earlier": "На место раньше",
+        "later": "На место позже",
+        "takeOff": "Убрать",
+        "takeOffWho": "Убрать {name}",
+        "byGroup": "Участвует через группу и выбывает, если покидает её.",
+        "gone": "У {name} здесь больше нет открытой учётной записи, или этот человек больше не может открыть страницу: его очередь пропускается. Если он вернётся, вернётся и его место.",
+        "nobodyLeft": "Больше никто не участвует: эти учётные записи закрыты или больше не могут открыть эту страницу. Выберите других людей в настройках этого виджета.",
         "rhythm": "Очередь переходит к следующему",
         "rhythms": {
           "day": "Через несколько дней",
@@ -97955,7 +98610,22 @@
         "didDone": "Сделано: {name}.",
         "didSkip": "{name} пропускает свою очередь.",
         "didSwap": "{name} и {other} поменялись очередью.",
-        "undo": "Отменить"
+        "undo": "Отменить",
+        "groups": "Целые группы",
+        "groupsAbout": "Кто присоединится позже, тоже участвует, а кто уйдёт — больше не участвует. Все, кто может открыть эту страницу, видят их имена.",
+        "noGroup": "Нет: только имена ниже",
+        "everyonePage": "Все, кто может открыть эту страницу",
+        "everyoneSpace": "Все в {space}",
+        "brought": "Через эти группы:",
+        "ofPage": "На этой странице",
+        "choose": "Люди, которые могут ходить по очереди",
+        "searching": "Поиск",
+        "noneFound": "Здесь нет никого с таким именем. Без @ можно написать любое имя.",
+        "nobody": "{name}: выберите кого-нибудь из списка или напишите имя без @.",
+        "told": "Bragnan сообщает вам, когда наступает ваша очередь.",
+        "untold": "Bragnan не сообщает вам, когда наступает ваша очередь.",
+        "quiet": "Не сообщать мне",
+        "tell": "Сообщать мне"
       },
       "memories": {
         "none": "Нет снимков этого дня в прошлые годы. Ваши снимки возвращаются сюда по дате, когда они были сделаны.",
@@ -98259,7 +98929,9 @@
         "done": "Отмечает, что дело сделано: очередь переходит к следующему, а день сохраняется.",
         "skip": "Следующий человек берёт эту очередь, и порядок продолжается с него.",
         "swap": "Кто-то другой берёт эту очередь и отдаёт свою взамен. Остальные сохраняют свои.",
-        "undo": "Возвращает очереди в состояние до этого нажатия."
+        "undo": "Возвращает очереди в состояние до этого нажатия.",
+        "quiet": "Bragnan больше не сообщает вам, когда наступает ваша очередь в этом виджете. Вы по-прежнему участвуете, и для остальных ничего не меняется.",
+        "tell": "Bragnan сообщает вам, когда наступает ваша очередь, там, где до вас доходят ваши уведомления."
       },
       "writtenInfo": {
         "again": "Bragnan перепишет этот текст со следующего раза, в пределах его лимита на месяц.",
@@ -99560,6 +100232,9 @@
         "space": {
           "answered": "Відповідь у спільному просторі",
           "invited": "Запрошення до спільного простору"
+        },
+        "turn": {
+          "yours": "Ваша черга"
         }
       },
       "places": {
@@ -102635,7 +103310,19 @@
         "duty": "Що потрібно зробити",
         "dutyHint": "Винести сміття",
         "people": "Хто чергує",
-        "peopleAbout": "Одне ім’я на рядок, у їхньому порядку. Щонайменше двоє.",
+        "peopleAbout": "Введіть ім’я, потім Enter. Введіть @, щоб вибрати когось, хто має тут обліковий запис: Bragnan повідомить їм, коли настане їхня черга. Перетягніть ім’я, щоб змінити його місце. Без групи потрібно щонайменше двоє людей.",
+        "peopleAboutPhone": "Введіть ім’я, потім натисніть Enter. Введіть @, щоб вибрати когось, хто має тут обліковий запис: Bragnan повідомить їм, коли настане їхня черга. Натисніть на ім’я, щоб змінити його місце. Без групи потрібно щонайменше двоє людей.",
+        "nameHint": "Ім’я або @",
+        "addName": "Додати «{name}»",
+        "addNameAbout": "Без облікового запису: Bragnan їм нічого не повідомляє",
+        "change": "{name}: перемістити або прибрати",
+        "earlier": "Перемістити раніше",
+        "later": "Перемістити пізніше",
+        "takeOff": "Прибрати",
+        "takeOffWho": "Прибрати {name}",
+        "byGroup": "Бере участь через групу й більше не бере, щойно її залишає.",
+        "gone": "{name} більше не має відкритого облікового запису тут або більше не може відкрити цю сторінку: їхньої черги немає. Якщо вони повернуться, повернеться й їхнє місце.",
+        "nobodyLeft": "Ніхто більше не ходить по черзі: ці облікові записи закрито або вони більше не можуть відкрити цю сторінку. Виберіть інших людей у налаштуваннях цього віджета.",
         "rhythm": "Черга переходить до наступного",
         "rhythms": {
           "day": "Через кілька днів",
@@ -102662,7 +103349,22 @@
         "didDone": "Зроблено: {name}.",
         "didSkip": "{name} пропускає свою чергу.",
         "didSwap": "{name} і {other} помінялися чергами.",
-        "undo": "Скасувати"
+        "undo": "Скасувати",
+        "groups": "Цілі групи",
+        "groupsAbout": "Хто приєднається пізніше, той теж бере участь, а хто піде — більше не бере. Усі, хто може відкрити цю сторінку, бачать їхні імена.",
+        "noGroup": "Жодної: лише імена нижче",
+        "everyonePage": "Усі, хто може відкрити цю сторінку",
+        "everyoneSpace": "Усі в {space}",
+        "brought": "Через ці групи:",
+        "ofPage": "На цій сторінці",
+        "choose": "Люди, які можуть брати участь у черзі",
+        "searching": "Пошук",
+        "noneFound": "Нікого з таким ім’ям тут немає. Без @ ви можете написати будь-чиє ім’я.",
+        "nobody": "{name}: виберіть когось зі списку або напишіть ім’я без @.",
+        "told": "Bragnan повідомляє вам, коли настає ваша черга.",
+        "untold": "Bragnan не повідомляє вам, коли настає ваша черга.",
+        "quiet": "Більше не повідомляти мені",
+        "tell": "Повідомляти мені"
       },
       "memories": {
         "none": "Немає знімка цього дня в попередні роки. Ваші знімки повертаються сюди за датою, коли їх було зроблено.",
@@ -102966,7 +103668,9 @@
         "done": "Позначає, що це зроблено: черга переходить до наступної людини, а день зберігається.",
         "skip": "Наступна людина бере цю чергу, і порядок продовжується від неї.",
         "swap": "Хтось інший бере цю чергу й віддає свою натомість. Інші зберігають свої.",
-        "undo": "Повертає черги до стану, який був перед цим натисканням."
+        "undo": "Повертає черги до стану, який був перед цим натисканням.",
+        "quiet": "Bragnan більше не повідомляє вам, коли настає ваша черга на цьому віджеті. Ви все одно берете участь, і для інших нічого не змінюється.",
+        "tell": "Bragnan повідомляє вам, коли настає ваша черга, там, де до вас надходять ваші сповіщення."
       },
       "writtenInfo": {
         "again": "Bragnan перепише цей текст, починаючи з наступного разу, у межах місячного ліміту.",
