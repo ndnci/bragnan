@@ -61,7 +61,7 @@ pub enum Thing {
 }
 
 /// The features whose screens a person may hide, so that they can be shown again.
-fn hideable(id: &str) -> Option<&'static features::Feature> {
+fn may_hide(id: &str) -> Option<&'static features::Feature> {
     features::get(id).filter(|f| f.menus)
 }
 
@@ -72,7 +72,7 @@ impl Thing {
             return PARTS.into_iter().find(|p| *p == part).map(Self::Part);
         }
         if let Some(id) = id.strip_prefix(SHOW) {
-            return hideable(id).map(Self::Shown);
+            return may_hide(id).map(Self::Shown);
         }
         match mine::get(id) {
             Some(s) if s.kind != mine::Kind::ScreenOnly => Some(Self::Personal(s)),
@@ -86,7 +86,7 @@ impl Thing {
             "instance" => bragnan_settings::catalog::unit(target).map(Self::Instance),
             "personal" => mine::get(target).map(Self::Personal),
             "part" => PARTS.into_iter().find(|p| *p == target).map(Self::Part),
-            "show" => hideable(target).map(Self::Shown),
+            "show" => may_hide(target).map(Self::Shown),
             _ => None,
         }
     }
