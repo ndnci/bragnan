@@ -63,6 +63,7 @@ export const menu = (adrs: Item[]): Item[] => [
     page("Automations", "/operations/automations"),
     page("Notes and comments", "/guide/notes"),
     page("Pages", "/guide/pages"),
+    page("Home", "/guide/home"),
     page("Tables", "/guide/tables"),
     page("Files", "/guide/files"),
     page("Instructions of a topic", "/guide/topic-instructions"),
