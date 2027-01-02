@@ -55739,7 +55739,7 @@
         "automations": "打开我的自动化",
         "first": "Bragnan 正在写第一段文本。它会自动出现在这里。",
         "writing": "正在写一段新文本",
-        "written": "写于 {ago}",
+        "written": "{ago}写成",
         "next": "下一次：{when}",
         "cost": "本月已用 {spent}，上限 {cap}",
         "now": "立即写入",
