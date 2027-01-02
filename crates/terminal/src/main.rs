@@ -1056,7 +1056,8 @@ enum PageCmd {
         /// for a site, url=; for code of your own, html=widget.html and outside=yes to let it reach other sites;
         /// for a checklist or a poll, item= once for each line; for habits, item=Read or item=Run:3 for three days of a week;
         /// for turns, text= for what there is to do, item= once for each person, every= (day, week, month or done), each=2,
-        /// first= for whose turn it is and day= for since when; for an album, folder=<id>; for buttons,
+        /// first= for whose turn it is and day= for since when; for an album, folder=<id>;
+        /// for news, feed=example.org once for each site; for the conversations of a shared space, space=Home; for buttons,
         /// button="Name=page:Trip", run:, ask: or data:guests+1; title= and colour= for its looks
         #[arg(long, value_name = "WHAT=VALUE")]
         with: Vec<String>,

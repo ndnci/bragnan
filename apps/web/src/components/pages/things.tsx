@@ -50,7 +50,15 @@ function Lines({ children }: { children: ReactNode }) {
 }
 
 /** What is not set up yet, and the button that does it. */
-function NotYet({ children, label, onClick }: { children: ReactNode; label: string; onClick: () => void }) {
+export function NotYet({
+  children,
+  label,
+  onClick,
+}: {
+  children: ReactNode;
+  label: string;
+  onClick: () => void;
+}) {
   return (
     <div className="flex flex-col items-start gap-2">
       <p className="m-0 text-sm text-muted">{children}</p>

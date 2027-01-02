@@ -192,7 +192,21 @@
     "moonTonight": "Bu gecə Ay",
     "sensorNow": "Bağ sensorunun hazırda nə ölçdüyü",
     "sensorHours": "Bugünün hər saatı",
-    "sensorOther": "Adına görə başqa sensor"
+    "sensorOther": "Adına görə başqa sensor",
+    "eachMorning": "Hər səhər",
+    "morningBrief": "**Bu gün: dam ustası saat 2-də gəlir.**\n\n- Köhnə dam pəncərəsinin altındakı çardaq hələ də təmizlənməlidir.\n- Ziyafət təqvimdədir, amma hələ heç kim stulları sifariş etməyib.\n- Nora novlar barədə yazıb: günortadan əvvəl cavab kömək edərdi.\n\nAxşama qədər hava quru qalır.",
+    "paperName": "Çay Sahili Postu",
+    "gardenName": "Bir bağbanın qeydləri",
+    "newsHall": "Köhnə bazar zalı yazda yenidən açılır",
+    "newsHallAbout": "İyirmi köşk, hamı üçün mətbəx və şüşədən dam: işlər martda bitir.",
+    "newsPaths": "Çay boyunca on iki kilometr yeni velosiped yolu",
+    "newsPathsAbout": "Stansiyadan dəyirmana qədər ilk hissə bu ay açılır.",
+    "newsSundays": "Kitabxana artıq bazar günləri də açıqdır",
+    "newsSundaysAbout": "Saat 10-dan 4-dək, saat 11-də uşaqlar üçün nağıl.",
+    "newsSow": "Son şaxtalardan əvvəl nə əkmək lazımdır",
+    "newsSowAbout": "At paxlası, vələmir və ispanaq soyuğa əhəmiyyət vermir.",
+    "newsRoses": "Güllər: nə vaxt və nə qədər qısa budamaq lazımdır",
+    "newsElse": "Bu saytın dərc etdikləri burada olardı: demo heç bir sayt oxumur."
   },
   "life": {
     "gardenVisit": "Leo ilə bağ planı",

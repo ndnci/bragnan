@@ -152,6 +152,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | [Tables](../guide/tables.md) people make, and the tools of the assistant for them (`on` or `off`; `on` by default). Off, what is in them stays | `BRAGNAN_FEATURE_TABLES` |
 | [Pages](../guide/pages.md) people arrange with answers, tables, apps, notes and what their day holds, and the tools of the assistant for them (`on` or `off`; `on` by default). Off, they are kept | `BRAGNAN_FEATURE_PAGES` |
 | The weather of a city on a [page](../guide/pages.md#the-weather), read by the server at [Open-Meteo](https://open-meteo.com/), which is free without a key for what is not commercial (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_WEATHER` |
+| What the sites people choose publish, on a [page](../guide/pages.md#news): the server reads their RSS or Atom feeds, at most twice an hour each (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_NEWS` |
 | An amount in other currencies on a [page](../guide/pages.md#currencies), with the reference rates of the [European Central Bank](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/), read by the server (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_CURRENCY_RATES` |
 | Places the assistant looks for in OpenStreetMap, and [maps](../guide/answers.md#view-map) with their streets (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_MAPS` |
 | The assistant begins by itself the tasks people leave to it ([Tasks](../guide/tasks.md)) (`on` or `off`; `on` by default) | `BRAGNAN_FEATURE_TASKS_ALONE` |

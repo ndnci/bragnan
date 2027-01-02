@@ -1996,6 +1996,7 @@
       "too_short": "Es demasiado corto.",
       "destroys": "El servicio dice que esta acción destruye algo: permítelo por sí solo, no con todo lo demás.",
       "invalid": "Este valor no es válido.",
+      "no_feed": "Este sitio no publica ningún feed que Bragnan pueda leer. Busca «RSS» en él y proporciona esa dirección.",
       "unsupported": "Esta opción no es compatible.",
       "contains_email": "No incluyas tu correo en la contraseña.",
       "too_repetitive": "Esta contraseña es demasiado repetitiva.",
@@ -15476,6 +15477,12 @@
         "value_on": "Activado: el tiempo se puede poner en una página",
         "value_off": "Desactivado: no se pregunta nada a Open-Meteo"
       },
+      "feature_news": {
+        "name": "Noticias",
+        "about": "Una página puede mostrar lo que publican los sitios que la gente elige. Este servidor lee sus fuentes RSS o Atom: los sitios nunca saben quién las lee.",
+        "value_on": "Activado: se pueden poner noticias en una página",
+        "value_off": "Desactivado: no se piden noticias a ningún sitio"
+      },
       "feature_currency_rates": {
         "name": "Tipos de cambio",
         "about": "Una página puede mostrar un importe en otras monedas. Este servidor lee los tipos de referencia del Banco Central Europeo, publicados cada día laborable y de uso gratuito: ni los importes ni las monedas salen de él.",
@@ -17960,6 +17967,7 @@
       "buttonNew": "Añade un botón a este widget: al pulsarlo, abre una página, cambia datos, pregunta a Bragnan o ejecuta una automatización.",
       "stepNew": "Añade una línea para escribir lo que ocurre, con su día, su hora y una nota.",
       "siteShow": "El sitio se lee cada vez que alguien abre esta página, y recibe su dirección. Puedes quitar el widget en cualquier momento.",
+      "newsRead": "Este servidor lee estas direcciones de vez en cuando mientras la página está abierta. Nunca saben quién la consulta.",
       "htmlAlone": "El código queda como está ahora: no carga nada de otro lugar. Su configuración puede cambiar esto más adelante.",
       "htmlOutside": "El código puede cargar imágenes, scripts y figuras de otros sitios, mediante una conexión segura. Aun así no puede leer tu cuenta.",
       "keepChange": "Deja la página tal como la hizo Bragnan y oculta este mensaje. El historial aún puede revertirlo.",
@@ -18304,6 +18312,14 @@
         "name": "Automatizaciones",
         "about": "Las que están activas y cuándo se ejecutará cada una la próxima vez."
       },
+      "brief": {
+        "name": "Resumen matutino",
+        "about": "Lo que Bragnan te dijo esta mañana y cuándo llega el siguiente."
+      },
+      "space": {
+        "name": "Conversación de un espacio",
+        "about": "Lo que tu familia o tu equipo le dice a Bragnan en conjunto. Respondes sin salir de la página."
+      },
       "clock": {
         "name": "Reloj",
         "about": "La hora y la fecha, aquí o en otra ciudad."
@@ -18392,6 +18408,10 @@
         "name": "HTML",
         "about": "Tu propio código, o el código que da un sitio para pegar: un contador, una insignia, una pequeña herramienta. Se ejecuta fuera de tu cuenta."
       },
+      "news": {
+        "name": "Noticias",
+        "about": "Los últimos artículos de los sitios que elijas, todos en una lista."
+      },
       "spending": {
         "name": "Gastos",
         "about": "Lo que cuestan los modelos este mes y lo cerca que están tus límites."
@@ -18441,6 +18461,7 @@
       "bank": "Tu banco",
       "booksDue": "Tus libros vencen el viernes",
       "breathe": "Respira despacio",
+      "brief": "**Dos cosas hoy**\n\n- La reunión del equipo es a las 2 de la tarde: las cifras del mes pasado están en tus archivos.\n- La factura vence esta noche.\n\nHará 19 °C y sol: un buen día para regar las plantas.",
       "budget": "Presupuesto",
       "call": "Llama al fontanero",
       "cinema": "Cine",
@@ -18466,6 +18487,10 @@
       "market": "Mercado",
       "meeting": "Reunión de equipo",
       "morning": "Resumen de la mañana",
+      "newsHall": "El antiguo mercado municipal vuelve a abrir en primavera",
+      "newsPaths": "Doce kilómetros de nuevos carriles bici junto al río",
+      "newsSite": "El periódico de la ciudad",
+      "newsSundays": "La biblioteca ahora abre los domingos",
       "oldTown": "Paseo por el casco antiguo",
       "oneMore": "Un invitado más",
       "outside": "En el jardín",
@@ -18618,7 +18643,10 @@
       "app": "Esta app se abre en un ordenador, por ahora.",
       "ask": "Una pulsación para ir al cuadro de mensaje de la pantalla de inicio.",
       "play": "Reproducir «{name}»",
-      "pause": "Pausar «{name}»"
+      "pause": "Pausar «{name}»",
+      "talk": "Abrir esta conversación",
+      "write": "Escribir en este espacio",
+      "brief": "Pedirle a Bragnan un resumen matutino o configurarlo en la web, en Mi Bragnan."
     },
     "files": {
       "none": "Aún no hay archivos."
@@ -19253,6 +19281,34 @@
       "none": "No hay ninguna foto de este día en años anteriores. Tus fotos vuelven aquí según la fecha en que se tomaron.",
       "around": "Nada de ese mismo día: estas son de los días cercanos.",
       "ago": "{years, plural, one {Hace # año} other {Hace # años}}"
+    },
+    "news": {
+      "feeds": "Sitios",
+      "feedsAbout": "Basta con la dirección de un sitio: Bragnan encuentra sus noticias (su feed RSS o Atom). Este servidor lo lee, así que el sitio no sabe quién mira esta página.",
+      "looking": "Buscando sus noticias…",
+      "found": "Encontrado: {name}",
+      "none": "Estos sitios aún no han publicado nada.",
+      "off": "Un administrador desactivó las noticias en las páginas.",
+      "waits": "{count, plural, one {Bragnan puso este sitio aquí. Mira su dirección: no se lee nada hasta que aceptes.} other {Bragnan puso estos sitios aquí. Mira sus direcciones: no se lee nada hasta que aceptes.}}",
+      "waitsOther": "{count, plural, one {Bragnan puso este sitio aquí. No se lee nada hasta que alguien que pueda cambiar esta página acepte.} other {Bragnan puso estos sitios aquí. No se lee nada hasta que alguien que pueda cambiar esta página acepte.}}",
+      "read": "{count, plural, one {Leer este sitio} other {Leer estos sitios}}",
+      "silent": "No responde ahora. Se le preguntará de nuevo en unos minutos."
+    },
+    "brief": {
+      "none": "Cada mañana, Bragnan puede revisar tu calendario, tus tareas y tu correo electrónico, y decirte aquí lo que importa hoy.",
+      "set": "Configurar mi resumen matutino"
+    },
+    "space": {
+      "which": "Espacio",
+      "whichAbout": "Quien no está en este espacio no ve nada de él, incluso cuando compartes esta página con esa persona.",
+      "choose": "Elegir un espacio",
+      "shown": "Lo que se muestra",
+      "all": "Todas sus conversaciones",
+      "allAbout": "Las últimas primero y un cuadro para empezar otra",
+      "empty": "Aquí aún no se ha dicho nada. Escribe abajo: todos en este espacio leen tu mensaje y la respuesta.",
+      "emptyRead": "Aquí aún no se ha dicho nada.",
+      "notIn": "No estás en este espacio, así que no se te muestran sus conversaciones.",
+      "off": "Las conversaciones de los espacios no están disponibles en esta instancia."
     },
     "history": {
       "intro": "Cada cambio de esta página, hecho por ti o por Bragnan. La imagen muestra la página justo antes del cambio.",

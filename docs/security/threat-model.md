@@ -395,6 +395,8 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   only when a search, a page or the person gave its address in the same conversation; for any other, only the home page of its
   registrable domain is, and nothing but the name and the icon of the site is shown. It is read by the server, through the guard of the network, by
   the way out of the person, without cookies; its words are plain text, its pictures are drawn again, and the true host is always shown.
+- The news of a page (ADR-0305) are read by the server, through the guard of the network, at addresses a person typed or agreed to: those that the assistant puts are asked for nothing until
+  then, and wait again when it changes them, so a steered model cannot send a secret in one. What a feed says is shown as plain text, without its pictures, and is never given to the assistant.
 - A link to an answer (ADR-0158) opens a copy made when it was, never the account: no id, no file, nothing an API of
   the person says. Its token is after the `#` of the address, stored as a hash, and works for 90 days at most. The assistant cannot
   make one, and a private conversation has none.

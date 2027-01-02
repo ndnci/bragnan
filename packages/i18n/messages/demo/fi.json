@@ -192,7 +192,21 @@
     "moonTonight": "Kuu tänä yönä",
     "sensorNow": "Mitä puutarha-anturi mittaa nyt",
     "sensorHours": "Jokainen tämän päivän tunti",
-    "sensorOther": "Toinen anturi nimensä perusteella"
+    "sensorOther": "Toinen anturi nimensä perusteella",
+    "eachMorning": "Joka aamu",
+    "morningBrief": "**Tänään: kattomies tulee kello 14.**\n\n- Ullakko on vielä tyhjennettävä vanhan kattoikkunan alta.\n- Juhlat ovat kalenterissa, eikä kukaan ole vielä tilannut tuoleja.\n- Nora kirjoitti ränneistä: vastaus ennen puoltapäivää auttaisi.\n\nSää pysyy kuivana iltaan asti.",
+    "paperName": "Jokirannan Posti",
+    "gardenName": "Puutarhurin muistiinpanoja",
+    "newsHall": "Vanha kauppahalli avautuu jälleen keväällä",
+    "newsHallAbout": "Kaksikymmentä myyntipaikkaa, keittiö kaikille ja lasikatto: työt valmistuvat maaliskuussa.",
+    "newsPaths": "Kaksitoista kilometriä uusia pyöräteitä joen varteen",
+    "newsPathsAbout": "Ensimmäinen osuus asemalta myllylle avautuu tässä kuussa.",
+    "newsSundays": "Kirjasto on nyt avoinna sunnuntaisin",
+    "newsSundaysAbout": "Kello 10–16, ja kello 11 on satutuokio lapsille.",
+    "newsSow": "Mitä kylvää ennen viimeisiä halloja",
+    "newsSowAbout": "Härkäpavut, herneet ja pinaatti eivät pelkää kylmää.",
+    "newsRoses": "Ruusut: milloin leikata ja kuinka lyhyeksi",
+    "newsElse": "Täällä näkyisi se, mitä tämä sivusto julkaisee: demo ei lue mitään sivustoa."
   },
   "life": {
     "gardenVisit": "Puutarhasuunnitelma Leon kanssa",

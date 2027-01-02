@@ -225,3 +225,88 @@ async fn it_waits_while_the_instance_has_none_and_only_its_screen_changes_it() {
     brief::remove(&mut tx).await.unwrap();
     assert!(brief::get(&mut tx).await.unwrap().is_none());
 }
+
+#[tokio::test]
+async fn the_last_one_is_read_by_its_owner_until_another_is_written() {
+    let db = fresh_db().await;
+    let (ada, bea) = (person(&db, "ada", "fr").await, person(&db, "bea", "en").await);
+    let b = set(&db, ada, &wanted("07:30", &[Source::Tasks], None)).await;
+    set(&db, bea, &wanted("07:30", &[Source::Tasks], None)).await;
+    let last = async |who: Scope| {
+        let mut tx = db.scoped(who).await.unwrap();
+        brief::last(&mut tx).await.unwrap().map(|s| s.text)
+    };
+    assert_eq!(last(ada).await, None);
+    let agent = Uuid::now_v7();
+    sqlx::query(
+        "INSERT INTO agents (id, tenant_id, workspace_id, owner_user_id)
+         SELECT $1, tenant_id, workspace_id, user_id FROM memberships WHERE user_id = $2",
+    )
+    .bind(agent)
+    .bind(ada.user_id)
+    .execute(db.system())
+    .await
+    .unwrap();
+    for (minutes, status, words) in [
+        (30, "succeeded", Some("Two tasks today")),
+        (20, "succeeded", Some("Three tasks today")),
+        // One that failed, and one that is being written: the one before is still there.
+        (10, "failed", Some("I could not")),
+        (1, "running", None),
+    ] {
+        let (talk, turn, run) = (Uuid::now_v7(), Uuid::now_v7(), Uuid::now_v7());
+        let mut tx = db.system().begin().await.unwrap();
+        sqlx::query(
+            "INSERT INTO conversations (id, tenant_id, workspace_id, user_id, agent_id)
+             SELECT $1, $2, m.workspace_id, $3, a.id FROM memberships m JOIN agents a ON a.owner_user_id = $3 WHERE m.user_id = $3",
+        )
+        .bind(talk)
+        .bind(ada.tenant_id)
+        .bind(ada.user_id)
+        .execute(&mut *tx)
+        .await
+        .unwrap();
+        sqlx::query(
+            "INSERT INTO automation_runs (id, tenant_id, automation_id, user_id, trigger, scheduled_for, dedup_key, status, created_at)
+             VALUES ($1, $2, $3, $4, 'schedule', now(), $1::text, 'succeeded', now() - make_interval(mins => $5))",
+        )
+        .bind(turn)
+        .bind(ada.tenant_id)
+        .bind(b.automation_id)
+        .bind(ada.user_id)
+        .bind(minutes)
+        .execute(&mut *tx)
+        .await
+        .unwrap();
+        sqlx::query(
+            "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, trigger, status, automation_run_id)
+             SELECT $1, c.tenant_id, c.workspace_id, c.user_id, c.agent_id, c.id, 'automation', $3::run_status, $4
+             FROM conversations c WHERE c.id = $2",
+        )
+        .bind(run)
+        .bind(talk)
+        .bind(status)
+        .bind(turn)
+        .execute(&mut *tx)
+        .await
+        .unwrap();
+        if let Some(words) = words {
+            sqlx::query(
+                "INSERT INTO messages (id, tenant_id, conversation_id, user_id, role, content, run_id)
+                 VALUES ($1, $2, $3, $4, 'agent', $5, $6)",
+            )
+            .bind(Uuid::now_v7())
+            .bind(ada.tenant_id)
+            .bind(talk)
+            .bind(ada.user_id)
+            .bind(words)
+            .bind(run)
+            .execute(&mut *tx)
+            .await
+            .unwrap();
+        }
+        tx.commit().await.unwrap();
+    }
+    assert_eq!(last(ada).await.as_deref(), Some("Three tasks today"));
+    assert_eq!(last(bea).await, None);
+}

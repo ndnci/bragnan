@@ -8220,6 +8220,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/news": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getNews"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/notifications": {
         parameters: {
             query?: never;
@@ -20745,8 +20761,21 @@ export interface components {
             timezone: string;
             words?: string | null;
         };
+        /** @description What the last brief said. */
+        MorningBriefText: {
+            /** Format: date-time */
+            at: string;
+            /**
+             * Format: uuid
+             * @description The request it was written by.
+             */
+            run_id: string;
+            /** @description In Markdown, as it was written. */
+            text: string;
+        };
         MyMorningBrief: {
             brief?: components["schemas"]["MorningBrief"] | null;
+            last?: components["schemas"]["MorningBriefText"] | null;
         };
         /** @description The role of the person of the transaction. */
         MyRole: components["schemas"]["RoleLimits"] & {
@@ -21184,6 +21213,21 @@ export interface components {
              *     Bragnan makes one.
              */
             secret?: string | null;
+        };
+        News: {
+            /** @description What it published last, the last one first when it says its dates. */
+            items: components["schemas"]["NewsItem"][];
+            /** @description The name the site gives its feed, or its host. */
+            name: string;
+        };
+        NewsItem: {
+            /** @description Its first words. */
+            about?: string | null;
+            /** Format: date-time */
+            at?: string | null;
+            title: string;
+            /** @description Where it can be read whole. */
+            url?: string | null;
         };
         Node: {
             /** Format: uuid */
@@ -48881,6 +48925,54 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getNews: {
+        parameters: {
+            query: {
+                /** @description The address of a feed, or of the site that has one. */
+                url: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Read at most twice an hour for an address */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["News"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not an address, or a site without a feed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

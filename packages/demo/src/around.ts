@@ -45,6 +45,50 @@ const RATES: Record<string, number> = {
   AUD: 1.75,
 };
 
+/** What two made-up sites published: title, first words, hours ago. */
+const SITES: Record<string, { name: string; items: [title: string, about: string | null, ago: number][] }> = {
+  "post.example": {
+    name: "The Riverside Post",
+    items: [
+      [
+        "The old market hall opens again in spring",
+        "Twenty stalls, a kitchen for everyone and a roof made of glass: the work ends in March.",
+        3,
+      ],
+      [
+        "Twelve kilometres of new cycle paths along the river",
+        "The first part, from the station to the mill, opens this month.",
+        27,
+      ],
+      ["The library now opens on Sundays", "From 10 to 4, with a story for children at 11.", 52],
+    ],
+  },
+  "gardener.example": {
+    name: "Notes of a gardener",
+    items: [
+      ["What to sow before the last frosts", "Broad beans, peas and spinach do not mind the cold.", 20],
+      ["Roses: when to prune, and how short", null, 74],
+    ],
+  },
+};
+export const READ_SITES = Object.keys(SITES).map((host) => `https://${host}/`);
+/** Said in the place of the news of a site that somebody typed: nothing is asked of it. */
+const ELSE = "What this site publishes would be here: the demo reads no site.";
+
+function news(address: string, now: number): unknown {
+  const host = URL.canParse(address) ? new URL(address).hostname : address;
+  const { name, items } = SITES[host] ?? { name: host, items: [[ELSE, null, 0] as const] };
+  return {
+    name,
+    items: items.map(([title, about, ago], i) => ({
+      title,
+      about,
+      url: host in SITES ? `https://${host}/${i + 1}` : address,
+      at: new Date(now - ago * 3_600_000).toISOString(),
+    })),
+  };
+}
+
 const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 export function around(url: URL, state: State, now: number): unknown {
@@ -72,6 +116,8 @@ export function around(url: URL, state: State, now: number): unknown {
           rain,
         })),
       };
+    case `${V1}/news`:
+      return news(url.searchParams.get("url") ?? "", now);
     // Round numbers, true of no day.
     case `${V1}/rates`:
       return {

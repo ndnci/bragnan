@@ -61,7 +61,7 @@ test("the home screen turns over to the pages, and back to where it was", async 
   await expect(page).toHaveURL(/\/pages\/?$/);
   await expect(composer).toHaveCount(0);
   const cards = page.getByTestId("page-card");
-  await expect(cards).toHaveCount(5);
+  await expect(cards).toHaveCount(6);
   await cards.filter({ hasText: "My day" }).getByRole("button").first().click();
   await expect(page.getByRole("heading", { level: 1, name: "My day" })).toBeVisible();
   await expect(page.getByTestId("page-tile")).toHaveCount(5);
@@ -70,7 +70,7 @@ test("the home screen turns over to the pages, and back to where it was", async 
   await page.keyboard.press("Alt+KeyP");
   await expect(composer).toBeVisible();
   await page.keyboard.press("Alt+KeyP");
-  await expect(cards).toHaveCount(5);
+  await expect(cards).toHaveCount(6);
   await expect(page.getByText("Not part of the demo")).toHaveCount(0);
 });
 

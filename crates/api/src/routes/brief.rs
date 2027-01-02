@@ -2,7 +2,7 @@
 //! "send one now" are those of the automation it is.
 
 use axum::{Json, extract::State, http::StatusCode};
-use bragnan_automations::brief::{self, Brief, FEATURE, NewBrief};
+use bragnan_automations::brief::{self, Brief, FEATURE, NewBrief, Said};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::db_err;
 use serde::Serialize;
@@ -20,6 +20,8 @@ use crate::{
 pub struct MineDto {
     /// None until the person sets one up.
     pub brief: Option<Brief>,
+    /// What the last one said, kept when the brief is paused.
+    pub last: Option<Said>,
 }
 
 fn on(state: &AppState) -> Result<(), Error> {
@@ -38,8 +40,9 @@ fn on(state: &AppState) -> Result<(), Error> {
 pub async fn get(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<MineDto>> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let brief = brief::get(&mut tx).await?;
+    let last = brief::last(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
-    Ok(Json(MineDto { brief }))
+    Ok(Json(MineDto { brief, last }))
 }
 
 /// Sets the brief up or changes it; it is on afterwards.

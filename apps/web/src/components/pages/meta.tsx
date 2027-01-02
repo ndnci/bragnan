@@ -34,6 +34,7 @@ import {
   IconMail,
   IconMap2,
   IconMessageQuestion,
+  IconMessages,
   IconNote,
   IconPhoto,
   IconPhotoHeart,
@@ -41,10 +42,12 @@ import {
   IconPuzzle,
   IconQrcode,
   IconRepeat,
+  IconRss,
   IconServer,
   IconSparkles,
   IconStopwatch,
   IconSun,
+  IconSunrise,
   IconTable,
   IconTargetArrow,
   IconTerminal2,
@@ -59,11 +62,12 @@ import { ACCENTS, accentOn } from "@bragnan/client/accents";
 import { configOf, firstWords, isTileKind, WEEK_DAYS, whenOf, type TileKind } from "@bragnan/client/pages";
 import { placeOf } from "@bragnan/client/values";
 import { siteOf } from "@bragnan/client/views";
-import { useApps } from "@/lib/api";
+import { useApps, useMe } from "@/lib/api";
 import type { Page, PageTile } from "@/lib/pages";
 import { useTables } from "@/lib/tables";
 import { SYMBOLS } from "@/lib/workspaces";
 import { localized } from "../panels/apps/text";
+import { useWorkspaceLabel } from "../WorkspaceIcon";
 import { useFill, usePageData } from "./data";
 
 export const TILE_ICONS: Record<TileKind, Icon> = {
@@ -87,6 +91,8 @@ export const TILE_ICONS: Record<TileKind, Icon> = {
   tasks: IconChecklist,
   inbox: IconBell,
   automations: IconRepeat,
+  brief: IconSunrise,
+  space: IconMessages,
   clock: IconClock,
   ask: IconMessageQuestion,
   requests: IconHistory,
@@ -107,6 +113,7 @@ export const TILE_ICONS: Record<TileKind, Icon> = {
   image: IconPhoto,
   media: IconPlayerPlay,
   scene: IconCube,
+  news: IconRss,
   site: IconWorldWww,
   html: IconCode,
   spending: IconCoins,
@@ -164,6 +171,8 @@ export function useTileName() {
   const locale = useLocale();
   const tables = useTables().data;
   const apps = useApps().data?.apps;
+  const spaces = useMe().data?.workspaces;
+  const workspace = useWorkspaceLabel();
   const fill = useFill();
   const { values } = usePageData();
   return (tile: Pick<PageTile, "kind" | "title" | "config">): string => {
@@ -179,6 +188,8 @@ export function useTileName() {
       if (words) return words;
     }
     if (tile.kind === "turns" && config.text) return config.text;
+    const space = spaces?.find((w) => w.id === config.space_id);
+    if (space) return workspace(space);
     if (tile.kind === "site" && config.url) return siteOf(config.url);
     // One value alone is called by its own name.
     if (config.values?.length === 1) {

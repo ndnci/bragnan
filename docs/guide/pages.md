@@ -82,6 +82,8 @@ the widget from there. On a phone, press the eye of a widget.
 | Tasks | What you have to do, the closest day first: all of it, or only what is for today, for tomorrow or for the next seven days. "Today" also has what is late |
 | Waiting for you | What Bragnan asks you, and what you have not read |
 | Automations | Those that are on, and when each one starts |
+| Morning brief | What Bragnan told you this morning, and when the next one comes: see [below](#the-morning-brief) |
+| Conversation of a space | What the members of a shared space say to Bragnan together: see [below](#the-conversations-of-a-space) |
 | Clock | The time here, or in another city |
 | Ask Bragnan | The message box of the home screen, with your files and the [commands](commands.md), and the answer under your eyes |
 | Last requests | What you asked last, to open it again |
@@ -102,6 +104,7 @@ the widget from there. On a phone, press the eye of a widget.
 | Picture | One of your files, or one you bring |
 | Video or music | One of your files, or the page of a video, a song or a playlist: see [below](#a-video-or-music) |
 | 3D object | A `.glb` or `.stl` model of your files, or a scene that Bragnan made, to turn around: see [below](#a-3d-object) |
+| News | The last articles of the sites you choose, in one list: see [below](#news) |
 | Website | The page of another site, inside yours: see [below](#a-site-or-your-own-code) |
 | HTML | Code you write, or the code a site gives to paste: see [below](#a-site-or-your-own-code) |
 | Spending | What the models cost this month, and how close your limits are |
@@ -257,6 +260,25 @@ Type, paste or drop files in it, as on the home screen. The answer is written ab
 **Open large** shows the conversation on the home screen, and **New question** clears the widget: the conversation stays in your requests.
 On the phone app, this widget takes you to the message box of the home screen.
 
+### The morning brief
+
+The widget keeps the last [brief](inbox-subjects.md#the-morning-brief) in sight, with its day, and says when another one comes. Without a brief yet, **Set up my morning brief** opens its settings. On a page you share, each person sees their own.
+
+### The conversations of a space
+
+Choose one of your [shared spaces](profile-and-spaces.md), then **All its conversations** or always the same one. Press a conversation to read it in the widget, and write in the box: everybody in the space reads your message and the answer. On the phone app, writing opens the
+conversation whole.
+
+Sharing the page does not share the space: somebody who is not in it sees only that they are not. A conversation counts as read once you open it or touch it, not because the page is open.
+
+### News
+
+Type the address of each site, up to 12: the home page of a newspaper or of a blog is enough, Bragnan finds its feed (RSS or Atom). Under the address, the window says which site it found, or that this one publishes nothing Bragnan can read.
+
+- **The last article comes first**, whatever its site, with its first words. A press opens it on its site, in another tab.
+- **Your server reads the sites**, at most twice an hour for each, and keeps nothing for good. They do not learn who looks at your page. Their pictures are left out for the same reason.
+- **What Bragnan adds waits for you.** You can ask Bragnan for the news of some sites. It reads none of them before you look at their addresses and press **Read these sites**.
+
 ### The weather
 
 It comes from [Open-Meteo](https://open-meteo.com/). Your server asks for it, never your browser nor your phone: only the city you look for,
@@ -408,6 +430,9 @@ bragnan pages put "Work" chart --with "table=Projects" --with "by=State" --with 
 bragnan pages put "Work" chart --with "table=Projects" --with "by=Deadline" --with "split=State" --with chart=stacked
 bragnan pages put "Work" media --with "url=https://vimeo.com/76979871"
 bragnan pages put "Work" site --with "url=https://status.example.org"
+bragnan pages put "Morning" news --with feed=example.org --with feed=blog.example.com/rss
+bragnan pages put "Morning" brief
+bragnan pages put "Morning" space --with "space=Home"
 bragnan pages put "Work" html --with html=counter.html   # --with outside=yes lets it reach other sites
 bragnan pages put "Trip" map --with "city=Porto" --with "city=Lisbon" --with way=transit
 bragnan pages forget Guests
@@ -464,5 +489,5 @@ Take it off at any time, in the same window or in **My Bragnan → Devices**, wh
 
 ## What administrators decide
 
-An administrator can turn pages off for everyone, pages on the web alone, or the **Website** and **HTML** widgets alone ([settings](../operations/settings.md)). Those people made are kept, and come
+An administrator can turn pages off for everyone, pages on the web alone, the **News** widget alone, or the **Website** and **HTML** widgets alone ([settings](../operations/settings.md)). Those people made are kept, and come
 back with the switch.

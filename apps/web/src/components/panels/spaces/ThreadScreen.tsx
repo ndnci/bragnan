@@ -49,17 +49,11 @@ const nothing = () => undefined;
 export function ThreadScreen({ id, spaces }: { id: string; spaces: WorkspaceLook[] }) {
   const t = useTranslations("spaces");
   const tc = useTranslations();
-  const tr = useTranslations("run");
-  const notify = useNotify();
-  const fail = useSaysFailure();
   const read = useSpaceThread(id);
   const mark = useMarkThread(id);
-  const cancel = useCancelRun();
-  const steer = useSteerRun();
   const go = useUi((s) => s.go);
-  const awaits = useUi((s) => s.awaits);
   const thread = read.data?.pages[0]?.thread;
-  const said = useMemo(() => [...(read.data?.pages ?? [])].reverse().flatMap((p) => p.said), [read.data]);
+  const said = useMemo(() => saidIn(read.data?.pages), [read.data]);
   const space = spaces.find((w) => w.id === thread?.workspace_id);
 
   // Read as long as it is on screen.
@@ -88,8 +82,6 @@ export function ThreadScreen({ id, spaces }: { id: string; spaces: WorkspaceLook
 
   if (read.isError && !read.data) return <Alert color="red">{errorMessage(read.error, tc)}</Alert>;
   if (!thread || !space) return <ListSkeleton rows={5} />;
-  // The person's own request at work: the box stops it, or adds to it.
-  const own = said.findLast((s) => s.mine && !s.automation && !OVER.has(s.status));
   return (
     <div className="flex min-h-full flex-col gap-4">
       <Head thread={thread} onBack={() => go({ panel: "spaces", space: space.id })} />
@@ -110,33 +102,57 @@ export function ThreadScreen({ id, spaces }: { id: string; spaces: WorkspaceLook
         ))}
       </ol>
       <div className="sticky bottom-0 z-[1] bg-surface pt-2">
-        {thread.writes ? (
-          <WriteInSpace
-            space={space}
-            thread={id}
-            onSent={nothing}
-            busy={own !== undefined}
-            awaited={own !== undefined && awaits === own.run_id}
-            onStop={() => own && cancel.mutate(own.run_id, { onError: fail })}
-            stopping={own !== undefined && cancel.variables === own.run_id && !cancel.isError}
-            onSteer={(text) =>
-              own &&
-              steer.mutate(
-                { id: own.run_id, text },
-                {
-                  onSuccess: () => notify.saved(tr(awaits === own.run_id ? "saidInstead" : "steered")),
-                  onError: fail,
-                },
-              )
-            }
-          />
-        ) : (
-          <p className="m-0 pb-2 text-xs text-muted">{t("onlyRead")}</p>
-        )}
+        <ThreadBox thread={thread} space={space} said={said} />
       </div>
       {/* After the box, not in it: what sticks to the screen is always in sight, and nothing would move. */}
       <div ref={end} className="-mt-4" />
     </div>
+  );
+}
+
+/** What was said in the pages that were read, in the order it was. */
+export const saidIn = (pages: readonly { said: Said[] }[] = []): Said[] =>
+  [...pages].reverse().flatMap((p) => p.said);
+
+/** The box to go on with a conversation. While the person's own request is at work, it stops it or adds to it. */
+export function ThreadBox({
+  thread,
+  space,
+  said,
+}: {
+  thread: SpaceThread;
+  space: WorkspaceLook;
+  said: readonly Said[];
+}) {
+  const t = useTranslations("spaces");
+  const tr = useTranslations("run");
+  const notify = useNotify();
+  const fail = useSaysFailure();
+  const cancel = useCancelRun();
+  const steer = useSteerRun();
+  const awaits = useUi((s) => s.awaits);
+  const own = said.findLast((s) => s.mine && !s.automation && !OVER.has(s.status));
+  if (!thread.writes) return <p className="m-0 pb-2 text-xs text-muted">{t("onlyRead")}</p>;
+  return (
+    <WriteInSpace
+      space={space}
+      thread={thread.id}
+      onSent={nothing}
+      busy={own !== undefined}
+      awaited={own !== undefined && awaits === own.run_id}
+      onStop={() => own && cancel.mutate(own.run_id, { onError: fail })}
+      stopping={own !== undefined && cancel.variables === own.run_id && !cancel.isError}
+      onSteer={(text) =>
+        own &&
+        steer.mutate(
+          { id: own.run_id, text },
+          {
+            onSuccess: () => notify.saved(tr(awaits === own.run_id ? "saidInstead" : "steered")),
+            onError: fail,
+          },
+        )
+      }
+    />
   );
 }
 
@@ -244,7 +260,7 @@ function Head({ thread, onBack }: { thread: SpaceThread; onBack: () => void }) {
 }
 
 /** What one member asked, and what they were answered. */
-function Exchange({ said, space, thread }: { said: Said; space: WorkspaceLook; thread: string }) {
+export function Exchange({ said, space, thread }: { said: Said; space: WorkspaceLook; thread: string }) {
   const t = useTranslations("spaces");
   const ago = useRelativeTime();
   const me = useMe().data?.user;

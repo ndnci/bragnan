@@ -35,6 +35,7 @@
     "./gauge": "./src/gauge.ts",
     "./habits": "./src/habits.ts",
     "./memories": "./src/memories.ts",
+    "./news": "./src/news.ts",
     "./turns": "./src/turns.ts",
     "./tileSamples": "./src/tileSamples.ts",
     "./timeline": "./src/timeline.ts",

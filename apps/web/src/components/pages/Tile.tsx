@@ -18,6 +18,7 @@ import { FileTile, FolderTile } from "./files";
 import { BARE, iconOf, useTileName } from "./meta";
 import { AlbumTile } from "./AlbumTile";
 import { AskTile } from "./AskTile";
+import { BriefTile } from "./BriefTile";
 import { ButtonsTile } from "./ButtonsTile";
 import { ChartTile } from "./ChartTile";
 import { HtmlTile, SiteTile } from "./EmbedTiles";
@@ -27,8 +28,10 @@ import { ChecklistTile, PollTile } from "./ListTiles";
 import { MapTile } from "./MapTile";
 import { MediaTile } from "./MediaTile";
 import { MemoriesTile } from "./MemoriesTile";
+import { NewsTile } from "./NewsTile";
 import { QrTile } from "./QrTile";
 import { SceneTile } from "./SceneTile";
+import { SpaceTile } from "./SpaceTile";
 import { AgendaTile, AppTile, AutomationsTile, ClockTile, InboxTile, TasksTile } from "./tiles";
 import { ServerTile, TerminalTile } from "./server";
 import { TableTile } from "./TableTile";
@@ -73,6 +76,12 @@ function placeOf(tile: PageTile): Route | null {
       return { panel: null, inbox: true };
     case "automations":
       return { panel: "automations" };
+    case "brief":
+      return section("brief");
+    case "space":
+      return config.thread_id
+        ? { panel: "spaces", thread: config.thread_id }
+        : { panel: "spaces", space: config.space_id };
     case "requests":
       return { panel: "requests" };
     case "files":
@@ -202,6 +211,8 @@ export function TileBody({ page, tile }: { page: Page; tile: PageTile }) {
       ) : null;
     case "chart":
       return config.table_id ? <ChartTile id={config.table_id} config={config} /> : null;
+    case "news":
+      return <NewsTile page={page} tile={tile} />;
     case "site":
       return <SiteTile page={page} tile={tile} name={nameOf(tile)} />;
     case "html":
@@ -240,6 +251,10 @@ export function TileBody({ page, tile }: { page: Page; tile: PageTile }) {
       return <InboxTile />;
     case "automations":
       return <AutomationsTile />;
+    case "brief":
+      return <BriefTile />;
+    case "space":
+      return <SpaceTile id={tile.id} config={config} />;
     case "clock":
       return <ClockTile zone={config.zone} symbol={config.symbol} />;
     case "ask":

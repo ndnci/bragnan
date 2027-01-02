@@ -61,6 +61,7 @@ pub mod memory;
 pub mod memory_finds;
 pub mod memory_tidy;
 pub mod model_choice;
+pub mod news;
 pub mod notes;
 pub mod notifications;
 pub mod oauth;

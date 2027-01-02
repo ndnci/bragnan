@@ -28,7 +28,7 @@ use utoipa::ToSchema;
 use uuid::Uuid;
 
 pub use begin::Here;
-pub use kinds::{COLUMNS, Kind, Start, kind, kinds, rates, start, starts, table_part};
+pub use kinds::{COLUMNS, Kind, Start, feed_address, kind, kinds, rates, start, starts, table_part};
 
 pub const FEATURE: &str = "pages";
 

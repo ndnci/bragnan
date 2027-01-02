@@ -10,6 +10,7 @@ import { sizeOf, type TileKind } from "@bragnan/client/pages";
 import type { Scene } from "@bragnan/client/scene";
 import { SAMPLE, SAMPLE_PHOTOS, samplesOf, type Samples } from "@bragnan/client/tileSamples";
 import type { Page, PageTile } from "@/lib/pages";
+import type { WorkspaceLook } from "@/lib/workspaces";
 import { useTimeZone } from "@/lib/zoned";
 import { Explained, InfoBadge } from "../Explain";
 import { useHoldsEscape } from "../FormModal";
@@ -19,6 +20,7 @@ import { PageData } from "./data";
 import { useTileName } from "./meta";
 import { sampleClient } from "./samples";
 import { TilePicture } from "./small";
+import { InSpace } from "./SpaceTile";
 import { TileBody, TileHead } from "./Tile";
 
 /** Those that are tried out in the large window: nothing in them leads away from it. */
@@ -36,6 +38,16 @@ const PAGE: Page = {
   spaces: [],
   tiles: [],
   updated_at: "",
+};
+
+/** A space nobody is in, for its conversations. */
+const SPACE: WorkspaceLook = {
+  id: SAMPLE,
+  kind: "shared",
+  name: "",
+  role: "member",
+  default_name: false,
+  icon: { symbol: "home", color: "teal" },
 };
 
 /** What is under it, with an example of the widget beside it: under the pointer, and from the button with the eye. */
@@ -254,6 +266,8 @@ function drawnOf(kind: TileKind, samples: Samples): ReactNode {
           <SceneView scene={samples.scene as Scene} />
         </div>
       );
+    case "space":
+      return <Together />;
     case "app":
       return <Habits />;
     case "site":
@@ -266,6 +280,10 @@ function drawnOf(kind: TileKind, samples: Samples): ReactNode {
       return null;
   }
 }
+
+const Together = () => (
+  <InSpace space={{ ...SPACE, name: useTranslations("pages.samples")("home") }} onOpen={() => undefined} />
+);
 
 /** What was photographed on this day, two years of it. */
 function Once() {

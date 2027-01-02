@@ -9881,6 +9881,60 @@ test("pages: a picture taken on this day of an earlier year comes by itself, and
   await page.goto("/");
 });
 
+test("pages: a space is written to from a page, the brief is beside it, and sites wait for a person", async () => {
+  const headers = { "x-csrf-token": await csrfToken() };
+  const post = async (path: string, data: object) => {
+    const answer = await page.request.post(`/api/v1/${path}`, { headers, data });
+    expect(answer.ok(), `${path}: ${answer.status()}`).toBe(true);
+    return (await answer.json()) as { id: string };
+  };
+  const club = await post("workspaces", { kind: "family", name: "Book club" });
+  const { id } = await post("pages", { name: "Mornings" });
+  const put = (kind: string, config: object) => post(`pages/${id}/tiles`, { kind, config });
+  await put("brief", {});
+  await put("space", { space_id: club.id });
+  // As the assistant puts it: nobody agreed to the address yet.
+  await put("news", { feeds: ["nothing.example.test"] });
+  await page.goto(`/pages/${id}`);
+
+  await expect(
+    page
+      .getByRole("region", { name: "Morning brief" })
+      .getByRole("button", { name: "Set up my morning brief" }),
+  ).toBeVisible();
+
+  const news = page.getByRole("region", { name: "News" });
+  await expect(news.getByText("https://nothing.example.test/")).toBeVisible();
+  await news.getByRole("button", { name: "Read this site" }).click();
+  await expect(news.getByText("It does not answer now.")).toBeVisible({ timeout: 20_000 });
+
+  const space = page.getByRole("region", { name: "Book club" });
+  await expect(space.getByText(/Nothing was said here yet/)).toBeVisible();
+  await space.getByRole("textbox").fill("Which book comes after this one?");
+  await space.getByRole("textbox").press("Control+Enter");
+  await expect(space.getByTestId("space-said")).toHaveCount(1);
+  await expect(space.locator(".answer-text")).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(new RegExp(`/pages/${id}$`));
+  await page.screenshot({ path: "e2e/.results/morning-light.png" });
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.reload();
+  // Opened in this window, it is there again; then the list has it, with nothing new in it.
+  await expect(space.getByTestId("space-said")).toHaveCount(1);
+  await expect(space.locator(".answer-text")).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/morning-dark.png" });
+  await page.emulateMedia({ colorScheme: null });
+  await space.getByRole("button", { name: "Back to the conversations" }).click();
+  await expect(space.getByTestId("space-thread")).toHaveCount(1);
+  const size = page.viewportSize()!;
+  await page.setViewportSize({ width: 390, height: 844 });
+  await space.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "e2e/.results/morning-phone.png" });
+  await page.setViewportSize(size);
+
+  expect((await page.request.delete(`/api/v1/pages/${id}`, { headers })).ok()).toBe(true);
+  await page.goto("/");
+});
+
 test("settings: sections, theme and language", async () => {
   await openAccount("My Bragnan");
   await page.screenshot({ path: "e2e/.results/settings-general.png" });

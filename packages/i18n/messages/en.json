@@ -1996,6 +1996,7 @@
       "too_short": "This is too short.",
       "destroys": "The service says that this action destroys something: allow it by itself, not with everything else.",
       "invalid": "This value is not valid.",
+      "no_feed": "This site publishes no feed that Bragnan can read. Look for “RSS” on it, and give that address.",
       "unsupported": "This option is not supported.",
       "contains_email": "Don’t include your email in your password.",
       "too_repetitive": "This password is too repetitive.",
@@ -15476,6 +15477,12 @@
         "value_on": "On: the weather can be put on a page",
         "value_off": "Off: nothing is asked of Open-Meteo"
       },
+      "feature_news": {
+        "name": "News",
+        "about": "A page can show what the sites that people choose publish. This server reads their RSS or Atom feeds: the sites never learn who reads them.",
+        "value_on": "On: news can be put on a page",
+        "value_off": "Off: no site is asked for its news"
+      },
       "feature_currency_rates": {
         "name": "Currency rates",
         "about": "A page can show an amount in other currencies. This server reads the reference rates of the European Central Bank, published each working day and free to use: neither the amounts nor the currencies leave it.",
@@ -17960,6 +17967,7 @@
       "buttonNew": "Adds a button to this widget: it opens a page, changes data, asks Bragnan or runs an automation when it is pressed.",
       "stepNew": "Adds a line to write what happens, with its day, its time and a note.",
       "siteShow": "The site is read each time somebody opens this page, and receives their address. You can take the widget away at any time.",
+      "newsRead": "This server reads these addresses from time to time while the page is open. They never learn who looks at it.",
       "htmlAlone": "The code stays as it is now: it loads nothing from elsewhere. Its settings can change this later.",
       "htmlOutside": "The code may load pictures, scripts and figures from other sites, over a secure connection. It still cannot read your account.",
       "keepChange": "Leaves the page as Bragnan made it, and hides this message. The history can still take it back.",
@@ -18304,6 +18312,14 @@
         "name": "Automations",
         "about": "Those that are on, and when each one runs next."
       },
+      "brief": {
+        "name": "Morning brief",
+        "about": "What Bragnan told you this morning, and when the next one comes."
+      },
+      "space": {
+        "name": "Conversation of a space",
+        "about": "What your family or your team says to Bragnan together. You answer without leaving the page."
+      },
       "clock": {
         "name": "Clock",
         "about": "The time and the date, here or in another city."
@@ -18392,6 +18408,10 @@
         "name": "HTML",
         "about": "Your own code, or the code a site gives to paste: a counter, a badge, a small tool. It runs away from your account."
       },
+      "news": {
+        "name": "News",
+        "about": "The last articles of the sites you choose, all in one list."
+      },
       "spending": {
         "name": "Spending",
         "about": "What the models cost this month, and how close your limits are."
@@ -18441,6 +18461,7 @@
       "bank": "Your bank",
       "booksDue": "Your books are due on Friday",
       "breathe": "Breathe slowly",
+      "brief": "**Two things today**\n\n- The team meeting is at 2 pm: the figures of last month are in your files.\n- The invoice is due this evening.\n\nIt will be 19 °C and sunny: a good day to water the plants.",
       "budget": "Budget",
       "call": "Call the plumber",
       "cinema": "Cinema",
@@ -18466,6 +18487,10 @@
       "market": "Market",
       "meeting": "Team meeting",
       "morning": "Summary of the morning",
+      "newsHall": "The old market hall opens again in spring",
+      "newsPaths": "Twelve kilometres of new cycle paths along the river",
+      "newsSite": "The paper of the town",
+      "newsSundays": "The library now opens on Sundays",
       "oldTown": "Walk in the old town",
       "oneMore": "One more guest",
       "outside": "In the garden",
@@ -18618,7 +18643,10 @@
       "app": "This app opens on a computer, for now.",
       "ask": "One press to the message box of the home screen.",
       "play": "Play “{name}”",
-      "pause": "Pause “{name}”"
+      "pause": "Pause “{name}”",
+      "talk": "Open this conversation",
+      "write": "Write to this space",
+      "brief": "Ask Bragnan for a morning brief, or set it up on the web, in My Bragnan."
     },
     "files": {
       "none": "No file yet."
@@ -19253,6 +19281,34 @@
       "none": "No picture of this day in earlier years. Your pictures come back here by the date they were taken.",
       "around": "Nothing that very day: these are of the days around it.",
       "ago": "{years, plural, one {# year ago} other {# years ago}}"
+    },
+    "news": {
+      "feeds": "Sites",
+      "feedsAbout": "The address of a site is enough: Bragnan finds its news (its RSS or Atom feed). This server reads them, so the site does not know who looks at this page.",
+      "looking": "Looking for its news…",
+      "found": "Found: {name}",
+      "none": "These sites published nothing yet.",
+      "off": "An administrator turned off the news on pages.",
+      "waits": "{count, plural, one {Bragnan put this site here. Look at its address: nothing is read until you agree.} other {Bragnan put these sites here. Look at their addresses: nothing is read until you agree.}}",
+      "waitsOther": "{count, plural, one {Bragnan put this site here. Nothing is read until somebody who can change this page agrees.} other {Bragnan put these sites here. Nothing is read until somebody who can change this page agrees.}}",
+      "read": "{count, plural, one {Read this site} other {Read these sites}}",
+      "silent": "It does not answer now. It is asked again in a few minutes."
+    },
+    "brief": {
+      "none": "Each morning, Bragnan can look at your calendar, your tasks and your email, and tell you here what matters today.",
+      "set": "Set up my morning brief"
+    },
+    "space": {
+      "which": "Space",
+      "whichAbout": "Who is not in this space sees nothing of it, even when you share this page with them.",
+      "choose": "Choose a space",
+      "shown": "What is shown",
+      "all": "All its conversations",
+      "allAbout": "The last ones first, and a box to begin another",
+      "empty": "Nothing was said here yet. Write below: everybody in this space reads your message and the answer.",
+      "emptyRead": "Nothing was said here yet.",
+      "notIn": "You are not in this space, so its conversations are not shown to you.",
+      "off": "The conversations of spaces are not available on this instance."
     },
     "history": {
       "intro": "Every change of this page, by you or by Bragnan. The picture shows the page just before it.",

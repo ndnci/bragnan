@@ -220,6 +220,22 @@
       "public": true
     },
     {
+      "id": "brief",
+      "group": "mine",
+      "w": 5,
+      "h": 7,
+      "least": [3, 3],
+      "once": true
+    },
+    {
+      "id": "space",
+      "group": "mine",
+      "w": 5,
+      "h": 8,
+      "least": [3, 4],
+      "once": false
+    },
+    {
       "id": "ask",
       "group": "write",
       "w": 6,
@@ -306,6 +322,14 @@
       "h": 6,
       "least": [3, 5],
       "once": true
+    },
+    {
+      "id": "news",
+      "group": "web",
+      "w": 5,
+      "h": 8,
+      "least": [3, 3],
+      "once": false
     },
     {
       "id": "weather",

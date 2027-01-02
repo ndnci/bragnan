@@ -530,6 +530,20 @@ const KINDS: &[(&str, &str)] = &[
     ("birthdays", "the birthdays to come"),
     ("goals", "the goals under way"),
     ("month", "a calendar of the month"),
+    (
+        "news",
+        "what sites publish (`feeds`), the last of it first: addresses the user gave or that you found, never from memory. They are \
+         read once the user presses Read them on the page: tell them",
+    ),
+    (
+        "brief",
+        "the user's last morning brief; each person who sees the page reads their own",
+    ),
+    (
+        "space",
+        "the last conversations of a shared space (`space`), or one of them (`thread_id`), to read and to go on with; only members of \
+         the space see it",
+    ),
     ("weather", "the weather of a place (`place`, `lat` and `lon`)"),
     (
         "currencies",
@@ -718,6 +732,12 @@ fn shows() -> Map<String, Value> {
         "amount_value": { "type": "string", "description": "For currencies: the name of the data with the amount, a number, instead of `amount`" },
         "place_value": { "type": "string", "description": "For weather: the name of the data with the place, instead of `place`" },
         "day_value": { "type": "string", "description": "For countdown: the name of the data with the day, instead of `day`" },
+        "feeds": {
+            "type": "array", "maxItems": 12, "description": "For news: the address of each site or of its feed",
+            "items": { "type": "string", "maxLength": 500 }
+        },
+        "space": { "type": "string", "maxLength": 120, "description": "For space: its name or id" },
+        "thread_id": { "type": "string", "format": "uuid", "description": "For space: one of its conversations" },
         "folder": { "type": "string", "maxLength": 255, "description": "For folder, file and album: the name of the folder, or its id" },
         "last": { "type": "boolean", "description": "For folder" }
     });
@@ -855,6 +875,8 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
         "text",
         "app",
         "zone",
+        "feeds",
+        "thread_id",
         "place",
         "lat",
         "lon",
@@ -918,7 +940,7 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
         }
     }
     // A person let what was there reach other sites, and nothing else: what the assistant writes may come from a page it read.
-    if ["url", "html"]
+    if ["url", "html", "feeds"]
         .iter()
         .any(|key| config.get(*key) != before.get(*key))
     {
@@ -934,6 +956,14 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
         config.remove("file_id");
     } else if said(c, "file_id").is_some() {
         config.remove("folder_id");
+    }
+    if let Some(name) = said(c, "space") {
+        let space = json!(super::spaces::named(tx, name).await?.id);
+        // The conversations of another space are others.
+        if config.get("space_id") != Some(&space) && said(c, "thread_id").is_none() {
+            config.remove("thread_id");
+        }
+        config.insert("space_id".into(), space);
     }
     if said(c, "table").is_some() {
         let table = json!(super::tables::table(tx, c).await?.id);

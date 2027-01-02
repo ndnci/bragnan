@@ -5,7 +5,7 @@ import contract from "../../../contracts/page-tiles.json";
 import { COLUMNS, samePlaces, type Place } from "@bragnan/client/grid";
 import { ticked } from "@bragnan/client/habits";
 import { turnNow } from "@bragnan/client/turns";
-import { LISBON, SIGHTS } from "./around";
+import { LISBON, READ_SITES, SIGHTS } from "./around";
 import { isItem, type Item } from "./contract";
 import { LEAVES_IN } from "./life";
 import type { State } from "./state";
@@ -43,6 +43,10 @@ const DOMAIN = { id: "018f0000-0000-7000-8000-00000000a004", domain: "trip.examp
 /** A note that follows the data around it. */
 const PARTY =
   "- Chairs for **{guests}**\n- Bread, salads and drinks: {total} at most\n- Ask the neighbours before {party_day}";
+
+/** What the brief of the day said. */
+const BRIEF =
+  "**Today: the roofer comes at 2 pm.**\n\n- The attic still has to be cleared, under the old skylight.\n- The party is in the calendar, and nobody has ordered the chairs yet.\n- Nora wrote about the gutters: an answer before noon would help.\n\nIt stays dry until the evening.";
 
 /** Code somebody could paste: the moon as it is today, drawn from the date alone. */
 const MOON = `<svg id="moon" viewBox="-110 -110 220 220" style="display:block;margin:auto;max-width:190px"></svg>
@@ -119,7 +123,7 @@ export class DemoPages {
     const { features, preferences } = this.person();
     if (preferences) preferences.first_page ??= "";
     if (Array.isArray(features))
-      for (const one of ["pages", "public_pages", "weather", "maps", "page_embeds", "currency_rates"])
+      for (const one of ["pages", "public_pages", "weather", "news", "maps", "page_embeds", "currency_rates"])
         if (!features.includes(one)) features.push(one);
   }
 
@@ -323,6 +327,38 @@ export class DemoPages {
       [8, 15, 4, 7],
       [0, 22, 5, 6],
       [5, 22, 4, 6],
+    ]);
+    this.morning();
+  }
+
+  /** What the morning begins with: the brief of the day, what the members of the house said, the news. */
+  private morning() {
+    const now = Date.parse(this.state.now());
+    const at = (minutes: number) => new Date(now + minutes * 60_000).toISOString();
+    this.state.put("/api/v1/me/brief", {
+      brief: this.state.make("MorningBrief", {
+        on: true,
+        time: "07:30",
+        timezone: "UTC",
+        days: ["MO", "TU", "WE", "TH", "FR", "SA", "SU"],
+        reads: ["calendar", "tasks", "mail"],
+        next_at: at(22 * 60),
+        last_at: at(-95),
+      }),
+      last: {
+        run_id: this.state.uuid(),
+        at: at(-95),
+        text: BRIEF,
+      },
+    });
+    const page = this.make({ name: "Each morning", icon: "book", colour: "teal" });
+    this.add(page, { kind: "brief" });
+    this.add(page, { kind: "space", config: { space_id: HOUSE.workspace_id } });
+    this.add(page, { kind: "news", config: { feeds: READ_SITES, outside: true } });
+    this.place(page, [
+      [0, 0, 6, 7],
+      [6, 0, 6, 8],
+      [0, 7, 6, 9],
     ]);
   }
 

@@ -173,3 +173,57 @@ async fn a_form_asks_for_columns_that_can_be_filled_in() {
         );
     }
 }
+
+#[tokio::test]
+async fn news_come_from_addresses_that_a_person_agrees_to() {
+    let db = fresh_db().await;
+    let ada = person(&db).await;
+    let mut tx = db.scoped(ada).await.unwrap();
+    let asked = PageRequest {
+        name: Some("House".into()),
+        ..PageRequest::default()
+    };
+    let page = create(&mut tx, &asked, &Here::assistant()).await.unwrap().id;
+    // As people type them, each once.
+    let typed = json!([
+        "news.example.org",
+        " http://blog.example.org/rss ",
+        "feed://blog.example.org/rss",
+        ""
+    ]);
+    let feeds = json!(["https://news.example.org/", "https://blog.example.org/rss"]);
+    assert_eq!(
+        kept(
+            &mut tx,
+            page,
+            "news",
+            json!({ "feeds": typed, "outside": true, "other": 1 })
+        )
+        .await
+        .unwrap(),
+        json!({ "feeds": feeds, "outside": true })
+    );
+    // Nobody agreed to these: the page says it.
+    assert_eq!(
+        kept(&mut tx, page, "news", json!({ "feeds": feeds, "outside": "yes" }))
+            .await
+            .unwrap(),
+        json!({ "feeds": feeds })
+    );
+    let many: Vec<String> = (0..13).map(|n| format!("n{n}.example.org")).collect();
+    for (wrong, said) in [
+        (json!([]), "feeds: required"),
+        (json!(many), "feeds: too_many"),
+        (json!(["localhost"]), "feeds: invalid"),
+        (json!(["the news"]), "feeds: invalid"),
+        (json!(["ftp://news.example.org"]), "feeds: invalid"),
+        (json!(["https://ada:secret@news.example.org"]), "feeds: invalid"),
+        (
+            json!([format!("news.example.org/{}", "a".repeat(500))]),
+            "feeds: invalid",
+        ),
+    ] {
+        let config = json!({ "feeds": wrong });
+        assert_eq!(kept(&mut tx, page, "news", config).await.unwrap_err(), said);
+    }
+}

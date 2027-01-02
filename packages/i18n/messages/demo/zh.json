@@ -192,7 +192,21 @@
     "moonTonight": "今晚的月亮",
     "sensorNow": "花园传感器当前测量值",
     "sensorHours": "今天的每个小时",
-    "sensorOther": "按名称查看另一个传感器"
+    "sensorOther": "按名称查看另一个传感器",
+    "eachMorning": "每天早晨",
+    "morningBrief": "**今天：屋顶工下午两点来。**\n\n- 旧天窗下的阁楼还得清理。\n- 派对已在日历上，但还没人订椅子。\n- 诺拉写了关于排水沟的事：中午前给个答复会很有帮助。\n\n傍晚之前都不会下雨。",
+    "paperName": "河畔邮报",
+    "gardenName": "园丁笔记",
+    "newsHall": "旧市场大厅春天重新开放",
+    "newsHallAbout": "二十个摊位、一个供大家使用的厨房和玻璃屋顶：工程将于三月结束。",
+    "newsPaths": "沿河新建十二公里自行车道",
+    "newsPathsAbout": "第一段从车站到磨坊，本月开放。",
+    "newsSundays": "图书馆现在周日也开放",
+    "newsSundaysAbout": "上午10点到下午4点，11点有儿童故事会。",
+    "newsSow": "最后几场霜冻前该种什么",
+    "newsSowAbout": "蚕豆、豌豆和菠菜不怕冷。",
+    "newsRoses": "玫瑰：何时修剪，剪多短",
+    "newsElse": "本网站发布的内容会显示在这里：演示版不读取任何网站。"
   },
   "life": {
     "gardenVisit": "与Leo的花园计划",

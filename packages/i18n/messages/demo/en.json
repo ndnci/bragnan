@@ -192,7 +192,21 @@
     "moonTonight": "The moon tonight",
     "sensorNow": "What the garden sensor measures now",
     "sensorHours": "Each hour of today",
-    "sensorOther": "Another sensor, by its name"
+    "sensorOther": "Another sensor, by its name",
+    "eachMorning": "Each morning",
+    "morningBrief": "**Today: the roofer comes at 2 pm.**\n\n- The attic still has to be cleared, under the old skylight.\n- The party is in the calendar, and nobody has ordered the chairs yet.\n- Nora wrote about the gutters: an answer before noon would help.\n\nIt stays dry until the evening.",
+    "paperName": "The Riverside Post",
+    "gardenName": "Notes of a gardener",
+    "newsHall": "The old market hall opens again in spring",
+    "newsHallAbout": "Twenty stalls, a kitchen for everyone and a roof made of glass: the work ends in March.",
+    "newsPaths": "Twelve kilometres of new cycle paths along the river",
+    "newsPathsAbout": "The first part, from the station to the mill, opens this month.",
+    "newsSundays": "The library now opens on Sundays",
+    "newsSundaysAbout": "From 10 to 4, with a story for children at 11.",
+    "newsSow": "What to sow before the last frosts",
+    "newsSowAbout": "Broad beans, peas and spinach do not mind the cold.",
+    "newsRoses": "Roses: when to prune, and how short",
+    "newsElse": "What this site publishes would be here: the demo reads no site."
   },
   "life": {
     "gardenVisit": "Garden plan with Leo",

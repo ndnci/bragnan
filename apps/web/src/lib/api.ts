@@ -5652,6 +5652,20 @@ export function useWeather(lat: number, lon: number) {
   });
 }
 
+const NEWS_READ_MS = 30 * 60_000;
+/** What these sites published, each by itself: one that does not answer hides none of the others. */
+export function useNews(urls: readonly string[]) {
+  return useQueries({
+    queries: urls.map((url) => ({
+      queryKey: ["news", url],
+      staleTime: NEWS_READ_MS,
+      refetchInterval: NEWS_READ_MS,
+      retry: false,
+      queryFn: () => unwrap(api.GET("/api/v1/news", { params: { query: { url } } })),
+    })),
+  });
+}
+
 /** What currencies are worth: published once a day, so read again when a page is opened later. */
 export function useCurrencyRates() {
   return useQuery({

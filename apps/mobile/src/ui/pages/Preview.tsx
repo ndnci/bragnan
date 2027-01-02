@@ -19,6 +19,7 @@ import { Text } from "../Text";
 import { PageData } from "./data";
 import { iconOf, useTileName } from "./looks";
 import { PHOTOS } from "./photos";
+import { InSpace } from "./SpaceTile";
 import { TileBody } from "./Tile";
 import { BARE } from "./Waiting";
 
@@ -49,6 +50,7 @@ const ANSWERS: readonly [QueryKey, (s: Samples, rest: QueryKey) => unknown][] = 
   [["inbox", "count"], (s) => s.inbox],
   [["inbox", "subjects"], (s) => s.subjects],
   [["inbox", "reminders"], (s) => s.reminders],
+  [["automations", "brief"], (s) => s.brief],
   [["automations"], (s) => s.automations],
   [["recent"], (s) => s.requests],
   [["mail", "unread"], (s) => s.mail],
@@ -62,6 +64,8 @@ const ANSWERS: readonly [QueryKey, (s: Samples, rest: QueryKey) => unknown][] = 
   [["server", "use"], (s) => s.server],
   [["health-checks"], (s) => s.checks],
   [["currency-rates"], (s) => s.rates],
+  [["news"], (s) => s.news],
+  [["threads", "list", SAMPLE], (s) => s.threads],
   [["weather"], (s) => s.weather],
   [["files", "folders"], (s) => s.folders],
   [["files", "one"], (s, [id]) => s.files.find((f) => f.id === id)],
@@ -198,6 +202,8 @@ function Drawn({ kind, samples, children }: { kind: TileKind; samples: Samples; 
           ))}
         </View>
       );
+    case "space":
+      return <InSpace space={SAMPLE} writes />;
     case "memories":
       return <Once photo={photo} />;
     case "media":

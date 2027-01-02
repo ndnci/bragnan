@@ -1996,6 +1996,7 @@
       "too_short": "Detta är för kort.",
       "destroys": "Tjänsten säger att denna åtgärd förstör något: tillåt den för sig själv, inte med allt annat.",
       "invalid": "Detta värde är inte giltigt.",
+      "no_feed": "Den här webbplatsen publicerar inget flöde som Bragnan kan läsa. Leta efter ”RSS” på den och ange den adressen.",
       "unsupported": "Det här alternativet stöds inte.",
       "contains_email": "Inkludera inte din e-postadress i ditt lösenord.",
       "too_repetitive": "Det här lösenordet är för repetitivt.",
@@ -15476,6 +15477,12 @@
         "value_on": "På: vädret kan läggas på en sida",
         "value_off": "Av: inget efterfrågas från Open-Meteo"
       },
+      "feature_news": {
+        "name": "Nyheter",
+        "about": "En sida kan visa vad de webbplatser som människor väljer publicerar. Den här servern läser deras RSS- eller Atom-flöden: webbplatserna får aldrig veta vilka som läser dem.",
+        "value_on": "På: nyheter kan läggas på en sida",
+        "value_off": "Av: ingen webbplats tillfrågas om sina nyheter"
+      },
       "feature_currency_rates": {
         "name": "Valutakurser",
         "about": "En sida kan visa ett belopp i andra valutor. Den här servern läser referenskurserna från Europeiska centralbanken, som publiceras varje arbetsdag och är gratis att använda: varken beloppen eller valutorna lämnar den.",
@@ -17960,6 +17967,7 @@
       "buttonNew": "Lägger till en knapp i den här widgeten: den öppnar en sida, ändrar data, frågar Bragnan eller kör en automatisering när den trycks ned.",
       "stepNew": "Lägger till en rad för att skriva vad som händer, med dess dag, tid och en anteckning.",
       "siteShow": "Webbplatsen läses varje gång någon öppnar denna sida, och får personens adress. Du kan ta bort widgeten när som helst.",
+      "newsRead": "Den här servern läser dessa adresser då och då medan sidan är öppen. De får aldrig veta vilka som tittar på den.",
       "htmlAlone": "Koden förblir som den är nu: den laddar inget från annat håll. Dess inställningar kan ändra detta senare.",
       "htmlOutside": "Koden kan ladda bilder, skript och siffror från andra webbplatser, över en säker anslutning. Den kan fortfarande inte läsa ditt konto.",
       "keepChange": "Lämnar sidan som Bragnan gjorde den och döljer det här meddelandet. Historiken kan fortfarande ångra ändringen.",
@@ -18304,6 +18312,14 @@
         "name": "Automatiseringar",
         "about": "De som är på, och när var och en körs nästa gång."
       },
+      "brief": {
+        "name": "Morgonbrief",
+        "about": "Vad Bragnan berättade för dig i morse, och när nästa kommer."
+      },
+      "space": {
+        "name": "Konversation i ett utrymme",
+        "about": "Vad din familj eller ditt team säger till Bragnan tillsammans. Du svarar utan att lämna sidan."
+      },
       "clock": {
         "name": "Klocka",
         "about": "Tiden och datumet, här eller i en annan stad."
@@ -18392,6 +18408,10 @@
         "name": "HTML",
         "about": "Din egen kod, eller koden som en webbplats ger för att klistra in: en räknare, en märkesbild, ett litet verktyg. Den körs åtskild från ditt konto."
       },
+      "news": {
+        "name": "Nyheter",
+        "about": "De senaste artiklarna från de webbplatser du väljer, alla i en lista."
+      },
       "spending": {
         "name": "Utgifter",
         "about": "Vad modellerna kostar den här månaden, och hur nära dina gränser du är."
@@ -18441,6 +18461,7 @@
       "bank": "Din bank",
       "booksDue": "Dina böcker ska lämnas tillbaka på fredag",
       "breathe": "Andas långsamt",
+      "brief": "**Två saker i dag**\n\n- Teammötet är klockan 14: siffrorna för förra månaden finns i dina filer.\n- Fakturan förfaller i kväll.\n\nDet blir 19 °C och soligt: en bra dag att vattna växterna.",
       "budget": "Budget",
       "call": "Ring rörmokaren",
       "cinema": "Bio",
@@ -18466,6 +18487,10 @@
       "market": "Marknad",
       "meeting": "Teammöte",
       "morning": "Sammanfattning av morgonen",
+      "newsHall": "Den gamla saluhallen öppnar igen i vår",
+      "newsPaths": "Tolv kilometer nya cykelbanor längs floden",
+      "newsSite": "Stadens tidning",
+      "newsSundays": "Biblioteket har nu öppet på söndagar",
       "oldTown": "Promenera i gamla stan",
       "oneMore": "En gäst till",
       "outside": "I trädgården",
@@ -18618,7 +18643,10 @@
       "app": "Den här appen öppnas på en dator, för närvarande.",
       "ask": "Ett tryck tar dig till meddelanderutan på startskärmen.",
       "play": "Spela ”{name}”",
-      "pause": "Pausa ”{name}”"
+      "pause": "Pausa ”{name}”",
+      "talk": "Öppna den här konversationen",
+      "write": "Skriv till det här utrymmet",
+      "brief": "Be Bragnan om en morgonbrief, eller ställ in den på webben, i Min Bragnan."
     },
     "files": {
       "none": "Ingen fil ännu."
@@ -19253,6 +19281,34 @@
       "none": "Ingen bild från den här dagen tidigare år. Dina bilder kommer tillbaka hit utifrån datumet de togs.",
       "around": "Inget just den dagen: dessa är från dagarna runt omkring.",
       "ago": "{years, plural, one {# år sedan} other {# år sedan}}"
+    },
+    "news": {
+      "feeds": "Webbplatser",
+      "feedsAbout": "Det räcker med adressen till en webbplats: Bragnan hittar dess nyheter (dess RSS- eller Atom-flöde). Den här servern läser dem, så webbplatsen vet inte vem som tittar på den här sidan.",
+      "looking": "Letar efter dess nyheter…",
+      "found": "Hittade: {name}",
+      "none": "Dessa webbplatser har inte publicerat något än.",
+      "off": "En administratör har stängt av nyheter på sidor.",
+      "waits": "{count, plural, one {Bragnan lade den här webbplatsen här. Titta på dess adress: inget läses förrän du godkänner.} other {Bragnan lade de här webbplatserna här. Titta på deras adresser: inget läses förrän du godkänner.}}",
+      "waitsOther": "{count, plural, one {Bragnan lade den här webbplatsen här. Inget läses förrän någon som kan ändra den här sidan godkänner.} other {Bragnan lade de här webbplatserna här. Inget läses förrän någon som kan ändra den här sidan godkänner.}}",
+      "read": "{count, plural, one {Läs den här webbplatsen} other {Läs de här webbplatserna}}",
+      "silent": "Den svarar inte nu. Den tillfrågas igen om några minuter."
+    },
+    "brief": {
+      "none": "Varje morgon kan Bragnan titta i din kalender, dina uppgifter och din e-post och berätta här vad som är viktigt i dag.",
+      "set": "Ställ in min morgonbrief"
+    },
+    "space": {
+      "which": "Utrymme",
+      "whichAbout": "Den som inte är i det här utrymmet ser inget av det, även när du delar den här sidan med hen.",
+      "choose": "Välj ett utrymme",
+      "shown": "Vad som visas",
+      "all": "Alla dess konversationer",
+      "allAbout": "De senaste först, och en ruta för att börja en ny",
+      "empty": "Inget har sagts här än. Skriv nedan: alla i det här utrymmet läser ditt meddelande och svaret.",
+      "emptyRead": "Inget har sagts här än.",
+      "notIn": "Du är inte i det här utrymmet, så dess konversationer visas inte för dig.",
+      "off": "Konversationer i utrymmen är inte tillgängliga på den här instansen."
     },
     "history": {
       "intro": "Varje ändring av den här sidan, av dig eller av Bragnan. Bilden visar sidan precis innan ändringen.",

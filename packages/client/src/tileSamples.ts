@@ -16,6 +16,7 @@ export const SAMPLE_WORDS = [
   "bank",
   "booksDue",
   "breathe",
+  "brief",
   "budget",
   "call",
   "cinema",
@@ -41,6 +42,10 @@ export const SAMPLE_WORDS = [
   "market",
   "meeting",
   "morning",
+  "newsHall",
+  "newsPaths",
+  "newsSite",
+  "newsSundays",
   "oldTown",
   "oneMore",
   "outside",
@@ -89,6 +94,9 @@ export interface Samples {
   subjects: Schemas["Subject"][];
   automations: Schemas["Automation"][];
   requests: Schemas["RecentRequest"][];
+  brief: Schemas["MyMorningBrief"];
+  news: Schemas["News"];
+  threads: Schemas["SpaceThread"][];
   mail: Schemas["UnreadMail"];
   reminders: Schemas["PersonalReminder"][];
   birthdays: (Schemas["PersonRow"] & { age?: number | null; next_birthday?: string | null })[];
@@ -265,6 +273,25 @@ export function samplesOf(word: (key: SampleWord) => string, now: Date, zone: st
     question,
     created_at: ago(hours),
     status: "completed",
+  });
+
+  const thread = (
+    title: string,
+    people: string[],
+    hours: number,
+    unread = false,
+  ): Schemas["SpaceThread"] => ({
+    id: id(title),
+    workspace_id: SAMPLE,
+    title,
+    people,
+    unread,
+    created_at: made,
+    updated_at: ago(hours),
+    automatic: false,
+    deletes: false,
+    told: false,
+    writes: true,
   });
 
   const reminder = (
@@ -471,6 +498,8 @@ export function samplesOf(word: (key: SampleWord) => string, now: Date, zone: st
     tasks: { config: {} },
     inbox: { config: {} },
     automations: { config: {} },
+    brief: { config: {} },
+    space: { config: { space_id: SAMPLE } },
     clock: { config: { symbol: USUAL_SYMBOL } },
     ask: { config: {} },
     requests: { config: {} },
@@ -503,6 +532,7 @@ export function samplesOf(word: (key: SampleWord) => string, now: Date, zone: st
     image: { config: { file_id: SAMPLE } },
     media: { config: { file_id: files[2]!.id } },
     scene: { config: { file_id: SAMPLE } },
+    news: { config: { feeds: ["https://paper.example/"], outside: true } },
     site: { title: word("siteTitle"), config: { url: "https://bakery.example/", outside: true } },
     html: { config: { html: `<p>${word("breathe")}</p>` } },
     spending: { config: {} },
@@ -602,6 +632,20 @@ export function samplesOf(word: (key: SampleWord) => string, now: Date, zone: st
     inbox: { pending_approvals: 1, pending_proposals: 0, unread: 4 },
     subjects: [subject(word("morning"), 1, 2), subject(word("trip"), 3, 7)],
     automations: [automation(word("morning"), 9), automation(word("plants"), 31)],
+    brief: { brief: null, last: { run_id: SAMPLE, text: word("brief"), at: at(0, 7, 30) } },
+    news: {
+      name: word("newsSite"),
+      items: [word("newsHall"), word("newsPaths"), word("newsSundays")].map((title, i) => ({
+        title,
+        url: `https://paper.example/${i}`,
+        at: ago(2 + 7 * i),
+      })),
+    },
+    threads: [
+      thread(word("lunch"), ["Ana", "Louis"], 1, true),
+      thread(word("planTrip"), ["Mei", "Ana"], 20),
+      thread(word("weekend"), ["Louis"], 47),
+    ],
     requests: [request(word("weekend"), 1), request(word("planTrip"), 5), request(word("sumUp"), 26)],
     mail: {
       accounts: 1,

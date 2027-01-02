@@ -38,7 +38,7 @@ export function Conversations({ space }: { space: WorkspaceLook }) {
       ) : (
         <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("views.conversations")}>
           {threads.data.map((x) => (
-            <Line key={x.id} thread={x} />
+            <ThreadLine key={x.id} thread={x} onOpen={() => go({ panel: "spaces", thread: x.id })} />
           ))}
         </ul>
       )}
@@ -46,16 +46,29 @@ export function Conversations({ space }: { space: WorkspaceLook }) {
   );
 }
 
-function Line({ thread }: { thread: SpaceThread }) {
+/** One conversation in a list: who is in it, what was said last, and whether there is something new. */
+export function ThreadLine({
+  thread,
+  within = false,
+  onOpen,
+}: {
+  thread: SpaceThread;
+  /** In a widget: a line of its list, without a frame of its own. */
+  within?: boolean;
+  onOpen: () => void;
+}) {
   const t = useTranslations("spaces");
-  const go = useUi((s) => s.go);
   const ago = useRelativeTime();
   return (
     <li>
       <UnstyledButton
         data-testid="space-thread"
-        className="flex w-full items-start gap-3 rounded-xl border border-line bg-bg px-4 py-3 hover:border-accent"
-        onClick={() => go({ panel: "spaces", thread: thread.id })}
+        className={
+          within
+            ? "flex w-full items-start gap-2.5 rounded-lg px-2 py-1.5 hover:bg-[color-mix(in_srgb,var(--accent)_8%,transparent)]"
+            : "flex w-full items-start gap-3 rounded-xl border border-line bg-bg px-4 py-3 hover:border-accent"
+        }
+        onClick={onOpen}
       >
         <span
           className={`mt-1.5 size-2 shrink-0 rounded-full ${thread.unread ? "bg-accent" : "bg-transparent"}`}
