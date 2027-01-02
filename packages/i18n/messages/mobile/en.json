@@ -291,7 +291,7 @@
         "misfit": "What {api} answered does not fit here.",
         "way_out": "The way out chosen for APIs let nothing through. Check it, or turn it off, in Ways out.",
         "address_refused": "This API refuses the address of the server. A way out can help: choose one for APIs in Ways out.",
-        "not_a_home": "{api} is not a Home Assistant."
+        "not_a_home": "{api} is not the system of a home."
       }
     },
     "media": {

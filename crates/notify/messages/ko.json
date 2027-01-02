@@ -1,6 +1,7 @@
 {
   "open_link": "Bragnan 열기: {url}",
   "page_shared": "{name}님이 이 페이지를 공유했습니다.",
+  "home_shared": "{name} 님이 이 집에 들어올 수 있게 해 주었습니다.",
   "space_invited": "{name}님이 {space}(으)로 초대했습니다",
   "space_invited_body": "이 공유 공간에 참여하려면 수락하거나 거절하세요. 응답하기 전까지는 아무것도 변경되지 않습니다.",
   "space_answered": "{name} 님의 질문: {asked}",

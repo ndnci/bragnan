@@ -31,6 +31,7 @@ const VaultPanel = dynamic(() => import("./VaultPanel"));
 const AccountPanel = dynamic(() => import("./AccountPanel"));
 const AdminPanel = dynamic(() => import("./AdminPanel"));
 const HealthPanel = dynamic(() => import("./HealthPanel"));
+const HomePanel = dynamic(() => import("./HomePanel"));
 const StatsPanel = dynamic(() => import("./StatsPanel"));
 const AppsPanel = dynamic(() => import("./AppsPanel"));
 const RequestsPanel = dynamic(EVERYDAY.requests);
@@ -49,6 +50,7 @@ const implemented: Partial<Record<PanelId, React.ComponentType>> = {
   account: AccountPanel,
   admin: AdminPanel,
   health: HealthPanel,
+  home: HomePanel,
   stats: StatsPanel,
   apps: AppsPanel,
   skills: SkillsPanel,

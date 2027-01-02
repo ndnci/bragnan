@@ -356,6 +356,7 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.feature_compare_models",
       "options.units.feature_office_files",
       "options.units.feature_kept_texts",
+      "options.units.feature_home",
       "options.units.feature_weather",
       "options.units.feature_news",
       "options.units.feature_currency_rates",

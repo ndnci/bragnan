@@ -282,6 +282,19 @@
     "hallway": "Koridor ışığı",
     "washing": "Çamaşır makinesi",
     "window": "Mutfak penceresi",
-    "power": "Şu an kullanılan güç"
+    "power": "Şu an kullanılan güç",
+    "living": "Oturma odası",
+    "kitchen": "Mutfak",
+    "bedroom": "Yatak odası",
+    "hall": "Koridor",
+    "bedside": "Başucu lambası",
+    "worktop": "Tezgâh",
+    "windowBattery": "Pencerenin pili",
+    "watering": "Sulama",
+    "terrace": "Teras ışıkları",
+    "stove": "Soba",
+    "porch": "Sundurma",
+    "shed": "Bahçe kulübesi",
+    "cabin": "Nora’nın kulübesi"
   }
 }

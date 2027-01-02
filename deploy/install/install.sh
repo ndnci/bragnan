@@ -378,6 +378,7 @@ import_assistant|on|||Moving in with the help of the assistant|Bragnan looks at 
 tables|on|||Tables|Databases people make for what they follow, that Bragnan fills, finds and counts
 pages|on|||Pages|Pages people arrange as they like with answers, tables, apps, notes and what their day holds
 kept_texts|on|||Texts kept up to date|Texts that the assistant writes again on a page, as often as each person says and under the monthly cap they set
+home|on|||Home|People connect the systems of their home, such as Home Assistant, see and command its devices, and let others in
 weather|on|||Weather|The weather of a city on a page, read at Open-Meteo, which is free for what is not commercial
 news|on|||News|What the sites people choose publish, on a page: the server reads their RSS or Atom feeds
 currency_rates|on|||Currency rates|Amounts in other currencies on a page, with the reference rates that the European Central Bank publishes each working day

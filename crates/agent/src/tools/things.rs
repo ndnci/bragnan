@@ -64,7 +64,7 @@ struct Sort {
     deleted: Way,
 }
 
-const SORTS: [Sort; 24] = [
+const SORTS: [Sort; 25] = [
     Sort {
         word: "request",
         path: "/requests/{}",
@@ -101,6 +101,18 @@ const SORTS: [Sort; 24] = [
         named: true,
         uuid: true,
         deleted: Way::Good,
+    },
+    Sort {
+        word: "home",
+        path: "/home/{}",
+        paths: &["/home/{id}"],
+        rows: "SELECT h.id, h.name,
+                      jsonb_build_object('own', h.user_id = app_user(),
+                        'systems', (SELECT count(*) FROM home_hubs b WHERE b.home_id = h.id)) AS facts
+               FROM homes h",
+        named: true,
+        uuid: true,
+        deleted: Way::Elsewhere("only the user deletes a home, on its screen: Settings → This home"),
     },
     Sort {
         word: "subject of the inbox",

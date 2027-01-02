@@ -109,6 +109,7 @@ export const OPTION_CARDS = {
     "feature_tables",
     "feature_pages",
     "feature_kept_texts",
+    "feature_home",
     "feature_weather",
     "feature_news",
     "feature_currency_rates",

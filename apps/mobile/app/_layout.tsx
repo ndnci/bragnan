@@ -113,6 +113,7 @@ function Navigation() {
           <Stack.Screen name="memory" options={{ title: t("memory.title") }} />
           <Stack.Screen name="tables" options={{ title: t("shared.tables.title") }} />
           <Stack.Screen name="table/[id]" options={{ title: "" }} />
+          <Stack.Screen name="home" options={{ title: t("shared.homes.title") }} />
           <Stack.Screen name="pages" options={{ title: t("shared.pages.title") }} />
           <Stack.Screen name="page/[id]" options={{ title: "" }} />
           <Stack.Screen name="spaces" options={{ title: t("shared.spaces.title") }} />

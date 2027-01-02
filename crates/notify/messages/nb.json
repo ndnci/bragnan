@@ -1,6 +1,7 @@
 {
   "open_link": "Åpne Bragnan: {url}",
   "page_shared": "{name} har delt denne siden med deg.",
+  "home_shared": "{name} ga deg tilgang til dette hjemmet.",
   "space_invited": "{name} inviterer deg til {space}",
   "space_invited_body": "Godta for å bli med i dette delte området, eller avslå. Ingenting endres før du svarer.",
   "space_answered": "{name} spurte: {asked}",

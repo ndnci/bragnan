@@ -140,6 +140,10 @@
         "label": "Automatisierungen",
         "description": "Wiederkehrende und ereignisgesteuerte Arbeit"
       },
+      "home": {
+        "label": "Zuhause",
+        "description": "Deine Lichter, Rollläden, Heizung und Sensoren, Raum für Raum"
+      },
       "stats": {
         "label": "Statistiken",
         "description": "Nutzung, Budgets und Ressourcen"
@@ -3175,7 +3179,7 @@
         "misfit": "Was {api} geantwortet hat, passt nicht hierher.",
         "way_out": "Der für APIs gewählte Internet-Ausgang hat nichts durchgelassen. Prüfe ihn oder schalte ihn unter „Internet-Ausgänge“ aus.",
         "address_refused": "Diese API lehnt die Adresse des Servers ab. Ein Internet-Ausgang kann helfen: Wähle unter „Internet-Ausgänge“ einen für APIs.",
-        "not_a_home": "{api} ist kein Home Assistant."
+        "not_a_home": "{api} ist nicht das System eines Zuhauses."
       }
     },
     "media": {
@@ -5048,6 +5052,9 @@
       },
       "turn": {
         "yours": "Du bist dran"
+      },
+      "home": {
+        "shared": "Ein Zuhause, das dir geöffnet wurde"
       }
     },
     "allRead": "Du hast alles gelesen.",
@@ -9688,6 +9695,105 @@
       "vikunja": "Aufgaben, Projekte und Labels.",
       "x": "Beiträge, Antworten, „Gefällt mir“ und Lesezeichen, mit deinem Konto.",
       "zendesk": "Tickets, Benutzer und Artikel."
+    }
+  },
+  "homes": {
+    "which": "Zuhause",
+    "of": "Das Zuhause von {name}",
+    "another": "Ein anderes Zuhause",
+    "first": "Zuhause",
+    "notOpen": "Dieses Zuhause ist dir nicht mehr geöffnet.",
+    "empty": {
+      "title": "Verbinde dein Zuhause",
+      "body": "Deine Lichter, Rollläden, Heizung, Schlösser und Sensoren, Raum für Raum: Du siehst, wie sie sind, und steuerst sie von hier aus, von deinen Seiten und in deinen Unterhaltungen. Lass dann die Menschen herein, mit denen du zusammenlebst.",
+      "connect": "Mein Zuhause verbinden",
+      "others": "Was du in Apple Home oder Google Home steuerst (Philips Hue, Sonos, Matter…), kann zu Home Assistant hinzugefügt werden: Bragnan findet es dann dort von selbst."
+    },
+    "arrange": "Anordnen",
+    "arranged": "Fertig",
+    "arranging": "Drücke auf ein Gerät, um seinen Namen oder seinen Raum zu ändern oder es auszublenden. In seinem eigenen System ändert sich nichts.",
+    "noSystem": "Mit diesem Zuhause ist noch kein System verbunden. Verbinde eines: Seine Geräte erscheinen hier von selbst.",
+    "noSystemSeen": "Mit diesem Zuhause ist noch kein System verbunden. Wer es verwaltet, kann eines verbinden.",
+    "search": "Suche nach einem Gerät oder einem Raum",
+    "noMatch": "Kein Gerät hat diesen Namen.",
+    "noDevice": "Dieses Zuhause hat noch kein Gerät zum Anzeigen.",
+    "onlySee": "Du siehst dieses Zuhause, steuerst es aber nicht. Wer es verwaltet, kann das ändern.",
+    "onTheWeb": "Ein System ist im Web verbunden, wo du seine Adresse und seinen Schlüssel angibst. Das Zuhause öffnet sich dann auch hier.",
+    "noRoom": "In keinem Raum",
+    "lit": "{count, plural, one {# Licht an} other {# Lichter an}}",
+    "moreSensors": "{count, plural, one {# weiterer Sensor} other {# weitere Sensoren}}",
+    "device": {
+      "open": "{name} anordnen",
+      "hidden": "Ausgeblendet",
+      "name": "Name",
+      "nameAbout": "Bleibt es leer, gilt sein Name in seinem eigenen System: {name}.",
+      "room": "Raum",
+      "roomChoose": "Wähle einen Raum oder tippe einen neuen ein",
+      "roomAbout": "Bleibt es leer, gilt der Raum, den sein eigenes System angibt: {room}.",
+      "roomNone": "Sein eigenes System gibt keinen Raum an.",
+      "newRoom": "Ein neuer Raum",
+      "shown": "In diesem Zuhause angezeigt",
+      "shownAbout": "Ausgeblendet finden es nur diejenigen, die das Zuhause verwalten, indem sie es anordnen."
+    },
+    "connect": {
+      "open": "Ein System verbinden",
+      "title": "Ein System zu „{name}“ hinzufügen",
+      "first": "Verbinde dein Zuhause",
+      "system": "{name} verbinden",
+      "yours": "Bereits von dir verbunden",
+      "put": "Hinzufügen",
+      "putName": "{name} zu diesem Zuhause hinzufügen",
+      "new": "Ein weiteres",
+      "systems": {
+        "homeassistant": "Seine Adresse und ein Schlüssel, den du dort in deinem Profil erstellst. Es findet alle Geräte, die es kennt, von selbst."
+      },
+      "others": "Jedes Gerät kommt von selbst, mit seinem Namen und seinem Raum, und ebenso das, was du dort morgen hinzufügst. Was kein System kennt, wird im System selbst hinzugefügt.",
+      "changes": "Steuere die Geräte: einschalten, öffnen, heizen. Ausgeschaltet zeigt dieses Zuhause nur, wie sie sind. Dein Assistent fragt dich, bevor er etwas steuert."
+    },
+    "settings": {
+      "open": "Einstellungen",
+      "title": "Einstellungen von „{name}“",
+      "systems": "Systeme",
+      "people": "Personen",
+      "home": "Dieses Zuhause",
+      "systemsAbout": "Ein Zuhause kann mehrere Systeme sammeln. Jedes wird mit dem Schlüssel der Person abgefragt, die es verbunden hat, den niemand sonst sieht.",
+      "byYou": "Von dir verbunden",
+      "by": "Verbunden von {name}",
+      "reads": "Nur angezeigt",
+      "readsAbout": "Diese Verbindung liest nur: Nichts an diesem System kann gesteuert werden. Wer es verbunden hat, kann es in seinen APIs Dinge ändern lassen.",
+      "connection": "Verbindung",
+      "remove": "{name} entfernen",
+      "add": "Ein System verbinden",
+      "of": "Dieses Zuhause gehört {name}.",
+      "name": "Name des Zuhauses",
+      "nameExample": "Das Seehaus",
+      "sameName": "Das ist bereits sein Name.",
+      "delete": "Dieses Zuhause löschen",
+      "deleteAbout": "Niemand öffnet es mehr. Seine Systeme bleiben mit den Personen verbunden, die sie verbunden haben, und in deinem echten Zuhause ändert sich nichts.",
+      "leave": "Dieses Zuhause verlassen",
+      "leaveAbout": "Es verschwindet aus deiner Liste, und die Systeme, die du damit verbunden hast, gehen mit dir.",
+      "new": "Ein weiteres Zuhause",
+      "create": "Das Zuhause erstellen"
+    },
+    "people": {
+      "about": "Sie finden dieses Zuhause neben ihrem eigenen. Niemand sieht die Schlüssel: Was sie steuern, läuft über die hier verbundenen Systeme.",
+      "letIn": "Hereinlassen",
+      "alone": "Ein Zuhause wird für die Personen deiner geteilten Bereiche geöffnet. Erstelle zuerst einen Bereich und lade jemanden dazu ein.",
+      "open": "Wer dieses Zuhause öffnet"
+    },
+    "roles": {
+      "see": {
+        "name": "Sehen",
+        "about": "Sie sehen, wie die Geräte sind, und steuern nichts."
+      },
+      "command": {
+        "name": "Steuern",
+        "about": "Sie schalten auch ein, öffnen, heizen und verriegeln."
+      },
+      "manage": {
+        "name": "Verwalten",
+        "about": "Sie verbinden auch Systeme, ordnen die Geräte an und lassen Personen zu."
+      }
     }
   },
   "proposals": {
@@ -15514,6 +15620,12 @@
         "value_on": "An: Orte werden gefunden und auf einer Karte mit Straßen angezeigt",
         "value_off": "Aus: Nichts wird bei diesen Diensten angefragt, und eine Karte ist eine Zeichnung"
       },
+      "feature_home": {
+        "name": "Zuhause",
+        "about": "Personen verbinden das System ihres Zuhauses (Home Assistant), sehen dessen Geräte Raum für Raum, steuern sie und lassen die zu, mit denen sie zusammenleben. Der Bildschirm wartet außerhalb des Menüs, bis jede Person ihn in Mein Bragnan zeigt. Dieser Server ruft jedes Zuhause mit dem Schlüssel der Person auf, die es verbunden hat. Das Ausschalten löscht nichts.",
+        "value_on": "An: Alle können ein Zuhause verbinden",
+        "value_off": "Aus: Die Zuhause bleiben erhalten, und niemand öffnet sie"
+      },
       "feature_tasks_alone": {
         "name": "Allein erledigte Aufgaben",
         "about": "Der Assistent beginnt von selbst mit den Aufgaben, die ihm überlassen werden, eine nach der anderen für jede Person, und teilt ihnen mit, wann sie das Ergebnis lesen können.",
@@ -17535,6 +17647,26 @@
       "title": "„{name}“ öffnen?",
       "what": "Es öffnet sich jetzt und bleibt offen, bis jemand es schließt.",
       "do": "Öffnen"
+    },
+    "home": {
+      "title": "Das Zuhause „{name}“ löschen?",
+      "what": "Die Namen, die Räume und die zugelassenen Personen verschwinden endgültig, und die Widgets, die es anzeigen, haben nichts mehr anzuzeigen. Im echten Zuhause ändert sich nichts: Seine Systeme bleiben mit den Personen verbunden, die sie verbunden haben.",
+      "do": "Löschen"
+    },
+    "homeSystem": {
+      "title": "{name} von diesem Zuhause entfernen?",
+      "what": "Seine Geräte verlassen dieses Zuhause, mit den Namen und Räumen, die ihnen hier gegeben wurden. Die Verbindung selbst bleibt in den APIs der Person, die sie hergestellt hat.",
+      "do": "Entfernen"
+    },
+    "homeShare": {
+      "title": "Dieses Zuhause für {name} schließen?",
+      "what": "Sie sehen und steuern es sofort nicht mehr. Die Systeme, die sie damit verbunden haben, gehen mit ihnen.",
+      "do": "Schließen"
+    },
+    "homeLeave": {
+      "title": "Das Zuhause „{name}“ verlassen?",
+      "what": "Es verschwindet aus deiner Liste, mit den Systemen, die du damit verbunden hast. Wer es verwaltet, kann dich erneut zulassen.",
+      "do": "Verlassen"
     }
   },
   "brief": {
@@ -18010,6 +18142,16 @@
       "writeAgain": "Bragnan schreibt diesen Text ab seinem nächsten Mal erneut, innerhalb seines Limits für den Monat.",
       "turnQuiet": "Bragnan sagt dir nicht mehr Bescheid, wenn du bei diesem Widget an der Reihe bist. Du nimmst weiterhin teil, und für die anderen ändert sich nichts.",
       "turnTell": "Bragnan sagt dir Bescheid, wenn du an der Reihe bist, dort, wo dich deine Benachrichtigungen erreichen."
+    },
+    "home": {
+      "connect": "Zeigt die Systeme, die Bragnan verbinden kann. Nichts wird verbunden, bis du eine Adresse und einen Schlüssel angibst.",
+      "put": "Seine Geräte erscheinen sofort in diesem Zuhause, für alle, die es öffnen.",
+      "arrange": "Gibt Geräten hier einen anderen Namen oder einen anderen Raum und blendet die aus, die niemand braucht. In der Zwischenzeit steuert ein Druck auf ein Gerät nichts.",
+      "arranged": "Kehrt zum Zuhause zurück: Ein Druck auf ein Gerät steuert es erneut.",
+      "settings": "Die Systeme dieses Zuhauses, die Personen, die es öffnen, sein Name.",
+      "connection": "Öffnet deine APIs, wo du den Schlüssel prüfst oder es steuern lässt.",
+      "remove": "Fragt dich zuerst. Seine Namen, seine Räume und die zugelassenen Personen sind dann endgültig weg.",
+      "leave": "Fragt dich zuerst. Wer es verwaltet, kann dich wieder hereinlassen."
     },
     "tryWebhook": "Startet die Automatisierung, als hätte der Dienst gerade aufgerufen. Was sie tut, ist echt: Eine Nachricht wird gesendet, eine Anfrage kostet ihren Preis.",
     "letSignIn": "Beendet dieses Warten: Der nächste Versuch wird sofort angenommen. Die Zählung beginnt wieder bei null.",
@@ -19450,19 +19592,22 @@
       "devices": "Geräte",
       "devicesAbout": "Lichter, Steckdosen, Rollläden, Schlösser, Heizung, Szenen, Sensoren: in der Reihenfolge, die du wählst. Sie werden nur bedient, wenn du drückst.",
       "devicesChoose": "Geräte wählen",
-      "devicesNone": "Home Assistant hat kein Gerät mit diesem Namen.",
-      "none": "Verbinde zuerst deinen Home Assistant: seine Adresse und einen Schlüssel, den du dort in deinem Profil erstellst. Der Schlüssel bleibt in deinem Tresor.",
-      "connect": "Home Assistant verbinden",
-      "notYours": "Das sind die Geräte eines fremden Zuhauses: Nur die Person, die es verbunden hat, sieht sie.",
+      "devicesNone": "Kein Gerät hat diesen Namen.",
+      "none": "Verbinde zuerst dein Zuhause: Seine Geräte erscheinen dann von selbst hier.",
+      "connect": "Mein Zuhause verbinden",
+      "notYours": "Das sind die Geräte eines fremden Zuhauses: Nur wer es verbunden hat, sieht sie.",
+      "notOpen": "Dieses Zuhause ist nicht für dich geöffnet. Wer es verwaltet, kann dich in seinen Einstellungen hereinlassen.",
       "readOnly": "Deine Verbindung zu Home Assistant liest nur: Von hier aus kann nichts bedient werden.",
       "readOnlyFields": "Deine Verbindung zu Home Assistant liest nur. Damit du deine Geräte von einer Seite aus bedienen kannst, erlaube ihr in deinen APIs, Dinge zu ändern.",
       "allow": "Änderungen erlauben",
       "gone": "{count, plural, one {Home Assistant hat dieses Gerät nicht mehr:} other {Home Assistant hat diese Geräte nicht mehr:}}",
+      "goneFrom": "{count, plural, one {Ein Gerät dieses Widgets ist nicht mehr in diesem Zuhause.} other {# Geräte dieses Widgets sind nicht mehr in diesem Zuhause.}}",
       "notDone": "{name} hat es nicht ausgeführt.",
       "code": "Es verlangt einen Code: Verwende Home Assistant",
       "now": "{degrees} jetzt",
       "again": "Erneut versuchen",
       "againAbout": "Fragt deinen Home Assistant sofort.",
+      "againHome": "Fragt die Systeme dieses Zuhauses sofort ab.",
       "level": "Stufe von {name}",
       "warmer": "{name}: wärmer",
       "colder": "{name}: kälter",

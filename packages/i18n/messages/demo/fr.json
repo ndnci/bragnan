@@ -282,6 +282,19 @@
     "hallway": "Lumière du couloir",
     "washing": "Machine à laver",
     "window": "Fenêtre de la cuisine",
-    "power": "Puissance utilisée actuellement"
+    "power": "Puissance utilisée actuellement",
+    "living": "Salon",
+    "kitchen": "Cuisine",
+    "bedroom": "Chambre",
+    "hall": "Couloir",
+    "bedside": "Lampe de chevet",
+    "worktop": "Plan de travail",
+    "windowBattery": "Batterie de la fenêtre",
+    "watering": "Arrosage",
+    "terrace": "Lumières de la terrasse",
+    "stove": "Poêle",
+    "porch": "Porche",
+    "shed": "Abri de jardin",
+    "cabin": "Cabane de Nora"
   }
 }

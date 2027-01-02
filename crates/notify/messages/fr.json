@@ -1,6 +1,7 @@
 {
   "open_link": "Ouvrir Bragnan : {url}",
   "page_shared": "{name} a partagé cette page avec vous.",
+  "home_shared": "{name} vous a laissé entrer dans cette maison.",
   "space_invited": "{name} vous invite dans {space}",
   "space_invited_body": "Acceptez pour rejoindre cet espace partagé, ou refusez. Rien ne change tant que vous n’avez pas répondu.",
   "space_answered": "{name} a demandé : {asked}",

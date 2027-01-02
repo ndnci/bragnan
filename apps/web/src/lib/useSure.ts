@@ -76,6 +76,10 @@ export const ASKED = {
   spaceAutomation: false,
   deviceUnlock: false,
   deviceOpen: false,
+  home: true,
+  homeSystem: true,
+  homeShare: true,
+  homeLeave: true,
 } as const satisfies Record<string, boolean>;
 
 /** `sure("memory", {}, () => forget.mutate(id))`: asks, and acts only when the person says yes. */

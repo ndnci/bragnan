@@ -398,6 +398,8 @@ const NOT_DONE: &[(&str, &[&str])] = &[
             "removeAutomationSignIn",
             "letSignIn",
             "deleteWayOut",
+            "stopSharingHome",
+            "leaveHome",
         ],
     ),
     (
@@ -419,6 +421,7 @@ const NOT_DONE: &[(&str, &[&str])] = &[
             "deletePushDevice",
             "forgetPhone",
             "clearAppSecret",
+            "removeHomeHub",
         ],
     ),
     (
@@ -457,6 +460,7 @@ const NOT_DONE: &[(&str, &[&str])] = &[
             "deletePrivateRequest",
             "deleteAgentImportArchive",
             "deleteSpaceThread",
+            "deleteHome",
         ],
     ),
     (

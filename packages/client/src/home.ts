@@ -7,6 +7,27 @@ export type HomeDevice = Schemas["HomeDevice"];
 export type HomeDeviceKind = Schemas["HomeDeviceKind"];
 export type HomeAction = Schemas["HomeAction"];
 export type Home = Schemas["Home"];
+/** A home somebody made, with its systems and what the caller may do there (ADR-0309). */
+export type ConnectedHome = Schemas["ConnectedHome"];
+export type HomeHub = Schemas["HomeHub"];
+export type HomeRole = Schemas["HomeRole"];
+export type HomeDevices = Schemas["HomeDevices"];
+export type HomeArrangement = Schemas["HomeArrangement"];
+
+export type HomeShares = Schemas["HomeShares"];
+
+/** The systems a home is made of, as the ready-made APIs call them (`HOMES` of `crates/agent/src/home.rs`). */
+export const HOME_SYSTEMS = ["homeassistant"] as const;
+export type HomeSystem = (typeof HOME_SYSTEMS)[number];
+
+/** What somebody who is let in can be given, the least first. */
+export const HOME_ROLES = ["see", "command", "manage"] as const;
+export type GivenRole = (typeof HOME_ROLES)[number];
+
+const RANK: readonly HomeRole[] = ["see", "command", "manage", "own"];
+/** Whether somebody may do there what `least` does. */
+export const mayIn = (home: Pick<ConnectedHome, "role">, least: HomeRole): boolean =>
+  RANK.indexOf(home.role) >= RANK.indexOf(least);
 
 /** Devices of one widget at most (`MAX_DEVICES` of `crates/pages/src/kinds.rs`). */
 export const MOST_DEVICES = 30;
@@ -184,7 +205,12 @@ export function pressed(device: HomeDevice, action: HomeAction, value?: number):
 }
 
 /** What was asked, put in what was read. */
-export const withPressed = (home: Home, id: string, action: HomeAction, value?: number): Home => ({
+export const withPressed = <H extends { devices?: HomeDevice[] | null }>(
+  home: H,
+  id: string,
+  action: HomeAction,
+  value?: number,
+): H => ({
   ...home,
   devices: home.devices?.map((d) => (d.id === id ? pressed(d, action, value) : d)),
 });
@@ -192,8 +218,10 @@ export const withPressed = (home: Home, id: string, action: HomeAction, value?: 
 const MOVING = ["opening", "closing", "locking", "unlocking", "buffering"];
 
 /** When it is read again, from what was read. */
-export function readAgainIn(home: Home | undefined): number {
-  if (!home || home.problem) return LATER_MS;
+export function readAgainIn(home: Home | HomeDevices | undefined): number {
+  if (!home) return LATER_MS;
+  // One system that does not answer does not slow down what the others show.
+  if ("hubs" in home ? home.hubs.every((h) => h.problem) : home.problem) return LATER_MS;
   return home.devices?.some((d) => MOVING.includes(d.state)) ? MOVING_MS : READ_MS;
 }
 
@@ -253,3 +281,88 @@ export function saidOf(device: HomeDevice, speech: HomeSpeech): string {
   const level = isActive(device) && device.kind !== "media_player" && device.level;
   return level ? `${state} · ${speech.number(level / 100, { style: "percent" })}` : state;
 }
+
+/** The order of the devices of a room: what is pressed most, first. */
+const ORDER: readonly HomeDeviceKind[] = [
+  "scene",
+  "light",
+  "cover",
+  "climate",
+  "lock",
+  "media_player",
+  "switch",
+  "fan",
+  "humidifier",
+  "valve",
+  "script",
+  "button",
+  "person",
+  "binary_sensor",
+  "sensor",
+];
+
+/** What somebody looks for in a room among all that its sensors say: the air, and what is open, moves or leaks. */
+const TOLD_FIRST = new Set([
+  "temperature",
+  "humidity",
+  "carbon_dioxide",
+  "pm25",
+  "aqi",
+  "door",
+  "window",
+  "garage_door",
+  "opening",
+  "lock",
+  "motion",
+  "occupancy",
+  "presence",
+  "moisture",
+  "smoke",
+  "gas",
+  "carbon_monoxide",
+]);
+
+const isFirst = ({ kind, class: what }: HomeDevice) =>
+  (kind !== "sensor" && kind !== "binary_sensor") || TOLD_FIRST.has(what ?? "");
+
+export interface HomeRoom {
+  /** `null` for what is in no room. */
+  name: string | null;
+  devices: HomeDevice[];
+  /** Its other sensors: a battery, a signal, a counter. */
+  more: HomeDevice[];
+}
+
+const plain = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
+/** The devices by room, in the order of a list; `typed`: only those whose name or room has all of its words. */
+export function roomsOf(devices: readonly HomeDevice[], typed: string, locale?: string): HomeRoom[] {
+  const words = plain(typed).split(/\s+/).filter(Boolean);
+  const sorted = new Intl.Collator(locale, { numeric: true });
+  const rooms = new Map<string | null, HomeRoom>();
+  const found = devices.filter((d) => {
+    const said = plain(`${d.name} ${d.room ?? ""}`);
+    return words.every((w) => said.includes(w));
+  });
+  const inOrder = found.sort(
+    (a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || sorted.compare(a.name, b.name),
+  );
+  for (const d of inOrder) {
+    const name = d.room ?? null;
+    const room = rooms.get(name) ?? { name, devices: [], more: [] };
+    // What was looked for is shown, whatever it is.
+    (words.length > 0 || isFirst(d) ? room.devices : room.more).push(d);
+    rooms.set(name, room);
+  }
+  return [...rooms.values()].sort((a, b) =>
+    a.name === null ? 1 : b.name === null ? -1 : sorted.compare(a.name, b.name),
+  );
+}
+
+/** The names of the rooms there are, for the list a device is put in. */
+export const roomNames = (devices: readonly HomeDevice[]): string[] =>
+  [...new Set(devices.flatMap((d) => d.room ?? []))].sort(new Intl.Collator().compare);
+
+/** The lights that are on. */
+export const lit = (devices: readonly HomeDevice[]): number =>
+  devices.filter((d) => d.kind === "light" && d.state === "on").length;

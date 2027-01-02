@@ -45,6 +45,7 @@ pub mod health;
 pub mod health_center;
 pub mod health_data;
 pub mod home;
+pub mod homes;
 pub mod hosting;
 pub mod imports;
 pub mod install_count;

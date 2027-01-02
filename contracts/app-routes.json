@@ -62,6 +62,8 @@
     "/calendar/week/{date}",
     "/calendar/month",
     "/calendar/month/{date}",
+    "/home",
+    "/home/{id}",
     "/automations",
     "/automations/{id}",
     "/automations/{id}/ask",

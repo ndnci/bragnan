@@ -1,6 +1,7 @@
 {
   "open_link": "打开 Bragnan：{url}",
   "page_shared": "{name} 与你共享了此页面。",
+  "home_shared": "{name} 让您进入了这个家。",
   "space_invited": "{name} 邀请您加入 {space}",
   "space_invited_body": "接受即可加入此共享空间，或拒绝。在您回复之前，不会有任何变化。",
   "space_answered": "{name} 问：{asked}",

@@ -282,6 +282,19 @@
     "hallway": "Flurlicht",
     "washing": "Waschmaschine",
     "window": "Küchenfenster",
-    "power": "Aktueller Stromverbrauch"
+    "power": "Aktueller Stromverbrauch",
+    "living": "Wohnzimmer",
+    "kitchen": "Küche",
+    "bedroom": "Schlafzimmer",
+    "hall": "Flur",
+    "bedside": "Nachttischlampe",
+    "worktop": "Arbeitsplatte",
+    "windowBattery": "Batterie des Fensters",
+    "watering": "Bewässerung",
+    "terrace": "Terrassenbeleuchtung",
+    "stove": "Ofen",
+    "porch": "Veranda",
+    "shed": "Gartenhaus",
+    "cabin": "Noras Hütte"
   }
 }

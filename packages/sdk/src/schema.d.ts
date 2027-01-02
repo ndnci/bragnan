@@ -6024,6 +6024,163 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/homes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The homes the caller can open: their own, then those somebody let them in. */
+        get: operations["listHomes"];
+        put?: never;
+        /** Makes a home, with no system yet. */
+        post: operations["createHome"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/homes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Deletes a home: nobody opens it any more. Its systems stay connected to who connected them. */
+        delete: operations["deleteHome"];
+        options?: never;
+        head?: never;
+        /** Gives a home another name. */
+        patch: operations["renameHome"];
+        trace?: never;
+    };
+    "/api/v1/homes/{id}/command": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** What a person asks of a device by pressing, in a home where they may. Its system answers once it is done. */
+        post: operations["commandHomeDevice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/homes/{id}/devices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The devices of a home, as they are now: each system is asked, and says by itself why it has nothing to show. */
+        get: operations["listHomeDevices"];
+        /** Says how a device is called in a home, where it is, and whether it is shown; with nothing, it is as its system says again. */
+        put: operations["arrangeHomeDevice"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/homes/{id}/hubs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Adds a system to a home, with one of the caller's own connections: whoever opens the home sees its devices. */
+        post: operations["addHomeHub"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/homes/{id}/hubs/{number}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Takes a system off a home, with the names and rooms its devices were given there. */
+        delete: operations["removeHomeHub"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/homes/{id}/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Takes a home somebody let the caller in off their list. */
+        delete: operations["leaveHome"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/homes/{id}/shares": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Who may open a home, and who can be let in: for who manages it. */
+        get: operations["listHomeShares"];
+        /** Lets a person or a whole space into a home, or changes what they may do there. */
+        put: operations["shareHome"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/homes/{id}/shares/{share_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** They no longer open the home; the systems they connected to it leave with them. */
+        delete: operations["stopSharingHome"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/hooks/{id}": {
         parameters: {
             query?: never;
@@ -16526,6 +16683,16 @@ export interface components {
              */
             value?: number | null;
         };
+        CommandHomeDevice: {
+            action: components["schemas"]["HomeAction"];
+            /** @description `1/light.kitchen` */
+            device: string;
+            /**
+             * Format: double
+             * @description For `level`, in percent, and for `temperature`, in degrees.
+             */
+            value?: number | null;
+        };
         Commanded: {
             /** @description Why it was not done: the codes of `LiveView`, or `read_only`. */
             problem?: string | null;
@@ -16779,6 +16946,19 @@ export interface components {
             refresh_token: string;
             /** @description Access token (15 minutes). It opens the routes under `/computer` and no other. */
             token: string;
+        };
+        ConnectedHome: {
+            /** Format: date-time */
+            created_at: string;
+            hubs: components["schemas"]["HomeHub"][];
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** @description Who made it, when it is somebody else. */
+            owner?: string | null;
+            role: components["schemas"]["HomeRole"];
+            /** @description Somebody else may open it. */
+            shared: boolean;
         };
         ContactAccount: {
             /** Format: int64 */
@@ -18789,6 +18969,15 @@ export interface components {
          * @enum {string}
          */
         HomeAction: "on" | "off" | "level" | "open" | "close" | "stop" | "lock" | "unlock" | "temperature" | "run" | "play" | "pause";
+        /** @description How a device is shown in a home, when that is not as its system says. */
+        HomeArrangement: {
+            /** @description `1/light.kitchen` */
+            device: string;
+            /** @description Not shown, but to who arranges the home. */
+            hidden?: boolean;
+            name?: string | null;
+            room?: string | null;
+        };
         HomeDevice: {
             /** @description What can be asked of it now. */
             can: components["schemas"]["HomeAction"][];
@@ -18801,6 +18990,8 @@ export interface components {
              * @description Of a heating: what it is now, what was asked, and between what it can be set.
              */
             current?: number | null;
+            /** @description Only who arranges the home sees it. */
+            hidden: boolean;
             /** @description `light.kitchen` */
             id: string;
             kind: components["schemas"]["HomeDeviceKind"];
@@ -18813,10 +19004,16 @@ export interface components {
             level?: number | null;
             /** Format: double */
             most?: number | null;
-            /** @description The name it has in Home Assistant. */
+            /** @description The name it has in its system, or the one it was given in its home. */
             name: string;
+            /** @description How its system calls it, when its home gave it another name. */
+            own_name?: string | null;
+            /** @description Where its system says it is, when its home says where: empty when its system says nothing of it. */
+            own_room?: string | null;
             /** @description What is played. */
             playing?: string | null;
+            /** @description Where it is, for a device of a home that says it. */
+            room?: string | null;
             /** @description As Home Assistant says it: `on`, `closing`, `21.4`, `unavailable`. */
             state: string;
             /** Format: double */
@@ -18830,6 +19027,82 @@ export interface components {
          * @enum {string}
          */
         HomeDeviceKind: "light" | "switch" | "fan" | "humidifier" | "cover" | "valve" | "lock" | "climate" | "media_player" | "scene" | "script" | "button" | "sensor" | "binary_sensor" | "person";
+        /** @description What a home has now, all its systems together. */
+        HomeDevices: {
+            /** @description Their ids start with the number of their system: `1/light.kitchen`. What the caller can ask of each is in `can`. */
+            devices: components["schemas"]["HomeDevice"][];
+            hubs: components["schemas"]["HubState"][];
+        };
+        /** @description A system of a home. */
+        HomeHub: {
+            /** @description Its devices can be commanded; otherwise they are only read. */
+            commands: boolean;
+            /** @description The name of who connected it. */
+            connected_by: string;
+            /**
+             * Format: uuid
+             * @description The connection to its API, which only who connected it can open.
+             */
+            connection_id: string;
+            /** @description It is the person who asks. */
+            mine: boolean;
+            name: string;
+            /**
+             * Format: int32
+             * @description Its number in the home: the devices it gives are `1/light.kitchen`.
+             */
+            number: number;
+            /** @description The ready-made API it is: `homeassistant`. */
+            service: string;
+        };
+        HomeName: {
+            name: string;
+        };
+        /**
+         * @description What somebody may do in a home; each can do what those before it can.
+         * @enum {string}
+         */
+        HomeRole: "see" | "command" | "manage" | "own";
+        /** @description Somebody, or a space, who may open a home. */
+        HomeShare: {
+            avatar?: components["schemas"]["PersonLook"] | null;
+            /** Format: uuid */
+            id: string;
+            name: string;
+            role: components["schemas"]["HomeRole"];
+            /**
+             * Format: uuid
+             * @description One of the two.
+             */
+            user_id?: string | null;
+            /** Format: uuid */
+            workspace_id?: string | null;
+        };
+        /** @description Who can still be let in. */
+        HomeShareCandidate: {
+            avatar?: components["schemas"]["PersonLook"] | null;
+            name: string;
+            /** Format: uuid */
+            user_id?: string | null;
+            /** Format: uuid */
+            workspace_id?: string | null;
+        };
+        HomeShareRequest: {
+            /** @description `see`, `command` or `manage`. */
+            role: components["schemas"]["HomeRole"];
+            /**
+             * Format: uuid
+             * @description One of the two.
+             */
+            user_id?: string | null;
+            /** Format: uuid */
+            workspace_id?: string | null;
+        };
+        HomeShares: {
+            /** @description The shared spaces of the caller, then the people of those spaces. */
+            candidates: components["schemas"]["HomeShareCandidate"][];
+            shares: components["schemas"]["HomeShare"][];
+        };
         /** @enum {string} */
         HostedInterval: "month" | "year";
         /** @description What a plan gives; `null` when it has no such limit. */
@@ -18890,6 +19163,17 @@ export interface components {
             plan: string;
             price: components["schemas"]["HostedPrice"];
             url: string;
+        };
+        /** @description A system of a home, as it answered now. */
+        HubState: {
+            name: string;
+            /**
+             * Format: int32
+             * @description Its number in the home.
+             */
+            number: number;
+            /** @description Why nothing of it is shown: the codes of `LiveView`, or `not_a_home`. */
+            problem?: string | null;
         };
         /**
          * @description Where a linked account is from.
@@ -21192,6 +21476,13 @@ export interface components {
             /** @description 100 at most. */
             days: components["schemas"]["HealthDay"][];
             source: components["schemas"]["HealthSource"];
+        };
+        NewHub: {
+            /**
+             * Format: uuid
+             * @description A connection of the caller to the system of a home.
+             */
+            connection_id: string;
         };
         NewInstanceDomain: {
             /**
@@ -43724,6 +44015,570 @@ export interface operations {
                 };
             };
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listHomes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConnectedHome"][];
+                };
+            };
+        };
+    };
+    createHome: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HomeName"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConnectedHome"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteHome: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    renameHome: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HomeName"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConnectedHome"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    commandHomeDevice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CommandHomeDevice"];
+            };
+        };
+        responses: {
+            /** @description Done, or why it was not in `problem` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Commanded"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listHomeDevices: {
+        parameters: {
+            query?: {
+                /** @description The ids of the devices, separated by commas, in the order they come back. Without it, all of them by their names. */
+                devices?: string | null;
+                /** @description With those that are hidden, for who manages the home. */
+                all?: boolean;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HomeDevices"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    arrangeHomeDevice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HomeArrangement"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addHomeHub: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewHub"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConnectedHome"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    removeHomeHub: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                number: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    leaveHome: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description It is theirs, or open to a whole space */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listHomeShares: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HomeShares"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    shareHome: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HomeShareRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HomeShares"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    stopSharingHome: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                share_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

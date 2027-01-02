@@ -106,7 +106,7 @@ the widget from there. On a phone, press the eye of a widget.
 | 3D object | A `.glb` or `.stl` model of your files, or a scene that Bragnan made, to turn around: see [below](#a-3d-object) |
 | News | The last articles of the sites you choose, in one list: see [below](#news) |
 | Text kept up to date | Words that Bragnan writes again as often as you say, within what you let it cost: see [below](#a-text-kept-up-to-date) |
-| Connected home | The lights, the shutters, the heating and the sensors of your Home Assistant, with their buttons: see [below](#a-connected-home) |
+| Connected home | The lights, the shutters, the heating and the sensors of your home, with their buttons: see [below](#a-connected-home) |
 | Website | The page of another site, inside yours: see [below](#a-site-or-your-own-code) |
 | HTML | Code you write, or the code a site gives to paste: see [below](#a-site-or-your-own-code) |
 | Spending | What the models cost this month, and how close your limits are |
@@ -294,18 +294,12 @@ Type the address of each site, up to 12: the home page of a newspaper or of a bl
 
 ### A connected home
 
-Your lights, sockets, shutters, locks, heating, music, scenes and sensors, on a page, if you have [Home Assistant](https://www.home-assistant.io/).
-
-1. In **My Bragnan → APIs**, connect **Home Assistant**: its address, and a key that you make in your profile there. The key stays in your vault.
-2. To command your devices from your pages, and not only see them, let this connection change things.
-3. On a page, add **Connected home** and choose up to 30 devices. They keep the names they have in Home Assistant, in the order you choose them.
-
-What you can do with it:
+Your lights, sockets, shutters, locks, heating, music, scenes and sensors, on a page. Connect your home once, in [Home](home.md), then add **Connected home** and choose up to 30 devices, in the order you want.
 
 - **Press a light, a socket, a lock or a scene** to use it. A slider sets how bright a light is or how far a shutter is open, and two buttons set the heating.
-- **Unlocking, and opening a garage, a door or a gate, asks you first**, every time. A lock that wants a code is commanded in Home Assistant.
+- **Unlocking, and opening a garage, a door or a gate, asks you first**, every time.
 - **Nothing happens without a press.** Bragnan never commands a device by itself from a page.
-- **Only you see your home.** On a page you share, the others read that these devices are somebody else's.
+- **Only those your home is open to see it.** On a page you share, the others read that this home is not open to them.
 
 The widget looks at your home every few seconds while the page is open, and not at all otherwise.
 

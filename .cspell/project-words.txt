@@ -730,6 +730,7 @@ slidenum
 slock
 smtppro
 SMTPS
+Sonos
 soundcloud
 SPDY
 splitn

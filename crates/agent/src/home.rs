@@ -1,16 +1,21 @@
-//! The devices of a home, on the pages people arrange (ADR-0306): their lights, their shutters, their heating, as their own
-//! Home Assistant knows them.
+//! The devices of a home (ADR-0306, ADR-0309): their lights, their shutters, their heating, as the systems of that home know
+//! them.
 //!
 //! - It is read and commanded through the connection that a person made in their APIs, with their key, which never leaves the
-//!   server. Somebody else who sees the page reads nothing of that home.
+//!   server. Somebody else sees or commands a home only once they were let in (`bragnan_homes`).
 //! - A device is commanded when a person presses, never by itself nor by the assistant from here: what the assistant does goes
 //!   through its tools, which ask. A connection that only reads commands nothing.
 //! - What can be asked is a short list, for the kinds of devices that are known: never any other service of Home Assistant.
+
+use std::collections::HashMap;
+use std::sync::{Arc, LazyLock, Mutex, PoisonError};
+use std::time::{Duration, Instant};
 
 use bragnan_apis::Setup;
 use bragnan_apis::store::{self, Connection};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, db_err};
+use bragnan_homes::{self as homes, Arranged, Hub, Role};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use utoipa::ToSchema;
@@ -25,6 +30,19 @@ const SERVICE: &str = "homeassistant";
 
 /// A home of thousands of entities says more than what is read of another API.
 const MOST_BYTES: usize = 8 * 1024 * 1024;
+/// A system that does not answer does not keep the others of its home waiting.
+const PATIENCE: Duration = Duration::from_secs(12);
+
+/// The rooms of Home Assistant, which its states do not tell: `[["Kitchen", ["light.kitchen"]]]`.
+const ROOMS: &str = "[{% for a in areas() %}{{ [area_name(a), area_entities(a)] | tojson }}{{ ',' if not loop.last }}{% endfor %}]";
+/// A device seldom changes room, and the question is a heavy one for a small computer.
+const ROOMS_KEPT: Duration = Duration::from_secs(600);
+/// Systems whose rooms are remembered.
+const MOST_ROOMS: usize = 500;
+
+/// The room of each device of a system.
+type Rooms = Arc<HashMap<String, String>>;
+static KNOWN_ROOMS: LazyLock<Mutex<HashMap<Uuid, (Instant, Rooms)>>> = LazyLock::new(Mutex::default);
 
 /// What a device is: the domain of its entity. What is not here is not shown.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
@@ -104,8 +122,16 @@ pub struct Device {
     /// `light.kitchen`
     pub id: String,
     pub kind: Kind,
-    /// The name it has in Home Assistant.
+    /// The name it has in its system, or the one it was given in its home.
     pub name: String,
+    /// Where it is, for a device of a home that says it.
+    pub room: Option<String>,
+    /// How its system calls it, when its home gave it another name.
+    pub own_name: Option<String>,
+    /// Where its system says it is, when its home says where: empty when its system says nothing of it.
+    pub own_room: Option<String>,
+    /// Only who arranges the home sees it.
+    pub hidden: bool,
     /// As Home Assistant says it: `on`, `closing`, `21.4`, `unavailable`.
     pub state: String,
     pub unit: Option<String>,
@@ -135,6 +161,24 @@ pub struct Home {
     pub commands: bool,
     /// Why there is nothing: the codes of `LiveView`, or `not_a_home`.
     pub problem: Option<String>,
+}
+
+/// A system of a home, as it answered now.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, ToSchema)]
+pub struct HubState {
+    /// Its number in the home.
+    pub number: i16,
+    pub name: String,
+    /// Why nothing of it is shown: the codes of `LiveView`, or `not_a_home`.
+    pub problem: Option<String>,
+}
+
+/// What a home has now, all its systems together.
+#[derive(Debug, Clone, PartialEq, Serialize, ToSchema)]
+pub struct HomeDevices {
+    /// Their ids start with the number of their system: `1/light.kitchen`. What the caller can ask of each is in `can`.
+    pub devices: Vec<Device>,
+    pub hubs: Vec<HubState>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, ToSchema)]
@@ -256,6 +300,10 @@ impl Device {
         let of_heating = |key: &str| warms.then(|| number(key)).flatten();
         Some(Self {
             name: word("friendly_name").unwrap_or_else(|| id.to_owned()),
+            room: None,
+            own_name: None,
+            own_room: None,
+            hidden: false,
             unit: word(if warms {
                 "temperature_unit"
             } else {
@@ -276,6 +324,40 @@ impl Device {
             state: now,
         })
     }
+
+    /// As a home shows it: with its room, and what was said of it there.
+    fn placed(mut self, hub: i16, rooms: &Rooms, said: &HashMap<&str, &Arranged>, commands: bool) -> Self {
+        self.room = rooms.get(&self.id).cloned();
+        self.id = format!("{hub}/{}", self.id);
+        if let Some(said) = said.get(self.id.as_str()) {
+            if let Some(name) = &said.name {
+                self.own_name = Some(std::mem::replace(&mut self.name, name.clone()));
+            }
+            if let Some(room) = &said.room {
+                self.own_room = Some(self.room.replace(room.clone()).unwrap_or_default());
+            }
+            self.hidden = said.hidden;
+        }
+        if !commands {
+            self.can.clear();
+        }
+        self
+    }
+}
+
+/// The room of each device, from what Home Assistant says of its areas.
+fn rooms_in(areas: &Value) -> HashMap<String, String> {
+    let mut all = HashMap::new();
+    for area in areas.as_array().into_iter().flatten() {
+        let Some(name) = area[0].as_str().map(str::trim).filter(|n| !n.is_empty()) else {
+            continue;
+        };
+        let name: String = name.chars().take(80).collect();
+        for id in area[1].as_array().into_iter().flatten().filter_map(Value::as_str) {
+            all.insert(id.to_owned(), name.clone());
+        }
+    }
+    all
 }
 
 /// The service of Home Assistant that does it, and what it is given. Nothing when such a device does not do that.
@@ -332,7 +414,7 @@ fn call(id: &str, action: Action, value: Option<f64>) -> Result<(String, Value),
 }
 
 /// A connection to the ready-made Home Assistant.
-fn is_home(c: &Connection) -> bool {
+pub fn is_home(c: &Connection) -> bool {
     matches!(c.setup.as_ref().map(|s| &s.0), Some(Setup::Service { service, .. }) if service == SERVICE)
 }
 
@@ -398,17 +480,29 @@ impl Live<'_> {
         action: Action,
         value: Option<f64>,
     ) -> Result<Commanded, Error> {
+        self.asked_of(*self, connection, device, action, value).await
+    }
+
+    /// The same, through the connection of `owner`: who let the caller in, or the caller.
+    async fn asked_of(
+        &self,
+        owner: Live<'_>,
+        connection: Uuid,
+        device: &str,
+        action: Action,
+        value: Option<f64>,
+    ) -> Result<Commanded, Error> {
         let (path, body) = call(device, action, value)?;
         let not = |problem: String, said: Option<String>| Commanded {
             problem: Some(problem),
             said,
         };
-        let c = match self.home_of(connection, &apis::WRITE_DEF).await? {
+        let c = match owner.home_of(connection, &apis::WRITE_DEF).await? {
             Ok(c) => c,
             Err(problem) => return Ok(not(problem, None)),
         };
         let told = json!({ "method": "POST", "path": path, "body": body });
-        let sent = self.sent(&c, &told).await?;
+        let sent = owner.sent(&c, &told).await?;
         let mut tx = self.db.scoped(self.scope).await?;
         let entry = AuditEntry {
             tenant_id: Some(self.scope.tenant_id),
@@ -428,6 +522,132 @@ impl Live<'_> {
             Ok(()) => Commanded::default(),
             Err((problem, said)) => not(problem, said),
         })
+    }
+
+    /// What every system of a home says of its devices, for who may open it. With `only`, these ones, in this order; without
+    /// it, all of them by their names, and with `all` also those that are hidden, for who arranges them.
+    pub async fn devices(
+        &self,
+        home: Uuid,
+        only: Option<&[String]>,
+        all: bool,
+    ) -> Result<HomeDevices, Error> {
+        let mut tx = self.db.scoped(self.scope).await?;
+        let role = homes::role(&mut tx, home).await?;
+        let hubs = homes::hubs(&mut tx, home).await?;
+        let arranged = homes::arranged(&mut tx, home).await?;
+        tx.commit().await.map_err(db_err)?;
+        let said: HashMap<&str, &Arranged> = arranged.iter().map(|a| (a.device.as_str(), a)).collect();
+        // The systems that have none of them are not asked.
+        let wanted = |hub: &Hub| {
+            only.is_none_or(|ids| {
+                ids.iter()
+                    .any(|id| homes::device_of(id).is_some_and(|(n, _)| n == hub.number))
+            })
+        };
+        let asked = hubs.iter().filter(|h| wanted(h)).map(|hub| async move {
+            let owner = Live {
+                scope: hub.owner(self.scope.tenant_id),
+                ..*self
+            };
+            let read = async {
+                let read = owner.home(hub.connection_id, None).await?;
+                let rooms = match &read.devices {
+                    Some(_) => owner.rooms(hub.connection_id).await?,
+                    None => Rooms::default(),
+                };
+                Ok::<_, Error>((read, rooms))
+            };
+            match tokio::time::timeout(PATIENCE, read).await {
+                Ok(read) => read.map(|read| (hub, read)),
+                Err(_) => {
+                    let read = Home {
+                        problem: Some("unreachable".into()),
+                        ..Home::default()
+                    };
+                    Ok((hub, (read, Rooms::default())))
+                }
+            }
+        });
+        let mut devices = Vec::new();
+        let mut states = Vec::new();
+        for answer in futures_util::future::join_all(asked).await {
+            let (hub, (read, rooms)) = answer?;
+            let commands = read.commands && role >= Role::Command;
+            states.push(HubState {
+                number: hub.number,
+                name: hub.name.clone(),
+                problem: read.problem,
+            });
+            let placed = read.devices.unwrap_or_default().into_iter();
+            devices.extend(placed.map(|d| d.placed(hub.number, &rooms, &said, commands)));
+        }
+        let devices = match only {
+            Some(only) => {
+                let mut by_id: HashMap<String, Device> =
+                    devices.into_iter().map(|d| (d.id.clone(), d)).collect();
+                only.iter().filter_map(|id| by_id.remove(id)).collect()
+            }
+            None => {
+                devices.retain(|d| !d.hidden || (all && role >= Role::Manage));
+                devices.sort_by_cached_key(|d| d.name.to_lowercase());
+                devices
+            }
+        };
+        Ok(HomeDevices {
+            devices,
+            hubs: states,
+        })
+    }
+
+    /// Asks a device of a home for something, for who may command it: what they press is their agreement.
+    pub async fn command_device(
+        &self,
+        home: Uuid,
+        device: &str,
+        action: Action,
+        value: Option<f64>,
+    ) -> Result<Commanded, Error> {
+        let (number, own) = homes::device_of(device).ok_or_else(|| Error::field("device", "invalid"))?;
+        let mut tx = self.db.scoped(self.scope).await?;
+        homes::at_least(&mut tx, home, Role::Command).await?;
+        let hubs = homes::hubs(&mut tx, home).await?;
+        tx.commit().await.map_err(db_err)?;
+        let hub = hubs
+            .iter()
+            .find(|h| h.number == number)
+            .ok_or_else(|| Error::field("device", "invalid"))?;
+        let owner = Live {
+            scope: hub.owner(self.scope.tenant_id),
+            ..*self
+        };
+        self.asked_of(owner, hub.connection_id, own, action, value).await
+    }
+
+    /// The rooms of a system; none when it does not tell them, which only a key of an administrator of Home Assistant reads.
+    async fn rooms(&self, connection: Uuid) -> Result<Rooms, Error> {
+        let fresh = |kept: &(Instant, Rooms)| kept.0.elapsed() < ROOMS_KEPT;
+        {
+            let known = KNOWN_ROOMS.lock().unwrap_or_else(PoisonError::into_inner);
+            if let Some(kept) = known.get(&connection).filter(|k| fresh(k)) {
+                return Ok(kept.1.clone());
+            }
+        }
+        let Ok(c) = self.home_of(connection, &apis::READ_DEF).await? else {
+            return Ok(Rooms::default());
+        };
+        let told = json!({ "method": "POST", "path": "/template", "body": { "template": ROOMS } });
+        let read = self.asked_up_to(&c, &told, "POST /template", MOST_BYTES).await?;
+        let rooms = Arc::new(read.map(|areas| rooms_in(&areas)).unwrap_or_default());
+        let mut known = KNOWN_ROOMS.lock().unwrap_or_else(PoisonError::into_inner);
+        if known.len() >= MOST_ROOMS {
+            known.retain(|_, k| fresh(k));
+            if known.len() >= MOST_ROOMS {
+                known.clear();
+            }
+        }
+        known.insert(connection, (Instant::now(), rooms.clone()));
+        Ok(rooms)
     }
 }
 
@@ -530,6 +750,46 @@ mod tests {
         ];
         let two: Vec<String> = chosen(&states(), Some(&two)).into_iter().map(|d| d.id).collect();
         assert_eq!(two, ["scene.evening", "light.cellar"]);
+    }
+
+    #[test]
+    fn a_home_says_where_a_device_is_and_how_it_is_called_there() {
+        let rooms: Rooms = Arc::new(rooms_in(&json!([
+            ["Kitchen", ["light.kitchen", "sensor.outside"]],
+            [" ", ["light.cellar"]],
+            [null, ["lock.front"]],
+            "nonsense"
+        ])));
+        assert_eq!(rooms.len(), 2);
+        let arranged = [
+            Arranged {
+                device: "2/light.kitchen".into(),
+                name: Some("Worktop".into()),
+                room: Some("Downstairs".into()),
+                hidden: true,
+            },
+            // The same id in another system.
+            Arranged {
+                device: "1/light.kitchen".into(),
+                name: Some("Another".into()),
+                ..Arranged::default()
+            },
+        ];
+        let said: HashMap<&str, &Arranged> = arranged.iter().map(|a| (a.device.as_str(), a)).collect();
+        let worktop = one("light.kitchen").placed(2, &rooms, &said, true);
+        assert_eq!(
+            (worktop.id.as_str(), worktop.name.as_str()),
+            ("2/light.kitchen", "Worktop")
+        );
+        assert_eq!(worktop.own_name.as_deref(), Some("Kitchen"));
+        assert_eq!(
+            (worktop.room.as_deref(), worktop.own_room.as_deref()),
+            (Some("Downstairs"), Some("Kitchen"))
+        );
+        assert!(worktop.hidden && !worktop.can.is_empty());
+        // Somebody who may only look is offered nothing to press.
+        let cellar = one("light.cellar").placed(2, &rooms, &said, false);
+        assert_eq!((cellar.room, cellar.own_name, cellar.can.len()), (None, None, 0));
     }
 
     #[test]

@@ -1,6 +1,7 @@
 {
   "open_link": "Bragnan'ı Aç: {url}",
   "page_shared": "{name} bu sayfayı sizinle paylaştı.",
+  "home_shared": "{name} sizi bu eve kabul etti.",
   "space_invited": "{name} sizi {space} alanına davet ediyor",
   "space_invited_body": "Bu paylaşılan alana katılmayı kabul edin veya reddedin. Yanıt verene kadar hiçbir şey değişmez.",
   "space_answered": "{name} sordu: {asked}",

@@ -1,5 +1,5 @@
 {
-  "about": "What can be turned on or off on an instance (ADR-0157), in the order people read it. `name` and `about` are what the terminal and the installer show, in English; the web app has them in every language, and a test compares the names. Read by crates/core/src/features.rs, the web app and, compared by a test, the installer. `switch` says what turns it on: `own` (the setting `feature_<id>`, with its `default`), `setting` (another setting that is on or off), `sandbox` (a switch of the code sandbox), or `elsewhere` (it is set up, on the screen of `section`). `sensitive`: it opens a way in or lets something out, and it is accepted on its screen only. `experimental`: it could not be tried for real by those who made it. `tools`: what the assistant has only while it is on. `paths`: the addresses of the API where nothing is added or changed while it is off; reading and removing always work (ADR-0238). `menus`: it has screens in the menus of each person, who may hide them.",
+  "about": "What can be turned on or off on an instance (ADR-0157), in the order people read it. `name` and `about` are what the terminal and the installer show, in English; the web app has them in every language, and a test compares the names. Read by crates/core/src/features.rs, the web app and, compared by a test, the installer. `switch` says what turns it on: `own` (the setting `feature_<id>`, with its `default`), `setting` (another setting that is on or off), `sandbox` (a switch of the code sandbox), or `elsewhere` (it is set up, on the screen of `section`). `sensitive`: it opens a way in or lets something out, and it is accepted on its screen only. `experimental`: it could not be tried for real by those who made it. `tools`: what the assistant has only while it is on. `paths`: the addresses of the API where nothing is added or changed while it is off; reading and removing always work (ADR-0238). `menus`: it has screens in the menus of each person, who may hide them. `hidden`: with `menus`, those screens are out of the menus until the person shows them.",
   "features": [
     {
       "id": "web_search",
@@ -408,6 +408,18 @@
       "switch": "own",
       "default": true,
       "section": "features"
+    },
+    {
+      "id": "home",
+      "name": "Home",
+      "about": "People connect the systems of their home, such as Home Assistant, see and command its devices, and let others in",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features",
+      "menus": true,
+      "hidden": true,
+      "paths": ["/homes"]
     },
     {
       "id": "weather",

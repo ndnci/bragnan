@@ -38,6 +38,8 @@ export function subjectOf(route: Route): Subject | null {
     case "skills":
       if (route.view === "catalog" && route.entry) return { kind: "catalog_skill", id: route.entry };
       return route.skill ? { kind: "skill", id: route.skill } : null;
+    case "home":
+      return route.home ? { kind: "home", id: route.home } : null;
     case "health":
       return { kind: "health" };
     case "account":

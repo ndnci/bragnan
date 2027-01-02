@@ -6,7 +6,7 @@ import { COLUMNS, samePlaces, type Place } from "@bragnan/client/grid";
 import { ticked } from "@bragnan/client/habits";
 import { lineOf, turnNow, type PagePeople, type PagePerson } from "@bragnan/client/turns";
 import { LISBON, READ_SITES, SIGHTS } from "./around";
-import { HOME_ASSISTANT, SHOWN } from "./home";
+import { SHOWN } from "./home";
 import { isItem, type Item } from "./contract";
 import { LEAVES_IN } from "./life";
 import type { State } from "./state";
@@ -36,8 +36,10 @@ export const HOUSE = {
   workspace_id: "018f0000-0000-7000-8000-00000000a003",
   name: "Our house",
 };
+/** The home that the page of the morning shows (`homes.ts`). */
+export const OUR_HOME = "018f0000-0000-7000-8000-00000000b001";
 /** How those two look, everywhere the demo shows them. */
-const FACES: Record<string, string> = { [NORA.user_id]: "f2", [ELIAS.user_id]: "m3" };
+export const FACES: Record<string, string> = { [NORA.user_id]: "f2", [ELIAS.user_id]: "m3" };
 const OTHERS = [HOUSE, ELIAS, NORA];
 
 /** The domain an administrator kept for a page, and which one is there. */
@@ -422,7 +424,7 @@ export class DemoPages {
     this.add(page, {
       kind: "devices",
       title: "At home",
-      config: { connection_id: this.values.connect(HOME_ASSISTANT), devices: SHOWN },
+      config: { home_id: OUR_HOME, devices: SHOWN },
     });
     this.add(page, { kind: "written", config: { automation_id: this.kept() } });
     this.place(page, [

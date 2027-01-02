@@ -282,6 +282,19 @@
     "hallway": "Hallway light",
     "washing": "Washing machine",
     "window": "Kitchen window",
-    "power": "Power used now"
+    "power": "Power used now",
+    "living": "Living room",
+    "kitchen": "Kitchen",
+    "bedroom": "Bedroom",
+    "hall": "Hallway",
+    "bedside": "Bedside lamp",
+    "worktop": "Worktop",
+    "windowBattery": "Battery of the window",
+    "watering": "Watering",
+    "terrace": "Terrace lights",
+    "stove": "Stove",
+    "porch": "Porch",
+    "shed": "Garden shed",
+    "cabin": "Nora’s cabin"
   }
 }

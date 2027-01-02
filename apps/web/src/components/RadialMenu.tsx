@@ -9,8 +9,8 @@ import { useUi } from "@/lib/store";
 
 /** One turn of the hand, opening or closing (milliseconds). */
 const TURN_MS = 380;
-/** Room one item needs on the circle: its 72 pixels and a gap (below 640 px wide, smaller items). */
-const ITEM = 74;
+/** Room one item needs on the circle: its width (below 640 px wide, smaller items). */
+const ITEM = 72;
 const ITEM_SMALL = 58;
 
 /**
@@ -168,7 +168,9 @@ export function RadialMenu({
             <span className="grid h-[43px] w-[43px] place-items-center rounded-[15px] border border-line bg-surface shadow-sm transition-colors group-hover:border-accent group-focus-visible:border-accent group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-accent max-sm:h-[33px] max-sm:w-[33px] max-sm:rounded-xl">
               <Icon size={20} stroke={1.55} aria-hidden="true" />
             </span>
-            <span className="orbit-label text-[11px] font-medium max-sm:text-[9px]">{label}</span>
+            <span className="orbit-label text-[11px] leading-tight font-medium max-sm:text-[9px]">
+              {label}
+            </span>
           </button>
         );
       })}

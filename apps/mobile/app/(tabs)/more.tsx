@@ -25,6 +25,7 @@ export default function More() {
   const tg = useTranslations("shared.pages");
   const te = useTranslations("shared.serverTerminal");
   const tq = useTranslations("shared.spaces");
+  const th = useTranslations("shared.homes");
   const theme = useTheme();
   const router = useRouter();
   const api = useApi();
@@ -44,6 +45,10 @@ export default function More() {
     // An older instance has none, and an administrator can turn them off.
     ...(me.data?.features?.includes("tables") && !hidden.includes("tables")
       ? [{ icon: "table" as const, label: tt("title"), go: () => router.push("/tables") }]
+      : []),
+    // Out of the menus until the person shows it, in their features.
+    ...(me.data?.features?.includes("home") && !hidden.includes("home")
+      ? [{ icon: "home" as const, label: th("title"), go: () => router.push("/home") }]
       : []),
     { icon: "memory", label: tm("title"), go: () => router.push("/memory") },
     ...(me.data?.features?.includes("interpreter") && !hidden.includes("interpreter")

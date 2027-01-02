@@ -22,6 +22,7 @@ describe("what a place shows", () => {
       "training",
       "teaching",
       "robot",
+      "home",
     ]) {
       expect(openSubject({ kind, id: ID }), kind).toBe(true);
       expect(subjectOf(useUi.getState().route), kind).toEqual({ kind, id: ID });
@@ -33,7 +34,7 @@ describe("what a place shows", () => {
   });
 
   it("is nothing on a list", () => {
-    for (const panel of ["tasks", "files", "automations", "apps", "skills", "memory"] as const) {
+    for (const panel of ["tasks", "files", "automations", "apps", "skills", "memory", "home"] as const) {
       useUi.getState().openPanel(panel);
       expect(subjectOf(useUi.getState().route), panel).toBeNull();
     }

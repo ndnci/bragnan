@@ -917,6 +917,24 @@ pub fn router(state: AppState) -> Router {
         .route("/framing", get(routes::framing::get))
         .route("/news", get(routes::news::get))
         .route("/home/{id}", get(routes::home::get))
+        .route("/homes", get(routes::homes::list).post(routes::homes::create))
+        .route(
+            "/homes/{id}",
+            axum::routing::patch(routes::homes::rename).delete(routes::homes::delete),
+        )
+        .route("/homes/{id}/hubs", post(routes::homes::add_hub))
+        .route("/homes/{id}/hubs/{number}", delete(routes::homes::remove_hub))
+        .route(
+            "/homes/{id}/shares",
+            get(routes::homes::shares).put(routes::homes::share),
+        )
+        .route("/homes/{id}/shares/{share_id}", delete(routes::homes::stop))
+        .route("/homes/{id}/mine", delete(routes::homes::leave))
+        .route(
+            "/homes/{id}/devices",
+            get(routes::homes::devices).put(routes::homes::arrange),
+        )
+        .route("/homes/{id}/command", post(routes::homes::command))
         .route("/kept-texts", post(routes::kept::create))
         .route(
             "/kept-texts/{id}",

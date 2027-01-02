@@ -140,6 +140,10 @@
         "label": "Otomasyonlar",
         "description": "Tekrarlayan ve olay odaklı işler"
       },
+      "home": {
+        "label": "Ev",
+        "description": "Işıklarınız, panjurlarınız, ısıtmanız ve sensörleriniz, oda oda"
+      },
       "stats": {
         "label": "İstatistikler",
         "description": "Kullanım, bütçeler ve kaynaklar"
@@ -3175,7 +3179,7 @@
         "misfit": "{api} yanıtı buraya uymuyor.",
         "way_out": "API'ler için seçilen internet çıkışı hiçbir şeyi geçirmedi. İnternet çıkışları bölümünde kontrol edin veya kapatın.",
         "address_refused": "Bu API, sunucunun adresini reddediyor. Bir internet çıkışı yardımcı olabilir: İnternet çıkışları bölümünde API'ler için bir tane seçin.",
-        "not_a_home": "{api} bir Home Assistant değil."
+        "not_a_home": "{api} bir evin sistemi değil."
       }
     },
     "media": {
@@ -5048,6 +5052,9 @@
       },
       "turn": {
         "yours": "Sıra sizde"
+      },
+      "home": {
+        "shared": "Size açılmış bir ev"
       }
     },
     "allRead": "Her şeyi okudunuz.",
@@ -9688,6 +9695,105 @@
       "vikunja": "Görevler, projeler ve etiketler.",
       "x": "Kendi hesabınızla gönderiler, yanıtlar, beğeniler ve yer işaretleri.",
       "zendesk": "Biletler, kullanıcılar ve makaleler."
+    }
+  },
+  "homes": {
+    "which": "Ev",
+    "of": "{name} adlı kişinin evi",
+    "another": "Başka bir ev",
+    "first": "Ev",
+    "notOpen": "Bu ev artık size açık değil.",
+    "empty": {
+      "title": "Evinizi bağlayın",
+      "body": "Işıklarınız, panjurlarınız, ısıtmanız, kilitleriniz ve sensörleriniz, oda oda: nasıl olduklarını görürsünüz ve onları buradan, sayfalarınızdan ve sohbetlerinizde yönetirsiniz. Sonra birlikte yaşadığınız kişileri de içeri alın.",
+      "connect": "Evimi bağla",
+      "others": "Apple Home veya Google Home'da (Philips Hue, Sonos, Matter…) yönettiğiniz şeyler Home Assistant'a eklenebilir: Bragnan bunları orada kendiliğinden bulur."
+    },
+    "arrange": "Düzenle",
+    "arranged": "Tamam",
+    "arranging": "Adını veya odasını değiştirmek ya da gizlemek için bir cihaza basın. Kendi sisteminde hiçbir şey değişmez.",
+    "noSystem": "Bu eve henüz bir sistem bağlı değil. Bir sistem bağlayın: cihazları burada kendiliğinden görünür.",
+    "noSystemSeen": "Bu eve henüz bir sistem bağlı değil. Onu yöneten kişi bir sistem bağlayabilir.",
+    "search": "Bir cihaz veya oda arayın",
+    "noMatch": "Bu ada sahip bir cihaz yok.",
+    "noDevice": "Bu evde henüz gösterilecek bir cihaz yok.",
+    "onlySee": "Bu evi görürsünüz, ancak yönetmezsiniz. Onu yöneten kişi bunu değiştirebilir.",
+    "onTheWeb": "Web'e bağlı bir sistem vardır; adresini ve anahtarını girersiniz. Ardından ev burada da açılır.",
+    "noRoom": "Hiçbir odada değil",
+    "lit": "{count, plural, one {# ışık açık} other {# ışık açık}}",
+    "moreSensors": "{count, plural, one {# diğer sensör} other {# diğer sensör}}",
+    "device": {
+      "open": "{name} cihazını düzenle",
+      "hidden": "Gizli",
+      "name": "Ad",
+      "nameAbout": "Boş bırakılırsa, kendi sistemindeki adı: {name}.",
+      "room": "Oda",
+      "roomChoose": "Bir oda seçin veya yeni bir oda yazın",
+      "roomAbout": "Boş bırakılırsa, kendi sisteminin söylediği oda: {room}.",
+      "roomNone": "Kendi sistemi bir oda belirtmiyor.",
+      "newRoom": "Yeni bir oda",
+      "shown": "Bu evde gösteriliyor",
+      "shownAbout": "Gizliyse, yalnızca evi yönetenler onu düzenleyerek bulabilir."
+    },
+    "connect": {
+      "open": "Bir sistem bağla",
+      "title": "“{name}” evine bir sistem ekleyin",
+      "first": "Evinizi bağlayın",
+      "system": "{name} bağla",
+      "yours": "Zaten sizin tarafınızdan bağlandı",
+      "put": "Ekle",
+      "putName": "{name} sistemini bu eve ekle",
+      "new": "Bir tane daha",
+      "systems": {
+        "homeassistant": "Adresi ve oradaki profilinizde oluşturduğunuz bir anahtar. Bildiği tüm cihazları kendiliğinden bulur."
+      },
+      "others": "Her cihaz adı ve odasıyla kendiliğinden gelir; yarın oraya eklediğiniz cihaz da öyle. Hiçbir sistemin bilmediği şeyler sistemin kendisinde eklenir.",
+      "changes": "Cihazlara kumanda edin: açın, kapatın, ısıtın. Kapalıyken bu ev yalnızca cihazların nasıl olduğunu gösterir. Asistanınız bir şeye kumanda etmeden önce size sorar."
+    },
+    "settings": {
+      "open": "Ayarlar",
+      "title": "“{name}” evinin ayarları",
+      "systems": "Sistemler",
+      "people": "Kişiler",
+      "home": "Bu ev",
+      "systemsAbout": "Bir ev birden fazla sistem barındırabilir. Her biri, onu bağlayan kişinin anahtarıyla sorgulanır; bu anahtarı başka kimse görmez.",
+      "byYou": "Sizin bağladığınız",
+      "by": "{name} tarafından bağlandı",
+      "reads": "Yalnızca gösterilir",
+      "readsAbout": "Bu bağlantı yalnızca okur: bu sistemde hiçbir şeye komut verilemez. Onu bağlayan kişi, kendi API'lerinde onun değişiklik yapmasına izin verebilir.",
+      "connection": "Bağlantı",
+      "remove": "{name} bağlantısını kaldır",
+      "add": "Bir sistem bağla",
+      "of": "Bu ev {name} kişisine aittir.",
+      "name": "Evin adı",
+      "nameExample": "Göl evi",
+      "sameName": "Bu zaten onun adı.",
+      "delete": "Bu evi sil",
+      "deleteAbout": "Artık kimse açmıyor. Sistemleri, onları bağlayan kişilere bağlı kalır ve gerçek evinizde hiçbir şey değişmez.",
+      "leave": "Bu evden ayrıl",
+      "leaveAbout": "Listenizden çıkar ve ona bağladığınız sistemler sizinle birlikte ayrılır.",
+      "new": "Başka bir ev",
+      "create": "Evi oluştur"
+    },
+    "people": {
+      "about": "Bu evi kendi evlerinin yanında bulurlar. Anahtarları kimse görmez: komut verdikleri şeyler buraya bağlı sistemler üzerinden geçer.",
+      "letIn": "İçeri al",
+      "alone": "Bir ev, paylaştığınız alanların kişilerine açılır. Önce bir alan oluşturun ve birini davet edin.",
+      "open": "Bu evi kim açar"
+    },
+    "roles": {
+      "see": {
+        "name": "Gör",
+        "about": "Cihazların durumunu görürler ve hiçbir şeye komut veremezler."
+      },
+      "command": {
+        "name": "Kumanda",
+        "about": "Ayrıca cihazları açar, kapatır, ısıtır ve kilitler."
+      },
+      "manage": {
+        "name": "Yönet",
+        "about": "Ayrıca sistem bağlar, cihazları düzenler ve insanları içeri alır."
+      }
     }
   },
   "proposals": {
@@ -15514,6 +15620,12 @@
         "value_on": "Açık: yerler bulunur ve sokaklı bir haritada gösterilir",
         "value_off": "Kapalı: bu hizmetlerden hiçbir şey istenmez ve harita bir çizimdir"
       },
+      "feature_home": {
+        "name": "Ev",
+        "about": "İnsanlar evlerinin sistemini (Home Assistant) bağlar, cihazlarını oda oda görür, komut verir ve birlikte yaşadıkları kişileri içeri alır. Ekran, her kişi bunu Bragnan'ım bölümünde gösterene kadar menünün dışında bekler. Bu sunucu her evi, onu bağlayan kişinin anahtarıyla çağırır. Kapatmak hiçbir şeyi silmez.",
+        "value_on": "Açık: herkes bir ev bağlayabilir",
+        "value_off": "Kapalı: evler korunur ve kimse onları açamaz"
+      },
       "feature_tasks_alone": {
         "name": "Tek başına yapılan görevler",
         "about": "Asistan, insanların kendisine bıraktığı görevleri, her kişi için birer birer kendi kendine başlatır ve sonucu ne zaman okuyabileceklerini onlara söyler.",
@@ -17535,6 +17647,26 @@
       "title": "“{name}” açılsın mı?",
       "what": "Şimdi açılır ve biri kapatana kadar açık kalır.",
       "do": "Aç"
+    },
+    "home": {
+      "title": "“{name}” evi silinsin mi?",
+      "what": "Adlar, odalar ve içeri alınan kişiler kalıcı olarak silinir ve onu gösteren widget'ların gösterecek bir şeyi kalmaz. Gerçek evde hiçbir şey değişmez: sistemleri, onları bağlayan kişilere bağlı kalır.",
+      "do": "Sil"
+    },
+    "homeSystem": {
+      "title": "{name} bu evden kaldırılsın mı?",
+      "what": "Cihazları, burada verilen adlar ve odalarla birlikte bu evden ayrılır. Bağlantının kendisi, onu yapan kişinin API'lerinde kalır.",
+      "do": "Kaldır"
+    },
+    "homeShare": {
+      "title": "Bu ev {name} adlı kişiye kapatılsın mı?",
+      "what": "Evi görmeyi ve komut vermeyi hemen bırakırlar. Ona bağladıkları sistemler kendileriyle birlikte ayrılır.",
+      "do": "Kapat"
+    },
+    "homeLeave": {
+      "title": "“{name}” evinden ayrılmak istiyor musunuz?",
+      "what": "Ona bağladığınız sistemlerle birlikte listenizden çıkar. Onu yöneten kişi sizi yeniden içeri alabilir.",
+      "do": "Ayrıl"
     }
   },
   "brief": {
@@ -18010,6 +18142,16 @@
       "writeAgain": "Bragnan bu metni bir sonraki zamanından itibaren, aylık sınırı dahilinde yeniden yazar.",
       "turnQuiet": "Bragnan bu bileşende sıranız geldiğinde artık size haber vermez. Yine de katılırsınız ve diğerleri için hiçbir şey değişmez.",
       "turnTell": "Bragnan sıranız geldiğinde, bildirimlerinizin size ulaştığı yerde size haber verir."
+    },
+    "home": {
+      "connect": "Bragnan'ın bağlayabileceği sistemleri gösterir. Bir adres ve anahtar vermeden hiçbir şey bağlanmaz.",
+      "put": "Cihazları, onu açan herkes için hemen bu evde görünür.",
+      "arrange": "Cihazlara burada başka bir ad veya başka bir oda verir ve kimsenin ihtiyaç duymadığı cihazları gizler. Bu sırada bir cihaza basmak hiçbir komut göndermez.",
+      "arranged": "Eve geri döner: bir cihaza basmak ona yeniden komut verir.",
+      "settings": "Bu evin sistemleri, onu açan kişiler, adı.",
+      "connection": "API'lerinizi açar; burada anahtarı kontrol edersiniz veya komut vermesine izin verirsiniz.",
+      "remove": "Önce size sorar. Adları, odaları ve içeri alınan kişiler kalıcı olarak silinir.",
+      "leave": "Önce size sorar. Yöneticisi sizi tekrar içeri alabilir."
     },
     "tryWebhook": "Otomasyonu, hizmet yeni çağırmış gibi başlatır. Yaptığı şey gerçektir: bir mesaj gönderilir, bir isteğin bir bedeli vardır.",
     "letSignIn": "Bu beklemeyi sonlandırır: bir sonraki deneme hemen kabul edilir. Sayım sıfırdan yeniden başlar.",
@@ -19450,19 +19592,22 @@
       "devices": "Cihazlar",
       "devicesAbout": "Işıklar, prizler, panjurlar, kilitler, ısıtma, sahneler, sensörler: seçtiğiniz sırayla. Yalnızca bastığınızda komut verilir.",
       "devicesChoose": "Cihazları seç",
-      "devicesNone": "Home Assistant'ta bu adda bir cihaz yok.",
-      "none": "Önce Home Assistant'ınızı bağlayın: adresi ve oradaki profilinizde oluşturduğunuz bir anahtar. Anahtar kasanızda kalır.",
-      "connect": "Home Assistant'ı bağla",
-      "notYours": "Bunlar başkasının evinin cihazları: yalnızca bağlayan kişi görür.",
+      "devicesNone": "Bu ada sahip bir cihaz yok.",
+      "none": "Önce evinizi bağlayın: cihazları kendiliğinden buraya gelir.",
+      "connect": "Evimi bağla",
+      "notYours": "Bunlar başkasının evinin cihazlarıdır: yalnızca onu bağlayan kişi görür.",
+      "notOpen": "Bu ev size açık değil. Yöneticisi, ayarlarından sizi içeri alabilir.",
       "readOnly": "Home Assistant bağlantınız yalnızca okur: buradan hiçbir şeye komut verilemez.",
       "readOnlyFields": "Home Assistant bağlantınız yalnızca okur. Cihazlarınıza bir sayfadan komut vermek için API'lerinizde değişiklik yapmasına izin verin.",
       "allow": "Değişiklik yapmasına izin ver",
       "gone": "{count, plural, one {Home Assistant'ta artık bu cihaz yok:} other {Home Assistant'ta artık bu cihazlar yok:}}",
+      "goneFrom": "{count, plural, one {Bu widget'ın bir cihazı artık bu evde değil.} other {Bu widget'ın # cihazı artık bu evde değil.}}",
       "notDone": "{name} bunu yapmadı.",
       "code": "Bir kod istiyor: Home Assistant'ı kullanın",
       "now": "Şimdi {degrees}",
       "again": "Tekrar dene",
       "againAbout": "Home Assistant'ınıza hemen sorar.",
+      "againHome": "Bu evin sistemlerine hemen sorar.",
       "level": "{name} seviyesi",
       "warmer": "{name}: daha sıcak",
       "colder": "{name}: daha soğuk",

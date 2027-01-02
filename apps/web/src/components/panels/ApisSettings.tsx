@@ -67,7 +67,8 @@ import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
 type Texts = (typeof en)["apis"];
 
-const brandOf = (service: string | null | undefined): Brand | null =>
+/** The mark of a ready-made service. */
+export const brandOf = (service: string | null | undefined): Brand | null =>
   service && service in brandLogos ? (service as Brand) : null;
 
 /** The failures this screen explains itself; the others are said as everywhere else. */
@@ -637,13 +638,22 @@ function KeyPage({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
-function ChangesSwitch({ checked, onChange }: { checked: boolean; onChange: (on: boolean) => void }) {
+function ChangesSwitch({
+  checked,
+  about,
+  onChange,
+}: {
+  checked: boolean;
+  /** What it lets happen there, when it is not for the assistant alone. */
+  about?: string;
+  onChange: (on: boolean) => void;
+}) {
   const t = useTranslations("apis");
   return (
     <Switch
       color="accent"
       label={t("changes")}
-      description={t("changesHint")}
+      description={about ?? t("changesHint")}
       checked={checked}
       onChange={(e) => onChange(e.currentTarget.checked)}
     />
@@ -1002,10 +1012,13 @@ const firstAddress = (s: ApiService | undefined) => s?.default_address ?? s?.cho
 export function AddApi({
   opened,
   start,
+  only,
   onAdded,
   onClose,
 }: {
   opened: boolean;
+  /** Opened for the service of `start` and no other, from the screen that uses it: its title, and what changing means there. */
+  only?: { title: string; changes: string };
   /** What an app says of the API it needs (ADR-0139): only the key is left to give. */
   start?: { service?: string; setup?: ApiSetup; name: string; changes: boolean };
   onAdded?: (connection: ApiConnection) => void;
@@ -1043,7 +1056,7 @@ export function AddApi({
     <Modal
       opened={opened}
       onClose={close}
-      title={t("add")}
+      title={only?.title ?? t("add")}
       centered
       size="lg"
       closeButtonProps={{ "aria-label": tc("common.close") }}
@@ -1069,21 +1082,23 @@ export function AddApi({
           );
         }}
       >
-        <Select
-          label={t("service")}
-          placeholder={t("chooseService")}
-          data-autofocus
-          allowDeselect={false}
-          value={chosen}
-          error={errs.service}
-          onChange={(v) => {
-            setChosen(v);
-            setAddress(null);
-            setKey(noKey);
-            create.reset();
-          }}
-          data={options}
-        />
+        {!only && (
+          <Select
+            label={t("service")}
+            placeholder={t("chooseService")}
+            data-autofocus
+            allowDeselect={false}
+            value={chosen}
+            error={errs.service}
+            onChange={(v) => {
+              setChosen(v);
+              setAddress(null);
+              setKey(noKey);
+              create.reset();
+            }}
+            data={options}
+          />
+        )}
         {chosen && (
           <>
             {service ? (
@@ -1101,7 +1116,7 @@ export function AddApi({
               error={errs.name}
               onChange={(e) => setName(e.currentTarget.value)}
             />
-            <ChangesSwitch checked={changes} onChange={setChanges} />
+            <ChangesSwitch checked={changes} about={only?.changes} onChange={setChanges} />
             <div className="flex justify-end gap-2">
               <Button variant="default" onClick={close}>
                 {tc("common.cancel")}

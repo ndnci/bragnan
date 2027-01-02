@@ -23,6 +23,7 @@ bragnan-mail.workspace = true
 bragnan-bank.workspace = true
 bragnan-calendar.workspace = true
 bragnan-github.workspace = true
+bragnan-homes.workspace = true
 bragnan-addresses.workspace = true
 bragnan-channels.workspace = true
 bragnan-mcp.workspace = true

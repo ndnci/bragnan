@@ -20,12 +20,14 @@ describe("the menu around the sphere", () => {
   });
 
   it("is one list, with Administration for the roles that open some of it", () => {
-    const admin = menuFor({ role: { capabilities: ["audit"] }, features: ["tables"] }).map((m) => m.id);
+    const admin = menuFor({ role: { capabilities: ["audit"] }, features: ["tables", "home"] }).map(
+      (m) => m.id,
+    );
     expect(admin).toEqual(menuItems.map((m) => m.id));
     expect(admin[0]).toBe("activity");
     expect(admin.slice(-2)).toEqual(["account", "admin"]);
     expect(
-      menuFor({ role: { capabilities: ["ask", "write"] }, features: ["tables"] }).map((m) => m.id),
+      menuFor({ role: { capabilities: ["ask", "write"] }, features: ["tables", "home"] }).map((m) => m.id),
     ).toEqual(admin.slice(0, -1));
     expect(menuFor(null).map((m) => m.id)).not.toContain("admin");
     // A place of something this instance does not offer is not there at all.
@@ -48,7 +50,7 @@ describe("the menu around the sphere", () => {
     // Twelve items of 80 px: a chord of 2 r sin(15°) needs a radius of about 155 px.
     expect(ringFits(178, 12, 80)).toBe(true);
     // Every place of the menu, in a window 720 px high: 391 px are left there for its area (RadialMenu.tsx).
-    expect(ringFits(391 * 0.445, menuItems.length, 74)).toBe(true);
+    expect(ringFits(391 * 0.445, menuItems.length, 72)).toBe(true);
     expect(ringFits(98, 12, 80)).toBe(false);
     expect(ringFits(115, 12, 58)).toBe(true);
     expect(ringFits(10, 1, 80)).toBe(true);

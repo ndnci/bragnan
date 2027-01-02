@@ -282,6 +282,19 @@
     "hallway": "Eteisen valo",
     "washing": "Pesukone",
     "window": "Keittiön ikkuna",
-    "power": "Tämänhetkinen tehonkulutus"
+    "power": "Tämänhetkinen tehonkulutus",
+    "living": "Olohuone",
+    "kitchen": "Keittiö",
+    "bedroom": "Makuuhuone",
+    "hall": "Eteinen",
+    "bedside": "Yöpöytävalaisin",
+    "worktop": "Työtaso",
+    "windowBattery": "Ikkunan akku",
+    "watering": "Kastelu",
+    "terrace": "Terassivalot",
+    "stove": "Liesi",
+    "porch": "Kuisti",
+    "shed": "Puutarhavaja",
+    "cabin": "Noran mökki"
   }
 }

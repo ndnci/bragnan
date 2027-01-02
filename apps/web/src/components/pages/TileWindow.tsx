@@ -290,7 +290,7 @@ function TileForm({
     (kind === "site" && !frameAddress(config.url ?? "")) ||
     (kind === "news" && !config.feeds?.some((f) => feedAddress(f))) ||
     (kind === "space" && !config.space_id) ||
-    (kind === "devices" && !(config.connection_id && config.devices?.length)) ||
+    (kind === "devices" && !((config.home_id ?? config.connection_id) && config.devices?.length)) ||
     (kind === "written" &&
       !written.others &&
       (written.waiting || (written.mine ? !config.automation_id : !keptReady(written.draft)))) ||
@@ -345,6 +345,7 @@ function TileForm({
     "html",
     "feeds",
     "connection_id",
+    "home_id",
     "devices",
     "automation_id",
     "asks",

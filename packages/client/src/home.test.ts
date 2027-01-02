@@ -2,9 +2,13 @@ import { describe, expect, it } from "vitest";
 import {
   isActive,
   letsIn,
+  lit,
+  mayIn,
   pressed,
   pressOf,
   readAgainIn,
+  roomNames,
+  roomsOf,
   saidOf,
   warmer,
   withPressed,
@@ -19,6 +23,7 @@ const device = (more: Partial<HomeDevice>): HomeDevice => ({
   name: "Kitchen",
   state: "off",
   code: false,
+  hidden: false,
   can: ["on", "off", "level"],
   ...more,
 });
@@ -114,5 +119,47 @@ describe("the devices of a home", () => {
     );
     expect(say({ kind: "sensor", state: "sunny" })).toBe("sunny");
     expect(say({ kind: "scene", state: "unknown" })).toBe("");
+  });
+});
+
+describe("the rooms of a home", () => {
+  const all = [
+    device({ id: "1/light.lamp", name: "Lamp", room: "Living room", state: "on" }),
+    device({ id: "1/sensor.battery", kind: "sensor", class: "battery", name: "Battery", room: "Kitchen" }),
+    device({ id: "1/sensor.air", kind: "sensor", class: "temperature", name: "Air", room: "Kitchen" }),
+    device({ id: "1/light.worktop", name: "Worktop", room: "Kitchen" }),
+    device({ id: "2/scene.night", kind: "scene", name: "Good night", state: "unknown" }),
+    device({ id: "2/light.cafe", name: "Café", room: "Room 10" }),
+    device({ id: "2/light.old", name: "Old lamp", room: "Room 2" }),
+  ];
+  const said = (typed: string) =>
+    roomsOf(all, typed, "en").map((r) => [r.name, r.devices.map((d) => d.name), r.more.map((d) => d.name)]);
+
+  it("come in the order of their names, what is in none last, and what is pressed before what only says", () => {
+    expect(said("")).toEqual([
+      ["Kitchen", ["Worktop", "Air"], ["Battery"]],
+      ["Living room", ["Lamp"], []],
+      ["Room 2", ["Old lamp"], []],
+      ["Room 10", ["Café"], []],
+      [null, ["Good night"], []],
+    ]);
+  });
+
+  it("are searched by device and by room, without accents, and what is found is never put aside", () => {
+    expect(said("cafe")).toEqual([["Room 10", ["Café"], []]]);
+    expect(said("kitchen battery")).toEqual([["Kitchen", ["Battery"], []]]);
+    expect(said("nothing")).toEqual([]);
+  });
+
+  it("are named once, and say how many lights are on", () => {
+    expect(roomNames(all)).toHaveLength(4);
+    expect(lit(all)).toBe(1);
+  });
+
+  it("let do what a role has, and no more", () => {
+    expect(mayIn({ role: "see" }, "command")).toBe(false);
+    expect(mayIn({ role: "command" }, "command")).toBe(true);
+    expect(mayIn({ role: "manage" }, "own")).toBe(false);
+    expect(mayIn({ role: "own" }, "manage")).toBe(true);
   });
 });

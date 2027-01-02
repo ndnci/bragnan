@@ -7,17 +7,16 @@ use reqwest::Method;
 use serde_json::{Map, Value, json};
 
 use crate::ask;
+use crate::homes::{self, device_says, home_problem};
 use crate::show::{clean, short};
 use crate::things::{self, Out, pick, rows, tail, text, when};
 use bragnan_paired::http::{Client, part};
 
 const PAGES: &str = "/api/v1/pages";
 const VALUES: &str = "/api/v1/values";
-const HOME: &str = "/api/v1/home";
 const KEPT: &str = "/api/v1/kept-texts";
 const PUBLIC: &str = "/api/v1/me/public-pages";
 const DOMAINS: &str = "/api/v1/me/page-domains";
-const APIS: &str = "/api/v1/apis";
 
 fn at(id: &str) -> String {
     format!("{PAGES}/{}", part(id))
@@ -197,38 +196,6 @@ fn written_says(tile: &Value) -> String {
     }
 }
 
-/// What a device of a home is at: `on, 60 %`, `heat, 19.5 °C, set to 20 °C`.
-fn device_says(device: &Value) -> String {
-    let unit = text(device, "unit");
-    let with = |n: &Value| format!("{n} {unit}").trim_end().to_owned();
-    let state = text(device, "state").replace('_', " ");
-    let mut says = match text(device, "kind") {
-        // When it was last pressed says nothing of it.
-        "scene" | "button" if state != "unavailable" => vec!["ready".to_owned()],
-        "sensor" => vec![format!("{state} {unit}").trim_end().to_owned()],
-        _ => vec![state],
-    };
-    if device["level"].as_u64().is_some_and(|n| n > 0) {
-        says.push(format!("{} %", device["level"]));
-    }
-    if device["current"].is_number() {
-        says.push(with(&device["current"]));
-    }
-    if device["target"].is_number() {
-        says.push(format!("set to {}", with(&device["target"])));
-    }
-    says.join(", ")
-}
-
-/// Why a home says nothing.
-fn home_problem(code: &str) -> String {
-    match code {
-        "no_connection" => "the devices of somebody else's home".into(),
-        "unreachable" | "timeout" => "Home Assistant does not answer".into(),
-        other => format!("not read: {}", other.replace('_', " ")),
-    }
-}
-
 /// Today, where this computer is.
 fn today() -> String {
     jiff::Timestamp::now()
@@ -261,19 +228,13 @@ pub async fn show(client: &mut Client, said: &str, out: Out) -> Result<()> {
             };
         }
         if text(tile, "kind") == "devices" {
-            let of = &tile["config"];
-            let ids = rows(&of["devices"])
-                .iter()
-                .filter_map(Value::as_str)
-                .collect::<Vec<_>>()
-                .join(",");
-            tile["home"] = client
-                .get(&format!(
-                    "{HOME}/{}?devices={}",
-                    part(text(of, "connection_id")),
-                    part(&ids)
-                ))
-                .await?;
+            let of = tile["config"].clone();
+            // A home that is closed to them is not read: the rest of the page is.
+            tile["home"] = match homes::Place::of(&of).read(client, &of).await {
+                Ok(read) => read,
+                Err(_) if !text(&of, "home_id").is_empty() => json!({ "problem": "no_connection" }),
+                Err(e) => return Err(e),
+            };
         }
     }
     let table = rows(&page["tiles"])
@@ -314,7 +275,7 @@ async fn place(client: &mut Client, name: &str) -> Result<Value> {
 pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], out: Out) -> Result<()> {
     let page = one(client, said).await?;
     // Read once, for the names of its devices.
-    let mut home: Option<(String, Value)> = None;
+    let mut home: Option<(&str, String, Value)> = None;
     let mut tile = Map::from_iter([("kind".to_owned(), json!(kind))]);
     let mut config = Map::new();
     // A new text that is kept up to date, before the widget that shows it.
@@ -508,10 +469,12 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
             // A light of their home, by its name or as Home Assistant calls it (`light.kitchen`).
             "device" => {
                 if home.is_none() {
-                    home = Some(home_of(client).await?);
+                    home = Some(homes::to_choose(client).await?);
                 }
-                let Some((connection, all)) = &home else { continue };
-                config.insert("connection_id".into(), json!(connection));
+                let Some((field, place, all)) = &home else {
+                    continue;
+                };
+                config.insert((*field).into(), json!(place));
                 let id = pick(rows(&all["devices"]), value, "id", "name")?["id"].clone();
                 let devices = config.entry("devices").or_insert_with(|| json!([]));
                 if let Some(devices) = devices.as_array_mut() {
@@ -763,59 +726,6 @@ pub async fn turn(
     Ok(())
 }
 
-/// The Home Assistant they connected, and its devices.
-async fn home_of(client: &mut Client) -> Result<(String, Value)> {
-    let apis = client.get(APIS).await?;
-    let id = rows(&apis)
-        .iter()
-        .find(|a| text(&a["setup"], "service") == "homeassistant")
-        .map(|a| text(a, "id").to_owned())
-        .context("no Home Assistant is connected: connect it on the web, in My Bragnan, APIs")?;
-    let home = client.get(&format!("{HOME}/{}", part(&id))).await?;
-    let problem = text(&home, "problem");
-    ensure!(problem.is_empty(), "{}", home_problem(problem));
-    Ok((id, home))
-}
-
-/// What is asked of a device, as it is typed: `off`, `40%`, `20.5` degrees.
-fn command(said: &str) -> Result<Value> {
-    let said = said.trim();
-    if let Some(level) = said.strip_suffix('%') {
-        let level: u8 = level
-            .trim()
-            .parse()
-            .ok()
-            .filter(|n| *n <= 100)
-            .context("a level goes from 0% to 100%")?;
-        return Ok(json!({ "action": "level", "value": level }));
-    }
-    if let Ok(degrees) = said.parse::<f64>() {
-        ensure!(
-            degrees.is_finite(),
-            "a temperature is a number of degrees, such as 20.5"
-        );
-        return Ok(json!({ "action": "temperature", "value": degrees }));
-    }
-    ensure!(
-        [
-            "on", "off", "open", "close", "stop", "lock", "unlock", "run", "play", "pause"
-        ]
-        .contains(&said),
-        "“{}” is not something a device does: on, off, open, close, stop, lock, unlock, run, play, pause, a level \
-         such as 40% or degrees such as 20.5",
-        clean(said)
-    );
-    Ok(json!({ "action": said }))
-}
-
-/// What lets somebody in, which is asked first as on a page.
-fn lets_in(device: &Value, action: &str) -> bool {
-    action == "unlock"
-        || (text(device, "kind") == "cover"
-            && ["garage", "door", "gate"].contains(&text(device, "class"))
-            && matches!(action, "open" | "level"))
-}
-
 /// Commands a device that a widget shows, as a press on the page does.
 pub async fn press(
     client: &mut Client,
@@ -826,47 +736,15 @@ pub async fn press(
     yes: bool,
     out: Out,
 ) -> Result<()> {
-    let mut body = command(act)?;
     let page = one(client, said).await?;
     let tile = pick(rows(&page["tiles"]), tile, "id", "title")?;
     ensure!(
         text(tile, "kind") == "devices",
         "this widget shows no device of a home"
     );
-    let ids = rows(&tile["config"]["devices"])
-        .iter()
-        .filter_map(Value::as_str)
-        .collect::<Vec<_>>()
-        .join(",");
-    let at = format!("{HOME}/{}", part(text(&tile["config"], "connection_id")));
-    let home = client.get(&format!("{at}?devices={}", part(&ids))).await?;
-    let problem = text(&home, "problem");
-    ensure!(problem.is_empty(), "{}", home_problem(problem));
-    ensure!(
-        home["commands"] == true,
-        "your connection to Home Assistant only reads: let it change things on the web, in My Bragnan, APIs"
-    );
-    let device = pick(rows(&home["devices"]), device, "id", "name")?;
-    let name = clean(text(device, "name"));
-    if !yes && lets_in(device, text(&body, "action")) {
-        ensure!(
-            ask::sure(&format!("“{name}”: {act}? Whoever is there can come in."))?,
-            "nothing was done"
-        );
-    }
-    body["device"] = device["id"].clone();
-    let did = client.post(&format!("{at}/command"), &body).await?;
-    let problem = text(&did, "problem");
-    ensure!(
-        problem.is_empty(),
-        "“{name}” did not do it: {}",
-        match text(&did, "said") {
-            "" => home_problem(problem),
-            why => clean(why),
-        }
-    );
-    out.done(&did, &format!("“{name}”: {}.", clean(act.trim())));
-    Ok(())
+    let place = homes::Place::of(&tile["config"]);
+    let read = place.read(client, &tile["config"]).await?;
+    homes::act_on(client, &place, &read, device, act, yes, out).await
 }
 
 /// Ticks a line of a checklist or a habit, votes in a poll, or writes or takes away a line.
@@ -1302,7 +1180,7 @@ pub async fn delete(client: &mut Client, said: &str, yes: bool, out: Out) -> Res
 }
 
 /// People and spaces under one name for their id, whichever it is.
-fn who(all: &Value) -> Vec<Value> {
+pub fn who(all: &Value) -> Vec<Value> {
     rows(all)
         .iter()
         .map(|one| {
@@ -1549,20 +1427,6 @@ mod tests {
     }
 
     #[test]
-    fn what_is_asked_of_a_device_is_read_as_it_is_typed() {
-        for (typed, read) in [
-            ("off", json!({ "action": "off" })),
-            (" 40% ", json!({ "action": "level", "value": 40 })),
-            ("20.5", json!({ "action": "temperature", "value": 20.5 })),
-        ] {
-            assert_eq!(command(typed).ok(), Some(read), "{typed}");
-        }
-        for wrong in ["140%", "-1%", "explode", "", "inf"] {
-            assert!(command(wrong).is_err(), "{wrong}");
-        }
-    }
-
-    #[test]
     fn a_text_kept_up_to_date_needs_a_request_and_a_cap() {
         let of = |v: Value| v.as_object().cloned().unwrap_or_default();
         assert!(new_text(of(json!({ "monthly_budget_micros": 1 })), None).is_err());
@@ -1596,15 +1460,6 @@ mod tests {
             "News (being written)"
         );
         assert_eq!(holds(&tile(Value::Null)), "a text that only its owner reads");
-    }
-
-    #[test]
-    fn what_lets_somebody_in_is_asked_first() {
-        let cover = |class: &str| json!({ "kind": "cover", "class": class });
-        assert!(lets_in(&json!({ "kind": "lock" }), "unlock"));
-        assert!(lets_in(&cover("garage"), "open") && lets_in(&cover("gate"), "level"));
-        assert!(!lets_in(&json!({ "kind": "lock" }), "lock"));
-        assert!(!lets_in(&cover("shutter"), "open") && !lets_in(&cover("garage"), "close"));
     }
 
     #[test]

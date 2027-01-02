@@ -17,6 +17,8 @@ export const PANELS = [
   "tables",
   "calendar",
   "automations",
+  // The homes people connect (ADR-0309); `/account/home` is the home screen.
+  "home",
   "stats",
   "apps",
   "skills",
@@ -89,6 +91,8 @@ export type PanelRoute =
   | { panel: "automations"; automation?: string; ask?: true }
   /** The shared spaces: one of them, in one of its views, or a conversation of one (its id). `list`: all of them. */
   | { panel: "spaces"; space?: string; view?: SpaceView; thread?: string; list?: true }
+  /** One of the homes the person can open. */
+  | { panel: "home"; home?: string }
   | { panel: "stats" }
   | { panel: "health" }
   /** `open`: the app's own page, not its card. */
@@ -239,6 +243,8 @@ const ENTRIES: Entry[] = [
     { path: `/calendar/${view}/{date}`, read: ({ date }) => ({ panel: "calendar", view, date }) },
   ]),
 
+  { path: "/home", read: () => ({ panel: "home" }) },
+  { path: "/home/{id}", read: ({ id }) => ({ panel: "home", home: id }) },
   { path: "/automations", read: () => ({ panel: "automations" }) },
   { path: "/automations/{id}", read: ({ id }) => ({ panel: "automations", automation: id }) },
   { path: "/automations/{id}/ask", read: ({ id }) => ({ panel: "automations", automation: id, ask: true }) },
@@ -429,6 +435,8 @@ export function pathOf(route: Route): string {
       return join("tables", route.table, route.view && "views", route.view);
     case "calendar":
       return route.view ? join("calendar", route.view, route.date) : "/calendar";
+    case "home":
+      return join("home", route.home);
     case "automations":
       return join("automations", route.automation, route.automation && route.ask && "ask");
     case "apps":

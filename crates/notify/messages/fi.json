@@ -1,6 +1,7 @@
 {
   "open_link": "Avaa Bragnan: {url}",
   "page_shared": "{name} jakoi tämän sivun kanssasi.",
+  "home_shared": "{name} päästi sinut tähän kotiin.",
   "space_invited": "{name} kutsuu sinut tilaan {space}",
   "space_invited_body": "Hyväksy kutsu liittyäksesi tähän jaettuun tilaan tai hylkää se. Mikään ei muutu ennen kuin vastaat.",
   "space_answered": "{name} kysyi: {asked}",

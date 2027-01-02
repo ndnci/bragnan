@@ -37,6 +37,7 @@ bragnan-views.workspace = true
 bragnan-automations.workspace = true
 bragnan-files.workspace = true
 bragnan-drives.workspace = true
+bragnan-homes.workspace = true
 bragnan-storage.workspace = true
 bragnan-vault.workspace = true
 bragnan-settings.workspace = true

@@ -1,5 +1,6 @@
 //! The devices of a home on a page (ADR-0306): read through the connection of the person, commanded when they press and only if that
-//! connection may change things, and shown to nobody else.
+//! connection may change things, and shown to nobody else. Homes that somebody gathers (ADR-0309): who they let in sees or commands
+//! them through their key, and no longer does once that is taken back.
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
@@ -53,6 +54,13 @@ async fn states(State(fake): State<Fake>, headers: HeaderMap) -> Result<Json<Val
     ])))
 }
 
+/// The rooms, which are asked with a template.
+async fn rooms(headers: HeaderMap, Json(body): Json<Value>) -> Result<String, StatusCode> {
+    signed(&headers)?;
+    assert!(body["template"].as_str().unwrap().contains("areas()"));
+    Ok(r#"[["Kitchen", ["light.kitchen"]], ["Garden", ["sensor.outside"]]]"#.into())
+}
+
 async fn service(
     State(fake): State<Fake>,
     Path((domain, service)): Path<(String, String)>,
@@ -79,6 +87,8 @@ struct Instance {
     fake: Fake,
     /// The connection to the home.
     home: String,
+    /// Where the system of the home answers.
+    origin: String,
 }
 
 impl Instance {
@@ -95,6 +105,7 @@ impl Instance {
             )
             .route("/api/states", get(states))
             .route("/api/services/{domain}/{service}", post(service))
+            .route("/api/template", post(rooms))
             .with_state(fake.clone());
         tokio::spawn(async move { axum::serve(listener, house).await });
 
@@ -142,6 +153,7 @@ impl Instance {
             cookies: given.join("; "),
             fake,
             home: String::new(),
+            origin: origin.clone(),
         };
         let new = json!({ "name": "Home", "setup": { "service": "homeassistant", "address": origin },
                           "key": { "secret": KEY } });
@@ -153,12 +165,23 @@ impl Instance {
     }
 
     async fn ask(&self, method: &str, path: &str, body: Value) -> (StatusCode, Value) {
+        let me = (self.cookies.clone(), self.csrf.clone());
+        self.ask_as(&me, method, path, body).await
+    }
+
+    async fn ask_as(
+        &self,
+        (cookies, csrf): &(String, String),
+        method: &str,
+        path: &str,
+        body: Value,
+    ) -> (StatusCode, Value) {
         let req = Request::builder()
             .method(method)
             .uri(format!("/api/v1{path}"))
             .header(header::CONTENT_TYPE, "application/json")
-            .header(header::COOKIE, &self.cookies)
-            .header("x-csrf-token", &self.csrf)
+            .header(header::COOKIE, cookies)
+            .header("x-csrf-token", csrf)
             .body(Body::from(body.to_string()))
             .unwrap();
         let res = self.app.clone().oneshot(req).await.unwrap();
@@ -167,6 +190,37 @@ impl Instance {
         let v: Value = serde_json::from_slice(&bytes).unwrap_or(Value::Null);
         assert!(!v.to_string().contains(KEY), "{method} {path} gave the key back");
         (status, v)
+    }
+
+    /// Bob, in a space that Ada shares with him: who he is for the server, his id and that space.
+    async fn bob(&self) -> ((String, String), Value, Value) {
+        let space = json!({ "kind": "family", "name": "The house" });
+        let (_, space) = self.ask("POST", "/workspaces", space).await;
+        let bob = json!({ "email": "bob@example.test", "workspace_id": space["id"], "role": "member" });
+        let (s, invited) = self.ask("POST", "/invitations", bob).await;
+        assert!(s.is_success(), "{invited}");
+        let token = invited["link"].as_str().unwrap().split("token=").nth(1).unwrap();
+        let body = json!({ "token": token, "password": "another long password", "display_name": "Bob",
+                           "locale": "en", "timezone": "UTC" });
+        let req = Request::post("/api/v1/invitations/accept")
+            .header(header::CONTENT_TYPE, "application/json")
+            .body(Body::from(body.to_string()))
+            .unwrap();
+        let res = self.app.clone().oneshot(req).await.unwrap();
+        assert!(res.status().is_success(), "{}", res.status());
+        let given: Vec<String> = res
+            .headers()
+            .get_all(header::SET_COOKIE)
+            .iter()
+            .filter_map(|v| v.to_str().ok()?.split(';').next().map(str::to_owned))
+            .collect();
+        let csrf = given
+            .iter()
+            .find_map(|c| c.strip_prefix("bragnan_csrf="))
+            .unwrap();
+        let bob = (given.join("; "), csrf.to_owned());
+        let (_, me) = self.ask_as(&bob, "GET", "/me", Value::Null).await;
+        (bob, me["user"]["id"].clone(), space["id"].clone())
     }
 
     async fn read(&self, devices: &str) -> Value {
@@ -325,4 +379,246 @@ async fn nobody_else_sees_a_home_and_what_is_forbidden_stays_so() {
     .await
     .unwrap();
     assert_eq!(i.read("").await["problem"], "not_a_home");
+}
+
+fn named(v: &Value) -> Vec<&str> {
+    let all = v["devices"].as_array().unwrap();
+    all.iter().map(|d| d["name"].as_str().unwrap()).collect()
+}
+
+#[tokio::test]
+async fn a_home_gathers_systems_and_opens_to_who_is_let_in() {
+    let i = Instance::new().await;
+    i.change(json!({ "allow_changes": true })).await;
+    let (bob, bob_id, space) = i.bob().await;
+    let nothing = || Value::Null;
+    let (s, home) = i.ask("POST", "/homes", json!({ "name": " The cottage " })).await;
+    assert_eq!(
+        (s, &home["name"]),
+        (StatusCode::CREATED, &json!("The cottage")),
+        "{home}"
+    );
+    assert_eq!((&home["role"], &home["shared"]), (&json!("own"), &json!(false)));
+    let at = format!("/homes/{}", home["id"].as_str().unwrap());
+
+    // Only a system of a home, and one of one's own.
+    let hub = json!({ "connection_id": i.home });
+    let (s, v) = i
+        .ask(
+            "POST",
+            &format!("{at}/hubs"),
+            json!({ "connection_id": Uuid::now_v7() }),
+        )
+        .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+    let (s, v) = i.ask("POST", &format!("{at}/hubs"), hub.clone()).await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    assert_eq!(
+        (&v["hubs"][0]["number"], &v["hubs"][0]["commands"]),
+        (&json!(1), &json!(true))
+    );
+    // Twice is once.
+    let (_, v) = i.ask("POST", &format!("{at}/hubs"), hub).await;
+    assert_eq!(v["hubs"].as_array().unwrap().len(), 1);
+
+    let (s, v) = i.ask("GET", &format!("{at}/devices"), nothing()).await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    assert_eq!(named(&v), ["Front door", "Kitchen", "Outside"]);
+    assert_eq!(
+        (&v["devices"][1]["id"], &v["devices"][1]["room"]),
+        (&json!("1/light.kitchen"), &json!("Kitchen"))
+    );
+    assert_eq!(v["hubs"][0]["problem"], Value::Null);
+
+    // A device gets another name and another room there, and one is hidden.
+    for said in [
+        json!({ "device": "1/light.kitchen", "name": "Worktop", "room": "Downstairs" }),
+        json!({ "device": "1/lock.front", "hidden": true }),
+    ] {
+        let (s, v) = i.ask("PUT", &format!("{at}/devices"), said).await;
+        assert_eq!(s, StatusCode::NO_CONTENT, "{v}");
+    }
+    let (_, v) = i.ask("GET", &format!("{at}/devices"), nothing()).await;
+    assert_eq!(named(&v), ["Outside", "Worktop"]);
+    assert_eq!(
+        (&v["devices"][1]["own_name"], &v["devices"][1]["own_room"]),
+        (&json!("Kitchen"), &json!("Kitchen"))
+    );
+    let (_, v) = i.ask("GET", &format!("{at}/devices?all=true"), nothing()).await;
+    assert_eq!(named(&v), ["Front door", "Outside", "Worktop"]);
+
+    // Nobody else knows that it is there.
+    let commands = format!("{at}/command");
+    let devices = format!("{at}/devices");
+    let on = json!({ "device": "1/light.kitchen", "action": "on" });
+    assert_eq!(i.ask_as(&bob, "GET", "/homes", nothing()).await.1, json!([]));
+    for (method, path, body) in [
+        ("GET", &devices, nothing()),
+        ("POST", &commands, on.clone()),
+        ("PATCH", &at, json!({ "name": "Mine" })),
+        ("DELETE", &at, nothing()),
+    ] {
+        let (s, v) = i.ask_as(&bob, method, path, body).await;
+        assert_eq!(s, StatusCode::NOT_FOUND, "{method} {path} {v}");
+    }
+
+    // Bob may look: he sees the devices, and nothing can be pressed.
+    let shares = format!("{at}/shares");
+    let (s, v) = i
+        .ask("PUT", &shares, json!({ "user_id": bob_id, "role": "see" }))
+        .await;
+    assert_eq!(
+        (s, &v["shares"][0]["name"]),
+        (StatusCode::OK, &json!("Bob")),
+        "{v}"
+    );
+    let share = v["shares"][0]["id"].as_str().unwrap().to_owned();
+    let (_, his) = i.ask_as(&bob, "GET", "/homes", nothing()).await;
+    assert_eq!(
+        (&his[0]["role"], &his[0]["owner"]),
+        (&json!("see"), &json!("Ada"))
+    );
+    let (_, v) = i.ask_as(&bob, "GET", &devices, nothing()).await;
+    assert_eq!(named(&v), ["Outside", "Worktop"]);
+    assert!(
+        v["devices"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|d| d["can"] == json!([])),
+        "{v}"
+    );
+    assert_eq!(
+        i.ask_as(&bob, "POST", &commands, on.clone()).await.0,
+        StatusCode::FORBIDDEN
+    );
+    assert_eq!(
+        i.ask_as(&bob, "GET", &shares, nothing()).await.0,
+        StatusCode::FORBIDDEN
+    );
+    assert!(i.asked().is_empty());
+    let told: i64 = sqlx::query_scalar(
+        "SELECT count(*) FROM notifications WHERE kind = 'home.shared' AND title = 'The cottage'",
+    )
+    .fetch_one(i.db.system())
+    .await
+    .unwrap();
+    assert_eq!(told, 1);
+
+    // He may command: it goes through the key of Ada, whom he never learns it from, and the journal says it was him.
+    let (s, _) = i
+        .ask("PUT", &shares, json!({ "user_id": bob_id, "role": "command" }))
+        .await;
+    assert_eq!(s, StatusCode::OK);
+    let (s, v) = i.ask_as(&bob, "POST", &commands, on.clone()).await;
+    assert_eq!((s, &v["problem"]), (StatusCode::OK, &Value::Null), "{v}");
+    assert_eq!(i.asked().len(), 1);
+    let who: Option<Uuid> =
+        sqlx::query_scalar("SELECT actor_id FROM audit_log WHERE action = 'home.commanded'")
+            .fetch_one(i.db.system())
+            .await
+            .unwrap();
+    assert_eq!(json!(who), bob_id);
+    // Neither her connection, nor the home itself.
+    assert_eq!(
+        i.ask_as(&bob, "GET", &format!("/home/{}", i.home), nothing())
+            .await
+            .1["problem"],
+        "no_connection"
+    );
+    let theirs = json!({ "device": "1/light.kitchen", "name": "Mine" });
+    assert_eq!(
+        i.ask_as(&bob, "PUT", &devices, theirs).await.0,
+        StatusCode::FORBIDDEN
+    );
+
+    // What the person who connected it forbids is done for nobody.
+    let deny = |decision: &str| json!({ "decision": decision });
+    i.ask("PUT", "/tools/api_write/policy", deny("deny")).await;
+    assert_eq!(
+        i.ask_as(&bob, "POST", &commands, on.clone()).await.1["problem"],
+        "not_allowed"
+    );
+    i.ask("PUT", "/tools/api_write/policy", deny("ask")).await;
+
+    // Taken back, at once; and open again to the whole space, which he cannot leave by himself.
+    let (s, _) = i.ask("DELETE", &format!("{shares}/{share}"), nothing()).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    assert_eq!(
+        i.ask_as(&bob, "POST", &commands, on.clone()).await.0,
+        StatusCode::NOT_FOUND
+    );
+    let (s, v) = i
+        .ask(
+            "PUT",
+            &shares,
+            json!({ "workspace_id": space, "role": "command" }),
+        )
+        .await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    assert_eq!(i.ask_as(&bob, "POST", &commands, on).await.0, StatusCode::OK);
+    assert_eq!(
+        i.ask_as(&bob, "DELETE", &format!("{at}/mine"), nothing()).await.0,
+        StatusCode::CONFLICT
+    );
+
+    // Without its system it has nothing, and what was said of its devices is gone; deleted, it leaves the connection there.
+    let (s, _) = i.ask("DELETE", &format!("{at}/hubs/1"), nothing()).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (_, v) = i.ask("GET", &devices, nothing()).await;
+    assert_eq!(v, json!({ "devices": [], "hubs": [] }));
+    assert_eq!(i.ask("DELETE", &at, nothing()).await.0, StatusCode::NO_CONTENT);
+    assert_eq!(i.ask_as(&bob, "GET", "/homes", nothing()).await.1, json!([]));
+    assert!(i.read("").await["devices"].is_array());
+}
+
+#[tokio::test]
+async fn who_manages_a_home_connects_systems_and_takes_them_with_them() {
+    let i = Instance::new().await;
+    let (bob, bob_id, _) = i.bob().await;
+    let nothing = || Value::Null;
+    let (_, home) = i.ask("POST", "/homes", json!({ "name": "The flat" })).await;
+    let at = format!("/homes/{}", home["id"].as_str().unwrap());
+    i.ask(
+        "PUT",
+        &format!("{at}/shares"),
+        json!({ "user_id": bob_id, "role": "manage" }),
+    )
+    .await;
+
+    // The connection of Ada is not his to add.
+    let hub = |id: &str| json!({ "connection_id": id });
+    let (s, _) = i.ask_as(&bob, "POST", &format!("{at}/hubs"), hub(&i.home)).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    let new = json!({ "name": "Upstairs", "setup": { "service": "homeassistant", "address": i.origin }, "key": { "secret": KEY } });
+    let (s, his) = i.ask_as(&bob, "POST", "/apis", new).await;
+    assert_eq!(s, StatusCode::CREATED, "{his}");
+    let (s, v) = i
+        .ask_as(
+            &bob,
+            "POST",
+            &format!("{at}/hubs"),
+            hub(his["id"].as_str().unwrap()),
+        )
+        .await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    i.ask("POST", &format!("{at}/hubs"), hub(&i.home)).await;
+    let (_, v) = i.ask("GET", &format!("{at}/devices"), nothing()).await;
+    assert_eq!(v["devices"].as_array().unwrap().len(), 6, "{v}");
+    // He lets nobody manage it, and does not delete it.
+    assert_eq!(
+        i.ask_as(&bob, "DELETE", &at, nothing()).await.0,
+        StatusCode::FORBIDDEN
+    );
+
+    // He only looks from now on: his system left with the right.
+    i.ask(
+        "PUT",
+        &format!("{at}/shares"),
+        json!({ "user_id": bob_id, "role": "see" }),
+    )
+    .await;
+    let (_, v) = i.ask("GET", "/homes", nothing()).await;
+    let hubs = v[0]["hubs"].as_array().unwrap();
+    assert_eq!((hubs.len(), &hubs[0]["connected_by"]), (1, &json!("Ada")), "{v}");
 }

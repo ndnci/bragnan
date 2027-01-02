@@ -15,6 +15,7 @@ import {
   taskKeys,
 } from "./api";
 import { copyKeys } from "./copies";
+import { homesKeys } from "./home";
 import { pageKeys } from "./pages";
 import { inboxKeys, keys } from "./queryKeys";
 import { threadKeys } from "./spaces";
@@ -56,6 +57,7 @@ const READ: Record<ChangeKind, (ids: string[]) => QueryKey[]> = {
   bank: () => [bankKeys.all],
   spending: () => [billingKeys.budgets, billingKeys.everyUsage],
   values: () => [valueKeys.all],
+  homes: () => [homesKeys.all],
   comments: (ids) => (ids.length === 0 ? [fileKeys.everyComment] : ids.map(fileKeys.comments)),
 };
 
