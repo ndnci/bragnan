@@ -463,9 +463,7 @@ function Fields({
         />
       )}
       <ColourChoice label={t("colour")} colour={colour} onChange={setColour} />
-      {(save.error ?? written.error) && (
-        <Notice tone="danger">{failure(save.error ?? written.error)}</Notice>
-      )}
+      {(save.error ?? written.error) && <Notice tone="danger">{failure(save.error ?? written.error)}</Notice>}
       <Actions>
         <Button kind="neutral" label={tc("cancel")} onPress={tile ? onClose : onBack} />
         <Button
