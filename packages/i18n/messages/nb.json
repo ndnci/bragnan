@@ -16643,6 +16643,7 @@
       "chat_receive": "Filer sendt fra en chat-app",
       "contacts_sync": "Leser adressebøker",
       "domains_recheck": "Sjekker domenene",
+      "files_dates": "Leser av dagen bildene ble tatt",
       "files_links": "Leser lenkene mellom notater",
       "files_migrate": "Flytter filer til en annen lagring",
       "files_purge": "Tømmer papirkurven",
@@ -17939,6 +17940,11 @@
       "add": "Setter kalenderen din, en tabell, et notat, en app og mer på denne siden. Det den viser, blir på sitt eget sted.",
       "previewFull": "Viser dette eksempelet så stort som vinduet. Ingenting legges til på siden din.",
       "previewAdd": "Setter denne widgeten på siden din. Når den trenger et valg, for eksempel en by eller en tabell, spør den om det først.",
+      "habitNew": "Legger til én vane til i denne modulen. Den lagres sammen med resten av dette vinduet.",
+      "turnDone": "Sier at det er gjort: turen går til neste person, og dagen blir beholdt.",
+      "turnSkip": "Neste person tar denne turen, og rekkefølgen fortsetter fra vedkommende.",
+      "turnSwap": "Noen andre tar denne turen og gir sin i bytte. De andre beholder sine.",
+      "turnUndo": "Setter turene tilbake slik de var før dette trykket.",
       "askNew": "Tømmer denne widgeten for et annet emne. Samtalen blir liggende i forespørslene dine.",
       "askOpen": "Viser denne samtalen på startskjermen, med alt Bragnan gjorde for den.",
       "share": "Viser denne siden til personer du velger, eller til hvem som helst på nettet. Ingenting endres før du bekrefter.",
@@ -18258,6 +18264,14 @@
         "name": "Avstemning",
         "about": "Et spørsmål med valg. Alle som ser siden kan stemme."
       },
+      "habits": {
+        "name": "Vaner",
+        "about": "Det du vil gjøre hver dag, eller noen dager i uken. Bare du ser hva du har krysset av."
+      },
+      "turns": {
+        "name": "Hvem sin tur",
+        "about": "Hvem som gjør hva, hver på sin tur: hver uke, hver måned, eller når det er gjort."
+      },
       "buttons": {
         "name": "Knapper",
         "about": "Ett trykk endrer data, åpner en side, kjører en automatisering eller forbereder et spørsmål."
@@ -18265,6 +18279,10 @@
       "album": {
         "name": "Album",
         "about": "Alle bildene i en av mappene dine."
+      },
+      "memories": {
+        "name": "På denne dagen",
+        "about": "Bildene dine tatt på denne dagen i tidligere år."
       },
       "app": {
         "name": "App",
@@ -19118,6 +19136,55 @@
       "votes": "{count, plural, =0 {Ingen stemmer ennå} one {# stemme} other {# stemmer}}",
       "you": "Du"
     },
+    "habits": {
+      "title": "Vaner",
+      "about": "Alle som ser denne siden, krysser av sine egne dager. Ingen andre ser dem.",
+      "list": "Vaner denne uken",
+      "name": "Vane {n}",
+      "nameHint": "Les ti sider",
+      "often": "Hvor ofte skal vane {n} gjøres?",
+      "times": "{count, plural, =7 {Hver dag} one {# dag i uken} other {# dager i uken}}",
+      "remove": "Fjern vane {n}",
+      "add": "Legg til en vane",
+      "day": "{name}, {day}",
+      "ahead": "{day} er ikke her ennå.",
+      "count": "{count} av {times}",
+      "days": "{count, plural, one {# dag på rad} other {# dager på rad}}",
+      "weeks": "{count, plural, one {# uke på rad} other {# uker på rad}}"
+    },
+    "turns": {
+      "duty": "Hva som skal gjøres",
+      "dutyHint": "Ta ut søpla",
+      "people": "Hvem som bytter på det",
+      "peopleAbout": "Ett navn per linje, i deres rekkefølge. Minst to.",
+      "rhythm": "Turen går til den neste",
+      "rhythms": {
+        "day": "Etter noen dager",
+        "week": "Etter noen uker",
+        "month": "Etter noen måneder",
+        "done": "Når det er gjort"
+      },
+      "each": {
+        "day": "Dager hver",
+        "week": "Uker hver",
+        "month": "Måneder hver"
+      },
+      "now": "Hvem sin tur det er nå",
+      "since": "Siden",
+      "after": "Hvem kommer etter",
+      "from": "Fra {day}",
+      "until": "Til {day}",
+      "lastDay": "Til i kveld",
+      "lastDone": "Sist gjort {day}",
+      "done": "Gjort",
+      "skip": "Hopp over",
+      "swap": "Bytt",
+      "with": "Bytt med",
+      "didDone": "Gjort av {name}.",
+      "didSkip": "{name} hopper over denne runden.",
+      "didSwap": "{name} byttet med {other}.",
+      "undo": "Angre"
+    },
     "buttons": {
       "title": "Knapper",
       "name": "Navn på knapp {n}",
@@ -19181,6 +19248,11 @@
       "none": "Ingen bilder i denne mappen ennå.",
       "more": "{shown} av {total} bilder. De andre er i mappen.",
       "open": "Åpne «{name}» i filene dine"
+    },
+    "memories": {
+      "none": "Ingen bilder av denne dagen fra tidligere år. Bildene dine kommer tilbake hit etter datoen de ble tatt.",
+      "around": "Ingenting akkurat denne dagen: disse er fra dagene rundt.",
+      "ago": "{years, plural, one {# år siden} other {# år siden}}"
     },
     "history": {
       "intro": "Hver endring av denne siden, gjort av deg eller av Bragnan. Bildet viser siden rett før endringen.",

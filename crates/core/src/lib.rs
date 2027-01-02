@@ -28,5 +28,6 @@ pub mod sandbox_limits;
 pub mod sandbox_machines;
 pub mod telemetry;
 pub mod token;
+pub mod turns;
 
 pub use error::{Error, ErrorKind, Result};

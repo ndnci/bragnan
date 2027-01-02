@@ -19,6 +19,7 @@ import {
 import { fold } from "@bragnan/client/table";
 import { gaugesReady } from "@bragnan/client/gauge";
 import { timelineReady } from "@bragnan/client/timeline";
+import { turnsReady } from "@bragnan/client/turns";
 import { cityOf, deviceZone } from "@bragnan/client/timeZone";
 import { unwrap } from "@bragnan/sdk";
 import { useSaveTile, type Page, type PageTile } from "@/pages";
@@ -48,6 +49,7 @@ import { ChartFields } from "./Chart";
 import { HtmlFields, SiteFields } from "./Embeds";
 import { FormFields } from "./FormTile";
 import { GaugeFields } from "./Gauges";
+import { HabitFields } from "./HabitsTile";
 import { QrField } from "./QrTile";
 import { MediaFields } from "./MediaTile";
 import { AlbumField, ButtonFields, LinesField, MapFields } from "./moreFields";
@@ -56,6 +58,7 @@ import { Preview } from "./Preview";
 import { SymbolField } from "./Symbolled";
 import { TimelineFields } from "./TimelineFields";
 import { FileFields, FolderFields } from "./files";
+import { TurnFields } from "./TurnsTile";
 import { PutIn } from "./ValueForm";
 
 /** The words of a note at most (`MAX_NOTE`). */
@@ -72,6 +75,7 @@ const AT_ONCE: readonly TileKind[] = [
   "birthdays",
   "goals",
   "month",
+  "memories",
   "spending",
   "health",
   "bank",
@@ -263,6 +267,8 @@ function Fields({
     (kind === "map" && !config.places?.length && !config.values?.length && !config.me) ||
     (kind === "timeline" && !timelineReady(config)) ||
     (kind === "poll" && (!config.text?.trim() || (config.items?.length ?? 0) < 2)) ||
+    (kind === "habits" && !config.items?.some((i) => i.text.trim())) ||
+    (kind === "turns" && !turnsReady(config)) ||
     (kind === "buttons" && !buttonsReady(config.buttons)) ||
     (kind === "album" && !config.folder_id) ||
     (kind === "file" && !config.file_id && !config.folder_id);
@@ -281,7 +287,9 @@ function Fields({
             { url: frameAddress(config.url ?? ""), outside: true }
           : kind === "html"
             ? { html: config.html, outside: config.outside === true }
-            : config;
+            : kind === "habits"
+              ? { items: config.items?.filter((i) => i.text.trim()) }
+              : config;
   return (
     <Screen>
       {kind === "note" && (
@@ -385,6 +393,8 @@ function Fields({
       {(kind === "checklist" || kind === "poll") && (
         <LinesField kind={kind} config={config} onChange={setConfig} />
       )}
+      {kind === "habits" && <HabitFields config={config} onChange={setConfig} />}
+      {kind === "turns" && <TurnFields config={config} onChange={setConfig} />}
       {kind === "buttons" && <ButtonFields page={page} config={config} onChange={setConfig} />}
       {kind === "album" && <AlbumField config={config} onChange={setConfig} />}
       {kind === "media" && <MediaFields config={config} onChange={setConfig} />}

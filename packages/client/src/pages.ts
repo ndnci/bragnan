@@ -16,6 +16,7 @@ import {
 } from "./values";
 import type { ChartLooks } from "./tableChart";
 import type { TileStep } from "./timeline";
+import type { Turn } from "./turns";
 import { readView, type MapPoint, type MapView } from "./views";
 
 export const TILE_KINDS = [
@@ -29,6 +30,8 @@ export const TILE_KINDS = [
   "timeline",
   "checklist",
   "poll",
+  "habits",
+  "turns",
   "buttons",
   "album",
   "app",
@@ -40,6 +43,7 @@ export const TILE_KINDS = [
   "ask",
   "requests",
   "files",
+  "memories",
   "folder",
   "file",
   "mail",
@@ -297,8 +301,12 @@ export interface TileConfig extends ChartLooks {
   coming?: boolean;
   /** The events of whoever looks at it, too. */
   calendar?: boolean;
-  /** The lines of a checklist, the choices of a poll. */
+  /** The lines of a checklist, the choices of a poll, the habits, those who take turns. */
   items?: TileItem[];
+  /** Of turns (`turns.ts`): how they go on, every how many of them, and where they are. */
+  every?: string;
+  each?: number;
+  turn?: Turn;
   /** Of a poll: several choices each. */
   many?: boolean;
   /** Of a checklist on the web: what is ticked. */
@@ -313,6 +321,8 @@ export interface TileConfig extends ChartLooks {
 export interface TileItem {
   id?: string;
   text: string;
+  /** Of a habit: how many days of a week, each day without it. */
+  times?: number;
 }
 /** What a button does (ADR-0288). */
 export const ACTS = ["page", "value", "ask", "automation"] as const;

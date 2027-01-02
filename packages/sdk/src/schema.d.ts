@@ -5010,6 +5010,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/files/on-this-day": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The pictures taken on this day of earlier years, in every space the caller is in; those of the days around it when it has none. */
+        get: operations["listMemories"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/files/places": {
         parameters: {
             query?: never;
@@ -8858,6 +8875,23 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["updatePageTile"];
+        trace?: never;
+    };
+    "/api/v1/pages/{id}/tiles/{tile_id}/habits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The days the caller did the habits of a widget, over a year. Nobody else's are ever given. */
+        get: operations["getPageHabits"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/pages/{id}/tiles/{tile_id}/items": {
@@ -21867,14 +21901,30 @@ export interface components {
             /** @description A page is there, the caller's or somebody else's: a domain opens one. */
             taken: boolean;
         };
+        /** @description The days the caller did each habit of a widget, the first first. */
+        PageHabits: {
+            /** @description By the name of the habit in `config`. */
+            days: {
+                [key: string]: string[];
+            };
+        };
         /** @description One thing to do with one line: tick it (`on`), take it away (`remove`), or write a new one (`add`). */
         PageItemRequest: {
             /** @description The words of a new line, after the others. */
             add?: string | null;
+            /** @description Of a habit, and of turns: the day it is for, as the caller's device has it. Without it, today where they live. */
+            day?: string | null;
             item?: string | null;
             /** @description Ticked, or voted for; `false` takes it back. */
             on?: boolean | null;
             remove?: boolean;
+            /**
+             * @description Of turns: `done`, `skip` (the one after takes it) or `swap` (with somebody, who gives theirs). `item` is then whose turn
+             *     the caller sees: it is refused when it is somebody else's by now.
+             */
+            turn?: string | null;
+            /** @description With whom it is exchanged. */
+            with?: string | null;
         };
         /** @description One person's tick or vote. */
         PageMark: {
@@ -22341,6 +22391,19 @@ export interface components {
             to: string;
             /** @enum {string} */
             what: "add_event";
+        };
+        /** @description What was taken on one day of earlier years. */
+        PictureMemories: {
+            /** @description Nothing was taken that very day: these are of the days around it. */
+            around: boolean;
+            /** @description The last year first. */
+            pictures: components["schemas"]["PictureMemory"][];
+        };
+        /** @description A picture, and the day it was taken. */
+        PictureMemory: {
+            file: components["schemas"]["FileEntry"];
+            /** Format: date */
+            taken_on: string;
         };
         /** @enum {string} */
         Platform: "openclaw" | "hermes" | "claude_code" | "chatgpt" | "claude" | "gemini" | "grok" | "deepseek" | "mistral" | "perplexity" | "openbot" | "nanobot" | "zeroclaw" | "nullclaw" | "picoclaw" | "nanoclaw" | "open_webui" | "librechat" | "lobehub" | "anythingllm" | "khoj" | "goose" | "jan" | "chatbox" | "other";
@@ -40910,6 +40973,36 @@ export interface operations {
             };
         };
     };
+    listMemories: {
+        parameters: {
+            query: {
+                /** @description As the caller's device has it: `2027-01-31`. */
+                day: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PictureMemories"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getFilePlaces: {
         parameters: {
             query?: never;
@@ -50469,6 +50562,44 @@ export interface operations {
             };
         };
     };
+    getPageHabits: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                tile_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageHabits"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     changePageItem: {
         parameters: {
             query?: never;
@@ -50485,7 +50616,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Ticks, adds or takes away one line of a checklist, or votes in a poll */
+            /** @description Ticks, adds or takes away one line of a checklist, votes in a poll, says that a habit was done, or passes, exchanges or ends a turn */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -50503,6 +50634,14 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

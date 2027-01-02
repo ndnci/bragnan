@@ -1,6 +1,8 @@
 /** Pages people arrange (ADR-0260): the same as on the web, one tile under the other. */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { LIVE_REREAD_MS } from "@bragnan/client/changes";
 import type { Place } from "@bragnan/client/grid";
+import { ticked } from "@bragnan/client/habits";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { useApi, useApp } from "./state";
 
@@ -110,6 +112,49 @@ export const useChangeItem = (page: string) =>
       }),
     ),
   );
+
+/** The days the caller did the habits of a widget (ADR-0304): nobody else's are ever read. */
+export function usePageHabits(page: string, tile: string) {
+  const api = useApi();
+  const { instance } = useApp();
+  return useQuery({
+    queryKey: ["pages", "habits", instance?.id, page, tile],
+    refetchInterval: LIVE_REREAD_MS,
+    queryFn: () =>
+      unwrap(
+        api.GET("/api/v1/pages/{id}/tiles/{tile_id}/habits", {
+          params: { path: { id: page, tile_id: tile } },
+        }),
+      ),
+  });
+}
+
+/** Ticks a day of a habit, or takes it back: on screen at once. */
+export function useTickHabit(page: string, tile: string) {
+  const api = useApi();
+  const { instance } = useApp();
+  const qc = useQueryClient();
+  const key = ["pages", "habits", instance?.id, page, tile];
+  const mutationKey = ["page-habits", tile];
+  return useMutation({
+    mutationKey,
+    scope: { id: `page-habits-${tile}` },
+    mutationFn: (body: { item: string; day: string; on: boolean }) =>
+      unwrap(
+        api.PATCH("/api/v1/pages/{id}/tiles/{tile_id}/items", {
+          params: { path: { id: page, tile_id: tile } },
+          body,
+        }),
+      ),
+    onMutate: async ({ item, day, on }) => {
+      await qc.cancelQueries({ queryKey: key });
+      qc.setQueryData<Schemas["PageHabits"]>(key, (was) => was && { days: ticked(was.days, item, day, on) });
+    },
+    onSettled: () => {
+      if (qc.isMutating({ mutationKey }) === 1) void qc.invalidateQueries({ queryKey: key });
+    },
+  });
+}
 
 export const useRemoveTile = (page: string) =>
   usePageChange((api, tile: string) =>

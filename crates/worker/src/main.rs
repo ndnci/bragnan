@@ -558,6 +558,9 @@ impl Process {
             stores: stores.clone(),
             on: cfg.features.has(bragnan_files::notes::FEATURE),
         })
+        .register(bragnan_worker::file_jobs::Dates {
+            stores: stores.clone(),
+        })
         .register(bragnan_worker::file_jobs::Migrate {
             stores: stores.clone(),
         })

@@ -16643,6 +16643,7 @@
       "chat_receive": "Bir sohbet uygulamasından gönderilen dosyalar",
       "contacts_sync": "Adres defterleri okunuyor",
       "domains_recheck": "Alan adlarını kontrol etme",
+      "files_dates": "Resimlerin çekildiği günü okuma",
       "files_links": "Notlar arasındaki bağlantıları okuma",
       "files_migrate": "Dosyaları başka bir depolama alanına taşıma",
       "files_purge": "Çöpü boşaltma",
@@ -17939,6 +17940,11 @@
       "add": "Takviminizi, bir tabloyu, bir notu, bir uygulamayı ve daha fazlasını bu sayfaya koyar. Gösterdiği şey kendi yerinde kalır.",
       "previewFull": "Bu örneği pencere kadar büyük gösterir. Sayfanıza hiçbir şey eklenmez.",
       "previewAdd": "Bu widget'ı sayfanıza koyar. Bir şehir veya bir masa gibi bir seçim gerektiğinde, önce onu sorar.",
+      "habitNew": "Bu widget'a bir alışkanlık daha ekler. Bu pencerenin geri kalanıyla birlikte kaydedilir.",
+      "turnDone": "Bunun yapıldığını söyler: sıra bir sonraki kişiye geçer ve gün korunur.",
+      "turnSkip": "Bu sırayı bir sonraki kişi alır ve sıra ondan devam eder.",
+      "turnSwap": "Bu sırayı başka biri alır ve karşılığında kendi sırasını verir. Diğerleri kendi sıralarını korur.",
+      "turnUndo": "Sıraları bu basıştan önceki hallerine geri döndürür.",
       "askNew": "Bu bileşeni başka bir konu için temizler. Konuşma isteklerinizde kalır.",
       "askOpen": "Bu konuşmayı ana ekranda, Bragnan'ın onun için yaptığı her şeyle birlikte gösterir.",
       "share": "Bu sayfayı seçtiğiniz kişilere veya web'deki herkese gösterir. Onaylayana kadar hiçbir şey değişmez.",
@@ -18258,6 +18264,14 @@
         "name": "Anket",
         "about": "Seçenekli bir soru. Sayfayı gören herkes oy verebilir."
       },
+      "habits": {
+        "name": "Alışkanlıklar",
+        "about": "Her gün ya da haftanın bazı günlerinde yapmak istedikleriniz. İşaretlediklerinizi yalnızca siz görürsünüz."
+      },
+      "turns": {
+        "name": "Kimin sırası",
+        "about": "Kim ne yapar, sırayla: her hafta, her ay ya da yapıldığında."
+      },
       "buttons": {
         "name": "Düğmeler",
         "about": "Bir basış veriyi değiştirir, bir sayfa açar, bir otomasyon çalıştırır veya bir soru hazırlar."
@@ -18265,6 +18279,10 @@
       "album": {
         "name": "Albüm",
         "about": "Klasörlerinizden birinin tüm resimleri."
+      },
+      "memories": {
+        "name": "Bu günde",
+        "about": "Önceki yıllarda bu günde çektiğiniz fotoğraflarınız."
       },
       "app": {
         "name": "Uygulama",
@@ -19118,6 +19136,55 @@
       "votes": "{count, plural, =0 {Henüz oy yok} one {# oy} other {# oy}}",
       "you": "Siz"
     },
+    "habits": {
+      "title": "Alışkanlıklar",
+      "about": "Bu sayfayı gören herkes kendi günlerini işaretler. Başka kimse bunları görmez.",
+      "list": "Bu haftanın alışkanlıkları",
+      "name": "Alışkanlık {n}",
+      "nameHint": "On sayfa okumak",
+      "often": "{n}. alışkanlığın sıklığı",
+      "times": "{count, plural, =7 {Her gün} one {Haftada # gün} other {Haftada # gün}}",
+      "remove": "{n}. alışkanlığı kaldır",
+      "add": "Alışkanlık ekle",
+      "day": "{name}, {day}",
+      "ahead": "{day} henüz gelmedi.",
+      "count": "{times} üzerinden {count}",
+      "days": "{count, plural, one {Üst üste # gün} other {Üst üste # gün}}",
+      "weeks": "{count, plural, one {Üst üste # hafta} other {Üst üste # hafta}}"
+    },
+    "turns": {
+      "duty": "Yapılacak şey",
+      "dutyHint": "Çöpü dışarı çıkarmak",
+      "people": "Sırayla kimler yapar",
+      "peopleAbout": "Her satıra bir isim, sıralarına göre. En az iki tane.",
+      "rhythm": "Sıra kendisinden sonrakine geçer",
+      "rhythms": {
+        "day": "Birkaç gün sonra",
+        "week": "Birkaç hafta sonra",
+        "month": "Birkaç ay sonra",
+        "done": "Yapıldığında"
+      },
+      "each": {
+        "day": "Kişi başına gün",
+        "week": "Kişi başına hafta",
+        "month": "Kişi başına ay"
+      },
+      "now": "Şu an kimin sırası",
+      "since": "Başlangıç",
+      "after": "Sıradaki kişi",
+      "from": "{day} tarihinden itibaren",
+      "until": "{day} tarihine kadar",
+      "lastDay": "Bu geceye kadar",
+      "lastDone": "En son {day} tarihinde yapıldı",
+      "done": "Yapıldı",
+      "skip": "Atla",
+      "swap": "Değiştir",
+      "with": "Şununla değiştir",
+      "didDone": "{name} tarafından yapıldı.",
+      "didSkip": "{name} bu sırayı atlıyor.",
+      "didSwap": "{name}, {other} ile yer değiştirdi.",
+      "undo": "Geri al"
+    },
     "buttons": {
       "title": "Düğmeler",
       "name": "{n}. düğmenin adı",
@@ -19181,6 +19248,11 @@
       "none": "Bu klasörde henüz resim yok.",
       "more": "{total} resimden {shown} tanesi. Diğerleri klasörde.",
       "open": "“{name}” klasörünü dosyalarınızda açın"
+    },
+    "memories": {
+      "none": "Önceki yıllarda bu güne ait bir resim yok. Resimleriniz çekildikleri tarihe göre burada tekrar görünür.",
+      "around": "Tam o gün hiçbir şey yok: bunlar o günün çevresindeki günlere ait.",
+      "ago": "{years, plural, one {# yıl önce} other {# yıl önce}}"
     },
     "history": {
       "intro": "Bu sayfadaki her değişiklik, sizin ya da Bragnan tarafından yapıldı. Resim, sayfayı hemen öncesindeki haliyle gösterir.",

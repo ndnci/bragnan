@@ -7,6 +7,7 @@
 
 mod begin;
 mod chart;
+pub mod habits;
 pub mod history;
 pub mod items;
 mod kinds;
@@ -14,6 +15,7 @@ pub mod picture;
 pub mod public;
 pub mod sharing;
 mod timeline;
+pub mod turns;
 pub mod values;
 
 use bragnan_core::accents;
@@ -229,6 +231,14 @@ async fn refused(tx: &mut Tx, id: Uuid) -> Error {
         Ok(None) => Error::not_found(),
         Err(e) => db_err(e),
     }
+}
+
+/// The day it is where the caller lives.
+pub async fn today(tx: &mut Tx) -> Result<time::Date, Error> {
+    sqlx::query_scalar("SELECT (now() AT TIME ZONE u.timezone)::date FROM users u WHERE u.id = app_user()")
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)
 }
 
 fn words(field: &str, text: &str, most: usize) -> Result<String, Error> {
@@ -475,7 +485,10 @@ pub async fn change(tx: &mut Tx, page: Uuid, id: Uuid, req: &TileRequest) -> Res
         tile.colour = colour;
     }
     if let Some(config) = &req.config {
-        tile.config = kinds::checked(tx, &tile.kind, config).await?;
+        let was = std::mem::replace(&mut tile.config, kinds::checked(tx, &tile.kind, config).await?);
+        if tile.kind == "turns" {
+            turns::stays(&was, &mut tile.config, today(tx).await?);
+        }
     }
     sqlx::query(
         "UPDATE page_tiles SET title = $2, colour = $3, config = $4, updated_at = now() WHERE id = $1",

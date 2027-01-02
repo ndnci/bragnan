@@ -72,8 +72,11 @@ the widget from there. On a phone, press the eye of a widget.
 | Timeline | What happens, day after day: steps you write, the days of your data, the rows of a table that has a date, or your calendar: see [below](#a-timeline) |
 | Checklist | Things to do or to bring. Tick a line, add one or take it away on the page itself |
 | Poll | A question with choices. Each person who sees the page votes, and everyone sees who chose what |
+| Habits | What you want to do each day, or some days of a week, and the days you did it: see [below](#habits) |
+| Whose turn | Who does what, each in turn: every week, every month, or once it is done: see [below](#whose-turn-it-is) |
 | Buttons | One press changes data, opens another page, runs an automation or prepares a question for Bragnan |
 | Album | The pictures of one of your folders, the last one first |
+| On this day | Your pictures taken on this day in earlier years: see [below](#on-this-day) |
 | App | The screen of an app you installed |
 | Calendar | Today and the days after, or only today or tomorrow |
 | Tasks | What you have to do, the closest day first: all of it, or only what is for today, for tomorrow or for the next seven days. "Today" also has what is late |
@@ -124,6 +127,31 @@ To write down an expense, a visit or an idea without opening the table. Choose t
 The button says what you want, "Add" otherwise. The row is in the table at once, and the widgets that count it follow.
 
 On a page you share, the form adds rows for those who may change this table, and tells the others that they can only read it. It stays out of [pages on the web](#put-a-page-on-the-web).
+
+### Habits
+
+Write what you want to do, and how often: every day, or so many days a week. The widget shows the seven days of this week for each habit. Press a day to tick it, and press it again to take it back; a day you forgot can still be ticked while it
+is in this week. Beside the name, you read how many days in a row you did it, or how many weeks in a row reached their number.
+
+On a page you share, everyone ticks their own days. **Nobody sees yours**, not even the owner of the page. To be reminded of a habit, ask Bragnan: "remind me to read every evening at nine".
+
+### Whose turn it is
+
+The bins, the plants, the notes of the weekly meeting: write what there is to do and who takes turns, one name per line. They are names, not accounts: anyone can be in it. The turn goes to the next person after some days, weeks or months, or once
+you press **Done**. Under **Whose turn it is now** and **Since**, you say where the order begins.
+
+- **Skip**: the next person takes this turn, and the order goes on from them.
+- **Swap**: somebody else takes this turn and gives theirs in exchange. The others keep theirs.
+- **Undo**, under the buttons, puts everything back as it was before your press.
+
+Those who may change the page press these buttons; the others see whose turn it is. You can also ask Bragnan: "whose turn is it to water the plants?", "Nora swaps with Elias".
+
+### On this day
+
+The pictures of your files that were taken today one, two or ten years ago, the last year first. When there are none for this very day, you see those of the days around it, and the widget says so.
+
+The day comes from what the camera wrote in the picture, otherwise from the name that the phone gave it, such as `IMG_20240131_101203.jpg`. Bragnan reads it on your server, once, a minute or two after the picture arrives, and keeps nothing else of
+it: not the place, for instance. A picture that says no day is not shown, and neither is a screenshot.
 
 ### A QR code
 

@@ -2,6 +2,7 @@
 //! first, share it with people or with anyone on the web (ADR-0270).
 
 use anyhow::{Context as _, Result, bail, ensure};
+use bragnan_core::turns;
 use reqwest::Method;
 use serde_json::{Map, Value, json};
 
@@ -102,6 +103,15 @@ fn holds(tile: &Value) -> String {
     if lines.is_empty() {
         return short(said, 70);
     }
+    if text(tile, "kind") == "turns" {
+        let now = turns::day(&today()).and_then(|day| turns::told(config, day));
+        let whose = now.map_or_else(String::new, |(who, until, after)| {
+            let until = until.map(|d| format!(" until {d}")).unwrap_or_default();
+            let after = after.map(|a| format!(", then {a}")).unwrap_or_default();
+            format!("{who}{until}{after}")
+        });
+        return short(&format!("{said}: {whose}"), 120);
+    }
     // How far a checklist is, or what a poll says.
     let lines = lines
         .iter()
@@ -128,8 +138,30 @@ fn holds(tile: &Value) -> String {
     )
 }
 
+/// Today, where this computer is.
+fn today() -> String {
+    jiff::Timestamp::now()
+        .to_zoned_datetime(jiff::tz::TimeZone::system())
+        .date()
+        .to_string()
+}
+
 pub async fn show(client: &mut Client, said: &str, out: Out) -> Result<()> {
-    let page = one(client, said).await?;
+    let mut page = one(client, said).await?;
+    let path = at(text(&page, "id"));
+    for tile in page["tiles"].as_array_mut().into_iter().flatten() {
+        if text(tile, "kind") == "habits" {
+            let days = client
+                .get(&format!("{path}/tiles/{}/habits", part(text(tile, "id"))))
+                .await?;
+            // As a tick of today, which is how a line says that it is done.
+            tile["marks"] = rows(&tile["config"]["items"])
+                .iter()
+                .filter(|i| rows(&days["days"][text(i, "id")]).contains(&json!(today())))
+                .map(|i| json!({ "item": i["id"] }))
+                .collect();
+        }
+    }
     let table = rows(&page["tiles"])
         .iter()
         .map(|t| vec![tail(text(t, "id")), text(t, "kind").to_owned(), holds(t)])
@@ -183,6 +215,10 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
                     "table_id".into(),
                     json!(text(pick(rows(&all), value, "id", "name")?, "id")),
                 );
+            }
+            // Since when it is the turn of the one named by `first`.
+            "day" if kind == "turns" => {
+                config.entry("turn").or_insert_with(|| json!({}))["from"] = json!(value.trim());
             }
             "text" | "app" | "zone" | "day" | "chart" | "period" | "against" => {
                 config.insert(key.trim().to_owned(), json!(value));
@@ -313,8 +349,28 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
             "item" => {
                 let all = config.entry("items").or_insert_with(|| json!([]));
                 if let Some(all) = all.as_array_mut() {
-                    all.push(json!({ "text": value.trim() }));
+                    all.push(match value.rsplit_once(':') {
+                        Some((habit, times)) if kind == "habits" => {
+                            let times: u32 = times.trim().parse().context(
+                                "a habit some days of a week is its name and how many, such as item=Run:3",
+                            )?;
+                            json!({ "text": habit.trim(), "times": times })
+                        }
+                        _ => json!({ "text": value.trim() }),
+                    });
                 }
+            }
+            // How turns go on.
+            "every" => {
+                config.insert("every".into(), json!(value.trim()));
+            }
+            "each" => {
+                let each: u32 = value.trim().parse().context("each is a number, such as 2")?;
+                config.insert("each".into(), json!(each));
+            }
+            // Whose turn it is, and since which day.
+            "first" => {
+                config.entry("turn").or_insert_with(|| json!({}))["first"] = json!(value.trim());
             }
             "button" => {
                 let made = button(client, value).await?;
@@ -343,7 +399,7 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
             other => bail!(
                 "“{}” is not something a widget has: title, colour, text, table, app, zone, city, link, day, \
                  minutes, symbol, file, url, html, outside, data, where, chart, by, split, against, measure, period, way, step, when, what, note, coming, calendar, item, \
-                 many, folder or button",
+                 every, each, first, many, folder or button",
                 clean(other)
             ),
         }
@@ -440,7 +496,34 @@ pub enum Act {
     Remove,
 }
 
-/// Ticks a line of a checklist, votes in a poll, or writes or takes away a line.
+/// What a press on a widget of turns does: done, skip, or swap with somebody.
+pub async fn turn(
+    client: &mut Client,
+    said: &str,
+    tile: &str,
+    act: &str,
+    with: Option<&str>,
+    out: Out,
+) -> Result<()> {
+    let page = one(client, said).await?;
+    let tile = pick(rows(&page["tiles"]), tile, "id", "title")?;
+    let mut body = json!({ "turn": act, "day": today() });
+    if let Some(who) = with {
+        body["with"] = pick(rows(&tile["config"]["items"]), who, "id", "text")?["id"].clone();
+    }
+    let id = text(tile, "id").to_owned();
+    let path = format!("{}/tiles/{}/items", at(text(&page, "id")), part(&id));
+    let now = client.call(Method::PATCH, &path, Some(&body)).await?;
+    let shows = rows(&now["tiles"])
+        .iter()
+        .find(|t| text(t, "id") == id)
+        .map(holds)
+        .unwrap_or_default();
+    out.done(&now, &shows);
+    Ok(())
+}
+
+/// Ticks a line of a checklist or a habit, votes in a poll, or writes or takes away a line.
 pub async fn tick(client: &mut Client, said: &str, tile: &str, line: &str, act: Act, out: Out) -> Result<()> {
     let page = one(client, said).await?;
     let tile = pick(rows(&page["tiles"]), tile, "id", "title")?;
@@ -450,6 +533,9 @@ pub async fn tick(client: &mut Client, said: &str, tile: &str, line: &str, act: 
         let item = pick(rows(&tile["config"]["items"]), line, "id", "text")?;
         match act {
             Act::Remove => json!({ "item": item["id"], "remove": true }),
+            _ if text(tile, "kind") == "habits" => {
+                json!({ "item": item["id"], "on": act == Act::On, "day": today() })
+            }
             _ => json!({ "item": item["id"], "on": act == Act::On }),
         }
     };

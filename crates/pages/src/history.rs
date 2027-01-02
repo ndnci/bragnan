@@ -57,9 +57,7 @@ impl Change {
         for w in &was.tiles {
             match now.tiles.iter().find(|t| t.id == w.id) {
                 None => done.removed += 1,
-                Some(t) if (&t.title, &t.colour, &t.config) != (&w.title, &w.colour, &w.config) => {
-                    done.changed += 1
-                }
+                Some(t) if (&t.title, &t.colour) != (&w.title, &w.colour) || !same(t, w) => done.changed += 1,
                 Some(t) if (t.x, t.y, t.w, t.h) != (w.x, w.y, w.w, w.h) => done.moved += 1,
                 Some(_) => {}
             }
@@ -70,6 +68,18 @@ impl Change {
     fn is_nothing(&self) -> bool {
         *self == Self::default()
     }
+}
+
+/// They show the same. Whose turn it is changes by itself, and with what people do: that is no change of the page.
+fn same(a: &Tile, b: &Tile) -> bool {
+    let without = |t: &Tile| {
+        let mut config = t.config.clone();
+        if let Some(c) = config.as_object_mut().filter(|_| t.kind == "turns") {
+            c.remove("turn");
+        }
+        config
+    };
+    without(a) == without(b)
 }
 
 /// A page as it was before a change, and what that change did.
@@ -216,12 +226,9 @@ pub async fn go_back(tx: &mut Tx, page: Uuid, version: Option<Uuid>) -> Result<P
             .await
             .map_err(db_err)?
             .ok_or_else(Error::not_found)?;
-    let was = was.0;
-    let there: Vec<Uuid> = sqlx::query_scalar("SELECT id FROM page_tiles WHERE page_id = $1")
-        .bind(page)
-        .fetch_all(&mut **tx)
-        .await
-        .map_err(db_err)?;
+    let mut was = was.0;
+    let now = crate::tiles(tx, page).await?;
+    let there: Vec<Uuid> = now.iter().map(|t| t.id).collect();
     let stays: Vec<Uuid> = was.tiles.iter().map(|t| t.id).collect();
     let back: Vec<Uuid> = stays.iter().copied().filter(|id| !there.contains(id)).collect();
     keep(tx, page, true).await?;
@@ -239,6 +246,13 @@ pub async fn go_back(tx: &mut Tx, page: Uuid, version: Option<Uuid>) -> Result<P
         .execute(&mut **tx)
         .await
         .map_err(db_err)?;
+    for t in was.tiles.iter_mut().filter(|t| t.kind == "turns") {
+        // Whose turn it is goes on from where it is now, whatever the page was like.
+        if let Some(n) = now.iter().find(|n| n.id == t.id && n.kind == t.kind) {
+            t.config["turn"] = n.config["turn"].clone();
+            crate::turns::stays(&n.config, &mut t.config, crate::today(tx).await?);
+        }
+    }
     for t in &was.tiles {
         // One that stayed is written over, so that what is ticked in it since stays ticked.
         let sql = if back.contains(&t.id) {

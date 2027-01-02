@@ -334,8 +334,8 @@ describe("the days of the account that has a past", () => {
       ...[...begins.matchAll(/\bitems: \[([^\]]*)\]/g)].flatMap((m) => [...m[1]!.matchAll(/"([^"]+)"/g)]),
     ].map((m) => m[1]!);
     expect(words.length).toBeGreaterThan(30);
-    // The addresses of the shortcuts are the names of their owners.
-    const names = ["Old Town Library", "Riverside Nursery"];
+    // The addresses of the shortcuts are the names of their owners, and nobody translates a person's name.
+    const names = ["Old Town Library", "Riverside Nursery", "Mia Berg"];
     expect(words.filter((w) => !said.has(w) && !names.includes(w))).toEqual([]);
   });
 });

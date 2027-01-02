@@ -26,6 +26,7 @@
     "contacts.sync": 60,
     "data.copy": 600,
     "domains.recheck": 120,
+    "files.dates": 120,
     "files.links": 300,
     "files.migrate": 14400,
     "files.purge": 600,

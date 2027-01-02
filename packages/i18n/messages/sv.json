@@ -16643,6 +16643,7 @@
       "chat_receive": "Filer skickade från en chattapp",
       "contacts_sync": "Läser adressböcker",
       "domains_recheck": "Kontrollerar domäner",
+      "files_dates": "Läser av vilken dag bilderna togs",
       "files_links": "Läser länkarna mellan anteckningar",
       "files_migrate": "Flyttar filer till en annan lagring",
       "files_purge": "Tömmer papperskorgen",
@@ -17939,6 +17940,11 @@
       "add": "Lägger din kalender, en tabell, en anteckning, en app och mer på denna sida. Det den visar stannar på sin egen plats.",
       "previewFull": "Visar det här exemplet så stort som fönstret. Inget läggs till på din sida.",
       "previewAdd": "Lägger den här widgeten på din sida. När den behöver ett val, till exempel en stad eller en tabell, frågar den efter det först.",
+      "habitNew": "Lägger till ytterligare en vana i den här widgeten. Den sparas tillsammans med resten av det här fönstret.",
+      "turnDone": "Säger att det är klart: turen går till nästa person och dagen behålls.",
+      "turnSkip": "Nästa person tar den här turen och ordningen fortsätter från den personen.",
+      "turnSwap": "Någon annan tar den här turen och ger sin i utbyte. De andra behåller sina.",
+      "turnUndo": "Ställer tillbaka turerna som de var innan den här knapptryckningen.",
       "askNew": "Rensar den här widgeten för ett annat ämne. Konversationen finns kvar i dina förfrågningar.",
       "askOpen": "Visar den här konversationen på startsidan, med allt Bragnan gjorde för den.",
       "share": "Visar den här sidan för personer du väljer, eller för vem som helst på webben. Inget ändras förrän du bekräftar.",
@@ -18258,6 +18264,14 @@
         "name": "Omröstning",
         "about": "En fråga med val. Alla som ser sidan kan rösta."
       },
+      "habits": {
+        "name": "Vanor",
+        "about": "Det du vill göra varje dag, eller vissa dagar i en vecka. Bara du ser vad du har bockat av."
+      },
+      "turns": {
+        "name": "Vems tur",
+        "about": "Vem som gör vad, var och en i tur och ordning: varje vecka, varje månad eller när det är klart."
+      },
       "buttons": {
         "name": "Knappar",
         "about": "Ett tryck ändrar data, öppnar en sida, kör en automatisering eller förbereder en fråga."
@@ -18265,6 +18279,10 @@
       "album": {
         "name": "Album",
         "about": "Alla bilder i en av dina mappar."
+      },
+      "memories": {
+        "name": "Denna dag",
+        "about": "Dina bilder tagna denna dag tidigare år."
       },
       "app": {
         "name": "App",
@@ -19118,6 +19136,55 @@
       "votes": "{count, plural, =0 {Ingen röst ännu} one {# röst} other {# röster}}",
       "you": "Du"
     },
+    "habits": {
+      "title": "Vanor",
+      "about": "Alla som ser den här sidan bockar av sina egna dagar. Ingen annan ser dem.",
+      "list": "Den här veckans vanor",
+      "name": "Vana {n}",
+      "nameHint": "Läs tio sidor",
+      "often": "Hur ofta ska vana {n} göras?",
+      "times": "{count, plural, =7 {Varje dag} one {# dag i veckan} other {# dagar i veckan}}",
+      "remove": "Ta bort vana {n}",
+      "add": "Lägg till en vana",
+      "day": "{name}, {day}",
+      "ahead": "{day} är inte här än.",
+      "count": "{count} av {times}",
+      "days": "{count, plural, one {# dag i rad} other {# dagar i rad}}",
+      "weeks": "{count, plural, one {# vecka i rad} other {# veckor i rad}}"
+    },
+    "turns": {
+      "duty": "Vad som ska göras",
+      "dutyHint": "Ta ut soporna",
+      "people": "Vilka som turas om",
+      "peopleAbout": "Ett namn per rad, i deras ordning. Minst två.",
+      "rhythm": "Turen går till den som kommer efter",
+      "rhythms": {
+        "day": "Efter några dagar",
+        "week": "Efter några veckor",
+        "month": "Efter några månader",
+        "done": "När det är klart"
+      },
+      "each": {
+        "day": "Dagar var",
+        "week": "Veckor var",
+        "month": "Månader var"
+      },
+      "now": "Vems tur det är nu",
+      "since": "Sedan",
+      "after": "Vem som kommer efter",
+      "from": "Från {day}",
+      "until": "Till {day}",
+      "lastDay": "Till i kväll",
+      "lastDone": "Senast gjord den {day}",
+      "done": "Klar",
+      "skip": "Hoppa över",
+      "swap": "Byt",
+      "with": "Byt med",
+      "didDone": "Gjord av {name}.",
+      "didSkip": "{name} hoppar över den här turen.",
+      "didSwap": "{name} bytte med {other}.",
+      "undo": "Ångra"
+    },
     "buttons": {
       "title": "Knappar",
       "name": "Namn på knapp {n}",
@@ -19181,6 +19248,11 @@
       "none": "Ingen bild i den här mappen än.",
       "more": "{shown} av {total} bilder. De andra finns i mappen.",
       "open": "Öppna ”{name}” i dina filer"
+    },
+    "memories": {
+      "none": "Ingen bild från den här dagen tidigare år. Dina bilder kommer tillbaka hit utifrån datumet de togs.",
+      "around": "Inget just den dagen: dessa är från dagarna runt omkring.",
+      "ago": "{years, plural, one {# år sedan} other {# år sedan}}"
     },
     "history": {
       "intro": "Varje ändring av den här sidan, av dig eller av Bragnan. Bilden visar sidan precis innan ändringen.",

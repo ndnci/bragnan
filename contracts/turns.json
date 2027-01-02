@@ -1,0 +1,209 @@
+{
+  "about": "Whose turn it is, and what a press does to it: the same cases for the server (crates/pages/src/turns.rs) and for the web and the phone (packages/client/src/turns.ts). `people` are the ids in their order; `turn` is what the widget keeps.",
+  "states": [
+    {
+      "says": "the first one, on the first day",
+      "people": ["a", "b", "c"],
+      "every": "week",
+      "each": 1,
+      "turn": { "from": "2027-01-04", "first": "a" },
+      "today": "2027-01-04",
+      "who": "a",
+      "since": "2027-01-04",
+      "until": "2027-01-11",
+      "then": ["b", "c"]
+    },
+    {
+      "says": "the one who begins is the one that was chosen",
+      "people": ["a", "b", "c"],
+      "every": "week",
+      "each": 1,
+      "turn": { "from": "2027-01-04", "first": "c" },
+      "today": "2027-01-17",
+      "who": "a",
+      "since": "2027-01-11",
+      "until": "2027-01-18",
+      "then": ["b", "c"]
+    },
+    {
+      "says": "before the first day, it is announced",
+      "people": ["a", "b"],
+      "every": "day",
+      "each": 2,
+      "turn": { "from": "2027-01-04", "first": "b" },
+      "today": "2027-01-01",
+      "who": "b",
+      "since": "2027-01-04",
+      "until": "2027-01-06",
+      "then": ["a"]
+    },
+    {
+      "says": "a month begins on the same day, or on the last one of a short month",
+      "people": ["a", "b"],
+      "every": "month",
+      "each": 1,
+      "turn": { "from": "2027-01-31", "first": "a" },
+      "today": "2027-02-28",
+      "who": "b",
+      "since": "2027-02-28",
+      "until": "2027-03-31",
+      "then": ["a"]
+    },
+    {
+      "says": "the day before, it is still the one of the month before",
+      "people": ["a", "b"],
+      "every": "month",
+      "each": 1,
+      "turn": { "from": "2027-01-31", "first": "a" },
+      "today": "2027-03-30",
+      "who": "b",
+      "since": "2027-02-28",
+      "until": "2027-03-31",
+      "then": ["a"]
+    },
+    {
+      "says": "two who exchanged",
+      "people": ["a", "b", "c"],
+      "every": "week",
+      "each": 1,
+      "turn": {
+        "from": "2027-01-04",
+        "first": "a",
+        "swaps": [
+          { "n": 0, "who": "c" },
+          { "n": 2, "who": "a" }
+        ]
+      },
+      "today": "2027-01-05",
+      "who": "c",
+      "since": "2027-01-04",
+      "until": "2027-01-11",
+      "then": ["b", "a"]
+    },
+    {
+      "says": "when it is done, whatever the day",
+      "people": ["a", "b", "c"],
+      "every": "done",
+      "each": 1,
+      "turn": { "from": "2027-01-04", "first": "a", "count": 4 },
+      "today": "2027-06-01",
+      "who": "b",
+      "since": null,
+      "until": null,
+      "then": ["c", "a"]
+    },
+    {
+      "says": "somebody who is no longer there: the first of the list begins",
+      "people": ["a", "b"],
+      "every": "day",
+      "each": 1,
+      "turn": { "from": "2027-01-04", "first": "gone", "swaps": [{ "n": 1, "who": "gone" }] },
+      "today": "2027-01-05",
+      "who": "b",
+      "since": "2027-01-05",
+      "until": "2027-01-06",
+      "then": ["a"]
+    }
+  ],
+  "acts": [
+    {
+      "says": "passing: the one after takes this turn, and the order goes on from them",
+      "people": ["a", "b", "c"],
+      "every": "week",
+      "each": 1,
+      "turn": { "from": "2027-01-04", "first": "a" },
+      "today": "2027-01-13",
+      "act": "skip",
+      "after": { "from": "2027-01-04", "first": "b" }
+    },
+    {
+      "says": "passing keeps an exchange that is still to come, with the same person",
+      "people": ["a", "b", "c"],
+      "every": "week",
+      "each": 1,
+      "turn": { "from": "2027-01-04", "first": "a", "swaps": [{ "n": 2, "who": "a" }] },
+      "today": "2027-01-04",
+      "act": "skip",
+      "after": { "from": "2027-01-04", "first": "b", "swaps": [{ "n": 1, "who": "a" }] }
+    },
+    {
+      "says": "exchanging: they take this one, and give theirs",
+      "people": ["a", "b", "c"],
+      "every": "week",
+      "each": 1,
+      "turn": { "from": "2027-01-04", "first": "a" },
+      "today": "2027-01-04",
+      "act": "swap",
+      "with": "c",
+      "after": {
+        "from": "2027-01-04",
+        "first": "a",
+        "swaps": [
+          { "n": 0, "who": "c" },
+          { "n": 2, "who": "a" }
+        ]
+      }
+    },
+    {
+      "says": "exchanging back",
+      "people": ["a", "b", "c"],
+      "every": "week",
+      "each": 1,
+      "turn": {
+        "from": "2027-01-04",
+        "first": "a",
+        "swaps": [
+          { "n": 0, "who": "c" },
+          { "n": 2, "who": "a" }
+        ]
+      },
+      "today": "2027-01-04",
+      "act": "swap",
+      "with": "a",
+      "after": { "from": "2027-01-04", "first": "a" }
+    },
+    {
+      "says": "done: the one after, and the day is kept",
+      "people": ["a", "b"],
+      "every": "done",
+      "each": 1,
+      "turn": { "from": "2027-01-04", "first": "a" },
+      "today": "2027-02-02",
+      "act": "done",
+      "after": { "from": "2027-01-04", "first": "a", "count": 1, "done": "2027-02-02" }
+    },
+    {
+      "says": "what was exchanged and is behind is forgotten",
+      "people": ["a", "b"],
+      "every": "done",
+      "each": 1,
+      "turn": {
+        "from": "2027-01-04",
+        "first": "a",
+        "swaps": [
+          { "n": 0, "who": "b" },
+          { "n": 1, "who": "a" }
+        ]
+      },
+      "today": "2027-02-02",
+      "act": "done",
+      "after": {
+        "from": "2027-01-04",
+        "first": "a",
+        "count": 1,
+        "swaps": [{ "n": 1, "who": "a" }],
+        "done": "2027-02-02"
+      }
+    },
+    {
+      "says": "passing when it goes by what is done",
+      "people": ["a", "b", "c"],
+      "every": "done",
+      "each": 1,
+      "turn": { "from": "2027-01-04", "first": "a", "count": 1, "done": "2027-02-02" },
+      "today": "2027-02-03",
+      "act": "skip",
+      "after": { "from": "2027-01-04", "first": "b", "count": 1, "done": "2027-02-02" }
+    }
+  ]
+}

@@ -32,6 +32,9 @@ import { FileTile, FolderTile, useOpenFolder } from "./files";
 import { Failed, Line, LINES, styles } from "./parts";
 import { ChartTile } from "./Chart";
 import { HtmlTile, SiteTile } from "./Embeds";
+import { HabitsTile } from "./HabitsTile";
+import { MemoriesTile } from "./MemoriesTile";
+import { TurnsTile } from "./TurnsTile";
 import { MediaTile } from "./MediaTile";
 import { FormTile } from "./FormTile";
 import { AlbumTile, ButtonsTile, ChecklistTile, MapTile, PollTile } from "./more";
@@ -169,6 +172,12 @@ export function TileBody({ page, tile, tone }: { page: Page; tile: PageTile; ton
       return <ChecklistTile page={page} tile={tile} config={config} tone={tone} />;
     case "poll":
       return <PollTile page={page} tile={tile} config={config} tone={tone} />;
+    case "habits":
+      return <HabitsTile page={page} tile={tile} config={config} tone={tone} />;
+    case "turns":
+      return <TurnsTile page={page} tile={tile} config={config} tone={tone} />;
+    case "memories":
+      return <MemoriesTile />;
     case "buttons":
       return <ButtonsTile buttons={config.buttons ?? []} />;
     case "album":

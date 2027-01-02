@@ -9816,6 +9816,71 @@ test("pages: a picture sent from the window that chooses it is the one of the wi
   await page.goto("/");
 });
 
+test("pages: a picture taken on this day of an earlier year comes by itself, and a habit is ticked", async () => {
+  // The day of a new picture is read by a job, each minute.
+  test.setTimeout(180_000);
+  const headers = { "x-csrf-token": await csrfToken() };
+  const made = await page.request.post("/api/v1/pages", { headers, data: { name: "Days" } });
+  expect(made.ok()).toBe(true);
+  const { id } = (await made.json()) as { id: string };
+  const put = async (kind: string, config: object) =>
+    expect(
+      (await page.request.post(`/api/v1/pages/${id}/tiles`, { headers, data: { kind, config } })).ok(),
+    ).toBe(true);
+  await put("memories", {});
+  await put("habits", { items: ["Read ten pages", { text: "Run", times: 3 }] });
+  await page.goto(`/pages/${id}`);
+  const once = page.getByRole("region", { name: "On this day" });
+  await expect(once.getByText(/No picture/)).toBeVisible();
+
+  // The day is in the name, as a phone gives it: two of last year, one of five years ago.
+  const now = new Date();
+  const day = (years: number) =>
+    `${now.getFullYear() - years}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+  const sent: string[] = [];
+  for (const [name, photo] of [
+    [`IMG_${day(1)}_101203.webp`, "coffee"],
+    [`IMG_${day(1)}_174455.webp`, "balloon"],
+    [`IMG_${day(5)}_090000.webp`, "mountains"],
+  ] as const) {
+    const file = await page.request.post(`/api/v1/files/upload?name=${name}`, {
+      headers: { ...headers, "content-type": "application/octet-stream" },
+      data: readFileSync(`public/backgrounds/${photo}-small.webp`),
+    });
+    expect(file.ok()).toBe(true);
+    sent.push(((await file.json()) as { id: string }).id);
+  }
+  await expect(once.getByRole("heading", { name: /^1 year ago/ })).toBeVisible({ timeout: 100_000 });
+  await expect(once.getByRole("heading", { name: /^5 years ago/ })).toBeVisible();
+  await expect(once.locator('img[src*="/api/v1/files/"]')).toHaveCount(3);
+
+  const today = page.getByRole("region", { name: "Habits" }).locator("[aria-current=date]").first();
+  await today.click();
+  await expect(today).toHaveAttribute("aria-pressed", "true");
+  await page.screenshot({ path: "e2e/.results/days-light.png" });
+  // Opened again in the dark: a picture taken while the colours change shows neither.
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.reload();
+  await expect(today).toHaveAttribute("aria-pressed", "true");
+  const pictures = once.locator('img[src*="/api/v1/files/"]');
+  await expect(pictures).toHaveCount(3);
+  await expect
+    .poll(() => pictures.evaluateAll((all: HTMLImageElement[]) => all.every((i) => i.naturalWidth > 0)))
+    .toBe(true);
+  await page.screenshot({ path: "e2e/.results/days-dark.png" });
+  await page.emulateMedia({ colorScheme: null });
+  const size = page.viewportSize()!;
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({ path: "e2e/.results/days-phone.png" });
+  await page.setViewportSize(size);
+  await page.reload();
+  await expect(today).toHaveAttribute("aria-pressed", "true");
+
+  for (const at of [`pages/${id}`, ...sent.flatMap((f) => [`files/${f}`, `files/${f}/forever`])])
+    expect((await page.request.delete(`/api/v1/${at}`, { headers })).ok()).toBe(true);
+  await page.goto("/");
+});
+
 test("settings: sections, theme and language", async () => {
   await openAccount("My Bragnan");
   await page.screenshot({ path: "e2e/.results/settings-general.png" });

@@ -20,6 +20,7 @@ pub mod picture;
 pub mod places;
 pub mod scan;
 pub mod sniff;
+pub mod taken;
 pub mod together;
 
 use bragnan_core::blocks::{Blocked, Kind};

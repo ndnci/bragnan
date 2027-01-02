@@ -356,7 +356,12 @@ export function Field({ label, ...props }: TextInputProps & { label: string }) {
       <TextInput
         accessibilityLabel={label}
         placeholderTextColor={t.muted}
-        style={[styles.input, { color: t.text, borderColor: t.line, backgroundColor: t.surface }]}
+        textAlignVertical={props.multiline ? "top" : undefined}
+        style={[
+          styles.input,
+          props.multiline && styles.lines,
+          { color: t.text, borderColor: t.line, backgroundColor: t.surface },
+        ]}
         {...props}
       />
     </View>
@@ -474,6 +479,8 @@ const styles = StyleSheet.create({
   smallText: { fontSize: 13 },
   field: { gap: 4 },
   input: { minHeight: 44, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, fontSize: 16 },
+  /** One sees that there is room for several lines before writing the second one. */
+  lines: { minHeight: 96 },
   row: {
     minHeight: 48,
     flexDirection: "row",

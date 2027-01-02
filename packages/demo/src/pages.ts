@@ -3,16 +3,19 @@
 
 import contract from "../../../contracts/page-tiles.json";
 import { COLUMNS, samePlaces, type Place } from "@bragnan/client/grid";
+import { ticked } from "@bragnan/client/habits";
+import { turnNow } from "@bragnan/client/turns";
 import { LISBON, SIGHTS } from "./around";
 import { isItem, type Item } from "./contract";
 import { LEAVES_IN } from "./life";
 import type { State } from "./state";
 import { begin, type StartTexts } from "./starts";
+import { turnAfter } from "./turns";
 import { DemoValues } from "./values";
 import { namesData } from "./words";
 
 const PATH =
-  /^\/api\/v1\/pages(?:\/([^/]+))?(?:\/(tiles|places|shares|public|picture|versions))?(?:\/([^/]+?))?(\/items|\/restore)?$/;
+  /^\/api\/v1\/pages(?:\/([^/]+))?(?:\/(tiles|places|shares|public|picture|versions))?(?:\/([^/]+?))?(\/items|\/restore|\/habits)?$/;
 /** Characters of a note or an answer in the list. */
 const FIRST_WORDS = 280;
 
@@ -96,6 +99,8 @@ export class DemoPages {
   private readonly shares = new Map<string, Share[]>();
   private readonly web = new Map<string, Web>();
   private readonly versions = new Map<string, Version[]>();
+  /** The days the visitor did the habits of a widget. */
+  private readonly habits = new Map<string, Record<string, string[]>>();
   /** What the widgets share (ADR-0285). */
   readonly values: DemoValues;
 
@@ -274,6 +279,35 @@ export class DemoPages {
       config: { calendar: true, coming: true },
     });
     this.add(glance, { kind: "html", title: "The moon tonight", config: { html: MOON, outside: false } });
+    this.add(glance, {
+      kind: "habits",
+      config: {
+        items: [
+          { text: "Read before sleeping" },
+          { text: "Go for a run", times: 2 },
+          { text: "Practise the guitar", times: 4 },
+        ],
+      },
+    });
+    const ago = (n: number) =>
+      new Date(Date.parse(this.state.now()) - n * 86_400_000).toISOString().slice(0, 10);
+    const kept = glance.tiles.at(-1)!;
+    const [read, run, guitar] = kept.config.items as { id: string }[];
+    this.habits.set(kept.id, {
+      [read!.id]: [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map(ago),
+      [run!.id]: [17, 15, 10, 8, 3, 1].map(ago),
+      [guitar!.id]: [9, 5, 2, 0].map(ago),
+    });
+    this.add(glance, {
+      kind: "turns",
+      config: {
+        text: "Water the plants",
+        items: [NORA.name, ELIAS.name, "Mia Berg"],
+        every: "week",
+        each: 1,
+        turn: { from: ago(2), first: NORA.name },
+      },
+    });
     this.place(glance, [
       [0, 0, 4, 6],
       [4, 0, 4, 5],
@@ -287,6 +321,8 @@ export class DemoPages {
       [0, 15, 5, 7],
       [5, 15, 3, 5],
       [8, 15, 4, 7],
+      [0, 22, 5, 6],
+      [5, 22, 4, 6],
     ]);
   }
 
@@ -390,6 +426,20 @@ export class DemoPages {
 
   /** One line of a checklist, or one vote. */
   private item(page: Page, tile: Tile, input: Item): Page | Refused {
+    const today = text(input.day) || this.state.now().slice(0, 10);
+    if (tile.kind === "turns") {
+      if (text(input.item) && turnNow(tile.config, today)?.who.id !== input.item)
+        return new Refused("item", "changed");
+      const turn = turnAfter(tile.config, text(input.turn), today, text(input.with) || undefined);
+      if (!turn) return new Refused("turn", "invalid");
+      tile.config = { ...tile.config, turn };
+      return this.changed(page);
+    }
+    if (tile.kind === "habits") {
+      const days = this.habits.get(tile.id) ?? {};
+      this.habits.set(tile.id, ticked(days, text(input.item), today, input.on === true));
+      return page;
+    }
     const items = (tile.config.items ?? []) as { id: string; text: string }[];
     if (text(input.add)) {
       tile.config = { ...tile.config, items: this.lines([...items, { text: text(input.add) }]) };
@@ -408,16 +458,27 @@ export class DemoPages {
   }
 
   /** Lines and choices have a name of their own. */
-  private lines(given: unknown): { id: string; text: string }[] {
+  private lines(given: unknown): { id: string; text: string; times?: number }[] {
     return (Array.isArray(given) ? given : []).map((one: unknown) => {
       const said = isItem(one) ? one : { text: one };
-      return { id: text(said.id) || this.state.uuid().replaceAll("-", "").slice(-10), text: text(said.text) };
+      return {
+        id: text(said.id) || this.state.uuid().replaceAll("-", "").slice(-10),
+        text: text(said.text),
+        ...(typeof said.times === "number" && said.times < 7 && { times: said.times }),
+      };
     });
   }
 
   private configOf(input: Item): Item {
     const config = isItem(input.config) ? input.config : {};
-    return "items" in config ? { ...config, items: this.lines(config.items) } : config;
+    if (!("items" in config)) return config;
+    const items = this.lines(config.items);
+    if (input.kind !== "turns" && !isItem(config.turn)) return { ...config, items };
+    // Whose turn it is can be said by their name: a line that is new has no other yet.
+    const turn = isItem(config.turn) ? config.turn : {};
+    const first = items.find((i) => i.id === turn.first) ?? items.find((i) => i.text === turn.first);
+    const from = text(turn.from) || this.state.now().slice(0, 10);
+    return { ...config, items, turn: { ...turn, from, first: (first ?? items[0])?.id } };
   }
 
   private place(page: Page, at: [number, number, number, number][]) {
@@ -678,7 +739,7 @@ export class DemoPages {
   answer(method: string, url: URL, input: Item): unknown {
     const [, id, part, , last] = PATH.exec(url.pathname) ?? [];
     const page = this.pages.find((p) => p.id === id);
-    const ticks = last === "/items" && typeof input.on === "boolean";
+    const ticks = last === "/items" && (typeof input.on === "boolean" || "turn" in input);
     if (!page || method === "GET" || ticks || ["shares", "public", "versions"].includes(part ?? ""))
       return this.act(method, url, input);
     const was = asItIs(page);
@@ -724,6 +785,7 @@ export class DemoPages {
       const i = page.tiles.findIndex((t) => t.id === tileId);
       const tile = page.tiles[i];
       if (!tile) return undefined;
+      if (items === "/habits") return { days: this.habits.get(tile.id) ?? {} };
       if (items) return this.item(page, tile, input);
       if (method === "DELETE") page.tiles.splice(i, 1);
       else looks(tile, input, ["title", "colour"]);

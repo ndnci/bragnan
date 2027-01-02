@@ -12,6 +12,7 @@ pub const SCAN_KIND: &str = "files.scan";
 pub const PURGE_KIND: &str = "files.purge";
 pub const MIGRATE_KIND: &str = "files.migrate";
 pub const LINKS_KIND: &str = "files.links";
+pub const DATES_KIND: &str = "files.dates";
 
 pub struct Scan {
     pub stores: Arc<Stores>,
@@ -64,6 +65,33 @@ impl Handler for Links {
                 .map_err(|e| JobError::Retryable(e.to_string()))?;
             if n > 0 {
                 tracing::info!(read = n, "names of notes read");
+            }
+            Ok(())
+        })
+    }
+}
+
+/// Reads the day each new picture was taken (ADR-0304), for up to about 50 seconds per run.
+pub struct Dates {
+    pub stores: Arc<Stores>,
+}
+
+impl Handler for Dates {
+    fn kind(&self) -> &'static str {
+        DATES_KIND
+    }
+
+    fn handle(&self, _job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
+        let stores = self.stores.clone();
+        Box::pin(async move {
+            let started = std::time::Instant::now();
+            let n = bragnan_files::taken::read_new(ctx.db().system(), &stores, || {
+                started.elapsed() < std::time::Duration::from_secs(50)
+            })
+            .await
+            .map_err(|e| JobError::Retryable(e.to_string()))?;
+            if n > 0 {
+                tracing::info!(read = n, "days of pictures read");
             }
             Ok(())
         })

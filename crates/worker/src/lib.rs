@@ -322,6 +322,13 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
         if let Err(e) = queue.enqueue(links).await {
             tracing::warn!(error = %e, "could not schedule the reading of notes");
         }
+        // The day new pictures were taken, every minute (a no-op once all are read).
+        let dates = NewJob::new(MAINTENANCE_QUEUE, file_jobs::DATES_KIND, serde_json::json!({}))
+            .idempotency_key(format!("files.dates:{}", now.unix_timestamp() / 60))
+            .max_attempts(1);
+        if let Err(e) = queue.enqueue(dates).await {
+            tracing::warn!(error = %e, "could not schedule the reading of pictures");
+        }
         // Expired trash and orphaned objects, every quarter of an hour.
         let purge = NewJob::new(MAINTENANCE_QUEUE, file_jobs::PURGE_KIND, serde_json::json!({}))
             .idempotency_key(format!("files.purge:{}", now.unix_timestamp() / 900))

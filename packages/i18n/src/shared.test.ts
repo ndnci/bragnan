@@ -417,7 +417,7 @@ function shared() {
               menu: (web.options.units as Record<string, Texts>).feature_pages!.name,
               ...only(
                 web.pages,
-                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts wish first kinds agenda inbox automations phone files file mail birthdays goals month weather rates countdown timer image spending health bank server terminal share public behind emptySeen settings data history map timeline chart media lines checklist poll buttons album site html groups preview samples when whenNone rework steps",
+                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts wish first kinds agenda inbox automations phone files file mail birthdays goals month weather rates countdown timer image spending health bank server terminal share public behind emptySeen settings data history map timeline chart media lines checklist poll buttons album site html groups preview samples when whenNone rework steps habits turns memories",
               ),
               // What the page of an app on the web says too.
               web: only(
@@ -431,6 +431,12 @@ function shared() {
               ask: only(web.pages.ask, "label"),
               pin: web.pages.pin,
               arrangeInfo: web.tips.pages.arrange,
+              turnInfo: {
+                done: web.tips.pages.turnDone,
+                skip: web.tips.pages.turnSkip,
+                swap: web.tips.pages.turnSwap,
+                undo: web.tips.pages.turnUndo,
+              },
               measures: only(web.tables.looks, "measureOf"),
               currencies: web.common.currencies.common,
               refused: only(
@@ -438,7 +444,7 @@ function shared() {
                 "required invalid length too_many out_of_range value_circle value_unknown value_computed value_needed",
               ),
               cancel: web.common.cancel,
-              turns: web.memory.people.turns,
+              age: web.memory.people.turns,
               goal: only(web.goals, "turn states"),
               symbols: web.workspaces.symbols,
               sure: only(web.confirms, "page pageTile pageShare pageLeave pageValue publicPage"),
