@@ -189,6 +189,19 @@ pub async fn preferences(tx: &mut Tx) -> Result<Preferences, Error> {
     Ok(kept.0)
 }
 
+/// Puts the screens of a feature back in the person's own menus (ADR-0238).
+pub async fn show_feature(tx: &mut Tx, id: &str) -> Result<(), Error> {
+    sqlx::query(
+        "UPDATE users SET preferences = jsonb_set(preferences, '{hidden_features}', (preferences->'hidden_features') - $1)
+          WHERE id = app_user() AND jsonb_typeof(preferences->'hidden_features') = 'array'",
+    )
+    .bind(id)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(())
+}
+
 pub async fn update(db: &Db, scope: Scope, u: ProfileUpdate) -> Result<Me, Error> {
     let whole = u.display_name.as_deref().map(PersonName::split).transpose()?;
     let given = |one: Option<&str>, check: fn(&str) -> Result<String, Error>, of: fn(&PersonName) -> &str| {

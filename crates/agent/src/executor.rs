@@ -663,6 +663,9 @@ async fn standing(
         let mut tx = db.scoped(scope).await?;
         let accounts = Accounts::read(&mut tx).await?;
         let has = bragnan_db::capabilities(&mut tx).await?;
+        let hidden = bragnan_identity::profile::preferences(&mut tx)
+            .await?
+            .hidden_features;
         tx.commit().await.map_err(db_err)?;
         let person = Person {
             here: &here,
@@ -670,6 +673,7 @@ async fn standing(
             accounts,
             has,
             tools: &tools,
+            hidden: &hidden,
         };
         Ok::<_, Error>(match said {
             Said::Missing => person.without(),

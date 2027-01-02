@@ -20,13 +20,14 @@ export async function open(page: Page) {
   await expect(page.locator('[data-guide="sphere"]')).toBeVisible();
 }
 
-/** From now on, every request of the demo goes as `events` say. `me` is added to what it knows of the account. */
+/** From now on, every request of the demo goes as `events` say. `me` is added to what it knows of the account, `known` to its answers. */
 export async function goesAs(
   page: Page,
   events: Event[],
   theme?: "dark" | "light",
   request = REQUEST,
   me?: Record<string, unknown>,
+  known: Record<string, unknown> = {},
 ) {
   await page.route("**/demo-data.json", async (route) => {
     const response = await route.fetch();
@@ -36,10 +37,14 @@ export async function goesAs(
       runs: { request: string; events: string }[];
     };
     for (const { responses } of Object.values(data.accounts)) {
-      const known = responses["GET /api/v1/me"];
-      if (!me || !known) continue;
-      const was = JSON.parse(known.body) as { user: object };
-      known.body = JSON.stringify({ ...was, ...me, user: { ...was.user, ...(me.user as object) } });
+      const mine = responses["GET /api/v1/me"];
+      if (!mine) continue;
+      for (const [of, body] of Object.entries(known)) responses[of] = { ...mine, body: JSON.stringify(body) };
+      if (!me) continue;
+      const was = JSON.parse(mine.body) as { user: { preferences?: object } };
+      const user = (me.user ?? {}) as { preferences?: object };
+      const preferences = { ...was.user.preferences, ...user.preferences };
+      mine.body = JSON.stringify({ ...was, ...me, user: { ...was.user, ...user, preferences } });
     }
     const stream = events
       .map(([type, payload], i) => `id: ${i + 1}\nevent: ${type}\ndata: ${JSON.stringify({ payload })}\n\n`)

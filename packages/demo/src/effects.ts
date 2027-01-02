@@ -437,6 +437,21 @@ function read(which: (n: Item, w: Write) => boolean): Effect {
   };
 }
 
+/** A card that proposes a setting (ADR-0140): here, only the one that puts a hidden feature back in the menus changes something. */
+const decided =
+  (status: "accepted" | "declined"): Effect =>
+  (s, w) => {
+    const card = s.object(`${V1}/proposals/${w.params.id!}`);
+    if (!card || (status === "accepted" && card.kind !== "show")) return REFUSED;
+    const user = s.object(`${V1}/me`)?.user;
+    if (status === "accepted" && isItem(user) && isItem(user.preferences)) {
+      const hidden = list(user.preferences.hidden_features).filter((f) => f !== card.target);
+      user.preferences = { ...user.preferences, hidden_features: hidden };
+    }
+    Object.assign(card, { status, step: "answered", decided_at: s.now() });
+    return card;
+  };
+
 /** What an action does here once it is allowed, by its tool. */
 const ALLOWED: Record<string, (s: State, args: Item) => void> = {
   delete_task: (s, args) => {
@@ -473,6 +488,9 @@ export const EFFECTS: Record<string, Effect> = {
   "DELETE /api/v1/voice/wake": settings("/voice/wake", (w) => {
     w.phrase = null;
   }),
+
+  "POST /api/v1/proposals/{id}/accept": decided("accepted"),
+  "POST /api/v1/proposals/{id}/decline": decided("declined"),
 
   // ── Permissions and limits ─────────────────────────────────────────────────
   "PUT /api/v1/tools/{name}/policy": (s, w) => setRule(s, w.params.name!, text(w.input.decision)),

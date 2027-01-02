@@ -37,10 +37,14 @@ export function Proposal({
   if (p.status !== "accepted") return <Note>{t("declined", { name: p.name })}</Note>;
   return (
     <Card>
-      <Note tone="ok">{t(p.kind === "part" ? "installing" : "accepted", { name: p.name })}</Note>
-      <Actions>
-        <Button small label={t("goOn")} busy={asking} onPress={() => ask(t("goOnMessage"))} />
-      </Actions>
+      <Note tone="ok">
+        {t(p.kind === "part" ? "installing" : p.kind === "show" ? "shown" : "accepted", { name: p.name })}
+      </Note>
+      {p.kind !== "show" && (
+        <Actions>
+          <Button small label={t("goOn")} busy={asking} onPress={() => ask(t("goOnMessage"))} />
+        </Actions>
+      )}
     </Card>
   );
 }
@@ -106,7 +110,9 @@ export function ProposalCard({ proposal: p }: { proposal: Proposed }) {
                 ? t("command")
                 : signInAgain
                   ? t("signInAgain")
-                  : null;
+                  : p.kind === "show"
+                    ? t("showInfo")
+                    : null;
   const site = session?.instance.url.replace(/\/$/, "");
   // The form opens on the site from the answer or the inbox, where the same card is.
   const address =
@@ -115,7 +121,11 @@ export function ProposalCard({ proposal: p }: { proposal: Proposed }) {
     <Card>
       {!p.mine && <Note>{t("askedBy", { name: p.user_name })}</Note>}
       <Heading icon="settings">{p.name}</Heading>
-      <Note>{t(p.kind === "personal" ? "onlyYou" : p.kind === "part" ? "install" : "everyone")}</Note>
+      <Note>
+        {t(
+          p.kind === "personal" || p.kind === "show" ? "onlyYou" : p.kind === "part" ? "install" : "everyone",
+        )}
+      </Note>
       {p.about ? <Note>{p.about}</Note> : null}
       {p.note ? <Text style={[styles.reason, { color: theme.text }]}>{p.note}</Text> : null}
       {p.changes.length > 0 && (
@@ -161,7 +171,15 @@ export function ProposalCard({ proposal: p }: { proposal: Proposed }) {
         {((does && !signInAgain) || (step === "done" && !p.mine)) && (
           <Button
             small
-            label={t(step === "done" ? "tell" : p.kind === "part" ? "acceptInstall" : "accept")}
+            label={t(
+              step === "done"
+                ? "tell"
+                : p.kind === "part"
+                  ? "acceptInstall"
+                  : p.kind === "show"
+                    ? "show"
+                    : "accept",
+            )}
             busy={busy === "accept"}
             disabled={!!busy || (asks && does && !password)}
             onPress={() => void send("accept")}

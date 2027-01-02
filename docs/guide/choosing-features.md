@@ -12,6 +12,9 @@ Bragnan can do many things, and nobody needs all of them. **Features** decides w
 
 A feature without a screen in the menus has nothing to hide.
 
+You can also simply ask Bragnan. When you look for something you hid, it says so and shows a card: **Show it in my menus** puts it back. When it is off for
+everybody, the card turns it on if you are an administrator, and sends your request to them if you are not.
+
 ## For administrators
 
 **Administration → Features** has the switches, for everybody at once, and what people asked for is above them: one press answers everyone who asked.

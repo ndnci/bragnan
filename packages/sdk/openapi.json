@@ -73147,7 +73147,7 @@
           },
           "kind": {
             "type": "string",
-            "description": "`feature`, `instance`, `personal` or `part`."
+            "description": "`feature`, `instance`, `personal`, `part` or `show` (a feature to put back in the person's own menus)."
           },
           "mine": {
             "type": "boolean",

@@ -11,6 +11,7 @@ use bragnan_agent::settings_catalog;
 use bragnan_core::Error;
 use bragnan_core::error::ErrorKind;
 use bragnan_db::{db_err, sqlx};
+use bragnan_identity::profile;
 use bragnan_identity::session::AuthContext;
 use bragnan_manager::{Action, Component, Status};
 use bragnan_settings::{Accept, Stored};
@@ -56,7 +57,7 @@ pub enum Step {
 #[schema(as = Proposal)]
 pub struct ProposalDto {
     pub id: Uuid,
-    /// `feature`, `instance`, `personal` or `part`.
+    /// `feature`, `instance`, `personal`, `part` or `show` (a feature to put back in the person's own menus).
     pub kind: String,
     pub target: String,
     /// The section of the app that shows it.
@@ -203,6 +204,16 @@ impl<'a> Reader<'a> {
         Ok(match thing {
             Thing::Instance(unit) if self.state.environment.editable(unit).is_err() => Step::Managed,
             Thing::Instance(_) | Thing::Personal(_) if changes.is_empty() => Step::Done,
+            Thing::Shown(f) => {
+                let mut tx = self.state.db.scoped(self.ctx.scope()).await?;
+                let now = profile::preferences(&mut tx).await?;
+                tx.commit().await.map_err(db_err)?;
+                if now.hidden_features.contains(&f.id) {
+                    Step::Apply
+                } else {
+                    Step::Done
+                }
+            }
             Thing::Part(part) if self.installed(part) => Step::Done,
             Thing::Part(_) if self.state.manager.is_none() => Step::Command,
             // It needs gVisor on the machine first: its screen says how.
@@ -323,6 +334,12 @@ pub async fn accept(
         (Step::Apply | Step::Password, Thing::Personal(setting)) => {
             let value = p.value().ok_or_else(Error::not_found)?;
             settings_catalog::change(&state.db, ctx.scope(), setting.id, &value).await?;
+            proposals::decide(&state.db, ctx.scope(), &p, true).await?;
+        }
+        (Step::Apply | Step::Password, Thing::Shown(f)) => {
+            let mut tx = state.db.scoped(ctx.scope()).await?;
+            profile::show_feature(&mut tx, &f.id).await?;
+            tx.commit().await.map_err(db_err)?;
             proposals::decide(&state.db, ctx.scope(), &p, true).await?;
         }
         (Step::Apply | Step::Password, Thing::Part(part)) => {

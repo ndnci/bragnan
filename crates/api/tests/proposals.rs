@@ -234,6 +234,26 @@ async fn accepting_does_what_the_screen_does() {
         .unwrap();
     assert_eq!(theme, "dark");
 
+    // What she hid comes back to her menus, and the rest stays hidden.
+    sqlx::query("UPDATE users SET preferences = preferences || $1")
+        .bind(json!({ "hidden_features": ["tables", "contacts"] }))
+        .execute(i.db.system())
+        .await
+        .unwrap();
+    let id = proposed(&i, "show.tables", json!({})).await;
+    let p = i.card(id).await;
+    assert_eq!((&p["kind"], &p["step"]), (&json!("show"), &json!("apply")), "{p}");
+    let (s, v) = i.answer(id, "accept", json!({})).await;
+    assert_eq!((s, &v["status"]), (StatusCode::OK, &json!("accepted")), "{v}");
+    let hidden: Value = sqlx::query_scalar("SELECT preferences->'hidden_features' FROM users")
+        .fetch_one(i.db.system())
+        .await
+        .unwrap();
+    assert_eq!(hidden, json!(["contacts"]));
+    // Shown by herself meanwhile: there is nothing left to do.
+    let id = proposed(&i, "show.tables", json!({})).await;
+    assert_eq!(i.card(id).await["step"], "done");
+
     // Declined: nothing changes.
     let id = proposed(&i, "max_upload", json!({ "value": 2048 })).await;
     let (s, v) = i.answer(id, "decline", Value::Null).await;
