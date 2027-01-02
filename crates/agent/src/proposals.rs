@@ -680,7 +680,10 @@ mod tests {
             assert!(thing.capability().is_none() && thing.check(&values(json!({}))).is_ok());
             assert!(thing.check(&values(json!({ "value": "on" }))).is_err());
             for locale in bragnan_core::locale::codes() {
-                assert!(!thing.name(locale).is_empty() && thing.about(locale).is_some(), "{id} in {locale}");
+                assert!(
+                    !thing.name(locale).is_empty() && thing.about(locale).is_some(),
+                    "{id} in {locale}"
+                );
             }
         }
         assert!(Thing::named("show.another").is_none());

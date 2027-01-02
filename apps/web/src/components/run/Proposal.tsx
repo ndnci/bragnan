@@ -52,7 +52,7 @@ export function ProposalReview({
       role="status"
     >
       <span className="min-w-0 flex-1">{t(said, { name: p.name })}</span>
-      {accepted && (
+      {accepted && p.kind !== "show" && (
         <Explained info={tips("goOn")}>
           <Button size="compact-sm" variant="light" loading={asking} onClick={() => onAsk(t("goOnMessage"))}>
             {t("goOn")}

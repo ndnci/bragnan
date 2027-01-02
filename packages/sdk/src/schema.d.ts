@@ -23103,7 +23103,7 @@ export interface components {
             has_password: boolean;
             /** Format: uuid */
             id: string;
-            /** @description `feature`, `instance`, `personal` or `part`. */
+            /** @description `feature`, `instance`, `personal`, `part` or `show` (a feature to put back in the person's own menus). */
             kind: string;
             /** @description It was proposed to the person who reads this. */
             mine: boolean;

@@ -74,7 +74,9 @@ fn lines(p: &Value, site: &str) -> Vec<String> {
         "wait" => "Your administrators have it: you will be told of their answer.".to_owned(),
         "managed" => "Whoever runs the server sets this: it cannot be changed here.".to_owned(),
         "done" => "It is already so.".to_owned(),
-        _ if p["kind"] == "show" => "It already works. This puts its screens back in your menus, for you only.".to_owned(),
+        _ if p["kind"] == "show" => {
+            "It already works. This puts its screens back in your menus, for you only.".to_owned()
+        }
         _ if p["kind"] == "personal" => "It is for you only.".to_owned(),
         _ => "It is for everyone on this Bragnan.".to_owned(),
     });
