@@ -19,6 +19,9 @@ export type HomeShares = Schemas["HomeShares"];
 /** The systems a home is made of, as the ready-made APIs call them (`System` of `crates/agent/src/home/systems.rs`). */
 export const HOME_SYSTEMS = ["homeassistant", "openhab", "jeedom", "homey", "hubitat"] as const;
 export type HomeSystem = (typeof HOME_SYSTEMS)[number];
+
+/** Their names, which find the widget of a home too: people look for what they have. */
+export const HOME_SYSTEM_NAMES = "Home Assistant openHAB Jeedom Homey Hubitat";
 /** Whether what a person connected is a system of a home. */
 export const isHomeSystem = (service: string | null | undefined): boolean =>
   (HOME_SYSTEMS as readonly (string | null | undefined)[]).includes(service);

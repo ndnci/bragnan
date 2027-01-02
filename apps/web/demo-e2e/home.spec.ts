@@ -63,8 +63,13 @@ for (const theme of ["light", "dark"] as const)
     await opened(page, "Garden party", theme);
     await page.getByRole("button", { name: "Add a widget" }).click();
     const all = page.getByRole("dialog", { name: "Add a widget" });
-    await all.getByRole("searchbox").fill("home assistant");
-    await page.getByRole("button", { name: "Preview “Connected home”" }).click();
+    // The name of any system a home is made of finds it.
+    const example = page.getByRole("button", { name: "Preview “Connected home”" });
+    for (const system of ["hubitat", "home assistant"]) {
+      await all.getByRole("searchbox").fill(system);
+      await expect(example).toBeVisible();
+    }
+    await example.click();
     await page.waitForTimeout(300);
     await shot(page, `example-${theme}`);
     await page

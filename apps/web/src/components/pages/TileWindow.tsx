@@ -4,6 +4,7 @@ import { NumberInput, SegmentedControl, Textarea, TextInput, UnstyledButton } fr
 import { useLocale, useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { frameAddress } from "@bragnan/client/embeds";
+import { HOME_SYSTEM_NAMES } from "@bragnan/client/home";
 import { keptReady } from "@bragnan/client/kept";
 import {
   addable,
@@ -177,7 +178,8 @@ function Kinds({
     const part = PART[k];
     const needs = SWITCH[k];
     const role = ROLE[k];
-    const text = fold(`${t(`kinds.${k}.name`)} ${t(`kinds.${k}.about`)}`);
+    const also = k === "devices" ? HOME_SYSTEM_NAMES : "";
+    const text = fold(`${t(`kinds.${k}.name`)} ${t(`kinds.${k}.about`)} ${also}`);
     return (
       (!part || offers(me, part)) &&
       (!needs || !!me?.features?.includes(needs)) &&
