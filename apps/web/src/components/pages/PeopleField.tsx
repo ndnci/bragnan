@@ -103,7 +103,7 @@ export function PeopleField({
         label={t("groups")}
         description={t("groupsAbout")}
         placeholder={groups.length ? undefined : t("noGroup")}
-        disabled={!offered.data}
+        disabled={offered.isPending}
         value={groups}
         error={errors.with}
         data={[

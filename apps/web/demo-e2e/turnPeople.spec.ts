@@ -1,4 +1,4 @@
-// What somebody wants to do each day and the days they did, and whose turn it is: ticked, passed and exchanged on the page (ADR-0304).
+// Who takes turns: names, accounts found with an @, whole groups, and being told of a turn or not (ADR-0308).
 import { expect, test, type Page } from "@playwright/test";
 import { goesAs } from "./play";
 

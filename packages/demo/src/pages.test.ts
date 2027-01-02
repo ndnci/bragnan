@@ -289,7 +289,14 @@ describe("the days of the account that has a past", () => {
     };
     type Turns = { id: string; kind: string; told?: boolean; config: { items: object[]; with?: string[] } };
     type Listing = { id: string; name: string; tiles: Turns[] };
-    const api = make();
+    const me = { user: { id: "0198c0de-0001-7000-8000-00000000000a", display_name: "Alex Demo" } };
+    const answered = { status: 200, type: "application/json", body: JSON.stringify(me) };
+    const api = new DemoApi({ responses: { "GET /api/v1/me": answered } }, [], "2026-04-20T10:00:00Z", {
+      contract: document,
+      unknownReply: () => "",
+      now: Date.parse("2026-04-20T10:00:00Z"),
+      cards: true,
+    });
     const page = (await said<Listing[]>(api, "GET", "")).find((p) =>
       p.tiles.some((t) => t.kind === "turns"),
     )!;
