@@ -4,7 +4,13 @@ import { LIVE_REREAD_MS } from "@bragnan/client/changes";
 import { samePlaces, type Place } from "@bragnan/client/grid";
 import { ticked } from "@bragnan/client/habits";
 import { unwrap, type Schemas } from "@bragnan/sdk";
-import { keepPreviousData, useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+  type QueryClient,
+} from "@tanstack/react-query";
 import { api } from "./api";
 
 /** Pages people arrange (ADR-0260, `crates/pages`). */
@@ -255,7 +261,9 @@ export function usePagePeople(id: string, q = "", enabled = true) {
     enabled,
     placeholderData: keepPreviousData,
     queryFn: () =>
-      unwrap(api.GET("/api/v1/pages/{id}/people", { params: { path: { id }, query: { q: q || undefined } } })),
+      unwrap(
+        api.GET("/api/v1/pages/{id}/people", { params: { path: { id }, query: { q: q || undefined } } }),
+      ),
   });
 }
 

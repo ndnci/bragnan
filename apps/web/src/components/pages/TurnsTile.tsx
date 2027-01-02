@@ -1,7 +1,13 @@
 "use client";
 
 import { Button, Menu, NumberInput, TextInput } from "@mantine/core";
-import { IconArrowsExchange, IconBell, IconBellOff, IconCheck, IconPlayerSkipForward } from "@tabler/icons-react";
+import {
+  IconArrowsExchange,
+  IconBell,
+  IconBellOff,
+  IconCheck,
+  IconPlayerSkipForward,
+} from "@tabler/icons-react";
 import { useFormatter, useNow, useTranslations } from "next-intl";
 import { useState } from "react";
 import { addDays, utc } from "@bragnan/client/calendar";

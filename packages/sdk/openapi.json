@@ -28881,6 +28881,55 @@
         }
       }
     },
+    "/api/v1/pages/{id}/people": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "Whom a widget of turns can name (ADR-0308): who can open the page, and those of the shared spaces of its owner that the\ncaller is in. Nobody for who only sees the page.",
+        "operationId": "listPagePeople",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "What their name holds.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagePeople"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/pages/{id}/picture": {
       "put": {
         "tags": [
@@ -29747,6 +29796,65 @@
             }
           },
           "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pages/{id}/tiles/{tile_id}/turn-notices": {
+      "put": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "The caller, who takes turns in a widget, wants to be told of theirs, or no longer (ADR-0308).",
+        "operationId": "setPageTurnNotices",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "tile_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PageTurnNoticesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonPage"
+                }
+              }
+            }
+          },
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -70520,6 +70628,45 @@
           }
         }
       },
+      "PagePeople": {
+        "type": "object",
+        "description": "Whom a widget of turns can name: those who can open the page, and those of the shared spaces of its owner that the caller is in.",
+        "required": [
+          "page",
+          "spaces"
+        ],
+        "properties": {
+          "page": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PagePerson"
+            }
+          },
+          "spaces": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PageSpacePeople"
+            }
+          }
+        }
+      },
+      "PagePerson": {
+        "type": "object",
+        "description": "Somebody who can take turns.",
+        "required": [
+          "user",
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "user": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
       "PagePicture": {
         "type": "object",
         "description": "What a page has behind it.",
@@ -70720,6 +70867,29 @@
           }
         }
       },
+      "PageSpacePeople": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "people"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "people": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PagePerson"
+            }
+          }
+        }
+      },
       "PageTile": {
         "type": "object",
         "required": [
@@ -70768,6 +70938,13 @@
               "null"
             ],
             "description": "What the person called it; without it, the name of what it shows."
+          },
+          "told": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Of turns, when the caller takes part under their account (ADR-0308): whether they are told of their turns."
           },
           "w": {
             "type": "integer",
@@ -70846,6 +71023,17 @@
               "null"
             ],
             "description": "An empty one takes it off."
+          }
+        }
+      },
+      "PageTurnNoticesRequest": {
+        "type": "object",
+        "required": [
+          "on"
+        ],
+        "properties": {
+          "on": {
+            "type": "boolean"
           }
         }
       },

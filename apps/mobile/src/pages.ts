@@ -134,7 +134,9 @@ export function usePagePeople(page: string, q = "", enabled = true) {
     placeholderData: keepPreviousData,
     queryFn: () =>
       unwrap(
-        api.GET("/api/v1/pages/{id}/people", { params: { path: { id: page }, query: { q: q || undefined } } }),
+        api.GET("/api/v1/pages/{id}/people", {
+          params: { path: { id: page }, query: { q: q || undefined } },
+        }),
       ),
   });
 }

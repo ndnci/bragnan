@@ -22,7 +22,8 @@ const added = async (page: Page, kind: RegExp) => {
 const tile = (page: Page, kind: string) => page.locator(`[data-testid="page-tile"][data-kind="${kind}"]`);
 
 /** What is in the field of names, a line each. */
-const lines = async (page: Page) => (await page.getByLabel("Who takes turns").inputValue()).split("\n").filter(Boolean);
+const lines = async (page: Page) =>
+  (await page.getByLabel("Who takes turns").inputValue()).split("\n").filter(Boolean);
 
 for (const theme of ["light", "dark"] as const)
   test(`people with an account and whole groups take turns, ${theme}`, async ({ page }) => {
