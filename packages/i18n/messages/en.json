@@ -15929,10 +15929,6 @@
         "name": "People",
         "help": "Invite someone, give a role, deactivate an account and reactivate it."
       },
-      "find_people": {
-        "name": "Finding accounts",
-        "help": "Find anyone with an account here by name when inviting into a shared space they run. Email addresses stay hidden. Without it, whom they find is a setting of Members."
-      },
       "roles": {
         "name": "Roles",
         "help": "Write, change and delete the roles of this instance, never with more than one’s own role allows."
@@ -15972,6 +15968,10 @@
       "write": {
         "name": "Add and change things",
         "help": "Add, change and delete their files, tasks, events, memories, passwords, skills and spaces. Without it, they only read."
+      },
+      "find_people": {
+        "name": "Finding accounts",
+        "help": "Find anyone with an account here by name when inviting into a shared space they run. Email addresses stay hidden. Without it, whom they find is a setting of Members."
       },
       "automations": {
         "name": "Automations",

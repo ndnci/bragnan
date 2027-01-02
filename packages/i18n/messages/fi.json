@@ -15929,10 +15929,6 @@
         "name": "Ihmiset",
         "help": "Kutsu joku, anna rooli, poista tili käytöstä ja ota se uudelleen käyttöön."
       },
-      "find_people": {
-        "name": "Tilien löytäminen",
-        "help": "Löydä nimeltä kuka tahansa, jolla on tili täällä, kun kutsutaan hänen hallinnoimaansa jaettuun tilaan. Sähköpostiosoitteet pysyvät piilossa. Ilman tätä se, keitä hän löytää, on Jäsenten asetus."
-      },
       "roles": {
         "name": "Roolit",
         "help": "Kirjoita, muuta ja poista tämän instanssin rooleja, ei koskaan enempää kuin oma roolisi sallii."
@@ -15972,6 +15968,10 @@
       "write": {
         "name": "Lisää ja muuta asioita",
         "help": "Lisää, muuta ja poista heidän tiedostojaan, tehtäviään, tapahtumiaan, muistojaan, salasanojaan, taitojaan ja tilojaan. Ilman tätä he vain lukevat."
+      },
+      "find_people": {
+        "name": "Tilien löytäminen",
+        "help": "Löydä nimeltä kuka tahansa, jolla on tili täällä, kun kutsutaan hänen hallinnoimaansa jaettuun tilaan. Sähköpostiosoitteet pysyvät piilossa. Ilman tätä se, keitä hän löytää, on Jäsenten asetus."
       },
       "automations": {
         "name": "Automaatiot",

@@ -15929,10 +15929,6 @@
         "name": "Personer",
         "help": "Inviter nogen, giv en rolle, deaktiver en konto og genaktiver den."
       },
-      "find_people": {
-        "name": "Finde konti",
-        "help": "Find enhver med en konto her ved navn, når de inviterer ind i et fælles rum, de styrer. E-mailadresser forbliver skjulte. Uden dette er det en indstilling under Medlemmer, der afgør, hvem de finder."
-      },
       "roles": {
         "name": "Roller",
         "help": "Skrive, ændre og slette rollerne for denne instans, aldrig med mere end ens egen rolle tillader."
@@ -15972,6 +15968,10 @@
       "write": {
         "name": "Tilføje og ændre ting",
         "help": "Tilføje, ændre og slette deres filer, opgaver, begivenheder, erindringer, adgangskoder, færdigheder og rum. Uden det læser de kun."
+      },
+      "find_people": {
+        "name": "Finde konti",
+        "help": "Find enhver med en konto her ved navn, når de inviterer ind i et fælles rum, de styrer. E-mailadresser forbliver skjulte. Uden dette er det en indstilling under Medlemmer, der afgør, hvem de finder."
       },
       "automations": {
         "name": "Automatiseringer",

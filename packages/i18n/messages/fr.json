@@ -15929,10 +15929,6 @@
         "name": "Personnes",
         "help": "Inviter quelqu’un, attribuer un rôle, désactiver un compte et le réactiver."
       },
-      "find_people": {
-        "name": "Trouver des comptes",
-        "help": "Trouver par son nom toute personne ayant un compte ici lors d’une invitation dans un espace partagé qu’elle gère. Les adresses e-mail restent masquées. Sans cette capacité, ceux qu’elle trouve dépendent d’un paramètre de Membres."
-      },
       "roles": {
         "name": "Rôles",
         "help": "Écrire, modifier et supprimer les rôles de cette instance, jamais au-delà de ce que permet son propre rôle."
@@ -15972,6 +15968,10 @@
       "write": {
         "name": "Ajouter et modifier des choses",
         "help": "Ajouter, modifier et supprimer ses fichiers, tâches, événements, souvenirs, mots de passe, skills et espaces. Sans cela, la personne ne fait que lire."
+      },
+      "find_people": {
+        "name": "Trouver des comptes",
+        "help": "Trouver par son nom toute personne ayant un compte ici lors d’une invitation dans un espace partagé qu’elle gère. Les adresses e-mail restent masquées. Sans cette capacité, ceux qu’elle trouve dépendent d’un paramètre de Membres."
       },
       "automations": {
         "name": "Automatisations",

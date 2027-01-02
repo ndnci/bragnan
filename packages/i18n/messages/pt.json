@@ -15929,10 +15929,6 @@
         "name": "Pessoas",
         "help": "Convidar alguém, atribuir uma função, desativar uma conta e reativá-la."
       },
-      "find_people": {
-        "name": "Encontrar contas",
-        "help": "Encontrar qualquer pessoa com uma conta aqui pelo nome ao convidar para um espaço partilhado que ela administra. Os endereços de e-mail permanecem ocultos. Sem isso, quem ela encontra é uma definição de Membros."
-      },
       "roles": {
         "name": "Funções",
         "help": "Escrever, alterar e eliminar as funções desta instância, nunca além do que a própria função permite."
@@ -15972,6 +15968,10 @@
       "write": {
         "name": "Adicionar e alterar coisas",
         "help": "Adicionar, alterar e eliminar os seus ficheiros, tarefas, eventos, memórias, palavras-passe, competências e espaços. Sem isso, apenas leem."
+      },
+      "find_people": {
+        "name": "Encontrar contas",
+        "help": "Encontrar qualquer pessoa com uma conta aqui pelo nome ao convidar para um espaço partilhado que ela administra. Os endereços de e-mail permanecem ocultos. Sem isso, quem ela encontra é uma definição de Membros."
       },
       "automations": {
         "name": "Automações",

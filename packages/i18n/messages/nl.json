@@ -15929,10 +15929,6 @@
         "name": "Mensen",
         "help": "Iemand uitnodigen, een rol geven, een account deactiveren en opnieuw activeren."
       },
-      "find_people": {
-        "name": "Accounts vinden",
-        "help": "Iedereen met een account hier bij naam vinden bij het uitnodigen voor een gedeelde ruimte die ze beheren. E-mailadressen blijven verborgen. Zonder deze mogelijkheid is wie ze vinden een instelling van Leden."
-      },
       "roles": {
         "name": "Rollen",
         "help": "Schrijven, wijzigen en verwijderen van rollen van deze instantie, nooit meer dan de eigen rol toestaat."
@@ -15972,6 +15968,10 @@
       "write": {
         "name": "Dingen toevoegen en wijzigen",
         "help": "Toevoegen, wijzigen en verwijderen van hun bestanden, taken, gebeurtenissen, herinneringen, wachtwoorden, vaardigheden en ruimtes. Zonder dit kunnen ze alleen lezen."
+      },
+      "find_people": {
+        "name": "Accounts vinden",
+        "help": "Iedereen met een account hier bij naam vinden bij het uitnodigen voor een gedeelde ruimte die ze beheren. E-mailadressen blijven verborgen. Zonder deze mogelijkheid is wie ze vinden een instelling van Leden."
       },
       "automations": {
         "name": "Automatiseringen",

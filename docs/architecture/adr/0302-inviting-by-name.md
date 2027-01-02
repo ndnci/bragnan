@@ -11,7 +11,8 @@ What is set for a whole space (the models that may be chosen, the instructions) 
 ## Decision
 - **A space is invited into from its own card**, by name or by email. The list asks the server while one types, and gives the last accounts before that: ten at most, each with a name and a picture. An email address is never in it.
 - **Who finds whom is decided by the database** (`app_find_people`), not by the screen. By default a person finds those they invited and the members of the spaces they made. `people_found` (Administration, Members) widens it to the members of all
-  their spaces or to everyone, or finds nobody. A new capability of roles, `find_people`, finds everyone; the roles that come with Bragnan and look after people have it, and so had every role with `people` when this came.
+  their spaces or to everyone, or finds nobody. A new capability of roles, `find_people`, finds everyone; the roles that come with Bragnan and look after people have it, and so had every role with `people` when this came. It makes nobody an
+  administrator: it opens no screen of Administration, and the assistant of who has it is not freer.
 - **Only for a space one runs**: the same right as inviting into it. Asking about another space answers that it does not exist.
 - **Nobody is put in a space**: the account is told (`space.invited`), by the ways it chose, and joins when it accepts. The notification is read by itself once the invitation is accepted, declined, revoked or has expired.
 - **No link is made**: there is nothing to forward. The invitation only works for that account.

@@ -15929,10 +15929,6 @@
         "name": "Personas",
         "help": "Invitar a alguien, asignar un rol, desactivar una cuenta y reactivarla."
       },
-      "find_people": {
-        "name": "Encontrar cuentas",
-        "help": "Encontrar a cualquier persona con una cuenta aquí por su nombre al invitar a alguien a un espacio compartido que administra. Las direcciones de correo electrónico permanecen ocultas. Sin esto, a quién encuentra lo determina una configuración de Miembros."
-      },
       "roles": {
         "name": "Roles",
         "help": "Escribir, modificar y eliminar los roles de esta instancia, nunca con más permisos de los que tu propio rol permite."
@@ -15972,6 +15968,10 @@
       "write": {
         "name": "Añadir y modificar cosas",
         "help": "Añadir, modificar y eliminar sus archivos, tareas, eventos, recuerdos, contraseñas, skills y espacios. Sin ello, solo pueden leer."
+      },
+      "find_people": {
+        "name": "Encontrar cuentas",
+        "help": "Encontrar a cualquier persona con una cuenta aquí por su nombre al invitar a alguien a un espacio compartido que administra. Las direcciones de correo electrónico permanecen ocultas. Sin esto, a quién encuentra lo determina una configuración de Miembros."
       },
       "automations": {
         "name": "Automatizaciones",

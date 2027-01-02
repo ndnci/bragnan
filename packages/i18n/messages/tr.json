@@ -15929,10 +15929,6 @@
         "name": "Kişiler",
         "help": "Birini davet etmek, rol vermek, bir hesabı devre dışı bırakmak ve yeniden etkinleştirmek."
       },
-      "find_people": {
-        "name": "Hesapları bulma",
-        "help": "Yönettiği paylaşılan bir alana davet ederken burada hesabı olan herkesi adıyla bulun. E-posta adresleri gizli kalır. Bu olmadan, kimleri bulabileceği Üyeler ayarıdır."
-      },
       "roles": {
         "name": "Roller",
         "help": "Bu örneğin rollerini yazma, değiştirme ve silme, asla kendi rolünün izin verdiğinden fazlasıyla."
@@ -15972,6 +15968,10 @@
       "write": {
         "name": "Ekleyin ve değiştirin",
         "help": "Dosyalarını, görevlerini, etkinliklerini, anılarını, parolalarını, becerilerini ve alanlarını ekleme, değiştirme ve silme. Olmadan sadece okurlar."
+      },
+      "find_people": {
+        "name": "Hesapları bulma",
+        "help": "Yönettiği paylaşılan bir alana davet ederken burada hesabı olan herkesi adıyla bulun. E-posta adresleri gizli kalır. Bu olmadan, kimleri bulabileceği Üyeler ayarıdır."
       },
       "automations": {
         "name": "Otomasyonlar",

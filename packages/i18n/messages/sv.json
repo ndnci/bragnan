@@ -15929,10 +15929,6 @@
         "name": "Personer",
         "help": "Bjud in någon, ge en roll, avaktivera ett konto och återaktivera det."
       },
-      "find_people": {
-        "name": "Hitta konton",
-        "help": "Hitta vem som helst med ett konto här vid namn när de bjuder in till ett delat utrymme som de hanterar. E-postadresser förblir dolda. Utan detta är vilka de hittar en inställning under Medlemmar."
-      },
       "roles": {
         "name": "Roller",
         "help": "Skriva, ändra och ta bort roller för denna instans, aldrig med mer än vad den egna rollen tillåter."
@@ -15972,6 +15968,10 @@
       "write": {
         "name": "Lägga till och ändra saker",
         "help": "Lägga till, ändra och ta bort sina filer, uppgifter, händelser, minnen, lösenord, färdigheter och utrymmen. Utan det kan de bara läsa."
+      },
+      "find_people": {
+        "name": "Hitta konton",
+        "help": "Hitta vem som helst med ett konto här vid namn när de bjuder in till ett delat utrymme som de hanterar. E-postadresser förblir dolda. Utan detta är vilka de hittar en inställning under Medlemmar."
       },
       "automations": {
         "name": "Automatiseringar",

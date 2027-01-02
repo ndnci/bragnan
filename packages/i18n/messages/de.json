@@ -15929,10 +15929,6 @@
         "name": "Personen",
         "help": "Jemanden einladen, eine Rolle geben, ein Konto deaktivieren und reaktivieren."
       },
-      "find_people": {
-        "name": "Konten finden",
-        "help": "Jeden mit einem Konto hier namentlich finden, wenn man in einen geteilten Bereich einlädt, den man verwaltet. E-Mail-Adressen bleiben verborgen. Ohne diese Berechtigung legt eine Einstellung im Bereich Mitglieder fest, wen man findet."
-      },
       "roles": {
         "name": "Rollen",
         "help": "Schreiben, ändern und löschen der Rollen dieser Instanz, niemals mit mehr, als die eigene Rolle erlaubt."
@@ -15972,6 +15968,10 @@
       "write": {
         "name": "Dinge hinzufügen und ändern",
         "help": "Ihre Dateien, Aufgaben, Ereignisse, Erinnerungen, Passwörter, Skills und Räume hinzufügen, ändern und löschen. Ohne diese Berechtigung können sie nur lesen."
+      },
+      "find_people": {
+        "name": "Konten finden",
+        "help": "Jeden mit einem Konto hier namentlich finden, wenn man in einen geteilten Bereich einlädt, den man verwaltet. E-Mail-Adressen bleiben verborgen. Ohne diese Berechtigung legt eine Einstellung im Bereich Mitglieder fest, wen man findet."
       },
       "automations": {
         "name": "Automatisierungen",

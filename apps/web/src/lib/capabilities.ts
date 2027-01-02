@@ -3,7 +3,6 @@ export const CAPABILITIES = [
   // To run the instance.
   "owners",
   "people",
-  "find_people",
   "roles",
   "audit",
   "models",
@@ -15,6 +14,7 @@ export const CAPABILITIES = [
   // To use it.
   "ask",
   "write",
+  "find_people",
   "automations",
   "deep_research",
   "code",

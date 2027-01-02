@@ -15929,10 +15929,6 @@
         "name": "İnsanlar",
         "help": "Birini dəvət etmək, rol vermək, hesabı deaktiv etmək və yenidən aktivləşdirmək."
       },
-      "find_people": {
-        "name": "Hesabların tapılması",
-        "help": "İdarə etdikləri paylaşılan məkana dəvət edərkən burada hesabı olan hər kəsi adla tapın. E-poçt ünvanları gizli qalır. Bu olmadan, kimləri tapa biləcəkləri Üzvlər parametri ilə müəyyən edilir."
-      },
       "roles": {
         "name": "Rollar",
         "help": "Bu instansiyanın rollarını yazmaq, dəyişmək və silmək, heç vaxt öz rolunun icazə verdiyindən artıq deyil."
@@ -15972,6 +15968,10 @@
       "write": {
         "name": "Şeylər əlavə edin və dəyişin",
         "help": "Fayllarını, tapşırıqlarını, hadisələrini, xatirələrini, şifrələrini, bacarıqlarını və iş sahələrini əlavə edin, dəyişin və silin. Onsuz, yalnız oxuyurlar."
+      },
+      "find_people": {
+        "name": "Hesabların tapılması",
+        "help": "İdarə etdikləri paylaşılan məkana dəvət edərkən burada hesabı olan hər kəsi adla tapın. E-poçt ünvanları gizli qalır. Bu olmadan, kimləri tapa biləcəkləri Üzvlər parametri ilə müəyyən edilir."
       },
       "automations": {
         "name": "Avtomatlaşdırmalar",

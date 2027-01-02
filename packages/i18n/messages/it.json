@@ -15929,10 +15929,6 @@
         "name": "Persone",
         "help": "Invitare qualcuno, assegnare un ruolo, disattivare un account e riattivarlo."
       },
-      "find_people": {
-        "name": "Trovare account",
-        "help": "Trova per nome chiunque abbia un account qui quando invita in uno spazio condiviso che gestisce. Gli indirizzi email restano nascosti. Senza questa capacità, chi trova dipende da un'impostazione di Membri."
-      },
       "roles": {
         "name": "Ruoli",
         "help": "Scrivere, modificare ed eliminare i ruoli di questa istanza, mai con più di quanto il proprio ruolo consenta."
@@ -15972,6 +15968,10 @@
       "write": {
         "name": "Aggiungere e modificare cose",
         "help": "Aggiungere, modificare ed eliminare i propri file, attività, eventi, ricordi, password, le skill e spazi. Senza di essa, possono solo leggere."
+      },
+      "find_people": {
+        "name": "Trovare account",
+        "help": "Trova per nome chiunque abbia un account qui quando invita in uno spazio condiviso che gestisce. Gli indirizzi email restano nascosti. Senza questa capacità, chi trova dipende da un'impostazione di Membri."
       },
       "automations": {
         "name": "Automazioni",
