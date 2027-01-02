@@ -1,16 +1,15 @@
 import { ofKinds, partFields } from "@bragnan/client/tableChart";
+import { laneFields } from "@bragnan/client/tableLanes";
 import type { Field, FieldKind, View } from "./tables";
 
 export { chosenField } from "@bragnan/client/tableChart";
+export { laneFields };
 
 /** How the rows of a table are shown (`ViewKind`, `crates/tables/src/views.rs`). */
 export type Look = View["kind"];
 export const LOOKS = ["grid", "columns", "calendar", "chart"] as const satisfies readonly Look[];
 
-/** One lane per value: a choice, or a box ticked or not. */
-const LANES: readonly FieldKind[] = ["choice", "checkbox"];
 const DAYS: readonly FieldKind[] = ["date", "date_time"];
-export const laneFields = (fields: readonly Field[]) => ofKinds(fields, LANES);
 export const dayFields = (fields: readonly Field[]) => ofKinds(fields, DAYS);
 
 /** Why a table cannot be shown this way: the column it lacks. */

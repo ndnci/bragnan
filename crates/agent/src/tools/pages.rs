@@ -395,7 +395,11 @@ const KINDS: &[(&str, &str)] = &[
         "answer",
         "words of yours to keep in sight, in Markdown; a block that draws a view in an answer draws it here too",
     ),
-    ("table", "a table (`table`), or one of its views (`view`)"),
+    (
+        "table",
+        "a table (`table`), or one of its views (`view`): one shown as columns of cards has its cards here, to move from a column \
+         to another",
+    ),
     (
         "chart",
         "a chart of the rows of a table (`table`): how many there are, or what a column adds up to (`measure`), for each value of \
@@ -403,7 +407,16 @@ const KINDS: &[(&str, &str)] = &[
     ),
     (
         "values",
-        "data the widgets share, to read and to change (`values`): the names given by change_page_data",
+        "data the widgets share, to read and to change (`values`): the names given by change_page_data. `gauges` draws a number \
+         against what it should reach",
+    ),
+    (
+        "form",
+        "the columns of a table (`table`, `fields`) to fill in: a press on its button adds a row, without opening the table",
+    ),
+    (
+        "qr",
+        "a QR code of an address or of some words (`text`), which a phone reads. Never a password",
     ),
     (
         "map",
@@ -507,8 +520,8 @@ fn shows() -> Map<String, Value> {
     let first = json!({
         "title": { "type": "string", "maxLength": 120 },
         "colour": { "type": "string", "enum": accents::ACCENTS },
-        "text": { "type": "string", "maxLength": 10000, "description": "For note and answer" },
-        "table": { "type": "string", "maxLength": 120, "description": "For table, chart and timeline: its name or id" },
+        "text": { "type": "string", "maxLength": 10000, "description": "For note and answer; for qr, 1000 at most" },
+        "table": { "type": "string", "maxLength": 120, "description": "For table, chart, timeline and form: its name or id" },
         "view": { "type": "string", "maxLength": 120, "description": "For table, chart and timeline: the name of one of its views, for its filters" },
         "app": { "type": "string", "maxLength": 200, "description": "For app: its id" },
         "zone": { "type": "string", "maxLength": 60, "description": "For clock: Europe/Paris" },
@@ -532,6 +545,21 @@ fn shows() -> Map<String, Value> {
         "url": { "type": "string", "maxLength": 2000, "description": "For media: the page of the video or the sound; for site: its address" },
         "html": { "type": "string", "maxLength": 60000, "description": "For html: all its code" },
         "values": { "type": "array", "maxItems": 40, "items": { "type": "string" }, "description": "For values: the names of the data it shows" },
+        "gauges": {
+            "type": "array", "maxItems": 40, "description": "For values: the numbers among them that are drawn as a gauge, all of them",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "value": { "type": "string", "description": "The name of the data, a number" },
+                    "least": { "type": "number", "description": "Where the gauge begins: 0 without it" },
+                    "most": { "type": "number", "description": "What it should reach" },
+                    "most_value": { "type": "string", "description": "Or the name of the data that says what it should reach" }
+                },
+                "required": ["value"], "additionalProperties": false
+            }
+        },
+        "fields": { "type": "array", "maxItems": 60, "items": { "type": "string" }, "description": "For form: the columns to fill in, in their order; without it, all of them" },
+        "button": { "type": "string", "maxLength": 60, "description": "For form: the words of its button, when Add does not say it" },
         "follows": { "type": "array", "maxItems": 40, "items": { "type": "string" }, "description": "For answer: the names of the data that its formulas and its controls follow, `{= guests * 30 | EUR}`" },
         "where": {
             "type": "array", "maxItems": 10, "description": "For table, chart and timeline: only the rows whose column is what the data is worth now",
@@ -750,6 +778,9 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
         "when",
         "file_id",
         "values",
+        "gauges",
+        "fields",
+        "button",
         "follows",
         "where",
         "place_value",
@@ -827,6 +858,7 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
                 "split_by",
                 "against",
                 "measure",
+                "fields",
             ] {
                 if c.get(key).is_none_or(Value::is_null) {
                     config.remove(key);

@@ -2,8 +2,15 @@
 
 import { LIVE_REREAD_MS } from "@bragnan/client/changes";
 import { unwrap, type Schemas } from "@bragnan/sdk";
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+  type QueryClient,
+} from "@tanstack/react-query";
 import { api } from "./api";
+import { valueKeys } from "./values";
 
 /** Tables people make, with the columns they choose (ADR-0182, `crates/tables`). */
 export type DataTable = Schemas["DataTable"];
@@ -152,12 +159,13 @@ export function useSummary(id: string, request: Schemas["TableSummaryRequest"], 
   });
 }
 
+/** What is read again once a table changed: itself, and the data of the pages that is counted in it. */
+const readAgain = (qc: QueryClient) =>
+  Promise.all([tableKeys.all, valueKeys.all].map((queryKey) => qc.invalidateQueries({ queryKey })));
+
 function useTableMutation<TVars, TOut>(fn: (v: TVars) => Promise<TOut>) {
   const qc = useQueryClient();
-  return useMutation({
-    mutationFn: fn,
-    onSettled: () => qc.invalidateQueries({ queryKey: tableKeys.all }),
-  });
+  return useMutation({ mutationFn: fn, onSettled: () => readAgain(qc) });
 }
 
 export const useCreateTable = () =>
@@ -219,7 +227,7 @@ export function useSaveRows(id: string) {
       );
     },
     // What was refused goes back to what the server has.
-    onSettled: () => qc.invalidateQueries({ queryKey: tableKeys.all }),
+    onSettled: () => readAgain(qc),
   });
 }
 

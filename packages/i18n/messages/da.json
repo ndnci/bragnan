@@ -18228,7 +18228,11 @@
       },
       "table": {
         "name": "Tabel",
-        "about": "En af dine tabeller eller en af dens visninger, altid opdateret."
+        "about": "En af dine tabeller, eller en af dens visninger, altid opdateret. En visning i kolonner viser sine kort, som du også flytter hertil."
+      },
+      "form": {
+        "name": "Formular",
+        "about": "De kolonner, du vælger fra en af dine tabeller. Udfyld dem, tryk på knappen, og rækken tilføjes."
       },
       "chart": {
         "name": "Diagram",
@@ -18236,7 +18240,7 @@
       },
       "values": {
         "name": "Data",
-        "about": "Tal, datoer, steder og valg, som de andre widgets følger. Ændr ét her, og de ændres alle."
+        "about": "Tal, datoer, steder og valg, som de andre widgets følger. Ændr én her, og de ændrer sig alle. Et tal kan vises som en måler."
       },
       "map": {
         "name": "Kort",
@@ -18337,6 +18341,10 @@
       "links": {
         "name": "Genveje",
         "about": "De sider, du ofte åbner, ét klik væk."
+      },
+      "qr": {
+        "name": "QR-kode",
+        "about": "En adresse eller nogle ord, som kan læses med en telefon."
       },
       "countdown": {
         "name": "Nedtælling",
@@ -18542,7 +18550,15 @@
       "placeMore": "Søg efter “{text}” i adresser og steder",
       "when": "Hvilke dage",
       "whenTasks": "“I dag” viser også de opgaver, der er forsinkede. Opgaver uden en dato er kun i “Alle”.",
-      "whenAgenda": "Dagene følger datoen: i morgen viser “I dag” den næste dag."
+      "whenAgenda": "Dagene følger datoen: i morgen viser “I dag” den næste dag.",
+      "formFields": "Hvad den spørger om",
+      "formFieldsAbout": "De kolonner, der skal udfyldes, i denne rækkefølge. En kolonne, som tabellen kræver, bliver altid spurgt om.",
+      "formAll": "Alle dens kolonner",
+      "formNeeded": "Krævet af tabellen",
+      "formButton": "Knappens ord",
+      "qr": "En adresse eller nogle ord",
+      "qrAbout": "Den, der læser koden med en telefon, ser dette. Læg ikke en adgangskode i den.",
+      "qrAlt": "QR-kode"
     },
     "agenda": {
       "none": "Ingen kalender er tilknyttet.",
@@ -18972,7 +18988,13 @@
         "old": "Dette kunne ikke læses igen. Det, du ser, kan være gammelt.",
         "yourApi": "API'en"
       },
-      "toFill": "Venter på “{label}”: udfyld det på denne side, og denne widget følger med."
+      "toFill": "Venter på “{label}”: udfyld det på denne side, og denne widget følger med.",
+      "gauge": "Vis “{name}” som en måler",
+      "gaugeAbout": "En halv ring, der fyldes op, efterhånden som tallet vokser.",
+      "gaugeMost": "Hvad den skal nå",
+      "gaugeLeast": "Hvor den begynder",
+      "gaugeOf": "{share} af {most}",
+      "gaugeWaits": "Denne måler venter på sit tal eller på, hvad den skal nå."
     },
     "map": {
       "places": "Steder på dette kort",

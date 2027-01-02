@@ -289,7 +289,16 @@ export function SceneField({ config, onChange }: Part) {
 }
 
 /** The table a widget shows, and one of its views. `label` when it is only a part of the widget: then it may have none. */
-export function TableFields({ label, config, onChange }: Part & { label?: string }) {
+export function TableFields({
+  label,
+  config,
+  writes = false,
+  onChange,
+}: Part & {
+  label?: string;
+  /** Rows are added to it: only a table the person can change, and no view of it. */
+  writes?: boolean;
+}) {
   const t = useTranslations("shared.pages.tile");
   const api = useApi();
   const { instance } = useApp();
@@ -300,7 +309,8 @@ export function TableFields({ label, config, onChange }: Part & { label?: string
     enabled: !!id,
     queryFn: () => unwrap(api.GET("/api/v1/tables/{id}", { params: { path: { id: id! } } })),
   });
-  const views = table.data?.views ?? [];
+  const views = writes ? [] : (table.data?.views ?? []);
+  const offered = tables.data?.filter((x) => !writes || x.can_edit);
   return (
     <>
       <Pick
@@ -308,7 +318,7 @@ export function TableFields({ label, config, onChange }: Part & { label?: string
         label={label ?? t("table")}
         options={[
           ...(label ? [{ value: "", label: t("tableNone") }] : []),
-          ...(tables.data ?? []).map((x) => ({
+          ...(offered ?? []).map((x) => ({
             value: x.id,
             label: x.name,
             note: x.description ?? undefined,
@@ -317,7 +327,7 @@ export function TableFields({ label, config, onChange }: Part & { label?: string
         chosen={id ? [id] : label ? [""] : []}
         onChange={([one]) => onChange(one ? { table_id: one } : {})}
       />
-      {tables.data?.length === 0 && <Note>{t("noTable")}</Note>}
+      {offered?.length === 0 && <Note>{t("noTable")}</Note>}
       {views.length > 0 && (
         <Pick
           titled

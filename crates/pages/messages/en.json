@@ -48,7 +48,8 @@
     "sums": "Where I am",
     "rest": "**{left}** left out of {budget}.\n\nReplace the lines of the table with yours: the rest follows.",
     "where": "Where it goes",
-    "weeks": "Week by week"
+    "weeks": "Week by week",
+    "add": "Add an expense"
   },
   "event": {
     "guests": "Guests",

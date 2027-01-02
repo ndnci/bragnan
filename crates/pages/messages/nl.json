@@ -48,7 +48,8 @@
     "sums": "Waar ik sta",
     "rest": "**{left}** over van {budget}.\n\nVervang de regels van de tabel door die van jou: de rest volgt.",
     "where": "Waar het naartoe gaat",
-    "weeks": "Week voor week"
+    "weeks": "Week voor week",
+    "add": "Een uitgave toevoegen"
   },
   "event": {
     "guests": "Gasten",

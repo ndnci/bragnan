@@ -18228,7 +18228,11 @@
       },
       "table": {
         "name": "Taulukko",
-        "about": "Yksi taulukoistasi tai yksi sen näkymistä, aina ajan tasalla."
+        "about": "Yksi taulukoistasi tai yksi sen näkymistä, aina ajan tasalla. Sarakkeina näkyvä näkymä näyttää korttinsa, joita voit siirtää myös täällä."
+      },
+      "form": {
+        "name": "Lomake",
+        "about": "Valitsemasi sarakkeet yhdestä taulukostasi. Täytä ne, paina painiketta, ja rivi lisätään."
       },
       "chart": {
         "name": "Kaavio",
@@ -18236,7 +18240,7 @@
       },
       "values": {
         "name": "Tiedot",
-        "about": "Luvut, päivämäärät, paikat ja valinnat, joita muut widgetit seuraavat. Muuta yhtä täällä, niin ne kaikki muuttuvat."
+        "about": "Numerot, päivämäärät, paikat ja valinnat, joita muut widgetit seuraavat. Muuta yhtä täällä, ja ne kaikki muuttuvat. Numero voidaan piirtää mittarina."
       },
       "map": {
         "name": "Kartta",
@@ -18337,6 +18341,10 @@
       "links": {
         "name": "Pikavalinnat",
         "about": "Sivustot, joilla käyt usein, yhden klikkauksen päässä."
+      },
+      "qr": {
+        "name": "QR-koodi",
+        "about": "Osoite tai joitakin sanoja luettavaksi puhelimella."
       },
       "countdown": {
         "name": "Lähtölaskenta",
@@ -18542,7 +18550,15 @@
       "placeMore": "Hae osoitteita ja paikkoja: ”{text}”",
       "when": "Mitkä päivät",
       "whenTasks": "”Tänään” näyttää myös myöhässä olevat tehtävät. Tehtävät, joilla ei ole päivämäärää, näkyvät vain kohdassa ”Kaikki”.",
-      "whenAgenda": "Päivät seuraavat päivämäärää: huomenna ”Tänään” näyttää seuraavan päivän."
+      "whenAgenda": "Päivät seuraavat päivämäärää: huomenna ”Tänään” näyttää seuraavan päivän.",
+      "formFields": "Mitä se kysyy",
+      "formFieldsAbout": "Täytettävät sarakkeet tässä järjestyksessä. Taulukon vaatima sarake kysytään aina.",
+      "formAll": "Kaikki sen sarakkeet",
+      "formNeeded": "Taulukon vaatimat",
+      "formButton": "Painikkeen teksti",
+      "qr": "Osoite tai joitakin sanoja",
+      "qrAbout": "Se, joka lukee koodin puhelimella, näkee tämän. Älä laita siihen salasanaa.",
+      "qrAlt": "QR-koodi"
     },
     "agenda": {
       "none": "Yhtään kalenteria ei ole yhdistetty.",
@@ -18972,7 +18988,13 @@
         "old": "Tätä ei voitu lukea uudelleen. Näkemäsi voi olla vanhaa.",
         "yourApi": "API"
       },
-      "toFill": "Odottaa ”{label}”: täytä se tällä sivulla, niin tämä widget seuraa."
+      "toFill": "Odottaa ”{label}”: täytä se tällä sivulla, niin tämä widget seuraa.",
+      "gauge": "Piirrä ”{name}” mittarina",
+      "gaugeAbout": "Puolikas rengas, joka täyttyy numeron kasvaessa.",
+      "gaugeMost": "Mihin sen pitäisi päästä",
+      "gaugeLeast": "Mistä se alkaa",
+      "gaugeOf": "{share} / {most}",
+      "gaugeWaits": "Tämä mittari odottaa numeroaan tai sitä, mihin sen pitäisi päästä."
     },
     "map": {
       "places": "Tämän kartan paikat",

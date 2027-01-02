@@ -18228,7 +18228,11 @@
       },
       "table": {
         "name": "Table",
-        "about": "One of your tables, or one of its views, always up to date."
+        "about": "One of your tables, or one of its views, always up to date. A view in columns shows its cards, which you move here too."
+      },
+      "form": {
+        "name": "Form",
+        "about": "The columns you choose of one of your tables. Fill them in, press the button, and the row is added."
       },
       "chart": {
         "name": "Chart",
@@ -18236,7 +18240,7 @@
       },
       "values": {
         "name": "Data",
-        "about": "Numbers, dates, places and choices that the other widgets follow. Change one here, and they all change."
+        "about": "Numbers, dates, places and choices that the other widgets follow. Change one here, and they all change. A number can be drawn as a gauge."
       },
       "map": {
         "name": "Map",
@@ -18337,6 +18341,10 @@
       "links": {
         "name": "Shortcuts",
         "about": "The sites you open often, one click away."
+      },
+      "qr": {
+        "name": "QR code",
+        "about": "An address or some words, to read with a phone."
       },
       "countdown": {
         "name": "Countdown",
@@ -18542,7 +18550,15 @@
       "placeMore": "Search addresses and places for “{text}”",
       "when": "Which days",
       "whenTasks": "“Today” also shows the tasks that are late. Tasks without a date are only in “All of them”.",
-      "whenAgenda": "The days follow the date: tomorrow, “Today” shows the next day."
+      "whenAgenda": "The days follow the date: tomorrow, “Today” shows the next day.",
+      "formFields": "What it asks for",
+      "formFieldsAbout": "The columns to fill in, in this order. A column the table requires is always asked for.",
+      "formAll": "All its columns",
+      "formNeeded": "Required by the table",
+      "formButton": "Words of the button",
+      "qr": "An address, or some words",
+      "qrAbout": "Whoever reads the code with a phone sees this. Do not put a password in it.",
+      "qrAlt": "QR code"
     },
     "agenda": {
       "none": "No calendar is connected.",
@@ -18972,7 +18988,13 @@
         "old": "This could not be read again. What you see may be old.",
         "yourApi": "The API"
       },
-      "toFill": "Waiting for “{label}”: fill it in on this page, and this widget follows."
+      "toFill": "Waiting for “{label}”: fill it in on this page, and this widget follows.",
+      "gauge": "Draw “{name}” as a gauge",
+      "gaugeAbout": "A half ring that fills up as the number grows.",
+      "gaugeMost": "What it should reach",
+      "gaugeLeast": "Where it begins",
+      "gaugeOf": "{share} of {most}",
+      "gaugeWaits": "This gauge waits for its number, or for what it should reach."
     },
     "map": {
       "places": "Places of this map",

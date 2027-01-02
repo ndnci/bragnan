@@ -31,6 +31,11 @@ const MAX_AMOUNT: f64 = 1e12;
 /// Buttons of one widget, and what one asks Bragnan.
 const MAX_BUTTONS: usize = 12;
 const MAX_ASKED: usize = 2000;
+/// Columns of a form, and the words of its button.
+const MAX_COLUMNS: usize = 60;
+const MAX_BUTTON: usize = 60;
+/// What a QR code holds, in bytes: with more, the squares are too small for a phone to read (`MOST_QR`).
+const MAX_QR: usize = 1000;
 /// How a way is gone, as in the maps of an answer.
 const WAYS: [&str; 4] = ["walk", "bike", "car", "transit"];
 /// Those the caller can see.
@@ -38,6 +43,7 @@ const FILE: &str = "SELECT EXISTS (SELECT 1 FROM files WHERE id = $1 AND deleted
 /// An object in 3D, as `bragnan_files` knows them (`.glb`, `.stl`), or a scene that Bragnan made.
 const SCENE: &str = "SELECT EXISTS (SELECT 1 FROM files WHERE id = $1 AND deleted_at IS NULL
                                     AND (mime LIKE 'model/%' OR lower(name) LIKE '%.scene.json'))";
+const TABLE: &str = "SELECT EXISTS (SELECT 1 FROM data_tables WHERE id = $1)";
 const FOLDER: &str = "SELECT EXISTS (SELECT 1 FROM folders WHERE id = $1 AND deleted_at IS NULL)";
 
 #[derive(Debug, Deserialize)]
@@ -184,7 +190,34 @@ pub(crate) async fn checked(tx: &mut Tx, kind: &str, config: &Value) -> Result<V
             if shown.is_empty() {
                 return Err(Error::field("values", "required"));
             }
+            let gauges = gauges(given, &shown)?;
+            if !gauges.is_empty() {
+                kept.insert("gauges".into(), json!(gauges));
+            }
             kept.insert("values".into(), json!(shown));
+        }
+        // Columns of a table to fill in: a press adds the row.
+        "form" => {
+            let table = id("table_id")?.ok_or_else(|| Error::field("table_id", "required"))?;
+            there(tx, TABLE, table, "table_id").await?;
+            kept.insert("table_id".into(), json!(table));
+            let asked = columns(given, &bragnan_tables::fields(tx, table).await?)?;
+            if !asked.is_empty() {
+                kept.insert("fields".into(), json!(asked));
+            }
+            if let Some(words) = text("button") {
+                if words.chars().count() > MAX_BUTTON {
+                    return Err(Error::field("button", "too_long"));
+                }
+                kept.insert("button".into(), json!(words));
+            }
+        }
+        "qr" => {
+            let words = long(MAX_QR)?;
+            if words.is_empty() {
+                return Err(Error::field("text", "required"));
+            }
+            kept.insert("text".into(), json!(words));
         }
         "note" => {
             kept.insert("text".into(), json!(long(MAX_NOTE)?));
@@ -502,13 +535,7 @@ async fn rows_of(
     given: &Map<String, Value>,
     kept: &mut Map<String, Value>,
 ) -> Result<Vec<bragnan_tables::Field>, Error> {
-    there(
-        tx,
-        "SELECT EXISTS (SELECT 1 FROM data_tables WHERE id = $1)",
-        table,
-        "table_id",
-    )
-    .await?;
+    there(tx, TABLE, table, "table_id").await?;
     kept.insert("table_id".into(), json!(table));
     if let Some(view) = view {
         let of_table: bool =
@@ -639,6 +666,73 @@ fn names(given: &Map<String, Value>, key: &str) -> Result<Vec<String>, Error> {
     }
     if out.len() > MAX_NAMES {
         return Err(Error::field(key, "too_many"));
+    }
+    Ok(out)
+}
+
+/// Numbers drawn against what they should reach: from `least`, 0 unless it is said, to `most` or to what other data is worth.
+fn gauges(given: &Map<String, Value>, shown: &[String]) -> Result<Vec<Value>, Error> {
+    let wrong = || Error::field("gauges", "invalid");
+    let mut out: Vec<Value> = Vec::new();
+    let said = given
+        .get("gauges")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten();
+    for one in said {
+        let number = |key: &str| match one.get(key).filter(|v| !v.is_null()) {
+            None => Ok(None),
+            Some(v) => v
+                .as_f64()
+                .filter(|n| n.abs() <= MAX_AMOUNT)
+                .map(Some)
+                .ok_or_else(wrong),
+        };
+        let name = one.get("value").and_then(Value::as_str).ok_or_else(wrong)?;
+        // Of data that is no longer shown.
+        if !shown.iter().any(|n| n == name) {
+            continue;
+        }
+        if out.iter().any(|g| g["value"] == name) {
+            return Err(wrong());
+        }
+        let mut gauge = json!({ "value": name });
+        let least = number("least")?;
+        if let Some(least) = least {
+            gauge["least"] = json!(least);
+        }
+        match (number("most")?, one.get("most_value").and_then(Value::as_str)) {
+            (_, Some(other)) if crate::values::is_name(other) && other != name => {
+                gauge["most_value"] = json!(other);
+            }
+            (Some(most), None) if most > least.unwrap_or(0.0) => gauge["most"] = json!(most),
+            _ => return Err(wrong()),
+        }
+        out.push(gauge);
+    }
+    Ok(out)
+}
+
+/// The columns a form asks for, each once; what is computed cannot be filled in.
+fn columns(given: &Map<String, Value>, fields: &[bragnan_tables::Field]) -> Result<Vec<String>, Error> {
+    let mut out: Vec<String> = Vec::new();
+    let said = given
+        .get("fields")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten();
+    for column in said {
+        let field = column
+            .as_str()
+            .and_then(|f| bragnan_tables::find(fields, f))
+            .filter(|f| f.kind != bragnan_tables::Kind::Formula)
+            .ok_or_else(|| Error::field("fields", "invalid"))?;
+        if !out.contains(&field.key) {
+            out.push(field.key.clone());
+        }
+    }
+    if out.len() > MAX_COLUMNS {
+        return Err(Error::field("fields", "too_many"));
     }
     Ok(out)
 }

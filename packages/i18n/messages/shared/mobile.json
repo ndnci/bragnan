@@ -2821,7 +2821,11 @@
         },
         "table": {
           "name": "Table",
-          "about": "One of your tables, or one of its views, always up to date."
+          "about": "One of your tables, or one of its views, always up to date. A view in columns shows its cards, which you move here too."
+        },
+        "form": {
+          "name": "Form",
+          "about": "The columns you choose of one of your tables. Fill them in, press the button, and the row is added."
         },
         "chart": {
           "name": "Chart",
@@ -2829,7 +2833,7 @@
         },
         "values": {
           "name": "Data",
-          "about": "Numbers, dates, places and choices that the other widgets follow. Change one here, and they all change."
+          "about": "Numbers, dates, places and choices that the other widgets follow. Change one here, and they all change. A number can be drawn as a gauge."
         },
         "map": {
           "name": "Map",
@@ -2930,6 +2934,10 @@
         "links": {
           "name": "Shortcuts",
           "about": "The sites you open often, one click away."
+        },
+        "qr": {
+          "name": "QR code",
+          "about": "An address or some words, to read with a phone."
         },
         "countdown": {
           "name": "Countdown",
@@ -3379,7 +3387,13 @@
           "old": "This could not be read again. What you see may be old.",
           "yourApi": "The API"
         },
-        "toFill": "Waiting for “{label}”: fill it in on this page, and this widget follows."
+        "toFill": "Waiting for “{label}”: fill it in on this page, and this widget follows.",
+        "gauge": "Draw “{name}” as a gauge",
+        "gaugeAbout": "A half ring that fills up as the number grows.",
+        "gaugeMost": "What it should reach",
+        "gaugeLeast": "Where it begins",
+        "gaugeOf": "{share} of {most}",
+        "gaugeWaits": "This gauge waits for its number, or for what it should reach."
       },
       "history": {
         "intro": "Every change of this page, by you or by Bragnan. The picture shows the page just before it.",
@@ -3795,7 +3809,15 @@
         "placeMore": "Search addresses and places for “{text}”",
         "when": "Which days",
         "whenTasks": "“Today” also shows the tasks that are late. Tasks without a date are only in “All of them”.",
-        "whenAgenda": "The days follow the date: tomorrow, “Today” shows the next day."
+        "whenAgenda": "The days follow the date: tomorrow, “Today” shows the next day.",
+        "formFields": "What it asks for",
+        "formFieldsAbout": "The columns to fill in, in this order. A column the table requires is always asked for.",
+        "formAll": "All its columns",
+        "formNeeded": "Required by the table",
+        "formButton": "Words of the button",
+        "qr": "An address, or some words",
+        "qrAbout": "Whoever reads the code with a phone sees this. Do not put a password in it.",
+        "qrAlt": "QR code"
       },
       "use": {
         "processor": "Processor",
@@ -4112,6 +4134,11 @@
         "action": "Delete this row",
         "confirm": "Delete “{name}” and its history? This cannot be undone."
       },
+      "add": "Add",
+      "rowAdded": "The row was added.",
+      "readOnly": "You can look at this table, not change it.",
+      "archivedInfo": "Put away: it is kept, and no longer shown among your tables",
+      "moveOne": "Move “{name}”",
       "all": "All",
       "more": "Show more",
       "clear": "Empty it",
@@ -4189,6 +4216,8 @@
           "year": "Year"
         },
         "nothingToDraw": "Nothing to draw yet: no row has what is measured.",
+        "noCard": "No card here.",
+        "someOnly": "The first {count, number} rows of {total, number} are shown here: a filter or a search shows the others.",
         "lacks": {
           "part": "Add a column with choices, a date or a text: the rows are counted by it.",
           "numbers": "A cloud of points needs two columns of numbers."
@@ -7167,7 +7196,11 @@
         },
         "table": {
           "name": "Tableau",
-          "about": "L’un de vos tableaux, ou l’une de ses vues, toujours à jour."
+          "about": "L’un de vos tableaux, ou l’une de ses vues, toujours à jour. Une vue en colonnes montre ses cartes, que vous déplacez ici aussi."
+        },
+        "form": {
+          "name": "Formulaire",
+          "about": "Les colonnes que vous choisissez d’un de vos tableaux. Remplissez-les, appuyez sur le bouton, et la ligne est ajoutée."
         },
         "chart": {
           "name": "Graphique",
@@ -7175,7 +7208,7 @@
         },
         "values": {
           "name": "Données",
-          "about": "Nombres, dates, lieux et choix que suivent les autres widgets. Modifiez-en un ici, et ils changent tous."
+          "about": "Nombres, dates, lieux et choix que suivent les autres widgets. Modifiez-en un ici, et ils changent tous. Un nombre peut être dessiné en jauge."
         },
         "map": {
           "name": "Carte",
@@ -7276,6 +7309,10 @@
         "links": {
           "name": "Raccourcis",
           "about": "Les sites que vous ouvrez souvent, à un clic."
+        },
+        "qr": {
+          "name": "Code QR",
+          "about": "Une adresse ou quelques mots, à lire avec un téléphone."
         },
         "countdown": {
           "name": "Compte à rebours",
@@ -7725,7 +7762,13 @@
           "old": "Cela n’a pas pu être relu. Ce que vous voyez peut être ancien.",
           "yourApi": "L’API"
         },
-        "toFill": "En attente de « {label} » : remplissez cette donnée sur la page, et ce widget suivra."
+        "toFill": "En attente de « {label} » : remplissez cette donnée sur la page, et ce widget suivra.",
+        "gauge": "Dessiner « {name} » en jauge",
+        "gaugeAbout": "Un demi-anneau qui se remplit à mesure que le nombre augmente.",
+        "gaugeMost": "Ce qu’il doit atteindre",
+        "gaugeLeast": "Où il commence",
+        "gaugeOf": "{share} sur {most}",
+        "gaugeWaits": "Cette jauge attend son nombre, ou ce qu’il doit atteindre."
       },
       "history": {
         "intro": "Chaque modification de cette page, par vous ou par Bragnan. L’image montre la page juste avant la modification.",
@@ -8141,7 +8184,15 @@
         "placeMore": "Rechercher des adresses et des lieux pour « {text} »",
         "when": "Quels jours",
         "whenTasks": "« Aujourd’hui » affiche aussi les tâches en retard. Les tâches sans date ne figurent que dans « Toutes ».",
-        "whenAgenda": "Les jours suivent la date : demain, « Aujourd’hui » affiche le jour suivant."
+        "whenAgenda": "Les jours suivent la date : demain, « Aujourd’hui » affiche le jour suivant.",
+        "formFields": "Ce qu’il demande",
+        "formFieldsAbout": "Les colonnes à remplir, dans cet ordre. Une colonne exigée par le tableau est toujours demandée.",
+        "formAll": "Toutes ses colonnes",
+        "formNeeded": "Exigées par le tableau",
+        "formButton": "Texte du bouton",
+        "qr": "Une adresse, ou quelques mots",
+        "qrAbout": "Quiconque lit le code avec un téléphone voit ceci. N’y mettez pas de mot de passe.",
+        "qrAlt": "Code QR"
       },
       "use": {
         "processor": "Processeur",
@@ -8458,6 +8509,11 @@
         "action": "Supprimer cette ligne",
         "confirm": "Supprimer « {name} » et son historique ? C’est définitif."
       },
+      "add": "Ajouter",
+      "rowAdded": "La ligne est ajoutée.",
+      "readOnly": "Vous pouvez consulter ce tableau, pas le modifier.",
+      "archivedInfo": "Rangé : il est gardé, et n’apparaît plus parmi vos tableaux",
+      "moveOne": "Déplacer « {name} »",
       "all": "Toutes",
       "more": "Afficher plus",
       "clear": "Vider",
@@ -8535,6 +8591,8 @@
           "year": "Année"
         },
         "nothingToDraw": "Rien à dessiner pour l’instant : aucune ligne n’a ce qui est mesuré.",
+        "noCard": "Aucune carte ici.",
+        "someOnly": "Les {count, number} premières lignes sur {total, number} sont affichées ici : un filtre ou une recherche montre les autres.",
         "lacks": {
           "part": "Ajoutez une colonne avec des choix, une date ou un texte : les lignes sont comptées selon elle.",
           "numbers": "Un nuage de points a besoin de deux colonnes de nombres."
@@ -11513,7 +11571,11 @@
         },
         "table": {
           "name": "Tabla",
-          "about": "Una de tus tablas, o una de sus vistas, siempre al día."
+          "about": "Una de tus tablas, o una de sus vistas, siempre actualizada. Una vista en columnas muestra sus tarjetas, que también puedes mover aquí."
+        },
+        "form": {
+          "name": "Formulario",
+          "about": "Las columnas que elijas de una de tus tablas. Rellénalas, pulsa el botón y se añade la fila."
         },
         "chart": {
           "name": "Gráfico",
@@ -11521,7 +11583,7 @@
         },
         "values": {
           "name": "Datos",
-          "about": "Números, fechas, lugares y opciones que siguen los demás widgets. Cambia uno aquí y todos cambian."
+          "about": "Números, fechas, lugares y opciones que siguen los demás widgets. Cambia uno aquí y todos cambian. Un número puede dibujarse como un indicador."
         },
         "map": {
           "name": "Mapa",
@@ -11622,6 +11684,10 @@
         "links": {
           "name": "Accesos directos",
           "about": "Los sitios que abres a menudo, a un clic de distancia."
+        },
+        "qr": {
+          "name": "Código QR",
+          "about": "Una dirección o unas palabras, para leer con un teléfono."
         },
         "countdown": {
           "name": "Cuenta atrás",
@@ -12071,7 +12137,13 @@
           "old": "No se pudo volver a leer. Lo que ves puede estar desactualizado.",
           "yourApi": "La API"
         },
-        "toFill": "Esperando «{label}»: rellénalo en esta página y este widget lo sigue."
+        "toFill": "Esperando «{label}»: rellénalo en esta página y este widget lo sigue.",
+        "gauge": "Dibujar «{name}» como indicador",
+        "gaugeAbout": "Un medio anillo que se llena a medida que crece el número.",
+        "gaugeMost": "Hasta dónde debe llegar",
+        "gaugeLeast": "Dónde comienza",
+        "gaugeOf": "{share} de {most}",
+        "gaugeWaits": "Este indicador espera su número, o hasta dónde debe llegar."
       },
       "history": {
         "intro": "Cada cambio de esta página, hecho por ti o por Bragnan. La imagen muestra la página justo antes del cambio.",
@@ -12487,7 +12559,15 @@
         "placeMore": "Buscar direcciones y lugares por «{text}»",
         "when": "Qué días",
         "whenTasks": "«Hoy» también muestra las tareas atrasadas. Las tareas sin fecha solo aparecen en «Todas».",
-        "whenAgenda": "Los días siguen la fecha: mañana, «Hoy» muestra el día siguiente."
+        "whenAgenda": "Los días siguen la fecha: mañana, «Hoy» muestra el día siguiente.",
+        "formFields": "Qué pide",
+        "formFieldsAbout": "Las columnas que se deben rellenar, en este orden. Una columna que la tabla requiere siempre se pide.",
+        "formAll": "Todas sus columnas",
+        "formNeeded": "Requeridas por la tabla",
+        "formButton": "Texto del botón",
+        "qr": "Una dirección o unas palabras",
+        "qrAbout": "Quien lea el código con un teléfono verá esto. No pongas una contraseña en él.",
+        "qrAlt": "Código QR"
       },
       "use": {
         "processor": "Procesador",
@@ -12804,6 +12884,11 @@
         "action": "Eliminar esta fila",
         "confirm": "¿Eliminar «{name}» y su historial? Esto no se puede deshacer."
       },
+      "add": "Añadir",
+      "rowAdded": "Se añadió la fila.",
+      "readOnly": "Puedes ver esta tabla, no cambiarla.",
+      "archivedInfo": "Archivada: se conserva, pero ya no se muestra entre tus tablas",
+      "moveOne": "Mover «{name}»",
       "all": "Todo",
       "more": "Mostrar más",
       "clear": "Vaciar",
@@ -12881,6 +12966,8 @@
           "year": "Año"
         },
         "nothingToDraw": "Nada que dibujar aún: ninguna fila tiene lo que se mide.",
+        "noCard": "Ninguna tarjeta aquí.",
+        "someOnly": "Las primeras {count, number} filas de {total, number} se muestran aquí: un filtro o una búsqueda muestra las demás.",
         "lacks": {
           "part": "Añade una columna con opciones, una fecha o un texto: las filas se cuentan por ella.",
           "numbers": "Una nube de puntos necesita dos columnas de números."
@@ -15859,7 +15946,11 @@
         },
         "table": {
           "name": "Tabella",
-          "about": "Una delle tue tabelle, o una delle sue viste, sempre aggiornata."
+          "about": "Una delle tue tabelle, o una delle sue viste, sempre aggiornata. Una vista in colonne mostra le sue schede, che puoi spostare anche qui."
+        },
+        "form": {
+          "name": "Modulo",
+          "about": "Le colonne che scegli di una delle tue tabelle. Compilale, premi il pulsante e la riga viene aggiunta."
         },
         "chart": {
           "name": "Grafico",
@@ -15867,7 +15958,7 @@
         },
         "values": {
           "name": "Dati",
-          "about": "Numeri, date, luoghi e scelte che gli altri widget seguono. Cambiane uno qui e cambiano tutti."
+          "about": "Numeri, date, luoghi e scelte che gli altri widget seguono. Cambiane uno qui e cambiano tutti. Un numero può essere disegnato come un indicatore."
         },
         "map": {
           "name": "Mappa",
@@ -15968,6 +16059,10 @@
         "links": {
           "name": "Scorciatoie",
           "about": "I siti che apri spesso, a un clic di distanza."
+        },
+        "qr": {
+          "name": "Codice QR",
+          "about": "Un indirizzo o alcune parole, da leggere con un telefono."
         },
         "countdown": {
           "name": "Conto alla rovescia",
@@ -16417,7 +16512,13 @@
           "old": "Non è stato possibile leggerlo di nuovo. Ciò che vedi potrebbe essere vecchio.",
           "yourApi": "L'API"
         },
-        "toFill": "In attesa di «{label}»: compilalo in questa pagina e questo widget si aggiorna."
+        "toFill": "In attesa di «{label}»: compilalo in questa pagina e questo widget si aggiorna.",
+        "gauge": "Disegna «{name}» come un indicatore",
+        "gaugeAbout": "Un semianello che si riempie man mano che il numero cresce.",
+        "gaugeMost": "Cosa dovrebbe raggiungere",
+        "gaugeLeast": "Da dove inizia",
+        "gaugeOf": "{share} di {most}",
+        "gaugeWaits": "Questo indicatore attende il suo numero, o ciò che dovrebbe raggiungere."
       },
       "history": {
         "intro": "Ogni modifica di questa pagina, fatta da te o da Bragnan. L'immagine mostra la pagina subito prima della modifica.",
@@ -16833,7 +16934,15 @@
         "placeMore": "Cerca indirizzi e luoghi per «{text}»",
         "when": "Quali giorni",
         "whenTasks": "«Oggi» mostra anche le attività in ritardo. Le attività senza data sono solo in «Tutte».",
-        "whenAgenda": "I giorni seguono la data: domani, «Oggi» mostra il giorno successivo."
+        "whenAgenda": "I giorni seguono la data: domani, «Oggi» mostra il giorno successivo.",
+        "formFields": "Cosa chiede",
+        "formFieldsAbout": "Le colonne da compilare, in questo ordine. Una colonna richiesta dalla tabella viene sempre chiesta.",
+        "formAll": "Tutte le sue colonne",
+        "formNeeded": "Richieste dalla tabella",
+        "formButton": "Parole del pulsante",
+        "qr": "Un indirizzo o alcune parole",
+        "qrAbout": "Chi legge il codice con un telefono vede questo. Non inserire una password.",
+        "qrAlt": "Codice QR"
       },
       "use": {
         "processor": "Processore",
@@ -17150,6 +17259,11 @@
         "action": "Elimina questa riga",
         "confirm": "Eliminare «{name}» e la sua cronologia? Questa operazione non può essere annullata."
       },
+      "add": "Aggiungi",
+      "rowAdded": "La riga è stata aggiunta.",
+      "readOnly": "Puoi guardare questa tabella, ma non modificarla.",
+      "archivedInfo": "Archiviata: viene conservata e non viene più mostrata tra le tue tabelle",
+      "moveOne": "Sposta «{name}»",
       "all": "Tutti",
       "more": "Mostra di più",
       "clear": "Svuota",
@@ -17227,6 +17341,8 @@
           "year": "Anno"
         },
         "nothingToDraw": "Ancora nulla da disegnare: nessuna riga ha ciò che viene misurato.",
+        "noCard": "Nessuna carta qui.",
+        "someOnly": "Le prime {count, number} righe di {total, number} sono mostrate qui: un filtro o una ricerca mostra le altre.",
         "lacks": {
           "part": "Aggiungi una colonna con scelte, una data o un testo: le righe vengono conteggiate in base a essa.",
           "numbers": "Una nuvola di punti richiede due colonne di numeri."
@@ -20205,7 +20321,11 @@
         },
         "table": {
           "name": "Tabelle",
-          "about": "Eine deiner Tabellen oder eine ihrer Ansichten, immer aktuell."
+          "about": "Eine deiner Tabellen oder eine ihrer Ansichten, immer aktuell. Eine Ansicht in Spalten zeigt ihre Karten, die du auch hierher verschiebst."
+        },
+        "form": {
+          "name": "Formular",
+          "about": "Die Spalten, die du aus einer deiner Tabellen auswählst. Fülle sie aus, drücke die Schaltfläche, und die Zeile wird hinzugefügt."
         },
         "chart": {
           "name": "Diagramm",
@@ -20213,7 +20333,7 @@
         },
         "values": {
           "name": "Daten",
-          "about": "Zahlen, Daten, Orte und Auswahlen, denen die anderen Widgets folgen. Ändere eines hier, und alle ändern sich."
+          "about": "Zahlen, Daten, Orte und Auswahlmöglichkeiten, denen die anderen Widgets folgen. Ändere eines hier, und alle ändern sich. Eine Zahl kann als Messanzeige dargestellt werden."
         },
         "map": {
           "name": "Karte",
@@ -20314,6 +20434,10 @@
         "links": {
           "name": "Verknüpfungen",
           "about": "Die Websites, die du oft öffnest, mit einem Klick erreichbar."
+        },
+        "qr": {
+          "name": "QR-Code",
+          "about": "Eine Adresse oder einige Wörter, zum Lesen mit einem Telefon."
         },
         "countdown": {
           "name": "Countdown",
@@ -20763,7 +20887,13 @@
           "old": "Dies konnte nicht erneut gelesen werden. Was du siehst, könnte veraltet sein.",
           "yourApi": "Die API"
         },
-        "toFill": "Wartet auf „{label}“: Fülle es auf dieser Seite aus, und dieses Widget folgt."
+        "toFill": "Wartet auf „{label}“: Fülle es auf dieser Seite aus, und dieses Widget folgt.",
+        "gauge": "„{name}“ als Messanzeige darstellen",
+        "gaugeAbout": "Ein Halbring, der sich füllt, während die Zahl wächst.",
+        "gaugeMost": "Was sie erreichen sollte",
+        "gaugeLeast": "Wo sie beginnt",
+        "gaugeOf": "{share} von {most}",
+        "gaugeWaits": "Diese Messanzeige wartet auf ihre Zahl oder auf das, was sie erreichen sollte."
       },
       "history": {
         "intro": "Jede Änderung an dieser Seite, von dir oder von Bragnan. Das Bild zeigt die Seite unmittelbar davor.",
@@ -21179,7 +21309,15 @@
         "placeMore": "Adressen und Orte für „{text}“ suchen",
         "when": "Welche Tage",
         "whenTasks": "„Heute“ zeigt auch die Aufgaben, die überfällig sind. Aufgaben ohne Datum sind nur in „Alle“ zu finden.",
-        "whenAgenda": "Die Tage folgen dem Datum: Morgen zeigt „Heute“ den nächsten Tag."
+        "whenAgenda": "Die Tage folgen dem Datum: Morgen zeigt „Heute“ den nächsten Tag.",
+        "formFields": "Wonach es fragt",
+        "formFieldsAbout": "Die auszufüllenden Spalten, in dieser Reihenfolge. Eine Spalte, die die Tabelle erfordert, wird immer abgefragt.",
+        "formAll": "Alle ihre Spalten",
+        "formNeeded": "Von der Tabelle erfordert",
+        "formButton": "Wörter der Schaltfläche",
+        "qr": "Eine Adresse oder einige Wörter",
+        "qrAbout": "Wer den Code mit einem Telefon liest, sieht dies. Gib kein Passwort darin ein.",
+        "qrAlt": "QR-Code"
       },
       "use": {
         "processor": "Prozessor",
@@ -21496,6 +21634,11 @@
         "action": "Diese Zeile löschen",
         "confirm": "„{name}“ und dessen Verlauf löschen? Dies kann nicht rückgängig gemacht werden."
       },
+      "add": "Hinzufügen",
+      "rowAdded": "Die Zeile wurde hinzugefügt.",
+      "readOnly": "Du kannst diese Tabelle ansehen, aber nicht ändern.",
+      "archivedInfo": "Weggelegt: es wird behalten und nicht mehr unter deinen Tabellen angezeigt",
+      "moveOne": "Verschieben „{name}“",
       "all": "Alle",
       "more": "Mehr anzeigen",
       "clear": "Leeren",
@@ -21573,6 +21716,8 @@
           "year": "Jahr"
         },
         "nothingToDraw": "Noch nichts darzustellen: Keine Zeile enthält das Gemessene.",
+        "noCard": "Keine Karte hier.",
+        "someOnly": "Die ersten {count, number} Zeilen von {total, number} werden hier angezeigt: Ein Filter oder eine Suche zeigt die anderen.",
         "lacks": {
           "part": "Füge eine Spalte mit Auswahlmöglichkeiten, einem Datum oder einem Text hinzu: Die Zeilen werden danach gezählt.",
           "numbers": "Eine Punktwolke braucht zwei Zahlenspalten."
@@ -24551,7 +24696,11 @@
         },
         "table": {
           "name": "Tabel",
-          "about": "Een van je tabellen, of een van zijn weergaven, altijd up-to-date."
+          "about": "Een van je tabellen, of een van de weergaven ervan, altijd up-to-date. Een weergave in kolommen toont de kaarten, die je hier ook kunt verplaatsen."
+        },
+        "form": {
+          "name": "Formulier",
+          "about": "De kolommen die je uit een van je tabellen kiest. Vul ze in, druk op de knop en de rij wordt toegevoegd."
         },
         "chart": {
           "name": "Grafiek",
@@ -24559,7 +24708,7 @@
         },
         "values": {
           "name": "Gegevens",
-          "about": "Getallen, datums, plaatsen en keuzes die de andere widgets volgen. Wijzig er hier een, en ze veranderen allemaal."
+          "about": "Getallen, datums, plaatsen en keuzes die de andere widgets volgen. Verander er hier een en ze veranderen allemaal mee. Een getal kan als meter worden weergegeven."
         },
         "map": {
           "name": "Kaart",
@@ -24660,6 +24809,10 @@
         "links": {
           "name": "Snelkoppelingen",
           "about": "De sites die je vaak opent, met één klik bereikbaar."
+        },
+        "qr": {
+          "name": "QR-code",
+          "about": "Een adres of wat woorden, om met een telefoon te lezen."
         },
         "countdown": {
           "name": "Aftelling",
@@ -25109,7 +25262,13 @@
           "old": "Dit kon niet opnieuw worden gelezen. Wat je ziet, kan oud zijn.",
           "yourApi": "De API"
         },
-        "toFill": "Wachten op “{label}”: vul het in op deze pagina, en deze widget volgt."
+        "toFill": "Wachten op “{label}”: vul het in op deze pagina, en deze widget volgt.",
+        "gauge": "“{name}” als meter weergeven",
+        "gaugeAbout": "Een halve ring die volloopt naarmate het getal groeit.",
+        "gaugeMost": "Wat het moet bereiken",
+        "gaugeLeast": "Waar het begint",
+        "gaugeOf": "{share} van {most}",
+        "gaugeWaits": "Deze meter wacht op zijn getal, of op wat het moet bereiken."
       },
       "history": {
         "intro": "Elke wijziging van deze pagina, door jou of door Bragnan. De afbeelding toont de pagina net vóór de wijziging.",
@@ -25525,7 +25684,15 @@
         "placeMore": "Adressen en plaatsen zoeken naar “{text}”",
         "when": "Welke dagen",
         "whenTasks": "“Vandaag” toont ook de taken die te laat zijn. Taken zonder datum staan alleen in “Allemaal”.",
-        "whenAgenda": "De dagen volgen de datum: morgen toont “Vandaag” de volgende dag."
+        "whenAgenda": "De dagen volgen de datum: morgen toont “Vandaag” de volgende dag.",
+        "formFields": "Waar het om vraagt",
+        "formFieldsAbout": "De kolommen om in te vullen, in deze volgorde. Een kolom die de tabel vereist, wordt altijd gevraagd.",
+        "formAll": "Al zijn kolommen",
+        "formNeeded": "Vereist door de tabel",
+        "formButton": "Tekst van de knop",
+        "qr": "Een adres, of wat woorden",
+        "qrAbout": "Wie de code met een telefoon leest, ziet dit. Zet er geen wachtwoord in.",
+        "qrAlt": "QR-code"
       },
       "use": {
         "processor": "Processor",
@@ -25842,6 +26009,11 @@
         "action": "Deze rij verwijderen",
         "confirm": "Verwijder “{name}” en zijn geschiedenis? Dit kan niet ongedaan worden gemaakt."
       },
+      "add": "Toevoegen",
+      "rowAdded": "De rij is toegevoegd.",
+      "readOnly": "Je kunt deze tabel bekijken, maar niet wijzigen.",
+      "archivedInfo": "Opgeborgen: het wordt bewaard en niet langer weergegeven tussen jouw tabellen",
+      "moveOne": "Verplaatsen “{name}”",
       "all": "Alles",
       "more": "Meer tonen",
       "clear": "Leegmaken",
@@ -25919,6 +26091,8 @@
           "year": "Jaar"
         },
         "nothingToDraw": "Nog niets om te tekenen: geen enkele rij heeft wat wordt gemeten.",
+        "noCard": "Geen kaart hier.",
+        "someOnly": "De eerste {count, number} rijen van {total, number} worden hier weergegeven: een filter of zoekopdracht toont de andere.",
         "lacks": {
           "part": "Voeg een kolom met keuzes, een datum of een tekst toe: de rijen worden erop geteld.",
           "numbers": "Een puntenwolk heeft twee kolommen met getallen nodig."
@@ -28897,7 +29071,11 @@
         },
         "table": {
           "name": "Tabela",
-          "about": "Uma das suas tabelas, ou uma das suas visualizações, sempre atualizada."
+          "about": "Uma das suas tabelas, ou uma das suas vistas, sempre atualizada. Uma vista em colunas mostra os seus cartões, que também pode mover para aqui."
+        },
+        "form": {
+          "name": "Formulário",
+          "about": "As colunas que escolher de uma das suas tabelas. Preencha-as, prima o botão e a linha é adicionada."
         },
         "chart": {
           "name": "Gráfico",
@@ -28905,7 +29083,7 @@
         },
         "values": {
           "name": "Dados",
-          "about": "Números, datas, lugares e escolhas que os outros widgets acompanham. Altere um aqui e todos mudam."
+          "about": "Números, datas, locais e escolhas que os outros widgets seguem. Altere um aqui e todos mudam. Um número pode ser desenhado como um medidor."
         },
         "map": {
           "name": "Mapa",
@@ -29006,6 +29184,10 @@
         "links": {
           "name": "Atalhos",
           "about": "Os sites que você abre com frequência, a um clique de distância."
+        },
+        "qr": {
+          "name": "Código QR",
+          "about": "Um endereço ou algumas palavras, para ler com um telemóvel."
         },
         "countdown": {
           "name": "Contagem regressiva",
@@ -29455,7 +29637,13 @@
           "old": "Isto não pôde ser lido novamente. O que vê pode estar desatualizado.",
           "yourApi": "A API"
         },
-        "toFill": "A aguardar “{label}”: preencha-o nesta página, e este widget acompanha."
+        "toFill": "A aguardar “{label}”: preencha-o nesta página, e este widget acompanha.",
+        "gauge": "Desenhar “{name}” como um medidor",
+        "gaugeAbout": "Um meio anel que se enche à medida que o número cresce.",
+        "gaugeMost": "O que deve atingir",
+        "gaugeLeast": "Onde começa",
+        "gaugeOf": "{share} de {most}",
+        "gaugeWaits": "Este medidor aguarda pelo seu número, ou pelo que deve atingir."
       },
       "history": {
         "intro": "Cada alteração desta página, feita por si ou pelo Bragnan. A imagem mostra a página imediatamente antes da alteração.",
@@ -29871,7 +30059,15 @@
         "placeMore": "Pesquisar endereços e lugares por “{text}”",
         "when": "Quais dias",
         "whenTasks": "“Hoje” também mostra as tarefas atrasadas. Tarefas sem data aparecem apenas em “Todas”.",
-        "whenAgenda": "Os dias seguem a data: amanhã, “Hoje” mostra o dia seguinte."
+        "whenAgenda": "Os dias seguem a data: amanhã, “Hoje” mostra o dia seguinte.",
+        "formFields": "O que pede",
+        "formFieldsAbout": "As colunas a preencher, por esta ordem. Uma coluna exigida pela tabela é sempre pedida.",
+        "formAll": "Todas as suas colunas",
+        "formNeeded": "Exigidas pela tabela",
+        "formButton": "Palavras do botão",
+        "qr": "Um endereço ou algumas palavras",
+        "qrAbout": "Quem ler o código com um telemóvel vê isto. Não coloque uma palavra-passe aqui.",
+        "qrAlt": "Código QR"
       },
       "use": {
         "processor": "Processador",
@@ -30188,6 +30384,11 @@
         "action": "Eliminar esta linha",
         "confirm": "Eliminar “{name}” e o seu histórico? Esta ação não pode ser desfeita."
       },
+      "add": "Adicionar",
+      "rowAdded": "A linha foi adicionada.",
+      "readOnly": "Pode ver esta tabela, mas não pode alterá-la.",
+      "archivedInfo": "Arquivada: mantida, mas não aparece mais entre as suas tabelas",
+      "moveOne": "Mover “{name}”",
       "all": "Todos",
       "more": "Mostrar mais",
       "clear": "Esvaziar",
@@ -30265,6 +30466,8 @@
           "year": "Ano"
         },
         "nothingToDraw": "Nada para desenhar ainda: nenhuma linha tem o que é medido.",
+        "noCard": "Nenhum cartão aqui.",
+        "someOnly": "As primeiras {count, number} linhas de {total, number} são exibidas aqui: um filtro ou uma pesquisa mostra as outras.",
         "lacks": {
           "part": "Adicione uma coluna com opções, uma data ou um texto: as linhas são contadas por ela.",
           "numbers": "Uma nuvem de pontos precisa de duas colunas de números."
@@ -33243,7 +33446,11 @@
         },
         "table": {
           "name": "Tabell",
-          "about": "En av dina tabeller, eller en av dess vyer, alltid uppdaterad."
+          "about": "En av dina tabeller, eller en av dess vyer, alltid uppdaterad. En vy i kolumner visar sina kort, som du också flyttar hit."
+        },
+        "form": {
+          "name": "Formulär",
+          "about": "De kolumner du väljer från en av dina tabeller. Fyll i dem, tryck på knappen och raden läggs till."
         },
         "chart": {
           "name": "Diagram",
@@ -33251,7 +33458,7 @@
         },
         "values": {
           "name": "Data",
-          "about": "Tal, datum, platser och val som de andra widgetarna följer. Ändra en här, och de ändras alla."
+          "about": "Tal, datum, platser och val som de andra widgetarna följer. Ändra en här, och de ändras alla. Ett tal kan ritas som en mätare."
         },
         "map": {
           "name": "Karta",
@@ -33352,6 +33559,10 @@
         "links": {
           "name": "Genvägar",
           "about": "Sidorna du öppnar ofta, ett klick bort."
+        },
+        "qr": {
+          "name": "QR-kod",
+          "about": "En adress eller några ord som kan läsas med en telefon."
         },
         "countdown": {
           "name": "Nedräkning",
@@ -33801,7 +34012,13 @@
           "old": "Detta kunde inte läsas igen. Det du ser kan vara gammalt.",
           "yourApi": "API:et"
         },
-        "toFill": "Väntar på ”{label}”: fyll i det på den här sidan, så följer den här widgeten med."
+        "toFill": "Väntar på ”{label}”: fyll i det på den här sidan, så följer den här widgeten med.",
+        "gauge": "Rita ”{name}” som en mätare",
+        "gaugeAbout": "En halv ring som fylls upp när talet växer.",
+        "gaugeMost": "Vad den ska nå",
+        "gaugeLeast": "Var den börjar",
+        "gaugeOf": "{share} av {most}",
+        "gaugeWaits": "Den här mätaren väntar på sitt tal, eller på vad den ska nå."
       },
       "history": {
         "intro": "Varje ändring av den här sidan, av dig eller av Bragnan. Bilden visar sidan precis innan ändringen.",
@@ -34217,7 +34434,15 @@
         "placeMore": "Sök efter adresser och platser för ”{text}”",
         "when": "Vilka dagar",
         "whenTasks": "”Idag” visar också uppgifter som är försenade. Uppgifter utan datum finns bara i ”Alla”.",
-        "whenAgenda": "Dagarna följer datumet: imorgon visar ”Idag” nästa dag."
+        "whenAgenda": "Dagarna följer datumet: imorgon visar ”Idag” nästa dag.",
+        "formFields": "Vad den frågar efter",
+        "formFieldsAbout": "Kolumnerna att fylla i, i den här ordningen. En kolumn som tabellen kräver frågas alltid efter.",
+        "formAll": "Alla dess kolumner",
+        "formNeeded": "Krävs av tabellen",
+        "formButton": "Knappens text",
+        "qr": "En adress, eller några ord",
+        "qrAbout": "Den som läser koden med en telefon ser detta. Lägg inte in ett lösenord i den.",
+        "qrAlt": "QR-kod"
       },
       "use": {
         "processor": "Processor",
@@ -34534,6 +34759,11 @@
         "action": "Ta bort denna rad",
         "confirm": "Ta bort ”{name}” och dess historik? Detta kan inte ångras."
       },
+      "add": "Lägg till",
+      "rowAdded": "Raden lades till.",
+      "readOnly": "Du kan titta på den här tabellen, men inte ändra den.",
+      "archivedInfo": "Undanlagd: den sparas och visas inte längre bland dina tabeller",
+      "moveOne": "Flytta ”{name}”",
       "all": "Alla",
       "more": "Visa mer",
       "clear": "Töm den",
@@ -34611,6 +34841,8 @@
           "year": "År"
         },
         "nothingToDraw": "Inget att rita än: ingen rad har det som mäts.",
+        "noCard": "Inget kort här.",
+        "someOnly": "De första {count, number} raderna av {total, number} visas här: ett filter eller en sökning visar de andra.",
         "lacks": {
           "part": "Lägg till en kolumn med val, ett datum eller en text: raderna räknas efter den.",
           "numbers": "Ett moln av punkter behöver två kolumner med tal."
@@ -37589,7 +37821,11 @@
         },
         "table": {
           "name": "Tabel",
-          "about": "En af dine tabeller eller en af dens visninger, altid opdateret."
+          "about": "En af dine tabeller, eller en af dens visninger, altid opdateret. En visning i kolonner viser sine kort, som du også flytter hertil."
+        },
+        "form": {
+          "name": "Formular",
+          "about": "De kolonner, du vælger fra en af dine tabeller. Udfyld dem, tryk på knappen, og rækken tilføjes."
         },
         "chart": {
           "name": "Diagram",
@@ -37597,7 +37833,7 @@
         },
         "values": {
           "name": "Data",
-          "about": "Tal, datoer, steder og valg, som de andre widgets følger. Ændr ét her, og de ændres alle."
+          "about": "Tal, datoer, steder og valg, som de andre widgets følger. Ændr én her, og de ændrer sig alle. Et tal kan vises som en måler."
         },
         "map": {
           "name": "Kort",
@@ -37698,6 +37934,10 @@
         "links": {
           "name": "Genveje",
           "about": "De sider, du ofte åbner, ét klik væk."
+        },
+        "qr": {
+          "name": "QR-kode",
+          "about": "En adresse eller nogle ord, som kan læses med en telefon."
         },
         "countdown": {
           "name": "Nedtælling",
@@ -38147,7 +38387,13 @@
           "old": "Dette kunne ikke læses igen. Det, du ser, kan være gammelt.",
           "yourApi": "API'en"
         },
-        "toFill": "Venter på “{label}”: udfyld det på denne side, og denne widget følger med."
+        "toFill": "Venter på “{label}”: udfyld det på denne side, og denne widget følger med.",
+        "gauge": "Vis “{name}” som en måler",
+        "gaugeAbout": "En halv ring, der fyldes op, efterhånden som tallet vokser.",
+        "gaugeMost": "Hvad den skal nå",
+        "gaugeLeast": "Hvor den begynder",
+        "gaugeOf": "{share} af {most}",
+        "gaugeWaits": "Denne måler venter på sit tal eller på, hvad den skal nå."
       },
       "history": {
         "intro": "Hver ændring af denne side, foretaget af dig eller af Bragnan. Billedet viser siden lige før ændringen.",
@@ -38563,7 +38809,15 @@
         "placeMore": "Søg efter “{text}” i adresser og steder",
         "when": "Hvilke dage",
         "whenTasks": "“I dag” viser også de opgaver, der er forsinkede. Opgaver uden en dato er kun i “Alle”.",
-        "whenAgenda": "Dagene følger datoen: i morgen viser “I dag” den næste dag."
+        "whenAgenda": "Dagene følger datoen: i morgen viser “I dag” den næste dag.",
+        "formFields": "Hvad den spørger om",
+        "formFieldsAbout": "De kolonner, der skal udfyldes, i denne rækkefølge. En kolonne, som tabellen kræver, bliver altid spurgt om.",
+        "formAll": "Alle dens kolonner",
+        "formNeeded": "Krævet af tabellen",
+        "formButton": "Knappens ord",
+        "qr": "En adresse eller nogle ord",
+        "qrAbout": "Den, der læser koden med en telefon, ser dette. Læg ikke en adgangskode i den.",
+        "qrAlt": "QR-kode"
       },
       "use": {
         "processor": "Processor",
@@ -38880,6 +39134,11 @@
         "action": "Slet denne række",
         "confirm": "Slet “{name}” og dens historik? Dette kan ikke fortrydes."
       },
+      "add": "Tilføj",
+      "rowAdded": "Rækken blev tilføjet.",
+      "readOnly": "Du kan se denne tabel, men ikke ændre den.",
+      "archivedInfo": "Gemt væk: den bevares og vises ikke længere blandt dine tabeller",
+      "moveOne": "Flyt “{name}”",
       "all": "Alle",
       "more": "Vis mere",
       "clear": "Tøm den",
@@ -38957,6 +39216,8 @@
           "year": "År"
         },
         "nothingToDraw": "Intet at tegne endnu: ingen række har det, der måles.",
+        "noCard": "Intet kort her.",
+        "someOnly": "De første {count, number} rækker af {total, number} vises her: et filter eller en søgning viser de andre.",
         "lacks": {
           "part": "Tilføj en kolonne med valgmuligheder, en dato eller en tekst: rækkerne tælles efter den.",
           "numbers": "En punktsky kræver to kolonner med tal."
@@ -41935,7 +42196,11 @@
         },
         "table": {
           "name": "Tabell",
-          "about": "En av tabellene dine, eller en av visningene til den, alltid oppdatert."
+          "about": "En av tabellene dine, eller en av visningene til tabellen, alltid oppdatert. En visning i kolonner viser kortene sine, som du også flytter hit."
+        },
+        "form": {
+          "name": "Skjema",
+          "about": "Kolonnene du velger fra en av tabellene dine. Fyll dem ut, trykk på knappen, og raden legges til."
         },
         "chart": {
           "name": "Diagram",
@@ -41943,7 +42208,7 @@
         },
         "values": {
           "name": "Data",
-          "about": "Tall, datoer, steder og valg som de andre widgetene følger. Endre ett her, og de endres alle."
+          "about": "Tall, datoer, steder og valg som de andre widgetene følger. Endre én her, og de endres alle. Et tall kan tegnes som en måler."
         },
         "map": {
           "name": "Kart",
@@ -42044,6 +42309,10 @@
         "links": {
           "name": "Snarveier",
           "about": "Nettstedene du åpner ofte, ett klikk unna."
+        },
+        "qr": {
+          "name": "QR-kode",
+          "about": "En adresse eller noen ord, til å lese med en telefon."
         },
         "countdown": {
           "name": "Nedtelling",
@@ -42493,7 +42762,13 @@
           "old": "Dette kunne ikke leses igjen. Det du ser, kan være gammelt.",
           "yourApi": "API-et"
         },
-        "toFill": "Venter på «{label}»: fyll det inn på denne siden, og denne widgeten følger etter."
+        "toFill": "Venter på «{label}»: fyll det inn på denne siden, og denne widgeten følger etter.",
+        "gauge": "Tegn «{name}» som en måler",
+        "gaugeAbout": "En halvring som fylles opp etter hvert som tallet vokser.",
+        "gaugeMost": "Hva den skal nå",
+        "gaugeLeast": "Hvor den begynner",
+        "gaugeOf": "{share} av {most}",
+        "gaugeWaits": "Denne måleren venter på tallet sitt, eller på hva den skal nå."
       },
       "history": {
         "intro": "Hver endring av denne siden, gjort av deg eller av Bragnan. Bildet viser siden rett før endringen.",
@@ -42909,7 +43184,15 @@
         "placeMore": "Søk i adresser og steder etter «{text}»",
         "when": "Hvilke dager",
         "whenTasks": "«I dag» viser også oppgavene som er forsinket. Oppgaver uten dato er bare i «Alle».",
-        "whenAgenda": "Dagene følger datoen: i morgen viser «I dag» den neste dagen."
+        "whenAgenda": "Dagene følger datoen: i morgen viser «I dag» den neste dagen.",
+        "formFields": "Hva det spør om",
+        "formFieldsAbout": "Kolonnene som skal fylles ut, i denne rekkefølgen. En kolonne som tabellen krever, blir alltid spurt om.",
+        "formAll": "Alle dens kolonner",
+        "formNeeded": "Kreves av tabellen",
+        "formButton": "Knappens ord",
+        "qr": "En adresse, eller noen ord",
+        "qrAbout": "Den som leser koden med en telefon, ser dette. Ikke legg inn et passord i den.",
+        "qrAlt": "QR-kode"
       },
       "use": {
         "processor": "Prosessor",
@@ -43226,6 +43509,11 @@
         "action": "Slett denne raden",
         "confirm": "Slett «{name}» og historikken? Dette kan ikke angres."
       },
+      "add": "Legg til",
+      "rowAdded": "Raden ble lagt til.",
+      "readOnly": "Du kan se på denne tabellen, men ikke endre den.",
+      "archivedInfo": "Legg bort: den beholdes, men vises ikke lenger blant tabellene dine",
+      "moveOne": "Flytt «{name}»",
       "all": "Alle",
       "more": "Vis mer",
       "clear": "Tøm den",
@@ -43303,6 +43591,8 @@
           "year": "År"
         },
         "nothingToDraw": "Ingenting å tegne ennå: ingen rad har det som måles.",
+        "noCard": "Ingen kort her.",
+        "someOnly": "De første {count, number} radene av {total, number} vises her: et filter eller et søk viser de andre.",
         "lacks": {
           "part": "Legg til en kolonne med valg, en dato eller en tekst: radene telles etter den.",
           "numbers": "En punktsky trenger to kolonner med tall."
@@ -46281,7 +46571,11 @@
         },
         "table": {
           "name": "Taulukko",
-          "about": "Yksi taulukoistasi tai yksi sen näkymistä, aina ajan tasalla."
+          "about": "Yksi taulukoistasi tai yksi sen näkymistä, aina ajan tasalla. Sarakkeina näkyvä näkymä näyttää korttinsa, joita voit siirtää myös täällä."
+        },
+        "form": {
+          "name": "Lomake",
+          "about": "Valitsemasi sarakkeet yhdestä taulukostasi. Täytä ne, paina painiketta, ja rivi lisätään."
         },
         "chart": {
           "name": "Kaavio",
@@ -46289,7 +46583,7 @@
         },
         "values": {
           "name": "Tiedot",
-          "about": "Luvut, päivämäärät, paikat ja valinnat, joita muut widgetit seuraavat. Muuta yhtä täällä, niin ne kaikki muuttuvat."
+          "about": "Numerot, päivämäärät, paikat ja valinnat, joita muut widgetit seuraavat. Muuta yhtä täällä, ja ne kaikki muuttuvat. Numero voidaan piirtää mittarina."
         },
         "map": {
           "name": "Kartta",
@@ -46390,6 +46684,10 @@
         "links": {
           "name": "Pikavalinnat",
           "about": "Sivustot, joilla käyt usein, yhden klikkauksen päässä."
+        },
+        "qr": {
+          "name": "QR-koodi",
+          "about": "Osoite tai joitakin sanoja luettavaksi puhelimella."
         },
         "countdown": {
           "name": "Lähtölaskenta",
@@ -46839,7 +47137,13 @@
           "old": "Tätä ei voitu lukea uudelleen. Näkemäsi voi olla vanhaa.",
           "yourApi": "API"
         },
-        "toFill": "Odottaa ”{label}”: täytä se tällä sivulla, niin tämä widget seuraa."
+        "toFill": "Odottaa ”{label}”: täytä se tällä sivulla, niin tämä widget seuraa.",
+        "gauge": "Piirrä ”{name}” mittarina",
+        "gaugeAbout": "Puolikas rengas, joka täyttyy numeron kasvaessa.",
+        "gaugeMost": "Mihin sen pitäisi päästä",
+        "gaugeLeast": "Mistä se alkaa",
+        "gaugeOf": "{share} / {most}",
+        "gaugeWaits": "Tämä mittari odottaa numeroaan tai sitä, mihin sen pitäisi päästä."
       },
       "history": {
         "intro": "Jokainen tämän sivun muutos, sinun tai Bragnanin tekemä. Kuva näyttää sivun juuri ennen sitä.",
@@ -47255,7 +47559,15 @@
         "placeMore": "Hae osoitteita ja paikkoja: ”{text}”",
         "when": "Mitkä päivät",
         "whenTasks": "”Tänään” näyttää myös myöhässä olevat tehtävät. Tehtävät, joilla ei ole päivämäärää, näkyvät vain kohdassa ”Kaikki”.",
-        "whenAgenda": "Päivät seuraavat päivämäärää: huomenna ”Tänään” näyttää seuraavan päivän."
+        "whenAgenda": "Päivät seuraavat päivämäärää: huomenna ”Tänään” näyttää seuraavan päivän.",
+        "formFields": "Mitä se kysyy",
+        "formFieldsAbout": "Täytettävät sarakkeet tässä järjestyksessä. Taulukon vaatima sarake kysytään aina.",
+        "formAll": "Kaikki sen sarakkeet",
+        "formNeeded": "Taulukon vaatimat",
+        "formButton": "Painikkeen teksti",
+        "qr": "Osoite tai joitakin sanoja",
+        "qrAbout": "Se, joka lukee koodin puhelimella, näkee tämän. Älä laita siihen salasanaa.",
+        "qrAlt": "QR-koodi"
       },
       "use": {
         "processor": "Prosessori",
@@ -47572,6 +47884,11 @@
         "action": "Poista tämä rivi",
         "confirm": "Poistetaanko ”{name}” ja sen historia? Tätä ei voi peruuttaa."
       },
+      "add": "Lisää",
+      "rowAdded": "Rivi lisättiin.",
+      "readOnly": "Voit katsella tätä taulukkoa, mutta et voi muokata sitä.",
+      "archivedInfo": "Arkistoitu: se säilytetään, eikä se enää näy taulukoidesi joukossa",
+      "moveOne": "Siirrä ”{name}”",
       "all": "Kaikki",
       "more": "Näytä lisää",
       "clear": "Tyhjennä",
@@ -47649,6 +47966,8 @@
           "year": "Vuosi"
         },
         "nothingToDraw": "Ei vielä mitään piirrettävää: millään rivillä ei ole mitattavaa.",
+        "noCard": "Ei korttia täällä.",
+        "someOnly": "Ensimmäiset {count, number} riviä {total, number}:stä näytetään täällä: suodatin tai haku näyttää muut.",
         "lacks": {
           "part": "Lisää sarake, jossa on valintoja, päivämäärä tai teksti: rivit lasketaan sen mukaan.",
           "numbers": "Pistepilvi tarvitsee kaksi numerosaraketta."
@@ -50627,7 +50946,11 @@
         },
         "table": {
           "name": "表格",
-          "about": "您的某个表格或其某个视图，始终保持最新。"
+          "about": "您的某个表格或其某个视图，始终保持最新。列视图会显示其中的卡片，您也可以在这里移动它们。"
+        },
+        "form": {
+          "name": "表单",
+          "about": "从您的某个表格中选择的列。填写这些列，按下按钮，即可添加该行。"
         },
         "chart": {
           "name": "图表",
@@ -50635,7 +50958,7 @@
         },
         "values": {
           "name": "数据",
-          "about": "其他小组件会跟随的数字、日期、地点和选项。在这里更改一个，它们都会随之更改。"
+          "about": "其他小组件所跟随的数字、日期、地点和选项。在这里更改一个，它们都会随之更改。数字可以绘制为仪表。"
         },
         "map": {
           "name": "地图",
@@ -50736,6 +51059,10 @@
         "links": {
           "name": "快捷方式",
           "about": "您经常访问的网站，一键直达。"
+        },
+        "qr": {
+          "name": "二维码",
+          "about": "一个地址或一些文字，可用手机读取。"
         },
         "countdown": {
           "name": "倒计时",
@@ -51185,7 +51512,13 @@
           "old": "无法再次读取。您看到的内容可能已过时。",
           "yourApi": "该 API"
         },
-        "toFill": "等待“{label}”：在此页面上填写，此小组件便会随之更新。"
+        "toFill": "等待“{label}”：在此页面上填写，此小组件便会随之更新。",
+        "gauge": "将“{name}”绘制为仪表",
+        "gaugeAbout": "一个半圆环，随着数字增大而填充。",
+        "gaugeMost": "应达到的值",
+        "gaugeLeast": "起始值",
+        "gaugeOf": "{share} / {most}",
+        "gaugeWaits": "此仪表正在等待其数字，或等待其应达到的值。"
       },
       "history": {
         "intro": "此页面的每一次更改，无论是您还是 Bragnan 所做的。图片显示的是更改前的页面。",
@@ -51601,7 +51934,15 @@
         "placeMore": "搜索“{text}”的地址和地点",
         "when": "哪些天",
         "whenTasks": "“今天”也会显示已逾期的任务。没有日期的任务只出现在“全部”中。",
-        "whenAgenda": "日期会随之推移：到了明天，“今天”会显示下一天。"
+        "whenAgenda": "日期会随之推移：到了明天，“今天”会显示下一天。",
+        "formFields": "要求填写的内容",
+        "formFieldsAbout": "要填写的列，按此顺序排列。表格必需的列始终会被要求填写。",
+        "formAll": "其所有列",
+        "formNeeded": "表格必需的列",
+        "formButton": "按钮文字",
+        "qr": "一个地址或一些文字",
+        "qrAbout": "用手机读取此代码的人会看到这些内容。请勿在其中放入密码。",
+        "qrAlt": "二维码"
       },
       "use": {
         "processor": "处理器",
@@ -51918,6 +52259,11 @@
         "action": "删除此行",
         "confirm": "删除“{name}”及其历史记录？此操作无法撤销。"
       },
+      "add": "添加",
+      "rowAdded": "行已添加。",
+      "readOnly": "您可以查看此表格，但不能修改。",
+      "archivedInfo": "已归档：它被保留，不再显示在您的表格中",
+      "moveOne": "移动“{name}”",
       "all": "全部",
       "more": "显示更多",
       "clear": "清空",
@@ -51995,6 +52341,8 @@
           "year": "年"
         },
         "nothingToDraw": "暂无内容可绘制：没有行包含测量内容。",
+        "noCard": "此处没有卡片。",
+        "someOnly": "此处显示 {total, number} 行中的前 {count, number} 行：筛选或搜索可显示其余行。",
         "lacks": {
           "part": "添加一个包含选项、日期或文本的列：行将按此计数。",
           "numbers": "点云需要两列数字。"
@@ -54973,7 +55321,11 @@
         },
         "table": {
           "name": "表",
-          "about": "自分の表またはそのビューの1つを、常に最新の状態で表示します。"
+          "about": "テーブルの1つ、またはそのビューの1つは、常に最新の状態に保たれます。列表示のビューではカードが表示され、ここでも移動できます。"
+        },
+        "form": {
+          "name": "フォーム",
+          "about": "テーブルの1つから選んだ列です。入力してボタンを押すと、行が追加されます。"
         },
         "chart": {
           "name": "グラフ",
@@ -54981,7 +55333,7 @@
         },
         "values": {
           "name": "データ",
-          "about": "他のウィジェットが追従する数値、日付、場所、選択肢。ここで1つを変更すると、すべてが変更されます。"
+          "about": "他のウィジェットが従う数値、日付、場所、選択肢です。ここで1つを変更すると、すべてが変わります。数値はゲージとして描画できます。"
         },
         "map": {
           "name": "地図",
@@ -55082,6 +55434,10 @@
         "links": {
           "name": "ショートカット",
           "about": "よく開くサイトにワンクリックでアクセスできます。"
+        },
+        "qr": {
+          "name": "QRコード",
+          "about": "スマートフォンで読み取るためのアドレスや言葉です。"
         },
         "countdown": {
           "name": "カウントダウン",
@@ -55531,7 +55887,13 @@
           "old": "再度読み取れませんでした。表示されている内容は古い可能性があります。",
           "yourApi": "API"
         },
-        "toFill": "「{label}」を待っています：このページで入力すると、このウィジェットが続きます。"
+        "toFill": "「{label}」を待っています：このページで入力すると、このウィジェットが続きます。",
+        "gauge": "「{name}」をゲージとして描画",
+        "gaugeAbout": "数値が増えるにつれて満たされる半円リングです。",
+        "gaugeMost": "到達すべき値",
+        "gaugeLeast": "開始値",
+        "gaugeOf": "{most}のうち{share}",
+        "gaugeWaits": "このゲージは数値、または到達すべき値を待っています。"
       },
       "history": {
         "intro": "あなたまたはBragnanによる、このページのすべての変更です。画像には変更直前のページが表示されます。",
@@ -55947,7 +56309,15 @@
         "placeMore": "「{text}」で住所と場所を検索",
         "when": "どの日",
         "whenTasks": "「今日」には期限切れのタスクも表示されます。日付のないタスクは「すべて」にのみ表示されます。",
-        "whenAgenda": "日付に従って日が進みます。明日になると、「今日」には次の日が表示されます。"
+        "whenAgenda": "日付に従って日が進みます。明日になると、「今日」には次の日が表示されます。",
+        "formFields": "入力項目",
+        "formFieldsAbout": "この順序で入力する列です。テーブルで必須の列は常に入力が求められます。",
+        "formAll": "すべての列",
+        "formNeeded": "テーブルで必須",
+        "formButton": "ボタンの文言",
+        "qr": "アドレス、または言葉",
+        "qrAbout": "スマートフォンでコードを読み取った人にこれが表示されます。パスワードは入れないでください。",
+        "qrAlt": "QRコード"
       },
       "use": {
         "processor": "プロセッサ",
@@ -56264,6 +56634,11 @@
         "action": "この行を削除",
         "confirm": "「{name}」とその履歴を削除しますか？この操作は元に戻せません。"
       },
+      "add": "追加",
+      "rowAdded": "行が追加されました。",
+      "readOnly": "このテーブルは参照のみ可能で、変更はできません。",
+      "archivedInfo": "アーカイブ済み：保持されますが、テーブル一覧には表示されなくなります",
+      "moveOne": "「{name}」を移動",
       "all": "すべて",
       "more": "さらに表示",
       "clear": "空にする",
@@ -56341,6 +56716,8 @@
           "year": "年"
         },
         "nothingToDraw": "まだ描画するものはありません。測定対象のデータがある行がありません。",
+        "noCard": "ここにはカードがありません。",
+        "someOnly": "ここには{total, number}行中、最初の{count, number}行が表示されています。フィルターや検索で残りを表示できます。",
         "lacks": {
           "part": "選択肢、日付、またはテキストの列を追加してください。行はそれによって集計されます。",
           "numbers": "散布図には2列の数値が必要です。"
@@ -59319,7 +59696,11 @@
         },
         "table": {
           "name": "표",
-          "about": "항상 최신 상태로 유지되는 내 표 또는 표의 보기 중 하나."
+          "about": "내 테이블 중 하나 또는 그 보기 중 하나이며, 항상 최신 상태로 유지됩니다. 열 보기에서는 카드가 표시되며, 여기에서도 카드를 이동할 수 있습니다."
+        },
+        "form": {
+          "name": "양식",
+          "about": "내 테이블 중 하나에서 선택한 열입니다. 입력하고 버튼을 누르면 행이 추가됩니다."
         },
         "chart": {
           "name": "차트",
@@ -59327,7 +59708,7 @@
         },
         "values": {
           "name": "데이터",
-          "about": "다른 위젯들이 따라가는 숫자, 날짜, 장소 및 선택 항목. 여기서 하나를 변경하면 모두 변경됩니다."
+          "about": "다른 위젯들이 따르는 숫자, 날짜, 장소 및 선택 항목입니다. 여기에서 하나를 변경하면 모두 변경됩니다. 숫자는 게이지로 표시할 수 있습니다."
         },
         "map": {
           "name": "지도",
@@ -59428,6 +59809,10 @@
         "links": {
           "name": "바로가기",
           "about": "자주 여는 사이트를 한 번의 클릭으로."
+        },
+        "qr": {
+          "name": "QR 코드",
+          "about": "휴대폰으로 읽을 수 있는 주소 또는 문구입니다."
         },
         "countdown": {
           "name": "카운트다운",
@@ -59877,7 +60262,13 @@
           "old": "다시 읽을 수 없었습니다. 보이는 내용이 오래되었을 수 있습니다.",
           "yourApi": "API"
         },
-        "toFill": "“{label}”을(를) 기다리는 중: 이 페이지에서 입력하면 이 위젯이 따라옵니다."
+        "toFill": "“{label}”을(를) 기다리는 중: 이 페이지에서 입력하면 이 위젯이 따라옵니다.",
+        "gauge": "“{name}”을(를) 게이지로 표시",
+        "gaugeAbout": "숫자가 커질수록 채워지는 반원형 링입니다.",
+        "gaugeMost": "도달해야 할 값",
+        "gaugeLeast": "시작 값",
+        "gaugeOf": "{most} 중 {share}",
+        "gaugeWaits": "이 게이지는 숫자 또는 도달해야 할 값을 기다리고 있습니다."
       },
       "history": {
         "intro": "사용자 또는 Bragnan이 이 페이지에 가한 모든 변경 사항입니다. 그림은 변경 직전의 페이지를 보여줍니다.",
@@ -60293,7 +60684,15 @@
         "placeMore": "주소와 장소에서 “{text}” 검색",
         "when": "어느 날",
         "whenTasks": "“오늘”에는 기한이 지난 작업도 표시됩니다. 날짜가 없는 작업은 “전체”에만 있습니다.",
-        "whenAgenda": "날짜에 따라 날이 이어집니다: 내일, “오늘”은 다음 날을 보여 줍니다."
+        "whenAgenda": "날짜에 따라 날이 이어집니다: 내일, “오늘”은 다음 날을 보여 줍니다.",
+        "formFields": "요청하는 항목",
+        "formFieldsAbout": "이 순서대로 입력할 열입니다. 테이블에서 필수로 지정한 열은 항상 요청됩니다.",
+        "formAll": "모든 열",
+        "formNeeded": "테이블에서 필수로 지정한 열",
+        "formButton": "버튼 문구",
+        "qr": "주소 또는 문구",
+        "qrAbout": "휴대폰으로 코드를 읽는 사람에게 이 내용이 표시됩니다. 비밀번호는 넣지 마세요.",
+        "qrAlt": "QR 코드"
       },
       "use": {
         "processor": "프로세서",
@@ -60610,6 +61009,11 @@
         "action": "이 행 삭제",
         "confirm": "“{name}” 및 해당 기록을 삭제하시겠습니까? 이 작업은 취소할 수 없습니다."
       },
+      "add": "추가",
+      "rowAdded": "행이 추가되었습니다.",
+      "readOnly": "이 테이블을 볼 수는 있지만, 변경할 수는 없습니다.",
+      "archivedInfo": "보관됨: 유지되며 더 이상 테이블 목록에 표시되지 않습니다.",
+      "moveOne": "“{name}” 이동",
       "all": "전체",
       "more": "더 보기",
       "clear": "비우기",
@@ -60687,6 +61091,8 @@
           "year": "년"
         },
         "nothingToDraw": "아직 그릴 내용이 없습니다. 측정 대상이 있는 행이 없습니다.",
+        "noCard": "여기에 카드가 없습니다.",
+        "someOnly": "전체 {total, number}개 중 처음 {count, number}개 행만 여기에 표시됩니다. 필터나 검색을 통해 나머지를 볼 수 있습니다.",
         "lacks": {
           "part": "선택 항목, 날짜 또는 텍스트가 있는 열을 추가하세요. 행이 이를 기준으로 집계됩니다.",
           "numbers": "점 구름에는 숫자 두 열이 필요합니다."
@@ -63665,7 +64071,11 @@
         },
         "table": {
           "name": "جدول",
-          "about": "أحد جداولك أو أحد عروضه، محدّث دائمًا."
+          "about": "أحد جداولك، أو أحد عروضه، محدّث دائمًا. يعرض العرض في أعمدة بطاقاته، التي تنقلها هنا أيضًا."
+        },
+        "form": {
+          "name": "نموذج",
+          "about": "الأعمدة التي تختارها من أحد جداولك. املأها، واضغط الزر، فيُضاف الصف."
         },
         "chart": {
           "name": "مخطط",
@@ -63673,7 +64083,7 @@
         },
         "values": {
           "name": "البيانات",
-          "about": "أرقام وتواريخ وأماكن وخيارات تتبعها عناصر الواجهة الأخرى. غيّر واحدة هنا، فتتغيّر جميعها."
+          "about": "أرقام وتواريخ وأماكن وخيارات تتبعها الأدوات الأخرى. غيّر واحدًا هنا، فتتغير جميعها. يمكن رسم الرقم كمقياس."
         },
         "map": {
           "name": "خريطة",
@@ -63774,6 +64184,10 @@
         "links": {
           "name": "الاختصارات",
           "about": "المواقع التي تفتحها كثيرًا، على بُعد نقرة واحدة."
+        },
+        "qr": {
+          "name": "رمز QR",
+          "about": "عنوان أو بعض الكلمات، لقراءتها بهاتف."
         },
         "countdown": {
           "name": "العد التنازلي",
@@ -64223,7 +64637,13 @@
           "old": "تعذّرت قراءة هذا مرة أخرى. ما تراه قد يكون قديمًا.",
           "yourApi": "واجهة برمجة التطبيقات"
         },
-        "toFill": "في انتظار “{label}”: املأه في هذه الصفحة، وتتبع هذه الأداة."
+        "toFill": "في انتظار “{label}”: املأه في هذه الصفحة، وتتبع هذه الأداة.",
+        "gauge": "رسم “{name}” كمقياس",
+        "gaugeAbout": "نصف حلقة تمتلئ كلما زاد الرقم.",
+        "gaugeMost": "ما يجب أن يبلغه",
+        "gaugeLeast": "من أين يبدأ",
+        "gaugeOf": "{share} من {most}",
+        "gaugeWaits": "ينتظر هذا المقياس رقمه، أو ما يجب أن يبلغه."
       },
       "history": {
         "intro": "كل تغيير في هذه الصفحة، منك أو من Bragnan. تُظهر الصورة الصفحة قبل التغيير مباشرة.",
@@ -64639,7 +65059,15 @@
         "placeMore": "البحث عن العناوين والأماكن المطابقة لـ “{text}”",
         "when": "أي الأيام",
         "whenTasks": "يعرض “اليوم” أيضًا المهام المتأخرة. المهام التي بلا تاريخ تظهر فقط في “كلها”.",
-        "whenAgenda": "تتبع الأيام التاريخ: غدًا، يعرض “اليوم” اليوم التالي."
+        "whenAgenda": "تتبع الأيام التاريخ: غدًا، يعرض “اليوم” اليوم التالي.",
+        "formFields": "ما يطلبه",
+        "formFieldsAbout": "الأعمدة التي يجب ملؤها، بهذا الترتيب. يُطلب دائمًا العمود الذي يتطلبه الجدول.",
+        "formAll": "جميع أعمدته",
+        "formNeeded": "ما يتطلبه الجدول",
+        "formButton": "كلمات الزر",
+        "qr": "عنوان، أو بعض الكلمات",
+        "qrAbout": "من يقرأ الرمز بهاتف يرى هذا. لا تضع فيه كلمة مرور.",
+        "qrAlt": "رمز QR"
       },
       "use": {
         "processor": "المعالج",
@@ -64956,6 +65384,11 @@
         "action": "حذف هذا الصف",
         "confirm": "حذف “{name}” وسجلها؟ لا يمكن التراجع عن هذا."
       },
+      "add": "إضافة",
+      "rowAdded": "تمت إضافة الصف.",
+      "readOnly": "يمكنك الاطلاع على هذا الجدول، لكن لا يمكنك تغييره.",
+      "archivedInfo": "مؤرشف: يتم الاحتفاظ به، ولم يعد يظهر بين جداولك",
+      "moveOne": "نقل “{name}”",
       "all": "الكل",
       "more": "عرض المزيد",
       "clear": "تفريغ",
@@ -65033,6 +65466,8 @@
           "year": "سنة"
         },
         "nothingToDraw": "لا يوجد شيء لرسمه بعد: لا يحتوي أي صف على ما يتم قياسه.",
+        "noCard": "لا توجد بطاقة هنا.",
+        "someOnly": "يتم عرض أول {count, number} صفوف من أصل {total, number} هنا: مرشح أو بحث يعرض الباقي.",
         "lacks": {
           "part": "أضف عمودًا بخيارات أو تاريخ أو نص: يتم عد الصفوف بناءً عليه.",
           "numbers": "سحابة النقاط تحتاج إلى عمودين من الأرقام."
@@ -68011,7 +68446,11 @@
         },
         "table": {
           "name": "तालिका",
-          "about": "आपकी एक तालिका, या उसका एक दृश्य, हमेशा अद्यतित।"
+          "about": "आपकी तालिकाओं में से एक, या उसके दृश्यों में से एक, हमेशा अद्यतित रहता है। स्तंभों में एक दृश्य अपने कार्ड दिखाता है, जिन्हें आप यहाँ भी ले आते हैं।"
+        },
+        "form": {
+          "name": "फ़ॉर्म",
+          "about": "आपकी किसी तालिका के चुने हुए स्तंभ। उन्हें भरें, बटन दबाएँ, और पंक्ति जुड़ जाती है।"
         },
         "chart": {
           "name": "चार्ट",
@@ -68019,7 +68458,7 @@
         },
         "values": {
           "name": "डेटा",
-          "about": "संख्याएँ, तारीखें, स्थान और विकल्प जिनका अन्य विजेट अनुसरण करते हैं। यहाँ एक को बदलें, और वे सभी बदल जाते हैं।"
+          "about": "संख्याएँ, तिथियाँ, स्थान और विकल्प जिनका अन्य विजेट अनुसरण करते हैं। यहाँ एक को बदलें, और वे सभी बदल जाते हैं। एक संख्या को गेज के रूप में दिखाया जा सकता है।"
         },
         "map": {
           "name": "नक्शा",
@@ -68120,6 +68559,10 @@
         "links": {
           "name": "शॉर्टकट",
           "about": "वे साइटें जिन्हें आप अक्सर खोलते हैं, एक क्लिक दूर।"
+        },
+        "qr": {
+          "name": "QR कोड",
+          "about": "एक पता या कुछ शब्द, फ़ोन से पढ़ने के लिए।"
         },
         "countdown": {
           "name": "उलटी गिनती",
@@ -68569,7 +69012,13 @@
           "old": "इसे फिर से नहीं पढ़ा जा सका। आप जो देख रहे हैं वह पुराना हो सकता है।",
           "yourApi": "API"
         },
-        "toFill": "“{label}” का इंतज़ार: इसे इस पृष्ठ पर भरें, और यह विजेट साथ चलेगा।"
+        "toFill": "“{label}” का इंतज़ार: इसे इस पृष्ठ पर भरें, और यह विजेट साथ चलेगा।",
+        "gauge": "“{name}” को गेज के रूप में बनाएँ",
+        "gaugeAbout": "एक आधा छल्ला जो संख्या बढ़ने पर भरता जाता है।",
+        "gaugeMost": "इसे कितना तक पहुँचना चाहिए",
+        "gaugeLeast": "यह कहाँ से शुरू होता है",
+        "gaugeOf": "{most} में से {share}",
+        "gaugeWaits": "यह गेज अपनी संख्या, या उस चीज़ का इंतज़ार करता है जिस तक इसे पहुँचना चाहिए।"
       },
       "history": {
         "intro": "इस पेज का हर बदलाव, आपके द्वारा या Bragnan द्वारा। तस्वीर उससे ठीक पहले का पेज दिखाती है।",
@@ -68985,7 +69434,15 @@
         "placeMore": "“{text}” के लिए पते और स्थान खोजें",
         "when": "कौन से दिन",
         "whenTasks": "“आज” में देर हो चुके कार्य भी दिखते हैं। बिना तारीख वाले कार्य केवल “सभी” में होते हैं।",
-        "whenAgenda": "दिन तारीख के अनुसार चलते हैं: कल होते ही “आज” अगला दिन दिखाता है।"
+        "whenAgenda": "दिन तारीख के अनुसार चलते हैं: कल होते ही “आज” अगला दिन दिखाता है।",
+        "formFields": "यह क्या माँगता है",
+        "formFieldsAbout": "भरने के लिए स्तंभ, इसी क्रम में। तालिका द्वारा आवश्यक स्तंभ हमेशा माँगा जाता है।",
+        "formAll": "इसके सभी स्तंभ",
+        "formNeeded": "तालिका द्वारा आवश्यक",
+        "formButton": "बटन के शब्द",
+        "qr": "एक पता, या कुछ शब्द",
+        "qrAbout": "जो भी फ़ोन से कोड पढ़ता है, उसे यह दिखाई देता है। इसमें पासवर्ड न डालें।",
+        "qrAlt": "QR कोड"
       },
       "use": {
         "processor": "प्रोसेसर",
@@ -69302,6 +69759,11 @@
         "action": "इस पंक्ति को हटाएँ",
         "confirm": "“{name}” और इसका इतिहास हटाएँ? इसे पूर्ववत नहीं किया जा सकता।"
       },
+      "add": "जोड़ें",
+      "rowAdded": "पंक्ति जोड़ दी गई।",
+      "readOnly": "आप इस तालिका को देख सकते हैं, लेकिन बदल नहीं सकते।",
+      "archivedInfo": "संग्रहीत: यह रखा गया है, और अब आपकी तालिकाओं में नहीं दिखाया जाता",
+      "moveOne": "“{name}” को स्थानांतरित करें",
       "all": "सभी",
       "more": "और दिखाएँ",
       "clear": "इसे खाली करें",
@@ -69379,6 +69841,8 @@
           "year": "वर्ष"
         },
         "nothingToDraw": "अभी तक कुछ नहीं बनाया गया: किसी भी पंक्ति में मापा जाने वाला मान नहीं है।",
+        "noCard": "यहाँ कोई कार्ड नहीं है।",
+        "someOnly": "{total, number} में से पहली {count, number} पंक्तियाँ यहाँ दिखाई गई हैं: एक फ़िल्टर या खोज बाकी दिखाता है।",
         "lacks": {
           "part": "विकल्पों, तिथि या टेक्स्ट वाला एक कॉलम जोड़ें: पंक्तियाँ इसके द्वारा गिनी जाती हैं।",
           "numbers": "बिंदुओं के बादल के लिए संख्याओं के दो स्तंभ चाहिए।"
@@ -72357,7 +72821,11 @@
         },
         "table": {
           "name": "Cədvəl",
-          "about": "Cədvəllərinizdən biri və ya onun görünüşlərindən biri, həmişə aktual."
+          "about": "Cədvəllərinizdən biri və ya onun görünüşlərindən biri, həmişə aktual. Sütunlardakı görünüş onun kartlarını göstərir, onları da buraya köçürürsünüz."
+        },
+        "form": {
+          "name": "Forma",
+          "about": "Cədvəllərinizdən birinin seçdiyiniz sütunları. Onları doldurun, düyməyə basın və sətir əlavə olunur."
         },
         "chart": {
           "name": "Diaqram",
@@ -72365,7 +72833,7 @@
         },
         "values": {
           "name": "Məlumat",
-          "about": "Digər vidjetlərin izlədiyi rəqəmlər, tarixlər, yerlər və seçimlər. Birini burada dəyişin, hamısı dəyişsin."
+          "about": "Digər vidjetlərin izlədiyi rəqəmlər, tarixlər, yerlər və seçimlər. Burada birini dəyişin, hamısı dəyişir. Rəqəm ölçü cihazı kimi göstərilə bilər."
         },
         "map": {
           "name": "Xəritə",
@@ -72466,6 +72934,10 @@
         "links": {
           "name": "Qısayollar",
           "about": "Tez-tez açdığınız saytlar, bir klik uzaqlıqda."
+        },
+        "qr": {
+          "name": "QR kodu",
+          "about": "Telefonla oxunacaq bir ünvan və ya bir neçə söz."
         },
         "countdown": {
           "name": "Geri sayım",
@@ -72915,7 +73387,13 @@
           "old": "Bu, yenidən oxuna bilmədi. Gördüyünüz köhnə ola bilər.",
           "yourApi": "API"
         },
-        "toFill": "“{label}” gözlənilir: bu səhifədə doldurun, bu vidjet onu izləyəcək."
+        "toFill": "“{label}” gözlənilir: bu səhifədə doldurun, bu vidjet onu izləyəcək.",
+        "gauge": "“{name}” ölçü cihazı kimi göstərin",
+        "gaugeAbout": "Rəqəm artdıqca dolan yarım halqa.",
+        "gaugeMost": "Nəyə çatmalıdır",
+        "gaugeLeast": "Haradan başlayır",
+        "gaugeOf": "{most} dəyərinin {share} hissəsi",
+        "gaugeWaits": "Bu ölçü cihazı öz rəqəmini və ya çatmalı olduğu dəyəri gözləyir."
       },
       "history": {
         "intro": "Bu səhifədə sizin və ya Bragnan tərəfindən edilən hər dəyişiklik. Şəkil səhifəni dəyişiklikdən dərhal əvvəl göstərir.",
@@ -73331,7 +73809,15 @@
         "placeMore": "“{text}” üçün ünvanları və yerləri axtarın",
         "when": "Hansı günlər",
         "whenTasks": "“Bu gün” gecikmiş tapşırıqları da göstərir. Tarixi olmayan tapşırıqlar yalnız “Hamısı” bölməsindədir.",
-        "whenAgenda": "Günlər tarixə uyğun gəlir: sabah, “Bu gün” növbəti günü göstərir."
+        "whenAgenda": "Günlər tarixə uyğun gəlir: sabah, “Bu gün” növbəti günü göstərir.",
+        "formFields": "Nə soruşur",
+        "formFieldsAbout": "Doldurulacaq sütunlar, bu sırayla. Cədvəlin tələb etdiyi sütun həmişə soruşulur.",
+        "formAll": "Bütün sütunları",
+        "formNeeded": "Cədvəlin tələb etdiyi",
+        "formButton": "Düymənin sözləri",
+        "qr": "Bir ünvan və ya bir neçə söz",
+        "qrAbout": "Kodu telefonla oxuyan bunu görür. İçinə şifrə qoymayın.",
+        "qrAlt": "QR kodu"
       },
       "use": {
         "processor": "Prosessor",
@@ -73648,6 +74134,11 @@
         "action": "Bu sətiri sil",
         "confirm": "“{name}” sətirini və onun tarixçəsini silmək? Bu geri qaytarıla bilməz."
       },
+      "add": "Əlavə et",
+      "rowAdded": "Sətir əlavə edildi.",
+      "readOnly": "Bu cədvələ baxa bilərsiniz, ancaq dəyişdirə bilməzsiniz.",
+      "archivedInfo": "Kənara qoyulmuş: saxlanılır və artıq cədvəlləriniz arasında göstərilmir",
+      "moveOne": "“{name}” köçür",
       "all": "Hamısı",
       "more": "Daha çox göstər",
       "clear": "Təmizlə",
@@ -73725,6 +74216,8 @@
           "year": "İl"
         },
         "nothingToDraw": "Hələ çəkmək üçün heç nə yox: ölçülən heç bir sətir yoxdur.",
+        "noCard": "Burada kart yoxdur.",
+        "someOnly": "Burada {total, number} sətirdən yalnız ilk {count, number} sətir göstərilir: filtr və ya axtarış digərlərini göstərir.",
         "lacks": {
           "part": "Seçimlər, tarix və ya mətn olan bir sütun əlavə edin: sətirlər buna görə sayılır.",
           "numbers": "Nöqtələr buludu üçün iki ədəd sütunu lazımdır."
@@ -76703,7 +77196,11 @@
         },
         "table": {
           "name": "Աղյուսակ",
-          "about": "Ձեր աղյուսակներից մեկը կամ դրա տեսքերից մեկը՝ միշտ արդիական։"
+          "about": "Ձեր աղյուսակներից մեկը կամ դրա դիտումներից մեկը՝ միշտ արդիական։ Սյունակներով դիտումը ցույց է տալիս իր քարտերը, որոնք դուք նույնպես տեղափոխում եք այստեղ։"
+        },
+        "form": {
+          "name": "Ձև",
+          "about": "Ձեր աղյուսակներից մեկի ընտրված սյունակները։ Լրացրեք դրանք, սեղմեք կոճակը, և տողը կավելացվի։"
         },
         "chart": {
           "name": "Գծապատկեր",
@@ -76711,7 +77208,7 @@
         },
         "values": {
           "name": "Տվյալներ",
-          "about": "Թվեր, ամսաթվեր, վայրեր և ընտրություններ, որոնց հետևում են մյուս վիջեթները։ Փոխեք մեկը այստեղ, և բոլորը կփոխվեն։"
+          "about": "Թվեր, ամսաթվեր, վայրեր և ընտրանքներ, որոնց հետևում են մյուս վիջեթները։ Փոխեք մեկը այստեղ, և բոլորը կփոխվեն։ Թիվը կարող է պատկերվել որպես ցուցիչ։"
         },
         "map": {
           "name": "Քարտեզ",
@@ -76812,6 +77309,10 @@
         "links": {
           "name": "Կարճ ուղիներ",
           "about": "Կայքերը, որոնք հաճախ եք բացում՝ մեկ սեղմումով։"
+        },
+        "qr": {
+          "name": "QR կոդ",
+          "about": "Հասցե կամ որոշ բառեր՝ հեռախոսով կարդալու համար։"
         },
         "countdown": {
           "name": "Հետհաշվարկ",
@@ -77261,7 +77762,13 @@
           "old": "Սա չհաջողվեց կրկին կարդալ։ Այն, ինչ տեսնում եք, կարող է հին լինել։",
           "yourApi": "API-ն"
         },
-        "toFill": "Սպասում է «{label}»-ին՝ լրացրեք այն այս էջում, և այս վիջեթը կհետևի։"
+        "toFill": "Սպասում է «{label}»-ին՝ լրացրեք այն այս էջում, և այս վիջեթը կհետևի։",
+        "gauge": "Պատկերել «{name}»-ը որպես ցուցիչ",
+        "gaugeAbout": "Կիսաօղակ, որը լցվում է թվի աճին զուգահեռ։",
+        "gaugeMost": "Ինչին պետք է հասնի",
+        "gaugeLeast": "Որտեղից է սկսվում",
+        "gaugeOf": "{share}՝ {most}-ից",
+        "gaugeWaits": "Այս ցուցիչը սպասում է իր թվին կամ այն բանին, ինչին պետք է հասնի։"
       },
       "history": {
         "intro": "Այս էջի յուրաքանչյուր փոփոխություն՝ ձեր կամ Bragnan-ի կողմից։ Նկարը ցույց է տալիս էջը դրանից անմիջապես առաջ։",
@@ -77677,7 +78184,15 @@
         "placeMore": "Որոնել հասցեներ և վայրեր «{text}»-ի համար",
         "when": "Ո՞ր օրերը",
         "whenTasks": "«Այսօր»-ը նաև ցույց է տալիս ուշացած առաջադրանքները։ Առանց ամսաթվի առաջադրանքները միայն «Բոլորը»-ում են։",
-        "whenAgenda": "Օրերը հետևում են ամսաթվին՝ վաղը, «Այսօր»-ը ցույց է տալիս հաջորդ օրը։"
+        "whenAgenda": "Օրերը հետևում են ամսաթվին՝ վաղը, «Այսօր»-ը ցույց է տալիս հաջորդ օրը։",
+        "formFields": "Ինչ է այն պահանջում",
+        "formFieldsAbout": "Լրացվելիք սյունակները՝ այս հերթականությամբ։ Աղյուսակի պահանջած սյունակը միշտ հարցվում է։",
+        "formAll": "Նրա բոլոր սյունակները",
+        "formNeeded": "Աղյուսակի պահանջած",
+        "formButton": "Կոճակի բառերը",
+        "qr": "Հասցե կամ որոշ բառեր",
+        "qrAbout": "Ով կոդը հեռախոսով կարդա, կտեսնի սա։ Մի դրեք գաղտնաբառ դրա մեջ։",
+        "qrAlt": "QR կոդ"
       },
       "use": {
         "processor": "Պրոցեսոր",
@@ -77994,6 +78509,11 @@
         "action": "Ջնջել այս տողը",
         "confirm": "Ջնջե՞լ «{name}»-ը և դրա պատմությունը։ Սա հնարավոր չէ հետարկել։"
       },
+      "add": "Ավելացնել",
+      "rowAdded": "Տողը ավելացվեց։",
+      "readOnly": "Դուք կարող եք դիտել այս աղյուսակը, բայց չփոխել այն։",
+      "archivedInfo": "Պահել. այն պահպանվում է և այլևս չի ցուցադրվում ձեր աղյուսակների մեջ",
+      "moveOne": "Տեղափոխել «{name}»",
       "all": "Բոլորը",
       "more": "Ցույց տալ ավելին",
       "clear": "Դատարկել",
@@ -78071,6 +78591,8 @@
           "year": "Տարի"
         },
         "nothingToDraw": "Դեռ նկարելու բան չկա. ոչ մի տող չունի չափվող արժեք։",
+        "noCard": "Այստեղ քարտ չկա։",
+        "someOnly": "Ցուցադրվում են {total, number} տողերից առաջին {count, number} տողերը. մնացածը տեսնելու համար օգտագործեք զտիչ կամ որոնում։",
         "lacks": {
           "part": "Ավելացրեք ընտրանքներով, ամսաթվով կամ տեքստով սյունակ. տողերը հաշվվում են ըստ դրա։",
           "numbers": "Կետերի ամպին անհրաժեշտ է թվերի երկու սյունակ։"
@@ -81049,7 +81571,11 @@
         },
         "table": {
           "name": "ცხრილი",
-          "about": "თქვენი ერთ-ერთი ცხრილი, ან მისი ერთ-ერთი ხედი, ყოველთვის განახლებული."
+          "about": "თქვენი ერთ-ერთი ცხრილი ან მისი ერთ-ერთი ხედი, ყოველთვის განახლებული. სვეტებში ხედი აჩვენებს თავის ბარათებს, რომლებსაც აქაც გადაიტანთ."
+        },
+        "form": {
+          "name": "ფორმა",
+          "about": "თქვენი ერთ-ერთი ცხრილის არჩეული სვეტები. შეავსეთ ისინი, დააჭირეთ ღილაკს და სტრიქონი დაემატება."
         },
         "chart": {
           "name": "დიაგრამა",
@@ -81057,7 +81583,7 @@
         },
         "values": {
           "name": "მონაცემები",
-          "about": "რიცხვები, თარიღები, ადგილები და არჩევანი, რომლებსაც სხვა ვიჯეტები მიჰყვებიან. შეცვალეთ ერთი აქ და ყველა შეიცვლება."
+          "about": "რიცხვები, თარიღები, ადგილები და არჩევნები, რომლებსაც სხვა ვიჯეტები მიჰყვებიან. შეცვალეთ ერთი აქ და ყველა შეიცვლება. რიცხვი შეიძლება ინდიკატორად იყოს გამოსახული."
         },
         "map": {
           "name": "რუკა",
@@ -81158,6 +81684,10 @@
         "links": {
           "name": "მალსახმობები",
           "about": "საიტები, რომლებსაც ხშირად ხსნით, ერთი დაწკაპუნებით."
+        },
+        "qr": {
+          "name": "QR კოდი",
+          "about": "მისამართი ან რამდენიმე სიტყვა, ტელეფონით წასაკითხად."
         },
         "countdown": {
           "name": "ათვლა",
@@ -81607,7 +82137,13 @@
           "old": "ეს ხელახლა ვერ წაიკითხულა. რასაც ხედავთ, შეიძლება ძველი იყოს.",
           "yourApi": "API"
         },
-        "toFill": "ელოდება „{label}“-ს: შეავსეთ იგი ამ გვერდზე და ეს ვიჯეტი მოჰყვება."
+        "toFill": "ელოდება „{label}“-ს: შეავსეთ იგი ამ გვერდზე და ეს ვიჯეტი მოჰყვება.",
+        "gauge": "„{name}“ ინდიკატორად გამოსახვა",
+        "gaugeAbout": "ნახევარრგოლი, რომელიც ივსება რიცხვის ზრდასთან ერთად.",
+        "gaugeMost": "რას უნდა მიაღწიოს",
+        "gaugeLeast": "საიდან იწყება",
+        "gaugeOf": "{share} / {most}",
+        "gaugeWaits": "ეს ინდიკატორი ელოდება თავის რიცხვს ან იმას, რასაც უნდა მიაღწიოს."
       },
       "history": {
         "intro": "ამ გვერდის ყველა ცვლილება, თქვენ მიერ ან Bragnan-ის მიერ. სურათი აჩვენებს გვერდს ცვლილებამდე.",
@@ -82023,7 +82559,15 @@
         "placeMore": "მისამართებისა და ადგილების მოძებნა „{text}“-ისთვის",
         "when": "რომელი დღეები",
         "whenTasks": "„დღეს“ ასევე აჩვენებს დაგვიანებულ დავალებებს. თარიღის გარეშე დავალებები მხოლოდ „ყველა მათგანში“ არის.",
-        "whenAgenda": "დღეები თარიღს მიჰყვება: ხვალ, „დღეს“ აჩვენებს მომდევნო დღეს."
+        "whenAgenda": "დღეები თარიღს მიჰყვება: ხვალ, „დღეს“ აჩვენებს მომდევნო დღეს.",
+        "formFields": "რას ითხოვს",
+        "formFieldsAbout": "შესავსები სვეტები, ამ თანმიმდევრობით. ცხრილისთვის სავალდებულო სვეტი ყოველთვის ითხოვება.",
+        "formAll": "მისი ყველა სვეტი",
+        "formNeeded": "ცხრილისთვის სავალდებულო",
+        "formButton": "ღილაკის ტექსტი",
+        "qr": "მისამართი ან რამდენიმე სიტყვა",
+        "qrAbout": "ვინც კოდს ტელეფონით წაიკითხავს, ამას დაინახავს. ნუ ჩასვამთ მასში პაროლს.",
+        "qrAlt": "QR კოდი"
       },
       "use": {
         "processor": "პროცესორი",
@@ -82340,6 +82884,11 @@
         "action": "ამ მწკრივის წაშლა",
         "confirm": "წაშალეთ „{name}“ და მისი ისტორია? ამის გაუქმება შეუძლებელია."
       },
+      "add": "დამატება",
+      "rowAdded": "მწკრივი დაემატა.",
+      "readOnly": "შეგიძლიათ ამ ცხრილის ნახვა, მაგრამ არა მისი შეცვლა.",
+      "archivedInfo": "განზე გადადებული: ის ინახება და აღარ ჩანს თქვენს ცხრილებს შორის",
+      "moveOne": "„{name}“-ის გადატანა",
       "all": "ყველა",
       "more": "მეტის ჩვენება",
       "clear": "გასუფთავება",
@@ -82417,6 +82966,8 @@
           "year": "წელი"
         },
         "nothingToDraw": "ჯერ არაფერია დასახატავი: არცერთ სტრიქონს არ აქვს გაზომილი მნიშვნელობა.",
+        "noCard": "აქ არ არის ბარათი.",
+        "someOnly": "აქ ნაჩვენებია {total, number}-დან პირველი {count, number} სტრიქონი: ფილტრი ან ძიება აჩვენებს დანარჩენებს.",
         "lacks": {
           "part": "დაამატეთ სვეტი არჩევანით, თარიღით ან ტექსტით: სტრიქონები ითვლება მის მიხედვით.",
           "numbers": "წერტილების ღრუბელს რიცხვების ორი სვეტი სჭირდება."
@@ -85395,7 +85946,11 @@
         },
         "table": {
           "name": "Tablo",
-          "about": "Tablolarınızdan biri ya da onun görünümlerinden biri, her zaman güncel."
+          "about": "Tablolarınızdan biri veya görünümlerinden biri, her zaman güncel. Sütunlardaki bir görünüm kartlarını gösterir; bunları da buraya taşıyabilirsiniz."
+        },
+        "form": {
+          "name": "Form",
+          "about": "Tablolarınızdan birinin seçtiğiniz sütunları. Doldurun, düğmeye basın ve satır eklenir."
         },
         "chart": {
           "name": "Grafik",
@@ -85403,7 +85958,7 @@
         },
         "values": {
           "name": "Veri",
-          "about": "Diğer bileşenlerin takip ettiği sayılar, tarihler, yerler ve seçenekler. Burada birini değiştirin, hepsi de değişir."
+          "about": "Diğer bileşenlerin takip ettiği sayılar, tarihler, yerler ve seçenekler. Burada birini değiştirin, hepsi değişsin. Bir sayı gösterge olarak çizilebilir."
         },
         "map": {
           "name": "Harita",
@@ -85504,6 +86059,10 @@
         "links": {
           "name": "Kısayollar",
           "about": "Sık açtığınız siteler, tek tıkla."
+        },
+        "qr": {
+          "name": "QR kodu",
+          "about": "Telefonla okunacak bir adres veya birkaç kelime."
         },
         "countdown": {
           "name": "Geri Sayım",
@@ -85953,7 +86512,13 @@
           "old": "Bu tekrar okunamadı. Gördüğünüz şey eski olabilir.",
           "yourApi": "API"
         },
-        "toFill": "“{label}” bekleniyor: bu sayfada doldurun, bu widget da onu izler."
+        "toFill": "“{label}” bekleniyor: bu sayfada doldurun, bu widget da onu izler.",
+        "gauge": "“{name}” değerini gösterge olarak çizin",
+        "gaugeAbout": "Sayı büyüdükçe dolan yarım halka.",
+        "gaugeMost": "Ulaşması gereken değer",
+        "gaugeLeast": "Başladığı değer",
+        "gaugeOf": "{most} değerinin {share} kadarı",
+        "gaugeWaits": "Bu gösterge sayısını veya ulaşması gereken değeri bekliyor."
       },
       "history": {
         "intro": "Bu sayfadaki her değişiklik, sizin ya da Bragnan tarafından yapıldı. Resim, sayfayı hemen öncesindeki haliyle gösterir.",
@@ -86369,7 +86934,15 @@
         "placeMore": "“{text}” için adres ve yer arayın",
         "when": "Hangi günler",
         "whenTasks": "“Bugün” gecikmiş görevleri de gösterir. Tarihi olmayan görevler yalnızca “Hepsi”nde bulunur.",
-        "whenAgenda": "Günler tarihi takip eder: yarın, “Bugün” bir sonraki günü gösterir."
+        "whenAgenda": "Günler tarihi takip eder: yarın, “Bugün” bir sonraki günü gösterir.",
+        "formFields": "Neyi soruyor",
+        "formFieldsAbout": "Doldurulacak sütunlar, bu sırayla. Tablonun gerektirdiği bir sütun her zaman sorulur.",
+        "formAll": "Tüm sütunları",
+        "formNeeded": "Tablonun gerektirdikleri",
+        "formButton": "Düğmenin yazısı",
+        "qr": "Bir adres veya birkaç kelime",
+        "qrAbout": "Kodu telefonla okuyan kişi bunu görür. İçine parola koymayın.",
+        "qrAlt": "QR kodu"
       },
       "use": {
         "processor": "İşlemci",
@@ -86686,6 +87259,11 @@
         "action": "Bu satırı silin",
         "confirm": "“{name}” ve geçmişi silinsin mi? Bu işlem geri alınamaz."
       },
+      "add": "Ekleyin",
+      "rowAdded": "Satır eklendi.",
+      "readOnly": "Bu tabloya bakabilirsiniz, değiştiremezsiniz.",
+      "archivedInfo": "Kaldırıldı: saklanır ve artık tablolarınız arasında gösterilmez",
+      "moveOne": "“{name}” taşı",
       "all": "Tümü",
       "more": "Daha fazla göster",
       "clear": "Temizle",
@@ -86763,6 +87341,8 @@
           "year": "Yıl"
         },
         "nothingToDraw": "Henüz çizilecek bir şey yok: ölçülen değere sahip satır yok.",
+        "noCard": "Burada kart yok.",
+        "someOnly": "Burada {total, number} satırdan ilk {count, number} satır gösteriliyor: diğerlerini bir filtre veya arama gösterir.",
         "lacks": {
           "part": "Seçenekler, tarih veya metin içeren bir sütun ekleyin: satırlar buna göre sayılır.",
           "numbers": "Bir nokta bulutu için iki sayı sütunu gerekir."
@@ -89741,7 +90321,11 @@
         },
         "table": {
           "name": "Таблица",
-          "about": "Одна из ваших таблиц или одно из её представлений всегда актуальны."
+          "about": "Одна из ваших таблиц или одно из её представлений, всегда актуальное. Представление в столбцах показывает свои карточки, которые вы тоже перемещаете сюда."
+        },
+        "form": {
+          "name": "Форма",
+          "about": "Выбранные вами столбцы одной из ваших таблиц. Заполните их, нажмите кнопку — и строка добавлена."
         },
         "chart": {
           "name": "Диаграмма",
@@ -89749,7 +90333,7 @@
         },
         "values": {
           "name": "Данные",
-          "about": "Числа, даты, места и варианты выбора, за которыми следуют другие виджеты. Измените что-то одно здесь — и изменятся все."
+          "about": "Числа, даты, места и варианты выбора, за которыми следуют другие виджеты. Измените значение здесь — и они все изменятся. Число можно отобразить в виде шкалы."
         },
         "map": {
           "name": "Карта",
@@ -89850,6 +90434,10 @@
         "links": {
           "name": "Ярлыки",
           "about": "Сайты, которые вы часто открываете, доступны в один клик."
+        },
+        "qr": {
+          "name": "QR-код",
+          "about": "Адрес или несколько слов, которые можно прочитать с помощью телефона."
         },
         "countdown": {
           "name": "Обратный отсчёт",
@@ -90299,7 +90887,13 @@
           "old": "Это не удалось прочитать снова. То, что вы видите, может быть устаревшим.",
           "yourApi": "API"
         },
-        "toFill": "Ожидание «{label}»: заполните соответствующее поле на этой странице, и этот виджет подстроится."
+        "toFill": "Ожидание «{label}»: заполните соответствующее поле на этой странице, и этот виджет подстроится.",
+        "gauge": "Отобразить «{name}» в виде шкалы",
+        "gaugeAbout": "Полукольцо, которое заполняется по мере роста числа.",
+        "gaugeMost": "До какого значения",
+        "gaugeLeast": "С какого значения",
+        "gaugeOf": "{share} из {most}",
+        "gaugeWaits": "Эта шкала ожидает своё число или значение, до которого она должна заполниться."
       },
       "history": {
         "intro": "Каждое изменение этой страницы, сделанное вами или Bragnan. На изображении показана страница непосредственно перед изменением.",
@@ -90715,7 +91309,15 @@
         "placeMore": "Поиск адресов и мест по запросу «{text}»",
         "when": "Какие дни",
         "whenTasks": "«Сегодня» также показывает просроченные задачи. Задачи без даты есть только в «Все».",
-        "whenAgenda": "Дни следуют за датой: завтра, «Сегодня» показывает следующий день."
+        "whenAgenda": "Дни следуют за датой: завтра, «Сегодня» показывает следующий день.",
+        "formFields": "Что она запрашивает",
+        "formFieldsAbout": "Столбцы для заполнения в этом порядке. Столбец, обязательный для таблицы, запрашивается всегда.",
+        "formAll": "Все её столбцы",
+        "formNeeded": "Обязательные для таблицы",
+        "formButton": "Текст кнопки",
+        "qr": "Адрес или несколько слов",
+        "qrAbout": "Тот, кто прочитает код с помощью телефона, увидит это. Не указывайте здесь пароль.",
+        "qrAlt": "QR-код"
       },
       "use": {
         "processor": "Процессор",
@@ -91032,6 +91634,11 @@
         "action": "Удалить эту строку",
         "confirm": "Удалить «{name}» и её историю? Это действие необратимо."
       },
+      "add": "Добавить",
+      "rowAdded": "Строка добавлена.",
+      "readOnly": "Вы можете просматривать эту таблицу, но не изменять её.",
+      "archivedInfo": "Убрано: таблица сохранена, но больше не отображается среди ваших таблиц",
+      "moveOne": "Переместить «{name}»",
       "all": "Все",
       "more": "Показать ещё",
       "clear": "Очистить",
@@ -91109,6 +91716,8 @@
           "year": "Год"
         },
         "nothingToDraw": "Пока нечего отображать: ни одна строка не содержит измеряемых данных.",
+        "noCard": "Здесь нет карточек.",
+        "someOnly": "Отображаются первые {count, number} из {total, number} строк: остальные можно увидеть с помощью фильтра или поиска.",
         "lacks": {
           "part": "Добавьте столбец с вариантами выбора, датой или текстом: строки считаются по нему.",
           "numbers": "Для облака точек нужны два столбца чисел."
@@ -94087,7 +94696,11 @@
         },
         "table": {
           "name": "Таблиця",
-          "about": "Одна з ваших таблиць або одне з її подань — завжди актуальне."
+          "about": "Одна з ваших таблиць або одне з її подань — завжди актуальне. Подання в стовпцях показує свої картки, які ви також переміщуєте сюди."
+        },
+        "form": {
+          "name": "Форма",
+          "about": "Стовпці, які ви вибрали з однієї з ваших таблиць. Заповніть їх, натисніть кнопку, і рядок додано."
         },
         "chart": {
           "name": "Діаграма",
@@ -94095,7 +94708,7 @@
         },
         "values": {
           "name": "Дані",
-          "about": "Числа, дати, місця та варіанти вибору, за якими слідують інші віджети. Змініть одне тут — і зміняться всі."
+          "about": "Числа, дати, місця та варіанти, за якими слідують інші віджети. Змініть одне тут, і вони всі зміняться. Число можна зобразити як шкалу."
         },
         "map": {
           "name": "Карта",
@@ -94196,6 +94809,10 @@
         "links": {
           "name": "Ярлики",
           "about": "Сайти, які ви часто відкриваєте, за один клік."
+        },
+        "qr": {
+          "name": "QR-код",
+          "about": "Адреса або кілька слів, щоб прочитати за допомогою телефону."
         },
         "countdown": {
           "name": "Зворотний відлік",
@@ -94645,7 +95262,13 @@
           "old": "Це не вдалося зчитати знову. Те, що ви бачите, може бути застарілим.",
           "yourApi": "API"
         },
-        "toFill": "Очікує на «{label}»: заповніть його на цій сторінці, і цей віджет з’явиться."
+        "toFill": "Очікує на «{label}»: заповніть його на цій сторінці, і цей віджет з’явиться.",
+        "gauge": "Зобразити «{name}» як шкалу",
+        "gaugeAbout": "Півкільце, яке заповнюється в міру зростання числа.",
+        "gaugeMost": "Якого значення має досягти",
+        "gaugeLeast": "З чого починається",
+        "gaugeOf": "{share} з {most}",
+        "gaugeWaits": "Ця шкала очікує на своє число або на значення, якого має досягти."
       },
       "history": {
         "intro": "Кожна зміна цієї сторінки, яку зробили ви або Bragnan. Зображення показує сторінку безпосередньо перед зміною.",
@@ -95061,7 +95684,15 @@
         "placeMore": "Шукати адреси та місця за «{text}»",
         "when": "Які дні",
         "whenTasks": "«Сьогодні» також показує прострочені завдання. Завдання без дати є лише в «Усі».",
-        "whenAgenda": "Дні йдуть за датою: завтра «Сьогодні» показує наступний день."
+        "whenAgenda": "Дні йдуть за датою: завтра «Сьогодні» показує наступний день.",
+        "formFields": "Що вона запитує",
+        "formFieldsAbout": "Стовпці для заповнення в цьому порядку. Стовпець, який вимагає таблиця, запитується завжди.",
+        "formAll": "Усі її стовпці",
+        "formNeeded": "Обов’язкові для таблиці",
+        "formButton": "Текст кнопки",
+        "qr": "Адреса або кілька слів",
+        "qrAbout": "Той, хто прочитає код за допомогою телефону, побачить це. Не вказуйте тут пароль.",
+        "qrAlt": "QR-код"
       },
       "use": {
         "processor": "Процесор",
@@ -95378,6 +96009,11 @@
         "action": "Видалити цей рядок",
         "confirm": "Видалити «{name}» та його історію? Цю дію не можна скасувати."
       },
+      "add": "Додати",
+      "rowAdded": "Рядок додано.",
+      "readOnly": "Ви можете переглядати цю таблицю, але не змінювати її.",
+      "archivedInfo": "Відкладено: зберігається, але більше не відображається серед ваших таблиць",
+      "moveOne": "Перемістити «{name}»",
       "all": "Усі",
       "more": "Показати більше",
       "clear": "Очистити",
@@ -95455,6 +96091,8 @@
           "year": "Рік"
         },
         "nothingToDraw": "Немає що відображати: жоден рядок не має вимірюваного значення.",
+        "noCard": "Тут немає карток.",
+        "someOnly": "Тут показано перші {count, number} рядків із {total, number}: фільтр або пошук покаже інші.",
         "lacks": {
           "part": "Додайте стовпець із варіантами вибору, датою або текстом: рядки групуються за ним.",
           "numbers": "Хмарі точок потрібні два стовпці чисел."

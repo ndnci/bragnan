@@ -48,7 +48,8 @@
     "sums": "Wo ich stehe",
     "rest": "**{left}** übrig von {budget}.\n\nErsetze die Zeilen der Tabelle durch deine: Der Rest passt sich an.",
     "where": "Wohin es geht",
-    "weeks": "Woche für Woche"
+    "weeks": "Woche für Woche",
+    "add": "Ausgabe hinzufügen"
   },
   "event": {
     "guests": "Gäste",

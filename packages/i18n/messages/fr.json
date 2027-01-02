@@ -18228,7 +18228,11 @@
       },
       "table": {
         "name": "Tableau",
-        "about": "L’un de vos tableaux, ou l’une de ses vues, toujours à jour."
+        "about": "L’un de vos tableaux, ou l’une de ses vues, toujours à jour. Une vue en colonnes montre ses cartes, que vous déplacez ici aussi."
+      },
+      "form": {
+        "name": "Formulaire",
+        "about": "Les colonnes que vous choisissez d’un de vos tableaux. Remplissez-les, appuyez sur le bouton, et la ligne est ajoutée."
       },
       "chart": {
         "name": "Graphique",
@@ -18236,7 +18240,7 @@
       },
       "values": {
         "name": "Données",
-        "about": "Nombres, dates, lieux et choix que suivent les autres widgets. Modifiez-en un ici, et ils changent tous."
+        "about": "Nombres, dates, lieux et choix que suivent les autres widgets. Modifiez-en un ici, et ils changent tous. Un nombre peut être dessiné en jauge."
       },
       "map": {
         "name": "Carte",
@@ -18337,6 +18341,10 @@
       "links": {
         "name": "Raccourcis",
         "about": "Les sites que vous ouvrez souvent, à un clic."
+      },
+      "qr": {
+        "name": "Code QR",
+        "about": "Une adresse ou quelques mots, à lire avec un téléphone."
       },
       "countdown": {
         "name": "Compte à rebours",
@@ -18542,7 +18550,15 @@
       "placeMore": "Rechercher des adresses et des lieux pour « {text} »",
       "when": "Quels jours",
       "whenTasks": "« Aujourd’hui » affiche aussi les tâches en retard. Les tâches sans date ne figurent que dans « Toutes ».",
-      "whenAgenda": "Les jours suivent la date : demain, « Aujourd’hui » affiche le jour suivant."
+      "whenAgenda": "Les jours suivent la date : demain, « Aujourd’hui » affiche le jour suivant.",
+      "formFields": "Ce qu’il demande",
+      "formFieldsAbout": "Les colonnes à remplir, dans cet ordre. Une colonne exigée par le tableau est toujours demandée.",
+      "formAll": "Toutes ses colonnes",
+      "formNeeded": "Exigées par le tableau",
+      "formButton": "Texte du bouton",
+      "qr": "Une adresse, ou quelques mots",
+      "qrAbout": "Quiconque lit le code avec un téléphone voit ceci. N’y mettez pas de mot de passe.",
+      "qrAlt": "Code QR"
     },
     "agenda": {
       "none": "Aucun calendrier n’est connecté.",
@@ -18972,7 +18988,13 @@
         "old": "Cela n’a pas pu être relu. Ce que vous voyez peut être ancien.",
         "yourApi": "L’API"
       },
-      "toFill": "En attente de « {label} » : remplissez cette donnée sur la page, et ce widget suivra."
+      "toFill": "En attente de « {label} » : remplissez cette donnée sur la page, et ce widget suivra.",
+      "gauge": "Dessiner « {name} » en jauge",
+      "gaugeAbout": "Un demi-anneau qui se remplit à mesure que le nombre augmente.",
+      "gaugeMost": "Ce qu’il doit atteindre",
+      "gaugeLeast": "Où il commence",
+      "gaugeOf": "{share} sur {most}",
+      "gaugeWaits": "Cette jauge attend son nombre, ou ce qu’il doit atteindre."
     },
     "map": {
       "places": "Lieux de cette carte",

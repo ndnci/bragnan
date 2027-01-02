@@ -48,7 +48,8 @@
     "sums": "Missä olen",
     "rest": "**{left}** jäljellä summasta {budget}.\n\nKorvaa taulukon rivit omillasi: loput seuraavat mukana.",
     "where": "Minne se menee",
-    "weeks": "Viikko viikolta"
+    "weeks": "Viikko viikolta",
+    "add": "Lisää kulu"
   },
   "event": {
     "guests": "Vieraat",

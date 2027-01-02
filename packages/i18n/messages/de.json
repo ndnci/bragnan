@@ -18228,7 +18228,11 @@
       },
       "table": {
         "name": "Tabelle",
-        "about": "Eine deiner Tabellen oder eine ihrer Ansichten, immer aktuell."
+        "about": "Eine deiner Tabellen oder eine ihrer Ansichten, immer aktuell. Eine Ansicht in Spalten zeigt ihre Karten, die du auch hierher verschiebst."
+      },
+      "form": {
+        "name": "Formular",
+        "about": "Die Spalten, die du aus einer deiner Tabellen auswählst. Fülle sie aus, drücke die Schaltfläche, und die Zeile wird hinzugefügt."
       },
       "chart": {
         "name": "Diagramm",
@@ -18236,7 +18240,7 @@
       },
       "values": {
         "name": "Daten",
-        "about": "Zahlen, Daten, Orte und Auswahlen, denen die anderen Widgets folgen. Ändere eines hier, und alle ändern sich."
+        "about": "Zahlen, Daten, Orte und Auswahlmöglichkeiten, denen die anderen Widgets folgen. Ändere eines hier, und alle ändern sich. Eine Zahl kann als Messanzeige dargestellt werden."
       },
       "map": {
         "name": "Karte",
@@ -18337,6 +18341,10 @@
       "links": {
         "name": "Verknüpfungen",
         "about": "Die Websites, die du oft öffnest, mit einem Klick erreichbar."
+      },
+      "qr": {
+        "name": "QR-Code",
+        "about": "Eine Adresse oder einige Wörter, zum Lesen mit einem Telefon."
       },
       "countdown": {
         "name": "Countdown",
@@ -18542,7 +18550,15 @@
       "placeMore": "Adressen und Orte für „{text}“ suchen",
       "when": "Welche Tage",
       "whenTasks": "„Heute“ zeigt auch die Aufgaben, die überfällig sind. Aufgaben ohne Datum sind nur in „Alle“ zu finden.",
-      "whenAgenda": "Die Tage folgen dem Datum: Morgen zeigt „Heute“ den nächsten Tag."
+      "whenAgenda": "Die Tage folgen dem Datum: Morgen zeigt „Heute“ den nächsten Tag.",
+      "formFields": "Wonach es fragt",
+      "formFieldsAbout": "Die auszufüllenden Spalten, in dieser Reihenfolge. Eine Spalte, die die Tabelle erfordert, wird immer abgefragt.",
+      "formAll": "Alle ihre Spalten",
+      "formNeeded": "Von der Tabelle erfordert",
+      "formButton": "Wörter der Schaltfläche",
+      "qr": "Eine Adresse oder einige Wörter",
+      "qrAbout": "Wer den Code mit einem Telefon liest, sieht dies. Gib kein Passwort darin ein.",
+      "qrAlt": "QR-Code"
     },
     "agenda": {
       "none": "Kein Kalender ist verbunden.",
@@ -18972,7 +18988,13 @@
         "old": "Dies konnte nicht erneut gelesen werden. Was du siehst, könnte veraltet sein.",
         "yourApi": "Die API"
       },
-      "toFill": "Wartet auf „{label}“: Fülle es auf dieser Seite aus, und dieses Widget folgt."
+      "toFill": "Wartet auf „{label}“: Fülle es auf dieser Seite aus, und dieses Widget folgt.",
+      "gauge": "„{name}“ als Messanzeige darstellen",
+      "gaugeAbout": "Ein Halbring, der sich füllt, während die Zahl wächst.",
+      "gaugeMost": "Was sie erreichen sollte",
+      "gaugeLeast": "Wo sie beginnt",
+      "gaugeOf": "{share} von {most}",
+      "gaugeWaits": "Diese Messanzeige wartet auf ihre Zahl oder auf das, was sie erreichen sollte."
     },
     "map": {
       "places": "Orte dieser Karte",

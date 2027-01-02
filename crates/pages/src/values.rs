@@ -1214,6 +1214,17 @@ pub(crate) fn used(title: Option<&str>, config: &Json) -> BTreeSet<String> {
     for key in ["place_value", "day_value", "amount_value"] {
         out.extend(config.get(key).and_then(Json::as_str).map(str::to_owned));
     }
+    // What a number should reach may be other data.
+    let gauges = config
+        .get("gauges")
+        .and_then(Json::as_array)
+        .into_iter()
+        .flatten();
+    out.extend(
+        gauges
+            .filter_map(|g| g.get("most_value").and_then(Json::as_str))
+            .map(str::to_owned),
+    );
     let buttons = config
         .get("buttons")
         .and_then(Json::as_array)

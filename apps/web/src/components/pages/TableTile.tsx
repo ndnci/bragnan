@@ -7,7 +7,10 @@ import { followed, type FollowedColumn } from "@bragnan/client/values";
 import { errorMessage } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import {
+  cellsOf,
+  MOST_ROWS,
   useRows,
+  useSummary,
   useTable,
   type Cells,
   type Condition,
@@ -17,7 +20,9 @@ import {
   type TableDetail,
   type ViewConfig,
 } from "@/lib/tables";
+import { chosenField, laneFields } from "@/lib/tableLooks";
 import { CellView } from "../panels/tables/CellView";
+import { ColumnsView } from "../panels/tables/ColumnsView";
 import { TableChart } from "../panels/tables/TableChart";
 import { configOf, shownFields } from "../panels/tables/useView";
 import { Empty } from "../panels/ui";
@@ -47,10 +52,43 @@ export function TableTile({
   if (!also) return <p className="m-0 text-sm text-muted">{t("tableWaits")}</p>;
   const config = configOf(shown);
   const filter = also.length > 0 ? { ...config.filter, also } : config.filter;
-  return shown?.kind === "chart" ? (
-    <TableChart table={table.data} config={config} filter={filter} />
+  if (shown?.kind === "chart") return <TableChart table={table.data} config={config} filter={filter} />;
+  // Its choice may have been deleted since: its rows are shown all the same.
+  const lane =
+    shown?.kind === "columns" ? chosenField(laneFields(table.data.fields), config.group_by) : undefined;
+  return lane ? (
+    <Cards table={table.data} config={{ ...config, filter }} lane={lane} />
   ) : (
     <Rows table={table.data} config={{ ...config, filter }} />
+  );
+}
+
+/** The rows as cards, moved from a column to another as on the screen of the table. */
+function Cards({ table, config, lane }: { table: TableDetail; config: ViewConfig; lane: Field }) {
+  const tc = useTranslations();
+  const go = useUi((s) => s.go);
+  const found = useRows(table.id, {
+    filter: config.filter,
+    sort: config.sort,
+    limit: MOST_ROWS,
+    offset: 0,
+  });
+  const summary = useSummary(table.id, { ...config.filter, group_by: lane.key, measures: [] });
+  if (found.isError && !found.data) return <Alert color="red">{errorMessage(found.error, tc)}</Alert>;
+  if (!found.data) return <TileSkeleton kind="table" />;
+  return (
+    <ColumnsView
+      table={table}
+      field={lane}
+      fields={shownFields(table.fields, config)}
+      rows={found.data.rows.map(cellsOf)}
+      labels={found.data.labels}
+      counts={
+        summary.data ? new Map(summary.data.groups.map((g) => [g.value ?? null, g.count] as const)) : null
+      }
+      total={found.data.total}
+      onOpen={(row) => go({ panel: "tables", table: table.id, row })}
+    />
   );
 }
 

@@ -66,7 +66,7 @@ You can change what a column holds later. What cannot follow (a word in a column
 ## Look at it
 
 Click a cell to change it, and a header to sort. **Filter** keeps the rows that match your conditions, **Group by** puts them under their
-state, **Columns** hides those you do not need. **Keep as a view** gives a name to all this: “To follow up this week” is then one click away.
+state, **Columns** hides those you do not need. **How the rows are shown** makes cards, a calendar or a chart of them. **Keep as a view** gives a name to all this: “To follow up this week” is then one click away.
 Dates can be said from today, so a view stays right tomorrow.
 
 Tick several rows to change or delete them together. Open a row to see all its columns, the rows that name it, and **what happened** to it:

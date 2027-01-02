@@ -32,6 +32,7 @@ const SHAPES: Record<string, Waiting> = {
   month: "grid",
   album: "grid",
   table: "table",
+  form: "ask",
   answer: "text",
   note: "text",
   ask: "ask",
@@ -45,6 +46,7 @@ const SHAPES: Record<string, Waiting> = {
   html: "block",
   terminal: "block",
   scene: "block",
+  qr: "block",
 };
 
 /** The charts that are drawn round. */

@@ -64,9 +64,10 @@ the widget from there. On a phone, press the eye of a widget.
 | Widget | What it shows |
 |---|---|
 | Note | A text you write |
-| Table | One of [your tables](tables.md), or one of its views, a chart for instance |
+| Table | One of [your tables](tables.md), or one of its views: a chart, or cards that you move from one column to another: see [below](#cards-to-move) |
+| Form | The columns you choose of one of your tables: fill them in, press the button, and the row is added: see [below](#a-form) |
 | Chart | The rows of one of your tables, counted or added up, in ten kinds of charts: see [below](#a-chart) |
-| Data | Numbers, dates, places and choices that the other widgets follow: see [below](#data-that-widgets-share) |
+| Data | Numbers, dates, places and choices that the other widgets follow, and a number drawn as a gauge: see [below](#data-that-widgets-share) |
 | Map | Places of your own or of your data, the way between them, and where you are: see [below](#a-map) |
 | Timeline | What happens, day after day: steps you write, the days of your data, the rows of a table that has a date, or your calendar: see [below](#a-timeline) |
 | Checklist | Things to do or to bring. Tick a line, add one or take it away on the page itself |
@@ -92,6 +93,7 @@ the widget from there. On a phone, press the eye of a widget.
 | Weather | Now and the days to come, in the city you choose |
 | Currencies | An amount in the currencies you choose, with the rates of the day |
 | Shortcuts | The sites you open often |
+| QR code | An address or some words, to read with a phone |
 | Countdown | The days left until a day that counts |
 | Timer | Counts down the minutes you choose |
 | Picture | One of your files, or one you bring |
@@ -110,6 +112,23 @@ What is off on your Bragnan is not in the list. Unread email reads your inboxes 
 **An answer of Bragnan** is pinned from under it: open the arrow beside **Copy**, then **Pin on a page**. You can pin the whole answer, or
 one of its views only. It stays as it was, even if you delete the request; what it reads by itself goes on being read as long as the
 request is there.
+
+### Cards to move
+
+A [view of a table](tables.md#look-at-it) whose rows are shown as **Cards**, with one column for each state for instance, looks the same on a page. Take a card to another column: its row changes in the table, and so do the charts and
+the data that count it. With a finger or the keyboard, and in the phone app, press the arrows of a card and choose where it goes. Only those who may change the table can move a card.
+
+### A form
+
+To write down an expense, a visit or an idea without opening the table. Choose the table, then the columns to fill in and their order: a column that the table requires is always asked for.
+The button says what you want, "Add" otherwise. The row is in the table at once, and the widgets that count it follow.
+
+On a page you share, the form adds rows for those who may change this table, and tells the others that they can only read it. It stays out of [pages on the web](#put-a-page-on-the-web).
+
+### A QR code
+
+An address, the name of the Wi-Fi network, a few words: the code is drawn on your device, and nothing is sent anywhere. Whoever reads it sees what you wrote, so do not put a password in it. The words can hold
+[data of the page](#data-that-widgets-share).
 
 ### A map
 
@@ -290,7 +309,8 @@ To be told when a value changes while no page is open, make an [automation](feat
 
 ### Use it in a widget
 
-- **Data**: a widget that shows the ones you choose, with a slider, a list or a calendar to change them.
+- **Data**: a widget that shows the ones you choose, with a slider, a list or a calendar to change them. A number can be **drawn as a gauge**, a half ring that fills up until what it should reach: an amount you type, or
+  another number of the page, such as what is spent out of the budget.
 - **A note, or the title of a widget**: press the name of the data under the text. `{{guests}}` is put there, and people read what it is worth.
 - **A map**: choose the place or the list of places under **Places of the data**.
 - **A button**: it adds to a number, takes away from it, or sets another value.
@@ -398,7 +418,7 @@ You alone share the page, put it on the web and delete it. The others take it of
 An administrator turns this on first, in **Administration → Features**: **Pages on the web**. Then, in **Share**, open **On the web**. The page gets an
 address, with a QR code, that anyone opens without an account.
 
-Before you publish, the window says what visitors will see and what stays out. Notes, pinned answers, tables, charts, pictures, maps, timelines, checklists, the weather, shortcuts, clocks,
+Before you publish, the window says what visitors will see and what stays out. Notes, pinned answers, tables, charts, pictures, maps, timelines, checklists, the weather, shortcuts, QR codes, clocks,
 countdowns and timers are shown, and so is the picture behind the page. What is yours alone, such as your tasks, your emails, your calendar or your spending, never is, and neither is the box to
 ask Bragnan.
 

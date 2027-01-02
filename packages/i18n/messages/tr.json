@@ -18228,7 +18228,11 @@
       },
       "table": {
         "name": "Tablo",
-        "about": "Tablolarınızdan biri ya da onun görünümlerinden biri, her zaman güncel."
+        "about": "Tablolarınızdan biri veya görünümlerinden biri, her zaman güncel. Sütunlardaki bir görünüm kartlarını gösterir; bunları da buraya taşıyabilirsiniz."
+      },
+      "form": {
+        "name": "Form",
+        "about": "Tablolarınızdan birinin seçtiğiniz sütunları. Doldurun, düğmeye basın ve satır eklenir."
       },
       "chart": {
         "name": "Grafik",
@@ -18236,7 +18240,7 @@
       },
       "values": {
         "name": "Veri",
-        "about": "Diğer bileşenlerin takip ettiği sayılar, tarihler, yerler ve seçenekler. Burada birini değiştirin, hepsi de değişir."
+        "about": "Diğer bileşenlerin takip ettiği sayılar, tarihler, yerler ve seçenekler. Burada birini değiştirin, hepsi değişsin. Bir sayı gösterge olarak çizilebilir."
       },
       "map": {
         "name": "Harita",
@@ -18337,6 +18341,10 @@
       "links": {
         "name": "Kısayollar",
         "about": "Sık açtığınız siteler, tek tıkla."
+      },
+      "qr": {
+        "name": "QR kodu",
+        "about": "Telefonla okunacak bir adres veya birkaç kelime."
       },
       "countdown": {
         "name": "Geri Sayım",
@@ -18542,7 +18550,15 @@
       "placeMore": "“{text}” için adres ve yer arayın",
       "when": "Hangi günler",
       "whenTasks": "“Bugün” gecikmiş görevleri de gösterir. Tarihi olmayan görevler yalnızca “Hepsi”nde bulunur.",
-      "whenAgenda": "Günler tarihi takip eder: yarın, “Bugün” bir sonraki günü gösterir."
+      "whenAgenda": "Günler tarihi takip eder: yarın, “Bugün” bir sonraki günü gösterir.",
+      "formFields": "Neyi soruyor",
+      "formFieldsAbout": "Doldurulacak sütunlar, bu sırayla. Tablonun gerektirdiği bir sütun her zaman sorulur.",
+      "formAll": "Tüm sütunları",
+      "formNeeded": "Tablonun gerektirdikleri",
+      "formButton": "Düğmenin yazısı",
+      "qr": "Bir adres veya birkaç kelime",
+      "qrAbout": "Kodu telefonla okuyan kişi bunu görür. İçine parola koymayın.",
+      "qrAlt": "QR kodu"
     },
     "agenda": {
       "none": "Bağlı takvim yok.",
@@ -18972,7 +18988,13 @@
         "old": "Bu tekrar okunamadı. Gördüğünüz şey eski olabilir.",
         "yourApi": "API"
       },
-      "toFill": "“{label}” bekleniyor: bu sayfada doldurun, bu widget da onu izler."
+      "toFill": "“{label}” bekleniyor: bu sayfada doldurun, bu widget da onu izler.",
+      "gauge": "“{name}” değerini gösterge olarak çizin",
+      "gaugeAbout": "Sayı büyüdükçe dolan yarım halka.",
+      "gaugeMost": "Ulaşması gereken değer",
+      "gaugeLeast": "Başladığı değer",
+      "gaugeOf": "{most} değerinin {share} kadarı",
+      "gaugeWaits": "Bu gösterge sayısını veya ulaşması gereken değeri bekliyor."
     },
     "map": {
       "places": "Bu haritanın yerleri",

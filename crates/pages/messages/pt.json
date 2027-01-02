@@ -48,7 +48,8 @@
     "sums": "Onde estou",
     "rest": "**{left}** restantes de {budget}.\n\nSubstitua as linhas da tabela pelas suas: o resto segue.",
     "where": "Para onde vai",
-    "weeks": "Semana a semana"
+    "weeks": "Semana a semana",
+    "add": "Adicionar uma despesa"
   },
   "event": {
     "guests": "Convidados",

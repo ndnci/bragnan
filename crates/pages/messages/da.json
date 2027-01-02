@@ -48,7 +48,8 @@
     "sums": "Hvor jeg er",
     "rest": "**{left}** tilbage ud af {budget}.\n\nErstat linjerne i tabellen med dine egne: resten følger med.",
     "where": "Hvor det går hen",
-    "weeks": "Uge for uge"
+    "weeks": "Uge for uge",
+    "add": "Tilføj en udgift"
   },
   "event": {
     "guests": "Gæster",
