@@ -52,7 +52,9 @@ async fn lab() -> Lab {
             user_id: user,
         });
     }
-    let [ada, bob, cleo, eve] = people[..] else { panic!() };
+    let [ada, bob, cleo, eve] = people[..] else {
+        panic!()
+    };
     let mut spaces = Vec::new();
     for (name, member) in [("House", bob), ("Choir", cleo)] {
         let space = Uuid::now_v7();
@@ -226,7 +228,10 @@ async fn a_form_offers_those_of_the_page_and_of_the_spaces_in_common() {
     );
     // Bob is not in the choir, and nobody tells him who is.
     assert_eq!(all(lab.bob, "").await, (two.clone(), vec![("House".into(), two)]));
-    assert_eq!(all(lab.ada, "CLE").await, (vec![], vec![("Choir".into(), strings(&["Cleo"]))]));
+    assert_eq!(
+        all(lab.ada, "CLE").await,
+        (vec![], vec![("Choir".into(), strings(&["Cleo"]))])
+    );
     // Who does not see the page finds nobody, and who only sees it neither.
     assert_eq!(all(lab.cleo, "").await, (vec![], vec![]));
     sqlx::query("UPDATE page_shares SET can_change = false")
@@ -247,7 +252,10 @@ async fn only_people_and_groups_within_reach_can_be_named() {
     let said = |field: &str, code: &str| (field.to_owned(), code.to_owned());
     // In words, as the assistant and the terminal say it.
     let made = lab
-        .put(lab.ada, config(json!(["Gran", "@cleo", "@Bob", "@bob"]), json!([])))
+        .put(
+            lab.ada,
+            config(json!(["Gran", "@cleo", "@Bob", "@bob"]), json!([])),
+        )
         .await
         .unwrap();
     assert_eq!(names(&made), ["Gran", "Cleo", "Bob"]);
@@ -273,7 +281,10 @@ async fn only_people_and_groups_within_reach_can_be_named() {
         .iter()
         .map(|i| json!({ "id": i["id"], "text": i["text"] }))
         .collect();
-    let kept = lab.set(lab.bob, made.id, config(json!(same), json!([]))).await.unwrap();
+    let kept = lab
+        .set(lab.bob, made.id, config(json!(same), json!([])))
+        .await
+        .unwrap();
     assert_eq!(kept.config["items"], made.config["items"]);
 }
 
@@ -304,7 +315,10 @@ async fn a_group_is_followed_and_the_turn_stays_with_the_same_person() {
     // Cleo leaves, and comes back: after the others.
     leave(&lab.db, lab.choir, lab.cleo).await;
     sweep(lab.db.system(), noon(0), None).await.unwrap();
-    assert_eq!(names(&lab.seen(lab.ada, made.id).await), ["Gran", "Ada", "Bob", "Eve"]);
+    assert_eq!(
+        names(&lab.seen(lab.ada, made.id).await),
+        ["Gran", "Ada", "Bob", "Eve"]
+    );
     join(&lab.db, lab.choir, lab.cleo, "member").await;
     let now = lab.seen(lab.ada, made.id).await;
     assert_eq!(names(&now), ["Gran", "Ada", "Bob", "Eve", "Cleo"]);
@@ -346,7 +360,11 @@ async fn each_is_told_of_their_turn_once_until_they_no_longer_want_it() {
     let page = json!({ "kind": "page", "id": lab.page });
     assert_eq!(
         lab.told(lab.bob).await,
-        [("Your turn: Water the plants".into(), "Chores. After you: Cleo.".into(), page)]
+        [(
+            "Your turn: Water the plants".into(),
+            "Chores. After you: Cleo.".into(),
+            page
+        )]
     );
     // Cleo does not see the page: she is told, and it leads nowhere.
     assert_eq!(sweep(pool, noon(2), None).await.unwrap(), 1);
@@ -404,7 +422,10 @@ async fn a_press_tells_at_once_whoever_gets_the_turn() {
     // Bob passes it back: Ada is told, he is not.
     lab.press(lab.bob, made.id, "skip").await;
     assert_eq!(sweep(pool, night, Some(made.id)).await.unwrap(), 1);
-    assert_eq!((lab.told(lab.ada).await.len(), lab.told(lab.bob).await.len()), (1, 1));
+    assert_eq!(
+        (lab.told(lab.ada).await.len(), lab.told(lab.bob).await.len()),
+        (1, 1)
+    );
     // And again, when it comes back to him.
     lab.press(lab.ada, made.id, "skip").await;
     assert_eq!(sweep(pool, night, Some(made.id)).await.unwrap(), 1);

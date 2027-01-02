@@ -11,11 +11,11 @@ pub mod habits;
 pub mod history;
 pub mod items;
 mod kinds;
+pub mod people;
 pub mod picture;
 pub mod public;
 pub mod sharing;
 mod timeline;
-pub mod people;
 pub mod turns;
 pub mod values;
 
@@ -455,7 +455,10 @@ pub async fn add(tx: &mut Tx, page: Uuid, req: &TileRequest) -> Result<(Page, Uu
     if kind.once && there.iter().any(|t| t.kind == kind.id) {
         return Err(Error::field("kind", "exists"));
     }
-    let mut given = req.config.clone().unwrap_or_else(|| Value::Object(Default::default()));
+    let mut given = req
+        .config
+        .clone()
+        .unwrap_or_else(|| Value::Object(Default::default()));
     if kind.id == "turns" {
         given = people::resolved(tx, page, None, &given).await?;
     }

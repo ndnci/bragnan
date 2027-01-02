@@ -34,14 +34,19 @@ pub(crate) fn checked(given: &Map<String, Value>, today: Date) -> Result<Map<Str
     }
     let mut people = items::checked(given, MAX_PEOPLE)?;
     // Who has an account, and came with a group: made sure of before (`crate::people`).
-    for (kept, said) in people.iter_mut().zip(given["items"].as_array().into_iter().flatten()) {
+    for (kept, said) in people
+        .iter_mut()
+        .zip(given["items"].as_array().into_iter().flatten())
+    {
         for key in ["user", "group"] {
             if let Some(v) = said.get(key) {
                 kept[key] = v.clone();
             }
         }
     }
-    let with = given.get("with").filter(|w| w.as_array().is_some_and(|w| !w.is_empty()));
+    let with = given
+        .get("with")
+        .filter(|w| w.as_array().is_some_and(|w| !w.is_empty()));
     // A group can be one person for now: the others come to it later.
     if people.len() < if with.is_some() { 1 } else { LEAST_PEOPLE } {
         return Err(Error::field("items", "required"));

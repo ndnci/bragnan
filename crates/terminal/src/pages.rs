@@ -727,8 +727,14 @@ pub async fn turn(
         _ => None,
     } {
         ensure!(tile["told"].is_boolean(), "you do not take turns in this widget");
-        let path = format!("{}/tiles/{}/turn-notices", at(text(&page, "id")), part(text(tile, "id")));
-        let now = client.call(Method::PUT, &path, Some(&json!({ "on": on }))).await?;
+        let path = format!(
+            "{}/tiles/{}/turn-notices",
+            at(text(&page, "id")),
+            part(text(tile, "id"))
+        );
+        let now = client
+            .call(Method::PUT, &path, Some(&json!({ "on": on })))
+            .await?;
         out.done(
             &now,
             if on {

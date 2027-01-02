@@ -8,6 +8,7 @@ use std::collections::BTreeSet;
 use bragnan_core::error::Error;
 use bragnan_db::{Db, Tx, db_err, sqlx};
 use serde::{Deserialize, Serialize};
+use serde_json::Value;
 use time::OffsetDateTime;
 use utoipa::ToSchema;
 use uuid::Uuid;
@@ -332,6 +333,7 @@ mod tests {
                     w: 4,
                     h: 4,
                     marks: vec![],
+                    told: None,
                 })
                 .collect(),
         }

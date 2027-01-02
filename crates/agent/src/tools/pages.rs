@@ -73,7 +73,9 @@ fn explained(e: Error) -> ToolError {
         .map(|f| {
             let why = match f.code.as_str() {
                 "required" => "missing",
-                "unknown" => "nobody by that name among the people the user can choose: write the name without the `@`",
+                "unknown" => {
+                    "nobody by that name among the people the user can choose: write the name without the `@`"
+                }
                 "several" => "several people have this name: the user chooses in the form of the widget",
                 "too_long" => "too long",
                 "too_many" => "there are already as many as there can be",
@@ -905,14 +907,15 @@ fn asked_first(args: &Value, req: &TileRequest, was: Option<&Tile>) -> Result<()
         return Ok(());
     };
     let groups = &config["with"];
-    let new_group = groups.as_array().is_some_and(|w| !w.is_empty()) && was.is_none_or(|t| t.config["with"] != *groups);
+    let new_group =
+        groups.as_array().is_some_and(|w| !w.is_empty()) && was.is_none_or(|t| t.config["with"] != *groups);
     let named = config["every"].is_string() || req.kind.as_deref() == Some("turns");
     let named = named
-        && config["items"]
-            .as_array()
-            .into_iter()
-            .flatten()
-            .any(|i| i["text"].as_str().is_some_and(|t| t.trim_start().starts_with('@')));
+        && config["items"].as_array().into_iter().flatten().any(|i| {
+            i["text"]
+                .as_str()
+                .is_some_and(|t| t.trim_start().starts_with('@'))
+        });
     if args[SEEN] != true && (new_group || named) {
         return Err(ToolError::Invalid(format!(
             "people with an account are told when it is their turn: call again with {SEEN} true, and the user is asked first"

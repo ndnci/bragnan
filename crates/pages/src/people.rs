@@ -217,7 +217,10 @@ pub(crate) async fn resolved(
     // A line said again by its name alone is still the same account.
     if let Some(was) = was {
         for l in lines.iter_mut().filter(|l| l.is_object() && user_of(l).is_none()) {
-            let same = l["id"].as_str().and_then(|id| line(was, id)).filter(|w| user_of(w).is_some());
+            let same = l["id"]
+                .as_str()
+                .and_then(|id| line(was, id))
+                .filter(|w| user_of(w).is_some());
             if let Some(w) = same {
                 *l = w.clone();
             }
@@ -494,13 +497,15 @@ async fn tell(tx: &mut Tx, now: OffsetDateTime, t: &Kept, at_once: bool) -> Resu
         let key = turn_key(&order, n);
         if !theirs {
             // It was theirs, and they passed it: they are told if it comes back to them.
-            sqlx::query("UPDATE page_turn_notices SET told = NULL WHERE tile_id = $1 AND user_id = $2 AND told = $3")
-                .bind(t.id)
-                .bind(p.id)
-                .bind(&key)
-                .execute(&mut **tx)
-                .await
-                .map_err(db_err)?;
+            sqlx::query(
+                "UPDATE page_turn_notices SET told = NULL WHERE tile_id = $1 AND user_id = $2 AND told = $3",
+            )
+            .bind(t.id)
+            .bind(p.id)
+            .bind(&key)
+            .execute(&mut **tx)
+            .await
+            .map_err(db_err)?;
         }
         if !theirs || !begun || early {
             continue;
