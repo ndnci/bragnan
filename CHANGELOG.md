@@ -8,6 +8,83 @@ its Conventional Commits.
 
 Nothing yet.
 
+## 0.38.0 — 2027-01-02
+
+### Home
+- **Your home, in Bragnan**: a new **Home** shows your lights, shutters, heating, locks, music and sensors room by room, as they are now, and commands them, on the web, on your phone and in a terminal. Connect your Home Assistant with its address and a key: every device comes by itself, with its name and its room. Turn it on in **My Bragnan → Features**.
+  ([Its page](https://github.com/ndnci/bragnan/blob/main/docs/guide/home.md))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/05237b4e-86b8-4065-8b67-b22acad161ed"><img src="https://github.com/user-attachments/assets/bf7c8148-2f74-451a-9ae3-6fff60312dc5" alt="The screen Home: a bedroom, a garage, a garden, a kitchen and a living room, each with its lights, shutters, heating and sensors" width="720"></picture>
+
+- **As many homes as you have**, each with one or several systems. Give a device another name or another room, or hide it, without changing anything in its own system.
+- **openHAB, Jeedom, Homey Pro and Hubitat** connect to a home, beside Home Assistant. Their devices come by themselves with their rooms, and one home can gather several systems.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/8039bd41-87ed-4f74-8bd7-180cbcf5e83d"><img src="https://github.com/user-attachments/assets/664477a6-026a-47e4-b2e0-2ff222764771" alt="The five systems a home can connect" width="720"></picture>
+
+- **Let people in**: somebody you share a space with, or everyone in it, sees your home, commands it or manages it. They receive a notification, and nobody ever sees your key.
+- **Ask Bragnan about your home, or to change something there**: “Is the garage closed?”, “How warm is it upstairs?”, “Turn off the living room”. It knows the names and the rooms you gave, and works in every home that is open to you. It asks you before it changes anything, with the name of each device, unless you allow it in **My Bragnan → Permissions**.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/beffe419-9e05-402a-b8fd-83c375e2d60d"><img src="https://github.com/user-attachments/assets/28d3d66b-446b-461f-b374-957021e1fdd5" alt="Turning off the lights of a room: each device is named before anything changes" width="720"></picture>
+
+- **A door is never opened without you**: unlocking, and opening a garage, a door or a gate, asks you every time, whatever you allowed before, even in a conversation where you accept everything.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/3bb7b3ff-86d6-4793-9773-647fee7792bc"><img src="https://github.com/user-attachments/assets/b44fc3fd-096d-431e-b150-af510aa27bb9" alt="Unlocking a door asks every time" width="720"></picture>
+
+- **Connected home**, a new widget: the lights, the shutters, the locks, the heating and the scenes of a home that is open to you, on your page, on the web and on your phone. Nothing happens without a press, and unlocking or opening a door asks you first. On a page you share, only whoever may open that home sees them.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/7963ee22-6001-4f32-8b80-41697d604e54"><img src="https://github.com/user-attachments/assets/368fe932-1870-4184-b705-da50f8b325b4" alt="The widget of a connected home: a lamp, the heating, the front door, a shutter, the garage, a radio, the garden and a scene" width="720"></picture>
+
+### Pages
+- **Habits**: write what you want to do each day, or some days of a week, and tick the days you did it. You see your days in a row. On a page you share, everyone has their own days, and nobody sees yours.
+- **Whose turn**: the bins, the plants, the notes of the meeting. Choose who takes turns and how often; the widget says whose turn it is and who comes after. Somebody can skip, swap with another person, or say that it is done.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/1c47560e-4211-4845-9489-9d630188957c"><img src="https://github.com/user-attachments/assets/081f57e1-f249-4699-aa05-7b68f6831a03" alt="Habits with the days that were ticked, and whose turn it is to water the plants" width="720"></picture>
+
+- **On this day**: your pictures taken on this day in earlier years. The day is the one the camera wrote, read on your server.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/0bb7fd2e-5157-45e5-96a9-48015aed1a24"><img src="https://github.com/user-attachments/assets/895d6ecf-678e-4503-81fd-ab6522e41cdb" alt="Pictures taken on this day, one year and five years ago" width="420"></picture>
+
+- **Text kept up to date**: say what to write, how often and the most it may cost in a month, and Bragnan writes it again by itself on your page: what is on in town, where a project stands. It says what the month cost so far, stops when you no longer look at it, and goes on when you come back. It can also show what one of your automations last answered.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/3f417ef7-eefe-47ad-b0de-bb1e253bc367"><img src="https://github.com/user-attachments/assets/1eb48540-6339-4b88-b385-a9c955cdbbe9" alt="The widget of a text kept up to date: what is on in town this week, when it was written, when the next one comes and what the month cost" width="720"></picture>
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/183dda09-d21a-4ef8-93df-91417bd57590"><img src="https://github.com/user-attachments/assets/312bac4f-ad72-456f-9b49-59d49f79f51a" alt="The form of a text kept up to date: what to write, how often, on which days and the most it may cost in a month" width="438"></picture>
+
+- **News**: choose the sites you follow, and read their last articles in one list. The address of a site is enough. Your server reads them, so these sites do not know who looks at your page.
+- **Morning brief**: what Bragnan told you this morning stays in sight, with the time of the one to come.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/a2d1b405-e5e7-48ac-b594-74b6d6b9dc43"><img src="https://github.com/user-attachments/assets/7da94b02-93b6-4bc5-bc4b-5dd2df61ec2d" alt="A page with the morning brief, the conversations of a space and the news of two sites" width="720"></picture>
+
+- **Conversation of a space**: what your family or your team says to Bragnan, on your page. Open a conversation, answer or begin another without leaving it.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/fe957244-a86d-4bc1-a46e-f6cb767010af"><img src="https://github.com/user-attachments/assets/fc64c24a-2c9c-4ecf-b5ec-34087ea45b56" alt="A conversation of a space opened on the page, with the box to answer" width="560"></picture>
+
+- **Move cards on a page**: when the Table widget shows a view in columns, its rows are cards. Take one to another column, and the table, the charts and the totals follow.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/6a3a1d64-693c-40bd-8ead-f7a90cd003a2"><img src="https://github.com/user-attachments/assets/f845690a-1c48-4a73-a1af-ab00a9124456" alt="The cards of a table on a page, in a column for each state" width="720"></picture>
+
+- **Form**, a new widget: choose a table and the columns to fill in, and add a row without leaving the page.
+- **Gauge**: in the Data widget, a number can be drawn as a half ring that fills up until an amount, or until another number of the page. The page "A budget" begins with one, and with a form to add an expense.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/d07ff3ea-0773-4cbf-a554-bd250fb7f8b5"><img src="https://github.com/user-attachments/assets/b02f233b-ec2b-4ade-8e1f-f17a0efb5819" alt="A page for a budget: a gauge of what is spent, and a form that adds an expense" width="720"></picture>
+
+- **QR code**, a new widget: an address or some words, to read with a phone.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/cd0762b8-96d3-4111-a513-92dce9019568"><img src="https://github.com/user-attachments/assets/5a496ab2-39df-40f0-a96a-2f8c50132adc" alt="A QR code on a page" width="360"></picture>
+
+- **Who takes part in "Whose turn"**: people are badges with their picture. Besides names written by hand, type `@` to choose people who have an account, or take everyone who can open the page or everyone in a shared space. Whoever joins or leaves later is followed by itself, and the turn stays with the same person. Somebody whose account is closed takes no turn.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/fa6131ac-205c-4e49-bd6f-bdf00cd96966"><img src="https://github.com/user-attachments/assets/8ba7130b-9a7e-4db6-9772-bc3a08b4402d" alt="An @ opens the list of those who have an account, with their picture: who can open the page, then a shared space" width="440"></picture>
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/9e1b8f22-8a99-4734-95c7-efe3dad12050"><img src="https://github.com/user-attachments/assets/c9a93c1f-5474-47b5-a50b-5b0fc8a24937" alt="People are badges with their picture, next to everyone in a shared space" width="440"></picture>
+
+- **Told of your turn**: Bragnan tells you when it is yours, in the morning or as soon as somebody gives it to you. Turn that off and on again with the bell of the widget, or for all of them in your notifications.
+
+### Bragnan
+- **A feature you hid comes back in one click**: when you look for something you took out of your menus, Bragnan says so and shows a card with a button that puts it back. What is off for everyone already had its own: an administrator turns it on, and the others ask for it.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/1b711440-bd3e-4ab7-b385-acf23d683f00"><img src="https://github.com/user-attachments/assets/cf9b82ab-06c0-40b0-b970-c90b65b4b29f" alt="You took Tables out of your menus: the card puts it back in one click" width="660"></picture>
+
 ## 0.37.0 — 2027-01-02
 
 ### Your pages
