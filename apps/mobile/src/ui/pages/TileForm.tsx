@@ -17,6 +17,7 @@ import {
   type TileKind,
 } from "@bragnan/client/pages";
 import { fold } from "@bragnan/client/table";
+import { gaugesReady } from "@bragnan/client/gauge";
 import { timelineReady } from "@bragnan/client/timeline";
 import { cityOf, deviceZone } from "@bragnan/client/timeZone";
 import { unwrap } from "@bragnan/sdk";
@@ -45,6 +46,9 @@ import {
 import { FollowField, FollowsField, NamesField, WhereField } from "./FollowFields";
 import { ChartFields } from "./Chart";
 import { HtmlFields, SiteFields } from "./Embeds";
+import { FormFields } from "./FormTile";
+import { GaugeFields } from "./Gauges";
+import { QrField } from "./QrTile";
 import { MediaFields } from "./MediaTile";
 import { AlbumField, ButtonFields, LinesField, MapFields } from "./moreFields";
 import { ColourChoice, localized, TILE_ICONS, useInstalled } from "./looks";
@@ -77,6 +81,7 @@ const AT_ONCE: readonly TileKind[] = [
 /** The part of the app each is about: without it, it is not offered. */
 const PART: Partial<Record<TileKind, string>> = {
   table: "tables",
+  form: "tables",
   chart: "tables",
   app: "apps",
   agenda: "calendar",
@@ -243,11 +248,11 @@ function Fields({
   const [cursor, setCursor] = useState<number | null>(null);
   const links = config.links ?? [{ name: "", url: "" }];
   const lacks =
-    ((kind === "table" || kind === "chart") && !config.table_id) ||
+    ((kind === "table" || kind === "chart" || kind === "form") && !config.table_id) ||
     (kind === "app" && !config.app) ||
-    (kind === "note" && !config.text?.trim()) ||
+    ((kind === "note" || kind === "qr") && !config.text?.trim()) ||
     (kind === "weather" && !config.place && !config.place_value) ||
-    (kind === "values" && !config.values?.length) ||
+    (kind === "values" && (!config.values?.length || !gaugesReady(config.gauges))) ||
     (kind === "currencies" && (!config.into?.length || config.amount_value === "")) ||
     (kind === "links" && !links.some((l) => siteAddress(l.url))) ||
     (kind === "countdown" && !config.day && !config.day_value) ||
@@ -310,12 +315,19 @@ function Fields({
         </View>
       )}
       {kind === "values" && (
-        <NamesField
-          page={page}
-          names={config.values ?? []}
-          onChange={(names) => setConfig({ values: names })}
-        />
+        <>
+          <NamesField
+            page={page}
+            names={config.values ?? []}
+            onChange={(names) =>
+              setConfig({ values: names, gauges: config.gauges?.filter((g) => names.includes(g.value)) })
+            }
+          />
+          <GaugeFields page={page} config={config} onChange={(gauges) => setConfig({ ...config, gauges })} />
+        </>
       )}
+      {kind === "form" && <FormFields config={config} onChange={setConfig} />}
+      {kind === "qr" && <QrField config={config} onChange={setConfig} />}
       {kind === "answer" && (
         <FollowsField
           names={config.follows ?? []}

@@ -21,9 +21,11 @@ import { AskTile } from "./AskTile";
 import { ButtonsTile } from "./ButtonsTile";
 import { ChartTile } from "./ChartTile";
 import { HtmlTile, SiteTile } from "./EmbedTiles";
+import { FormTile } from "./FormTile";
 import { ChecklistTile, PollTile } from "./ListTiles";
 import { MapTile } from "./MapTile";
 import { MediaTile } from "./MediaTile";
+import { QrTile } from "./QrTile";
 import { SceneTile } from "./SceneTile";
 import { AgendaTile, AppTile, AutomationsTile, ClockTile, InboxTile, TasksTile } from "./tiles";
 import { ServerTile, TerminalTile } from "./server";
@@ -55,6 +57,7 @@ function placeOf(tile: PageTile): Route | null {
       return config.run_id ? { panel: null, request: config.run_id } : null;
     case "table":
     case "chart":
+    case "form":
     case "timeline":
       return config.table_id ? { panel: "tables", table: config.table_id, view: config.view_id } : null;
     case "app":
@@ -199,8 +202,12 @@ export function TileBody({ page, tile }: { page: Page; tile: PageTile }) {
       return <SiteTile page={page} tile={tile} name={nameOf(tile)} />;
     case "html":
       return <HtmlTile page={page} tile={tile} name={nameOf(tile)} />;
+    case "form":
+      return config.table_id ? <FormTile config={config} id={config.table_id} /> : null;
+    case "qr":
+      return <QrTile text={fill.plain(config.text ?? "")} />;
     case "values":
-      return <ValuesTile names={config.values ?? []} />;
+      return <ValuesTile names={config.values ?? []} gauges={config.gauges} />;
     case "map":
       return <MapTile config={config} />;
     case "timeline":

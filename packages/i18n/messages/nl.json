@@ -18228,7 +18228,11 @@
       },
       "table": {
         "name": "Tabel",
-        "about": "Een van je tabellen, of een van zijn weergaven, altijd up-to-date."
+        "about": "Een van je tabellen, of een van de weergaven ervan, altijd up-to-date. Een weergave in kolommen toont de kaarten, die je hier ook kunt verplaatsen."
+      },
+      "form": {
+        "name": "Formulier",
+        "about": "De kolommen die je uit een van je tabellen kiest. Vul ze in, druk op de knop en de rij wordt toegevoegd."
       },
       "chart": {
         "name": "Grafiek",
@@ -18236,7 +18240,7 @@
       },
       "values": {
         "name": "Gegevens",
-        "about": "Getallen, datums, plaatsen en keuzes die de andere widgets volgen. Wijzig er hier een, en ze veranderen allemaal."
+        "about": "Getallen, datums, plaatsen en keuzes die de andere widgets volgen. Verander er hier een en ze veranderen allemaal mee. Een getal kan als meter worden weergegeven."
       },
       "map": {
         "name": "Kaart",
@@ -18337,6 +18341,10 @@
       "links": {
         "name": "Snelkoppelingen",
         "about": "De sites die je vaak opent, met één klik bereikbaar."
+      },
+      "qr": {
+        "name": "QR-code",
+        "about": "Een adres of wat woorden, om met een telefoon te lezen."
       },
       "countdown": {
         "name": "Aftelling",
@@ -18542,7 +18550,15 @@
       "placeMore": "Adressen en plaatsen zoeken naar “{text}”",
       "when": "Welke dagen",
       "whenTasks": "“Vandaag” toont ook de taken die te laat zijn. Taken zonder datum staan alleen in “Allemaal”.",
-      "whenAgenda": "De dagen volgen de datum: morgen toont “Vandaag” de volgende dag."
+      "whenAgenda": "De dagen volgen de datum: morgen toont “Vandaag” de volgende dag.",
+      "formFields": "Waar het om vraagt",
+      "formFieldsAbout": "De kolommen om in te vullen, in deze volgorde. Een kolom die de tabel vereist, wordt altijd gevraagd.",
+      "formAll": "Al zijn kolommen",
+      "formNeeded": "Vereist door de tabel",
+      "formButton": "Tekst van de knop",
+      "qr": "Een adres, of wat woorden",
+      "qrAbout": "Wie de code met een telefoon leest, ziet dit. Zet er geen wachtwoord in.",
+      "qrAlt": "QR-code"
     },
     "agenda": {
       "none": "Er is geen agenda verbonden.",
@@ -18972,7 +18988,13 @@
         "old": "Dit kon niet opnieuw worden gelezen. Wat je ziet, kan oud zijn.",
         "yourApi": "De API"
       },
-      "toFill": "Wachten op “{label}”: vul het in op deze pagina, en deze widget volgt."
+      "toFill": "Wachten op “{label}”: vul het in op deze pagina, en deze widget volgt.",
+      "gauge": "“{name}” als meter weergeven",
+      "gaugeAbout": "Een halve ring die volloopt naarmate het getal groeit.",
+      "gaugeMost": "Wat het moet bereiken",
+      "gaugeLeast": "Waar het begint",
+      "gaugeOf": "{share} van {most}",
+      "gaugeWaits": "Deze meter wacht op zijn getal, of op wat het moet bereiken."
     },
     "map": {
       "places": "Plaatsen van deze kaart",

@@ -22,6 +22,7 @@ import { Currencies } from "@/components/pages/Currencies";
 import { CountdownTile, LinksTile, TilePicture, TimerTile, Weather } from "@/components/pages/small";
 import { Checklist } from "@/components/pages/ListTiles";
 import { MapTile } from "@/components/pages/MapTile";
+import { QrTile } from "@/components/pages/QrTile";
 import { TableRows } from "@/components/pages/TableTile";
 import { BARE } from "@/components/pages/Tile";
 import { Timeline } from "@/components/pages/TimelineTile";
@@ -211,6 +212,8 @@ function Body({ tile, page }: { tile: Tile; page: Visited }) {
       return <Timeline config={config} />;
     case "checklist":
       return <Checklist config={config} />;
+    case "qr":
+      return <QrTile text={fill.plain(config.text ?? "")} />;
     case "links":
       return <LinksTile links={config.links ?? []} />;
     case "countdown":

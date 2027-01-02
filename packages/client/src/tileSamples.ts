@@ -396,7 +396,13 @@ export function samplesOf(word: (key: SampleWord) => string, now: Date, zone: st
         measure: { field: "amount", measure: "sum" },
       },
     },
-    values: { config: { values: ["guests", "budget", "outside"] } },
+    form: { title: word("expenses"), config: { table_id: SAMPLE } },
+    values: {
+      config: {
+        values: ["guests", "budget", "outside"],
+        gauges: [{ value: "budget", most: 300 }],
+      },
+    },
     map: {
       config: {
         places: [
@@ -469,6 +475,10 @@ export function samplesOf(word: (key: SampleWord) => string, now: Date, zone: st
         ],
       },
     },
+    qr: {
+      title: "OpenStreetMap",
+      config: { text: "https://www.openstreetmap.org/" },
+    },
     countdown: { title: word("trip"), config: { day: day(24), symbol: USUAL_SYMBOL } },
     timer: { config: { minutes: 25, symbol: USUAL_SYMBOL } },
     image: { config: { file_id: SAMPLE } },
@@ -494,7 +504,7 @@ export function samplesOf(word: (key: SampleWord) => string, now: Date, zone: st
       id: SAMPLE,
       name: word("expenses"),
       color: "blue",
-      can_edit: false,
+      can_edit: true,
       created_by_agent: false,
       position: 0,
       rows: spent.length,

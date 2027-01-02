@@ -65,6 +65,7 @@ interface Web {
   menu: { items: { tables: { label: string }; spaces: { label: string } } };
   spaces: Texts;
   automations: Texts;
+  lanes: { moveOne: string };
   pages: Texts & { tile: Texts; ask: Texts; pin: Texts };
   tips: { pages: Texts; goal: Record<string, string>; spaces: Texts; guidance: { space: string } };
   workspaces: { symbols: Texts; personal: string };
@@ -480,12 +481,16 @@ function shared() {
               title: web.menu.items.tables.label,
               none: web.tables.none.about,
               noRowYet: web.tables.empty,
-              ...only(web.tables, "rows search yes no gone without untitled addRow noRow missing deleteRow"),
+              ...only(
+                web.tables,
+                "rows search yes no gone without untitled addRow noRow missing deleteRow add rowAdded readOnly archivedInfo",
+              ),
+              moveOne: web.lanes.moveOne,
               ...web.tables.phone,
               looks: {
                 ...only(
                   web.tables.looks,
-                  "by measure count measureOf chartOf chartOfSplit others shape shapes splitBy noSplit across up period periods nothingToDraw",
+                  "by measure count measureOf chartOf chartOfSplit others shape shapes splitBy noSplit across up period periods nothingToDraw noCard someOnly",
                 ),
                 lacks: only(web.tables.looks.lacks as Texts, "part numbers"),
               },

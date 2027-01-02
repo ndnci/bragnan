@@ -269,10 +269,13 @@ export function TableFields({
   about,
   config,
   errors,
+  writes = false,
   onChange,
 }: {
   label?: string;
   about?: string;
+  /** Rows are added to it: only a table the person can change, and no view of it. */
+  writes?: boolean;
   config: TileConfig;
   errors: Record<string, string>;
   onChange: (config: TileConfig) => void;
@@ -293,15 +296,17 @@ export function TableFields({
         clearable={!!label}
         value={config.table_id ?? null}
         error={errors.table_id}
-        data={(tables.data ?? []).map((x) => ({
-          value: x.id,
-          label: x.name,
-          hint: x.description ?? undefined,
-        }))}
+        data={(tables.data ?? [])
+          .filter((x) => !writes || x.can_edit)
+          .map((x) => ({
+            value: x.id,
+            label: x.name,
+            hint: x.description ?? undefined,
+          }))}
         actions={[{ label: t("newTable"), run: () => go({ panel: "tables" }) }]}
         onChange={(table_id) => onChange(table_id ? { table_id } : {})}
       />
-      {views.length > 0 && (
+      {views.length > 0 && !writes && (
         <Select
           label={t("view")}
           clearable

@@ -24,6 +24,7 @@ export const TILE_ICONS: Record<TileKind, IconName> = {
   answer: "spark",
   note: "text",
   table: "table",
+  form: "form",
   chart: "chart",
   values: "data",
   map: "place",
@@ -51,6 +52,7 @@ export const TILE_ICONS: Record<TileKind, IconName> = {
   weather: "sun",
   currencies: "exchange",
   links: "link",
+  qr: "qr",
   countdown: "hourglass",
   timer: "stopwatch",
   image: "picture",
@@ -153,7 +155,8 @@ export function useTileName() {
     if (table && !config.steps?.length) return table.name;
     const app = apps?.find((x) => x.app_id === config.app);
     if (app) return localized(app.name as Record<string, string>, locale);
-    const words = firstWords(fill.plain(config.text ?? ""), 40);
+    // The words of a QR code are under it.
+    const words = tile.kind === "qr" ? "" : firstWords(fill.plain(config.text ?? ""), 40);
     if (words) return words;
     if (tile.kind === "site" && config.url) return siteOf(config.url);
     // One value alone is called by its own name.

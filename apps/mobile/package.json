@@ -69,6 +69,7 @@
     "expo-splash-screen": "58.0.15",
     "expo-status-bar": "58.0.6",
     "expo-video": "58.0.14",
+    "qrcode": "1.5.4",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.2",
@@ -85,6 +86,7 @@
   "devDependencies": {
     "@bacons/apple-targets": "5.0.0",
     "@react-native/metro-config": "0.88.2",
+    "@types/qrcode": "1.5.6",
     "@types/react": "19.3.3",
     "@types/three": "0.187.0",
     "typescript": "6.0.3"

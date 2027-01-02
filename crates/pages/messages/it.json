@@ -48,7 +48,8 @@
     "sums": "A che punto sono",
     "rest": "**{left}** rimasti su {budget}.\n\nSostituisci le righe della tabella con le tue: il resto si aggiorna.",
     "where": "Dove va",
-    "weeks": "Settimana per settimana"
+    "weeks": "Settimana per settimana",
+    "add": "Aggiungi una spesa"
   },
   "event": {
     "guests": "Ospiti",

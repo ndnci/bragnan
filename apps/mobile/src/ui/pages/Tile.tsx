@@ -6,7 +6,8 @@ import { useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
 import { configOf, isTileKind, isWhen, WEEK_DAYS, whenOf, type When } from "@bragnan/client/pages";
-import type { ChartLooks } from "@bragnan/client/tableChart";
+import { chosenField, type ChartLooks } from "@bragnan/client/tableChart";
+import { laneFields } from "@bragnan/client/tableLanes";
 import { cityOf, deviceZone } from "@bragnan/client/timeZone";
 import { followed, type FollowedColumn } from "@bragnan/client/values";
 import { unwrap } from "@bragnan/sdk";
@@ -21,6 +22,7 @@ import { Button, Note } from "../kit";
 import { Markdown } from "../Markdown";
 import { TileSkeleton } from "./Waiting";
 import { TaskRow } from "../TaskRow";
+import { Cards } from "../tables/Cards";
 import { titleField, useWords, type Labels, type Row } from "../tables/cells";
 import { useTheme } from "../theme";
 import { Text } from "../Text";
@@ -31,9 +33,11 @@ import { Failed, Line, LINES, styles } from "./parts";
 import { ChartTile } from "./Chart";
 import { HtmlTile, SiteTile } from "./Embeds";
 import { MediaTile } from "./MediaTile";
+import { FormTile } from "./FormTile";
 import { AlbumTile, ButtonsTile, ChecklistTile, MapTile, PollTile } from "./more";
 import { CurrenciesTile } from "./Currencies";
 import { CountdownTile, ImageTile, LinksTile, TimerTile, WeatherTile } from "./small";
+import { QrTile } from "./QrTile";
 import { ServerTile, TerminalTile } from "./server";
 import { Symbolled } from "./Symbolled";
 import {
@@ -53,6 +57,8 @@ import { ValuesTile } from "./ValuesTile";
 
 /** Columns beside the name of a row. */
 const BESIDE = 2;
+/** What the server gives of a table at once at most: cards are not in pages. */
+const MOST_CARDS = 500;
 /** Days ahead in the agenda. */
 const DAYS = WEEK_DAYS;
 const DAY_MS = 86_400_000;
@@ -145,8 +151,12 @@ export function TileBody({ page, tile, tone }: { page: Page; tile: PageTile; ton
       return <SiteTile page={page} tile={tile} tone={tone} />;
     case "html":
       return <HtmlTile page={page} tile={tile} />;
+    case "form":
+      return config.table_id ? <FormTile id={config.table_id} config={config} /> : null;
+    case "qr":
+      return <QrTile text={fill.plain(config.text ?? "")} />;
     case "values":
-      return <ValuesTile names={config.values ?? []} />;
+      return <ValuesTile names={config.values ?? []} gauges={config.gauges} />;
     case "map":
       return (
         <InCard value>
@@ -283,13 +293,19 @@ function TableTile({
     filter?: { conditions?: never[]; any?: boolean };
     sort?: never[];
     hidden?: string[];
+    group_by?: string | null;
   };
+  // Its choice may have been deleted since: its rows are shown all the same.
+  const lane =
+    shown?.kind === "columns" && table.data
+      ? chosenField(laneFields(table.data.fields), config.group_by)
+      : undefined;
   const body = {
     conditions: config.filter?.conditions ?? [],
     any: config.filter?.any ?? false,
     also: (also ?? []) as never[],
     sort: config.sort ?? [],
-    limit: LINES,
+    limit: lane ? MOST_CARDS : LINES,
     offset: 0,
   };
   const rows = useQuery({
@@ -312,6 +328,18 @@ function TableTile({
     .slice(0, BESIDE + 1);
   const { labels, total } = rows.data as { labels: Labels; total: number };
   const found = rows.data.rows as Row[];
+  if (lane)
+    return (
+      <Cards
+        table={table.data}
+        lane={lane}
+        fields={table.data.fields.filter((f) => !config.hidden?.includes(f.key))}
+        rows={found}
+        labels={labels}
+        total={total}
+        onOpen={() => router.push({ pathname: "/table/[id]", params: { id } })}
+      />
+    );
   if (found.length === 0) return <Note>{tt("noRowYet")}</Note>;
   return (
     <View>

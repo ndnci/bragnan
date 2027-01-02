@@ -79,6 +79,14 @@
       "public": true
     },
     {
+      "id": "form",
+      "group": "data",
+      "w": 4,
+      "h": 7,
+      "least": [3, 3],
+      "once": false
+    },
+    {
       "id": "chart",
       "group": "data",
       "w": 6,
@@ -299,6 +307,15 @@
       "w": 4,
       "h": 4,
       "least": [2, 2],
+      "once": false,
+      "public": true
+    },
+    {
+      "id": "qr",
+      "group": "web",
+      "w": 3,
+      "h": 5,
+      "least": [2, 3],
       "once": false,
       "public": true
     },
@@ -785,17 +802,11 @@
       "tiles": [
         {
           "kind": "values",
-          "at": [0, 0, 4, 5],
+          "at": [0, 0, 4, 8],
           "title": "@sums",
           "config": {
-            "values": ["~budget", "~spent", "~left"]
-          }
-        },
-        {
-          "kind": "note",
-          "at": [0, 5, 4, 3],
-          "config": {
-            "text": "@rest"
+            "values": ["~spent", "~budget", "~left"],
+            "gauges": [{ "value": "~spent", "most_value": "~budget" }]
           }
         },
         {
@@ -806,10 +817,7 @@
             "table_id": "~table",
             "chart": "donut",
             "group_by": "@category",
-            "measure": {
-              "field": "@amount",
-              "measure": "sum"
-            }
+            "measure": { "field": "@amount", "measure": "sum" }
           }
         },
         {
@@ -822,18 +830,30 @@
             "group_by": "@day",
             "period": "week",
             "split_by": "@category",
-            "measure": {
-              "field": "@amount",
-              "measure": "sum"
-            }
+            "measure": { "field": "@amount", "measure": "sum" }
+          }
+        },
+        {
+          "kind": "form",
+          "at": [0, 8, 4, 9],
+          "title": "@add",
+          "config": {
+            "table_id": "~table"
           }
         },
         {
           "kind": "table",
-          "at": [0, 8, 12, 8],
+          "at": [4, 8, 8, 9],
           "title": "@expenses",
           "config": {
             "table_id": "~table"
+          }
+        },
+        {
+          "kind": "note",
+          "at": [0, 17, 12, 2],
+          "config": {
+            "text": "@rest"
           }
         }
       ]

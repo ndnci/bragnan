@@ -48,7 +48,8 @@
     "sums": "Haradayam",
     "rest": "{budget} büdcəsindən **{left}** qalıb.\n\nCədvəlin sətirlərini öz sətirlərinizlə əvəz edin: qalanı buna uyğun dəyişir.",
     "where": "Hara gedir",
-    "weeks": "Həftə-həftə"
+    "weeks": "Həftə-həftə",
+    "add": "Xərc əlavə et"
   },
   "event": {
     "guests": "Qonaqlar",

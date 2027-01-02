@@ -689,3 +689,70 @@
     transform: scale(1.22);
   }
 }
+
+/* A number against what it should reach: half a ring that fills up. */
+.page-gauge {
+  display: flex;
+  margin: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+.page-gauge-ring {
+  position: relative;
+  width: min(100%, 190px);
+  margin-inline: auto;
+}
+.page-gauge-ring svg {
+  display: block;
+  width: 100%;
+}
+.page-gauge-ring path {
+  fill: none;
+  stroke-linecap: round;
+}
+.page-gauge-track {
+  stroke: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.page-gauge-fill {
+  stroke: var(--accent);
+  transition: stroke-dasharray 0.35s ease;
+}
+.page-gauge-worth {
+  position: absolute;
+  inset: auto 14% 2px;
+  overflow: hidden;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-gauge-fill {
+    transition: none;
+  }
+}
+
+/* As large as its widget, on white: a phone reads it in the dark too. */
+.page-qr {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.page-qr > img,
+.page-qr > .mantine-Skeleton-root {
+  width: auto !important;
+  max-width: 100%;
+  height: auto !important;
+  min-height: 0;
+  flex: 0 1 auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.page-qr > :last-child {
+  flex: none;
+}

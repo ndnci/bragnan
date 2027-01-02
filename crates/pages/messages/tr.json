@@ -48,7 +48,8 @@
     "sums": "Durumum",
     "rest": "{budget} bütçesinden **{left}** kaldı.\n\nTablodaki satırları kendi satırlarınızla değiştirin: gerisi buna göre güncellenir.",
     "where": "Nereye gidiyor",
-    "weeks": "Hafta hafta"
+    "weeks": "Hafta hafta",
+    "add": "Gider ekleyin"
   },
   "event": {
     "guests": "Misafirler",

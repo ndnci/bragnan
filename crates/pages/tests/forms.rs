@@ -1,0 +1,175 @@
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+//! Widgets that write in a table or draw a number: what they keep of what is asked, and what they refuse.
+
+use bragnan_db::testing::fresh_db;
+use bragnan_db::{Db, Scope, Tx, sqlx};
+use bragnan_pages::{Here, PageRequest, TileRequest, add, create};
+use bragnan_tables::{Actor, FieldRequest, Kind, TableRequest};
+use serde_json::{Value, json};
+use uuid::Uuid;
+
+async fn person(db: &Db) -> Scope {
+    let (tenant, user, space) = (Uuid::now_v7(), Uuid::now_v7(), Uuid::now_v7());
+    let pool = db.system();
+    for (ask, ids) in [
+        ("INSERT INTO tenants (id, name) VALUES ($1, 't')", vec![tenant]),
+        (
+            "INSERT INTO users (id, tenant_id, email, display_name) VALUES ($1, $2, 'ada@example.test', 'Ada')",
+            vec![user, tenant],
+        ),
+        (
+            "INSERT INTO workspaces (id, tenant_id, kind, name, created_by) VALUES ($1, $2, 'personal', 'P', $3)",
+            vec![space, tenant, user],
+        ),
+        (
+            "INSERT INTO memberships (tenant_id, workspace_id, user_id, role) VALUES ($1, $2, $3, 'owner')",
+            vec![tenant, space, user],
+        ),
+    ] {
+        let mut asked = sqlx::query(ask);
+        for id in ids {
+            asked = asked.bind(id);
+        }
+        asked.execute(pool).await.unwrap();
+    }
+    Scope {
+        tenant_id: tenant,
+        user_id: user,
+    }
+}
+
+/// What a widget keeps, or why it is refused.
+async fn kept(tx: &mut Tx, page: Uuid, kind: &str, config: Value) -> Result<Value, String> {
+    let req = TileRequest {
+        kind: Some(kind.to_owned()),
+        config: Some(config),
+        ..TileRequest::default()
+    };
+    let (page, id) = add(tx, page, &req).await.map_err(|e| {
+        let said = e.fields.first().map(|f| format!("{}: {}", f.field, f.code));
+        said.unwrap_or_else(|| format!("{e:?}"))
+    })?;
+    Ok(page.tiles.into_iter().find(|t| t.id == id).unwrap().config)
+}
+
+#[tokio::test]
+async fn a_form_asks_for_columns_that_can_be_filled_in() {
+    let db = fresh_db().await;
+    let ada = person(&db).await;
+    let mut tx = db.scoped(ada).await.unwrap();
+    let page = create(
+        &mut tx,
+        &PageRequest {
+            name: Some("House".into()),
+            ..PageRequest::default()
+        },
+        &Here::assistant(),
+    )
+    .await
+    .unwrap()
+    .id;
+    let column = |name: &str, kind: Kind| FieldRequest {
+        name: Some(name.into()),
+        kind: Some(kind),
+        ..FieldRequest::default()
+    };
+    let table = bragnan_tables::create(
+        &mut tx,
+        Actor::user(ada.user_id),
+        TableRequest {
+            name: Some("Expenses".into()),
+            fields: vec![column("What", Kind::Text), column("Amount", Kind::Number)],
+            ..TableRequest::default()
+        },
+    )
+    .await
+    .unwrap();
+    let id = table.table.id;
+    let key = |name: &str| table.fields.iter().find(|f| f.name == name).unwrap().key.clone();
+
+    // A column by its name, as the assistant says it, is kept by its key, once.
+    let form =
+        json!({ "table_id": id, "fields": ["Amount", "what", "Amount"], "button": " Add it ", "other": 1 });
+    assert_eq!(
+        kept(&mut tx, page, "form", form).await.unwrap(),
+        json!({ "table_id": id, "fields": [key("Amount"), key("What")], "button": "Add it" })
+    );
+    // Without any, all of them: nothing is kept of it.
+    assert_eq!(
+        kept(&mut tx, page, "form", json!({ "table_id": id }))
+            .await
+            .unwrap(),
+        json!({ "table_id": id })
+    );
+    for (wrong, said) in [
+        (json!({}), "table_id: required"),
+        (json!({ "table_id": Uuid::now_v7() }), "table_id: invalid"),
+        (json!({ "table_id": id, "fields": ["Gone"] }), "fields: invalid"),
+        (
+            json!({ "table_id": id, "button": "a".repeat(61) }),
+            "button: too_long",
+        ),
+    ] {
+        assert_eq!(kept(&mut tx, page, "form", wrong).await.unwrap_err(), said);
+    }
+
+    // A gauge is of a number that is shown, and knows what it should reach.
+    let gauges = |gauges: Value| json!({ "values": ["spent", "budget"], "gauges": gauges });
+    let drawn = json!([{ "value": "spent", "most_value": "budget" }, { "value": "budget", "least": 10.0, "most": 20.0 }]);
+    assert_eq!(
+        kept(&mut tx, page, "values", gauges(drawn.clone()))
+            .await
+            .unwrap(),
+        gauges(drawn)
+    );
+    // One of data that is no longer shown goes with it.
+    assert_eq!(
+        kept(
+            &mut tx,
+            page,
+            "values",
+            gauges(json!([{ "value": "gone", "most": 3 }]))
+        )
+        .await
+        .unwrap(),
+        json!({ "values": ["spent", "budget"] })
+    );
+    for wrong in [
+        json!([{ "value": "spent" }]),
+        json!([{ "value": "spent", "most": -1 }]),
+        json!([{ "value": "spent", "least": 5, "most": 5 }]),
+        json!([{ "value": "spent", "most_value": "spent" }]),
+        json!([{ "value": "spent", "most": 5 }, { "value": "spent", "most": 6 }]),
+    ] {
+        assert_eq!(
+            kept(&mut tx, page, "values", gauges(wrong.clone()))
+                .await
+                .unwrap_err(),
+            "gauges: invalid",
+            "{wrong}"
+        );
+    }
+
+    assert_eq!(
+        kept(
+            &mut tx,
+            page,
+            "qr",
+            json!({ "text": " https://example.test/menu " })
+        )
+        .await
+        .unwrap(),
+        json!({ "text": "https://example.test/menu" })
+    );
+    for (wrong, said) in [
+        ("".to_owned(), "text: required"),
+        ("a".repeat(1001), "text: too_long"),
+    ] {
+        assert_eq!(
+            kept(&mut tx, page, "qr", json!({ "text": wrong }))
+                .await
+                .unwrap_err(),
+            said
+        );
+    }
+}

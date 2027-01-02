@@ -17,6 +17,7 @@ import {
   type TileConfig,
   type TileKind,
 } from "@bragnan/client/pages";
+import { gaugesReady } from "@bragnan/client/gauge";
 import { timelineReady } from "@bragnan/client/timeline";
 import { fold } from "@bragnan/client/table";
 import { useApps, useMe } from "@/lib/api";
@@ -37,6 +38,9 @@ import { CurrencyFields } from "./Currencies";
 import { ColourChoice } from "./ColourChoice";
 import { usePageData } from "./data";
 import { ImageField, LinkFields, PlaceField, SceneField, TableFields, WhenField } from "./fields";
+import { FormFields } from "./FormTile";
+import { GaugeFields } from "./Gauges";
+import { QrField } from "./QrTile";
 import { FollowField, FollowsField, NamesField, WhereField } from "./FollowFields";
 import { AlbumField, ButtonFields, LinesField, MapFields } from "./moreFields";
 import { HtmlFields, SiteFields } from "./EmbedTiles";
@@ -71,6 +75,7 @@ const AT_ONCE: readonly TileKind[] = [
 /** The part of the app each is about: without it, it is not offered. */
 const PART: Partial<Record<TileKind, string>> = {
   table: "tables",
+  form: "tables",
   chart: "tables",
   app: "apps",
   agenda: "calendar",
@@ -243,11 +248,11 @@ function TileForm({
   const saving = tile ? update : add;
   const errors = fieldErrors(saving.error, tc);
   const lacks =
-    ((kind === "table" || kind === "chart") && !config.table_id) ||
+    ((kind === "table" || kind === "chart" || kind === "form") && !config.table_id) ||
     (kind === "app" && !config.app) ||
-    (kind === "note" && !config.text?.trim()) ||
+    ((kind === "note" || kind === "qr") && !config.text?.trim()) ||
     (kind === "weather" && !config.place && !config.place_value) ||
-    (kind === "values" && !config.values?.length) ||
+    (kind === "values" && (!config.values?.length || !gaugesReady(config.gauges))) ||
     (kind === "currencies" && (!config.into?.length || config.amount_value === "")) ||
     (kind === "links" && !links.some((l) => siteAddress(l.url))) ||
     (kind === "countdown" && !config.day && !config.day_value) ||
@@ -275,6 +280,9 @@ function TileForm({
     "symbol",
     "file_id",
     "values",
+    "gauges",
+    "fields",
+    "button",
     "follows",
     "where",
     "place_value",
@@ -355,13 +363,25 @@ function TileForm({
         </div>
       )}
       {kind === "values" && (
-        <NamesField
-          page={page}
-          names={config.values ?? []}
-          error={errors.values}
-          onChange={(names) => setConfig({ values: names })}
-        />
+        <>
+          <NamesField
+            page={page}
+            names={config.values ?? []}
+            error={errors.values}
+            onChange={(names) =>
+              setConfig({ values: names, gauges: config.gauges?.filter((g) => names.includes(g.value)) })
+            }
+          />
+          <GaugeFields
+            page={page}
+            config={config}
+            error={errors.gauges}
+            onChange={(gauges) => setConfig({ ...config, gauges })}
+          />
+        </>
       )}
+      {kind === "form" && <FormFields config={config} errors={errors} onChange={setConfig} />}
+      {kind === "qr" && <QrField config={config} error={errors.text} onChange={setConfig} />}
       {kind === "answer" && (
         <FollowsField
           names={config.follows ?? []}

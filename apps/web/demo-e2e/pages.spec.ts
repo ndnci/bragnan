@@ -202,7 +202,7 @@ for (const [theme, width] of [
 
     await form.getByRole("button", { name: "Create the page" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Our budget" })).toBeVisible();
-    await expect(page.getByTestId("page-tile")).toHaveCount(5);
+    await expect(page.getByTestId("page-tile")).toHaveCount(6);
     await expect(page.getByText("€1,008.80").first()).toBeVisible();
     await shot(page, `made-budget-${theme}-${width}`);
   });

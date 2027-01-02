@@ -18228,7 +18228,11 @@
       },
       "table": {
         "name": "Cədvəl",
-        "about": "Cədvəllərinizdən biri və ya onun görünüşlərindən biri, həmişə aktual."
+        "about": "Cədvəllərinizdən biri və ya onun görünüşlərindən biri, həmişə aktual. Sütunlardakı görünüş onun kartlarını göstərir, onları da buraya köçürürsünüz."
+      },
+      "form": {
+        "name": "Forma",
+        "about": "Cədvəllərinizdən birinin seçdiyiniz sütunları. Onları doldurun, düyməyə basın və sətir əlavə olunur."
       },
       "chart": {
         "name": "Diaqram",
@@ -18236,7 +18240,7 @@
       },
       "values": {
         "name": "Məlumat",
-        "about": "Digər vidjetlərin izlədiyi rəqəmlər, tarixlər, yerlər və seçimlər. Birini burada dəyişin, hamısı dəyişsin."
+        "about": "Digər vidjetlərin izlədiyi rəqəmlər, tarixlər, yerlər və seçimlər. Burada birini dəyişin, hamısı dəyişir. Rəqəm ölçü cihazı kimi göstərilə bilər."
       },
       "map": {
         "name": "Xəritə",
@@ -18337,6 +18341,10 @@
       "links": {
         "name": "Qısayollar",
         "about": "Tez-tez açdığınız saytlar, bir klik uzaqlıqda."
+      },
+      "qr": {
+        "name": "QR kodu",
+        "about": "Telefonla oxunacaq bir ünvan və ya bir neçə söz."
       },
       "countdown": {
         "name": "Geri sayım",
@@ -18542,7 +18550,15 @@
       "placeMore": "“{text}” üçün ünvanları və yerləri axtarın",
       "when": "Hansı günlər",
       "whenTasks": "“Bu gün” gecikmiş tapşırıqları da göstərir. Tarixi olmayan tapşırıqlar yalnız “Hamısı” bölməsindədir.",
-      "whenAgenda": "Günlər tarixə uyğun gəlir: sabah, “Bu gün” növbəti günü göstərir."
+      "whenAgenda": "Günlər tarixə uyğun gəlir: sabah, “Bu gün” növbəti günü göstərir.",
+      "formFields": "Nə soruşur",
+      "formFieldsAbout": "Doldurulacaq sütunlar, bu sırayla. Cədvəlin tələb etdiyi sütun həmişə soruşulur.",
+      "formAll": "Bütün sütunları",
+      "formNeeded": "Cədvəlin tələb etdiyi",
+      "formButton": "Düymənin sözləri",
+      "qr": "Bir ünvan və ya bir neçə söz",
+      "qrAbout": "Kodu telefonla oxuyan bunu görür. İçinə şifrə qoymayın.",
+      "qrAlt": "QR kodu"
     },
     "agenda": {
       "none": "Heç bir təqvim qoşulmayıb.",
@@ -18972,7 +18988,13 @@
         "old": "Bu, yenidən oxuna bilmədi. Gördüyünüz köhnə ola bilər.",
         "yourApi": "API"
       },
-      "toFill": "“{label}” gözlənilir: bu səhifədə doldurun, bu vidjet onu izləyəcək."
+      "toFill": "“{label}” gözlənilir: bu səhifədə doldurun, bu vidjet onu izləyəcək.",
+      "gauge": "“{name}” ölçü cihazı kimi göstərin",
+      "gaugeAbout": "Rəqəm artdıqca dolan yarım halqa.",
+      "gaugeMost": "Nəyə çatmalıdır",
+      "gaugeLeast": "Haradan başlayır",
+      "gaugeOf": "{most} dəyərinin {share} hissəsi",
+      "gaugeWaits": "Bu ölçü cihazı öz rəqəmini və ya çatmalı olduğu dəyəri gözləyir."
     },
     "map": {
       "places": "Bu xəritənin yerləri",

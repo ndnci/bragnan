@@ -18228,7 +18228,11 @@
       },
       "table": {
         "name": "Tabela",
-        "about": "Uma das suas tabelas, ou uma das suas visualizações, sempre atualizada."
+        "about": "Uma das suas tabelas, ou uma das suas vistas, sempre atualizada. Uma vista em colunas mostra os seus cartões, que também pode mover para aqui."
+      },
+      "form": {
+        "name": "Formulário",
+        "about": "As colunas que escolher de uma das suas tabelas. Preencha-as, prima o botão e a linha é adicionada."
       },
       "chart": {
         "name": "Gráfico",
@@ -18236,7 +18240,7 @@
       },
       "values": {
         "name": "Dados",
-        "about": "Números, datas, lugares e escolhas que os outros widgets acompanham. Altere um aqui e todos mudam."
+        "about": "Números, datas, locais e escolhas que os outros widgets seguem. Altere um aqui e todos mudam. Um número pode ser desenhado como um medidor."
       },
       "map": {
         "name": "Mapa",
@@ -18337,6 +18341,10 @@
       "links": {
         "name": "Atalhos",
         "about": "Os sites que você abre com frequência, a um clique de distância."
+      },
+      "qr": {
+        "name": "Código QR",
+        "about": "Um endereço ou algumas palavras, para ler com um telemóvel."
       },
       "countdown": {
         "name": "Contagem regressiva",
@@ -18542,7 +18550,15 @@
       "placeMore": "Pesquisar endereços e lugares por “{text}”",
       "when": "Quais dias",
       "whenTasks": "“Hoje” também mostra as tarefas atrasadas. Tarefas sem data aparecem apenas em “Todas”.",
-      "whenAgenda": "Os dias seguem a data: amanhã, “Hoje” mostra o dia seguinte."
+      "whenAgenda": "Os dias seguem a data: amanhã, “Hoje” mostra o dia seguinte.",
+      "formFields": "O que pede",
+      "formFieldsAbout": "As colunas a preencher, por esta ordem. Uma coluna exigida pela tabela é sempre pedida.",
+      "formAll": "Todas as suas colunas",
+      "formNeeded": "Exigidas pela tabela",
+      "formButton": "Palavras do botão",
+      "qr": "Um endereço ou algumas palavras",
+      "qrAbout": "Quem ler o código com um telemóvel vê isto. Não coloque uma palavra-passe aqui.",
+      "qrAlt": "Código QR"
     },
     "agenda": {
       "none": "Nenhum calendário está ligado.",
@@ -18972,7 +18988,13 @@
         "old": "Isto não pôde ser lido novamente. O que vê pode estar desatualizado.",
         "yourApi": "A API"
       },
-      "toFill": "A aguardar “{label}”: preencha-o nesta página, e este widget acompanha."
+      "toFill": "A aguardar “{label}”: preencha-o nesta página, e este widget acompanha.",
+      "gauge": "Desenhar “{name}” como um medidor",
+      "gaugeAbout": "Um meio anel que se enche à medida que o número cresce.",
+      "gaugeMost": "O que deve atingir",
+      "gaugeLeast": "Onde começa",
+      "gaugeOf": "{share} de {most}",
+      "gaugeWaits": "Este medidor aguarda pelo seu número, ou pelo que deve atingir."
     },
     "map": {
       "places": "Lugares deste mapa",

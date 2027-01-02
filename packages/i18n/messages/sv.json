@@ -18228,7 +18228,11 @@
       },
       "table": {
         "name": "Tabell",
-        "about": "En av dina tabeller, eller en av dess vyer, alltid uppdaterad."
+        "about": "En av dina tabeller, eller en av dess vyer, alltid uppdaterad. En vy i kolumner visar sina kort, som du också flyttar hit."
+      },
+      "form": {
+        "name": "Formulär",
+        "about": "De kolumner du väljer från en av dina tabeller. Fyll i dem, tryck på knappen och raden läggs till."
       },
       "chart": {
         "name": "Diagram",
@@ -18236,7 +18240,7 @@
       },
       "values": {
         "name": "Data",
-        "about": "Tal, datum, platser och val som de andra widgetarna följer. Ändra en här, och de ändras alla."
+        "about": "Tal, datum, platser och val som de andra widgetarna följer. Ändra en här, och de ändras alla. Ett tal kan ritas som en mätare."
       },
       "map": {
         "name": "Karta",
@@ -18337,6 +18341,10 @@
       "links": {
         "name": "Genvägar",
         "about": "Sidorna du öppnar ofta, ett klick bort."
+      },
+      "qr": {
+        "name": "QR-kod",
+        "about": "En adress eller några ord som kan läsas med en telefon."
       },
       "countdown": {
         "name": "Nedräkning",
@@ -18542,7 +18550,15 @@
       "placeMore": "Sök efter adresser och platser för ”{text}”",
       "when": "Vilka dagar",
       "whenTasks": "”Idag” visar också uppgifter som är försenade. Uppgifter utan datum finns bara i ”Alla”.",
-      "whenAgenda": "Dagarna följer datumet: imorgon visar ”Idag” nästa dag."
+      "whenAgenda": "Dagarna följer datumet: imorgon visar ”Idag” nästa dag.",
+      "formFields": "Vad den frågar efter",
+      "formFieldsAbout": "Kolumnerna att fylla i, i den här ordningen. En kolumn som tabellen kräver frågas alltid efter.",
+      "formAll": "Alla dess kolumner",
+      "formNeeded": "Krävs av tabellen",
+      "formButton": "Knappens text",
+      "qr": "En adress, eller några ord",
+      "qrAbout": "Den som läser koden med en telefon ser detta. Lägg inte in ett lösenord i den.",
+      "qrAlt": "QR-kod"
     },
     "agenda": {
       "none": "Ingen kalender är ansluten.",
@@ -18972,7 +18988,13 @@
         "old": "Detta kunde inte läsas igen. Det du ser kan vara gammalt.",
         "yourApi": "API:et"
       },
-      "toFill": "Väntar på ”{label}”: fyll i det på den här sidan, så följer den här widgeten med."
+      "toFill": "Väntar på ”{label}”: fyll i det på den här sidan, så följer den här widgeten med.",
+      "gauge": "Rita ”{name}” som en mätare",
+      "gaugeAbout": "En halv ring som fylls upp när talet växer.",
+      "gaugeMost": "Vad den ska nå",
+      "gaugeLeast": "Var den börjar",
+      "gaugeOf": "{share} av {most}",
+      "gaugeWaits": "Den här mätaren väntar på sitt tal, eller på vad den ska nå."
     },
     "map": {
       "places": "Platser på den här kartan",

@@ -108,7 +108,7 @@ export function RowForm({
       {table.fields.map((f) => (
         <View key={f.id} style={styles.field}>
           {canWrite(f) && table.can_edit ? (
-            <Editor field={f} value={value(f)} wrong={wrong.has(f.key)} onChange={(v) => set(f, v)} />
+            <CellEditor field={f} value={value(f)} wrong={wrong.has(f.key)} onChange={(v) => set(f, v)} />
           ) : (
             <>
               <Note>{f.name}</Note>
@@ -163,7 +163,8 @@ interface Writing {
   onChange: (value: Cell) => void;
 }
 
-function Editor({ field: f, value, wrong, onChange }: Omit<Writing, "label">) {
+/** Where a cell is written, as its column asks. */
+export function CellEditor({ field: f, value, wrong, onChange }: Omit<Writing, "label">) {
   const t = useTranslations("shared.tables");
   const label = f.required ? `${f.name} *` : f.name;
   const choices = (f.options.choices ?? []).map((c) => ({ value: c.id ?? "", label: c.name }));

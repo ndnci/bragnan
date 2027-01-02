@@ -2,6 +2,7 @@
 
 import contract from "../../../contracts/page-tiles.json";
 import { addDays } from "./calendar";
+import type { Gauge } from "./gauge";
 import { inOrder, type Place } from "./grid";
 import { parseMarkdown } from "./markdown";
 import {
@@ -21,6 +22,7 @@ export const TILE_KINDS = [
   "answer",
   "note",
   "table",
+  "form",
   "chart",
   "values",
   "map",
@@ -48,6 +50,7 @@ export const TILE_KINDS = [
   "weather",
   "currencies",
   "links",
+  "qr",
   "countdown",
   "timer",
   "image",
@@ -265,6 +268,11 @@ export interface TileConfig extends ChartLooks {
   /** Data that widgets share, by name (`values.ts`): what a widget of data shows, and what the formulas of an answer follow. */
   values?: string[];
   follows?: string[];
+  /** Of the data shown: the numbers drawn against what they should reach. */
+  gauges?: Gauge[];
+  /** Of a form: the columns of its table it asks for, all of them without it, and the words of its button. */
+  fields?: string[];
+  button?: string;
   /** Of a table: only the rows whose column is what the value is worth. */
   where?: FollowedColumn[];
   /** Of the weather, of a countdown and of an amount, in the place of their own. */
@@ -327,6 +335,10 @@ export const MOST_OPTIONS = 20;
 export const ITEM_WORDS = 200;
 /** The code of one widget, in bytes (`MAX_CODE` of `crates/pages/src/kinds.rs`). */
 export const MOST_CODE = 60_000;
+/** What a QR code holds, in bytes (`MAX_QR`): with more, the squares are too small for a phone. */
+export const MOST_QR = 1000;
+/** The words of the button of a form (`MAX_BUTTON`). */
+export const BUTTON_WORDS = 60;
 /** Buttons of one widget at most (`MAX_BUTTONS`). */
 export const MOST_BUTTONS = 12;
 /** How a way is gone, as in the maps of an answer. */

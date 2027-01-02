@@ -117,6 +117,7 @@ export class DemoTables {
         sort: [{ field: "visit", descending: false }],
         hidden: ["deposit"],
       }),
+      { ...this.view("By status", { group_by: "state", hidden: ["deposit"] }), kind: "columns" },
     );
 
     const books = this.make(
