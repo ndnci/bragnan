@@ -13,7 +13,7 @@ import {
   type PagePerson,
 } from "@bragnan/client/turns";
 import { usePagePeople } from "@/pages";
-import { Field, Label, Note, Notice } from "../kit";
+import { Field, Note, Notice } from "../kit";
 import { Pick } from "../Pick";
 import { Text } from "../Text";
 import { useTheme } from "../theme";
@@ -105,7 +105,7 @@ export function PeopleField({ page, was, config, onChange }: Part & { page: stri
           {sections.map((s) => (
             <View key={s.id}>
               <View style={styles.head}>
-                <Label>{s.name}</Label>
+                <Note>{s.name}</Note>
               </View>
               {s.people.map((p) => (
                 <Pressable
