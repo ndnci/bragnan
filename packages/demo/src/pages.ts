@@ -4,7 +4,7 @@
 import contract from "../../../contracts/page-tiles.json";
 import { COLUMNS, samePlaces, type Place } from "@bragnan/client/grid";
 import { ticked } from "@bragnan/client/habits";
-import { turnNow } from "@bragnan/client/turns";
+import { lineOf, turnNow, type PagePeople, type PagePerson } from "@bragnan/client/turns";
 import { LISBON, READ_SITES, SIGHTS } from "./around";
 import { HOME_ASSISTANT, SHOWN } from "./home";
 import { isItem, type Item } from "./contract";
@@ -16,7 +16,7 @@ import { DemoValues } from "./values";
 import { namesData } from "./words";
 
 const PATH =
-  /^\/api\/v1\/pages(?:\/([^/]+))?(?:\/(tiles|places|shares|public|picture|versions))?(?:\/([^/]+?))?(\/items|\/restore|\/habits)?$/;
+  /^\/api\/v1\/pages(?:\/([^/]+))?(?:\/(tiles|places|shares|public|picture|versions|people))?(?:\/([^/]+?))?(\/items|\/restore|\/habits|\/turn-notices)?$/;
 /** Characters of a note or an answer in the list. */
 const FIRST_WORDS = 280;
 
@@ -66,7 +66,7 @@ const AS_FIRST = { fit: "fill", blurred: false, veil: "medium", gone: false };
 type Share = (typeof OTHERS)[number] & { id: string; can_change: boolean };
 type Web = Item & { page_id: string };
 type Mark = { item: string; by: string | null };
-export type Tile = Item & Place & { kind: string; config: Item; marks: Mark[] };
+export type Tile = Item & Place & { kind: string; config: Item; marks: Mark[]; told?: boolean };
 export type Page = Item & { id: string; tiles: Tile[] };
 /** What a page looks like and holds: what going back to an earlier version changes (ADR-0291). */
 type Was = { name: string; icon: unknown; colour: unknown; picture: unknown; tiles: Tile[] };
@@ -137,6 +137,32 @@ export class DemoPages {
         "kept_texts",
       ])
         if (!features.includes(one)) features.push(one);
+  }
+
+  private me(): PagePerson {
+    const user = this.state.object("/api/v1/me")?.user;
+    const { id, display_name } = isItem(user) ? user : {};
+    return { user: text(id), name: text(display_name) };
+  }
+
+  /** Whom a widget of turns can name (ADR-0308): who sees the page, and everyone of the shared space. */
+  private people(page: Page, q: string): PagePeople {
+    const others = [NORA, ELIAS].map(({ user_id, name }) => ({ user: user_id, name }));
+    const house = [this.me(), ...others];
+    const shares = this.shares.get(page.id) ?? [];
+    const whole = shares.some((s) => s.workspace_id !== null);
+    const sees = (p: PagePerson) => p === house[0] || whole || shares.some((s) => s.user_id === p.user);
+    const called = (p: PagePerson) => p.name.toLowerCase().includes(q.trim().toLowerCase());
+    return {
+      page: house.filter(sees).filter(called),
+      spaces: [{ id: HOUSE.workspace_id, name: HOUSE.name, people: house.filter(called) }],
+    };
+  }
+
+  /** Whether the visitor is told of their turns; nothing when they have none. */
+  private toldOf(tile: Pick<Tile, "config"> & { told?: unknown }): boolean | undefined {
+    const items = (tile.config.items ?? []) as { user?: string }[];
+    return items.some((i) => i.user && i.user === this.me().user) ? tile.told !== false : undefined;
   }
 
   private person(): { features?: unknown; preferences?: Item } {
@@ -318,7 +344,12 @@ export class DemoPages {
       kind: "turns",
       config: {
         text: "Water the plants",
-        items: [NORA.name, ELIAS.name, "Mia Berg"],
+        items: [
+          lineOf({ user: NORA.user_id, name: NORA.name }),
+          lineOf(this.me()),
+          lineOf({ user: ELIAS.user_id, name: ELIAS.name }),
+          "Mia Berg",
+        ],
         every: "week",
         each: 1,
         turn: { from: ago(2), first: NORA.name },
@@ -515,13 +546,15 @@ export class DemoPages {
   }
 
   /** Lines and choices have a name of their own. */
-  private lines(given: unknown): { id: string; text: string; times?: number }[] {
+  private lines(given: unknown): { id: string; text: string; times?: number; user?: string; group?: true }[] {
     return (Array.isArray(given) ? given : []).map((one: unknown) => {
       const said = isItem(one) ? one : { text: one };
       return {
         id: text(said.id) || this.state.uuid().replaceAll("-", "").slice(-10),
         text: text(said.text),
         ...(typeof said.times === "number" && said.times < 7 && { times: said.times }),
+        ...(text(said.user) && { user: text(said.user) }),
+        ...(said.group === true && { group: true as const }),
       };
     });
   }
@@ -589,12 +622,14 @@ export class DemoPages {
     while (y < end && page.tiles.some((t) => cover(t, { x, y, w, h })))
       if (++x > COLUMNS - w) [x, y] = [0, y + 1];
     if (y >= end) [x, y] = [0, end];
+    const config = this.configOf(input);
     page.tiles.push(
       this.state.make("PageTile", {
         kind: kind.id,
         title: text(input.title) || null,
         colour: text(input.colour) || null,
-        config: this.configOf(input),
+        config,
+        told: this.toldOf({ config }),
         marks: [],
         x,
         y,
@@ -797,7 +832,8 @@ export class DemoPages {
     const [, id, part, , last] = PATH.exec(url.pathname) ?? [];
     const page = this.pages.find((p) => p.id === id);
     const ticks = last === "/items" && (typeof input.on === "boolean" || "turn" in input);
-    if (!page || method === "GET" || ticks || ["shares", "public", "versions"].includes(part ?? ""))
+    const quiet = ticks || last === "/turn-notices";
+    if (!page || method === "GET" || quiet || ["shares", "public", "versions"].includes(part ?? ""))
       return this.act(method, url, input);
     const was = asItIs(page);
     const done = this.act(method, url, input);
@@ -816,6 +852,7 @@ export class DemoPages {
     if (!page) return undefined;
     if (part === "shares") return this.share(method, page, tileId, input);
     if (part === "public") return this.publish(method, page, input);
+    if (part === "people") return this.people(page, url.searchParams.get("q") ?? "");
     if (part === "versions") return tileId ? this.goBack(page, tileId) : this.history(page);
     if (part === "picture") {
       const known = isItem(page.picture) ? page.picture : null;
@@ -843,6 +880,10 @@ export class DemoPages {
       const tile = page.tiles[i];
       if (!tile) return undefined;
       if (items === "/habits") return { days: this.habits.get(tile.id) ?? {} };
+      if (items === "/turn-notices") {
+        tile.told = input.on === true;
+        return page;
+      }
       if (items) return this.item(page, tile, input);
       if (method === "DELETE") page.tiles.splice(i, 1);
       else looks(tile, input, ["title", "colour"]);
@@ -850,6 +891,7 @@ export class DemoPages {
         tile.config = this.configOf(input);
         const left = new Set(((tile.config.items ?? []) as { id: string }[]).map((i) => i.id));
         tile.marks = tile.marks.filter((m) => left.has(m.item));
+        tile.told = this.toldOf(tile);
       }
       return this.changed(page);
     }

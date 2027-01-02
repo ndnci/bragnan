@@ -4,7 +4,7 @@ import { LIVE_REREAD_MS } from "@bragnan/client/changes";
 import { samePlaces, type Place } from "@bragnan/client/grid";
 import { ticked } from "@bragnan/client/habits";
 import { unwrap, type Schemas } from "@bragnan/sdk";
-import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { api } from "./api";
 
 /** Pages people arrange (ADR-0260, `crates/pages`). */
@@ -26,6 +26,7 @@ export const pageKeys = {
   versions: (id: string) => ["pages", "versions", id] as const,
   habits: (id: string, tile: string) => ["pages", "habits", id, tile] as const,
   shares: (id: string) => ["pages", "shares", id] as const,
+  people: (id: string, q: string) => ["pages", "people", id, q] as const,
   public: ["pages", "public"] as const,
   domains: ["pages", "domains"] as const,
 };
@@ -246,6 +247,28 @@ export function useArrange(id: string) {
     onSettled: () => qc.invalidateQueries({ queryKey: pageKeys.all }),
   });
 }
+
+/** Whom a widget of turns can name: those of the page, and those of each shared space, by what their name holds. */
+export function usePagePeople(id: string, q = "", enabled = true) {
+  return useQuery({
+    queryKey: pageKeys.people(id, q),
+    enabled,
+    placeholderData: keepPreviousData,
+    queryFn: () =>
+      unwrap(api.GET("/api/v1/pages/{id}/people", { params: { path: { id }, query: { q: q || undefined } } })),
+  });
+}
+
+/** The caller wants to be told of their turns of a widget, or no longer. */
+export const useTellTurns = (page: string) =>
+  usePageMutation(({ tile, on }: { tile: string; on: boolean }) =>
+    unwrap(
+      api.PUT("/api/v1/pages/{id}/tiles/{tile_id}/turn-notices", {
+        params: { path: { id: page, tile_id: tile } },
+        body: { on },
+      }),
+    ),
+  );
 
 /** Who a page is shared with, and who it can be. */
 export function usePageShares(id: string) {

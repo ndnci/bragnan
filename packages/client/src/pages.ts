@@ -312,6 +312,8 @@ export interface TileConfig extends ChartLooks {
   every?: string;
   each?: number;
   turn?: Turn;
+  /** Of turns: everyone of these takes part, `page` (whoever can open the page) or the id of a shared space. */
+  with?: string[];
   /** Of a poll: several choices each. */
   many?: boolean;
   /** Of a checklist on the web: what is ticked. */
@@ -338,6 +340,9 @@ export interface TileItem {
   text: string;
   /** Of a habit: how many days of a week, each day without it. */
   times?: number;
+  /** Of somebody who takes turns: their account here; `group`, when everyone of a group brought them. */
+  user?: string;
+  group?: boolean;
 }
 /** What a button does (ADR-0288). */
 export const ACTS = ["page", "value", "ask", "automation"] as const;

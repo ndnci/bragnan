@@ -11,6 +11,8 @@
   "birthday_today": "{name} hat heute Geburtstag",
   "birthday_soon": "{name} hat in einer Woche Geburtstag",
   "birthday_age": "{name} wird {age}.",
+  "turn_yours": "Du bist dran: {duty}",
+  "turn_yours_after": "{page}. Nach dir: {name}.",
   "test_title": "Testbenachrichtigung",
   "test_body": "Benachrichtigungen erreichen dich hier.",
   "outgoing_title": "Bragnan kann E-Mails senden",

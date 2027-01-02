@@ -1,7 +1,20 @@
 import { expect, test } from "vitest";
 import cases from "../../../contracts/turns.json";
 import type { TileConfig } from "./pages";
-import { monthsLater, turnInForm, turnNow, turnsReady, type Turn } from "./turns";
+import {
+  lineOf,
+  mentionAt,
+  monthsLater,
+  peopleIn,
+  strangers,
+  turnInForm,
+  turnNow,
+  turnsReady,
+  WHOLE_PAGE,
+  writtenPeople,
+  type PagePeople,
+  type Turn,
+} from "./turns";
 
 const config = (c: { people: string[]; every: string; each: number; turn: Turn }): TileConfig => ({
   text: "The bins",
@@ -71,4 +84,45 @@ test("in a form, the turn stays with the same person until somebody says otherwi
     who: { text: "Nora" },
     since: "2027-01-12",
   });
+});
+
+test("who takes turns is names, accounts after an @, and everyone of a group, each once", () => {
+  const person = (n: number, name: string) => ({ user: `018f0000-0000-7000-8000-00000000a00${n}`, name });
+  const [nora, elias, kim, other] = [
+    person(1, "Nora Lind"),
+    person(2, "Elias"),
+    person(3, "Kim"),
+    person(4, "Kim"),
+  ];
+  const offered: PagePeople = {
+    page: [nora!, elias!],
+    spaces: [{ id: "house", name: "House", people: [nora!, kim!] }],
+  };
+  const made = peopleIn("Gran\n@Nora Lind\n\n", [], [nora!], [WHOLE_PAGE, "house"], offered);
+  expect(made).toEqual([
+    { text: "Gran" },
+    { id: "00000000a001", text: "Nora Lind", user: nora!.user },
+    { ...lineOf(elias!), group: true },
+    { ...lineOf(kim!), group: true },
+  ]);
+  expect(writtenPeople(made)).toBe("Gran\n@Nora Lind");
+  // Opened again, the text says the same people; a group this person is not in keeps those it brought.
+  expect(peopleIn(writtenPeople(made), made, [], ["elsewhere"], offered)).toEqual(made);
+  expect(peopleIn("Gran\n@Nora Lind", made, [], [], offered)).toEqual(made.slice(0, 2));
+  // Two people of the same name are two lines; the same person twice is one.
+  const twins = peopleIn("@Kim\n@Kim\n@Kim", [], [kim!, other!], [], offered);
+  expect(twins.map((p) => p.user)).toEqual([kim!.user, other!.user]);
+  const nobody = peopleIn("Gran\n@Somebody", [], [], [], offered);
+  expect(strangers(nobody)).toEqual([{ text: "@Somebody" }]);
+  expect(turnsReady({ text: "The bins", items: nobody })).toBe(false);
+  expect(turnsReady({ text: "The bins", items: [lineOf(nora!)], with: [WHOLE_PAGE] })).toBe(true);
+});
+
+test("what is typed after an @ is looked for on the line of the cursor", () => {
+  expect(mentionAt("Gran\n@no", 8)).toEqual({ said: "no", from: 5, to: 8 });
+  expect(mentionAt("@", 1)).toEqual({ said: "", from: 0, to: 1 });
+  expect(mentionAt("@Nora Lind\nGran", 3)).toEqual({ said: "No", from: 0, to: 10 });
+  expect(mentionAt("Gran\n@no", 2)).toBeNull();
+  expect(mentionAt("gran@home", 9)).toBeNull();
+  expect(mentionAt("", 0)).toBeNull();
 });

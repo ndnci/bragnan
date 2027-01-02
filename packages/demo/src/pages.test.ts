@@ -282,6 +282,27 @@ describe("the days of the account that has a past", () => {
     expect(voted.marks).toContainEqual({ item: poll.config.items[2]!.id, by: null });
   });
 
+  it("finds who can have a turn, and tells them or not", async () => {
+    type People = {
+      page: { user: string; name: string }[];
+      spaces: { name: string; people: { name: string }[] }[];
+    };
+    type Turns = { id: string; kind: string; told?: boolean; config: { items: object[]; with?: string[] } };
+    type Listing = { id: string; name: string; tiles: Turns[] };
+    const api = make();
+    const page = (await said<Listing[]>(api, "GET", "")).find((p) => p.tiles.some((t) => t.kind === "turns"))!;
+    const turns = page.tiles.find((t) => t.kind === "turns")!;
+    expect(turns.told).toBe(true);
+    const quiet = await said<Listing>(api, "PUT", `/${page.id}/tiles/${turns.id}/turn-notices`, { on: false });
+    expect(quiet.tiles.find((t) => t.id === turns.id)!.told).toBe(false);
+
+    const all = await said<People>(api, "GET", `/${page.id}/people`);
+    expect(all.page.length).toBeGreaterThan(0);
+    expect(all.spaces[0]!.people.length).toBeGreaterThan(1);
+    const some = await said<People>(api, "GET", `/${page.id}/people?q=nora`);
+    expect(some.spaces[0]!.people).toHaveLength(1);
+  });
+
   it("puts a page back as it was, and forth again", async () => {
     const api = make();
     type Version = { id: string; by_agent: boolean; going_back: boolean; change: Record<string, unknown> };

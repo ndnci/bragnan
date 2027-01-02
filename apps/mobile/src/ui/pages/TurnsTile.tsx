@@ -4,12 +4,11 @@ import { StyleSheet, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import { addDays, utc } from "@bragnan/client/calendar";
 import { localDay } from "@bragnan/client/health";
-import { ITEM_WORDS, linesOf, type TileConfig, type TileItem } from "@bragnan/client/pages";
+import { type TileConfig, type TileItem } from "@bragnan/client/pages";
 import {
   DUTY_WORDS,
   keyOf,
   MOST_EACH,
-  MOST_PEOPLE,
   RHYTHMS,
   rhythmOf,
   turnInForm,
@@ -18,14 +17,15 @@ import {
   type Turn,
   type TurnNow,
 } from "@bragnan/client/turns";
-import { mayChange, useChangeItem, useSaveTile, type Page, type PageTile } from "@/pages";
-import { Button, Field, Label, Note, Notice } from "../kit";
+import { mayChange, useChangeItem, useSaveTile, useTellTurns, type Page, type PageTile } from "@/pages";
+import { Button, Field, Label, Note } from "../kit";
 import { Pick, PickDate, PickList } from "../Pick";
 import { Sheet } from "../Sheet";
 import { mix, useTheme } from "../theme";
 import { Text } from "../Text";
 import type { Part } from "./fields";
 import { Failed } from "./parts";
+import { PeopleField } from "./PeopleField";
 import { useTick } from "./small";
 
 /** Who may change the page says that it is done, passes or exchanges. */
@@ -118,6 +118,7 @@ export function TurnsTile({
           />
         </View>
       )}
+      {tile.told != null && <Told page={page} tile={tile} told={tile.told} />}
       <Sheet open={swaps} title={t("turns.with")} close={tc("cancel")} onClose={() => setSwaps(false)}>
         <Note>{t("turnInfo.swap")}</Note>
         <PickList
@@ -130,6 +131,29 @@ export function TurnsTile({
           }}
         />
       </Sheet>
+    </View>
+  );
+}
+
+/** Whoever takes part under their account is told of their turns, until they say otherwise, and again when they want. */
+function Told({ page, tile, told }: { page: Page; tile: PageTile; told: boolean }) {
+  const t = useTranslations("shared.pages");
+  const tell = useTellTurns(page.id);
+  return (
+    <View style={styles.told}>
+      <View style={styles.said}>
+        <Note>{t(told ? "turns.told" : "turns.untold")}</Note>
+      </View>
+      <Button
+        small
+        kind="plain"
+        icon={told ? "bellOff" : "bell"}
+        disabled={tell.isPending}
+        label={t(told ? "turns.quiet" : "turns.tell")}
+        accessibilityHint={t(told ? "turnInfo.quiet" : "turnInfo.tell")}
+        onPress={() => tell.mutate({ tile: tile.id, on: !told })}
+      />
+      {tell.isError && <Failed error={tell.error} />}
     </View>
   );
 }
@@ -196,13 +220,11 @@ function Whose({
 }
 
 /** What there is to do, who does it in which order, how the turn goes on, and whose it is now. */
-export function TurnFields({ config, onChange }: Part) {
+export function TurnFields({ page, config, onChange }: Part & { page: Page }) {
   const t = useTranslations("shared.pages.turns");
-  const tl = useTranslations("shared.pages.lines");
   const [today] = useState(() => localDay(new Date()));
   // As it was when the form was opened: until somebody says whose turn it is, it stays that of the same person.
   const [was] = useState(config);
-  const [text, setText] = useState((config.items ?? []).map((i) => i.text).join("\n"));
   const [each, setEach] = useState(String(config.each ?? 1));
   const people = config.items ?? [];
   const every = rhythmOf(config);
@@ -218,18 +240,7 @@ export function TurnFields({ config, onChange }: Part) {
         value={config.text ?? ""}
         onChangeText={(duty) => onChange({ ...config, text: duty })}
       />
-      <Field
-        multiline
-        label={t("people")}
-        value={text}
-        onChangeText={(now) => {
-          setText(now);
-          onChange({ ...config, items: linesOf(now, was.items) });
-        }}
-      />
-      <Note>{t("peopleAbout")}</Note>
-      {people.length > MOST_PEOPLE && <Notice>{tl("many", { max: MOST_PEOPLE })}</Notice>}
-      {people.some((p) => p.text.length > ITEM_WORDS) && <Notice>{tl("long", { max: ITEM_WORDS })}</Notice>}
+      <PeopleField page={page.id} was={was} config={config} onChange={onChange} />
       <Pick
         titled
         label={t("rhythm")}
@@ -286,5 +297,6 @@ const styles = StyleSheet.create({
   when: { fontSize: 13, lineHeight: 19, fontVariant: ["tabular-nums"] },
   ways: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   did: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 4 },
+  told: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 4 },
   field: { gap: 6 },
 });

@@ -11,6 +11,8 @@
   "birthday_today": "{name} bu gün ad günüdür",
   "birthday_soon": "{name} bir həftə sonra ad günüdür",
   "birthday_age": "{name} {age} yaşında olur.",
+  "turn_yours": "Sizin növbəniz: {duty}",
+  "turn_yours_after": "{page}. Sizdən sonra: {name}.",
   "test_title": "Test bildirişi",
   "test_body": "Bildirişlər sizə burada çatır.",
   "outgoing_title": "Bragnan e-poçt göndərə bilər",

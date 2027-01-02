@@ -2330,7 +2330,8 @@
       "value_needed": "Başka veriler bundan hesaplanıyor. Önce onun formülünü değiştirin.",
       "not_in_space": "Bu dosya kendi alanınızda. Önce onu paylaşılan alana koyun: herkes okuyacaktır.",
       "in_a_space": "Bu konuşmayı paylaşılan bir alandaki herkes okur. Orada devam edin.",
-      "after_brief": "Sabah özetinizden sonra yanıt verdiği için özet onu içeremez. Önce özeti daha geç bir saate ayarlayın."
+      "after_brief": "Sabah özetinizden sonra yanıt verdiği için özet onu içeremez. Önce özeti daha geç bir saate ayarlayın.",
+      "several": "Birkaç kişi bu isme sahip: listeden birini seçin."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
     "demo": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
@@ -5044,6 +5045,9 @@
       "space": {
         "answered": "Paylaşılan bir alanda yanıt",
         "invited": "Paylaşılan bir alana davet"
+      },
+      "turn": {
+        "yours": "Sıra sizde"
       }
     },
     "allRead": "Her şeyi okudunuz.",
@@ -14257,7 +14261,7 @@
       "copy_data": "APIs bölümünde bağladığınız bir hizmetin tüm listesini, örneğin bir Notion veritabanını veya bir Airtable tablosunu, tablolarınızdan birine kopyalar. Başlamadan önce ilk sayfayı okur, ardından bu sunucu arka planda, hizmet için yeterince yavaş bir şekilde devam eder. Bir hatadan sonra son satırdan devam eder ve hiçbir satır iki kez eklenmez. Bu tek bir kopyadır: hizmetteki sonraki değişiklikler gelmez. Hizmette hiçbir şey yazılmaz veya silinmez ve anahtarınız başka hiçbir yere gitmez. Paylaşılan bir alanda diğerleri satırları görür.",
       "list_data_copies": "Kendi kopyalarınızın listesini okur: hangi hizmetten, hangi tabloya, kaç satır, neyi bekliyor ve ne saklanamadı. Hiçbir şeyi değiştirmez.",
       "list_pages": "Sayfalarınızın adlarını ve bir sayfa için her widget'ın ne gösterdiğini okur: türünü, başlığını, bir notun veya sabitlenmiş bir yanıtın ilk kelimelerini. Hiçbir şeyi değiştirmez ve asla başkasının sayfalarını görmez.",
-      "change_page": "İstediğinizde bir sayfa oluşturur, ona başka bir ad, simge veya renk verir, arkasına kendi resimlerinizden birini veya hazır bir fotoğrafı koyar ya da kaldırır ve widget'larını ekler, değiştirir veya kaldırır. Sayfayı başkaları gördüğünde önce size sorulur. Sayfanın önceki hali {$pageVersionDays} gün boyunca Geçmişinde kalır ve siz veya Bragnan onu geri getirebilirsiniz. Bir sayfayı silmek, her seferinde sizden onay isteyen başka bir işlemdir. Orada kendinizin açamayacağı hiçbir şeyi gösteremez.",
+      "change_page": "İstediğinizde bir sayfa oluşturur, ona başka bir ad, simge veya renk verir, arkasına kendi resimlerinizden birini ya da hazır bir fotoğrafı koyar veya kaldırır, ayrıca bileşenlerini ekler, değiştirir veya kaldırır. Başkaları sayfayı gördüğünde ya da bir bileşen burada hesabı olan kişilere sıra verdiğinde ve onlara bildirildiğinde, önce size sorulur. Sayfanın önceki hali {$pageVersionDays} gün boyunca Geçmiş'inde kalır ve siz veya Bragnan onu geri getirebilir. Bir sayfayı silmek başka bir işlemdir ve her seferinde size sorulur. Sizin açamayacağınız hiçbir şeyi orada gösteremez.",
       "change_page_data": "Sayfalarınızın widget'larının paylaştığı verileri, örneğin misafir sayısı, bir tarih, bir şehir veya bir tablodan hesaplanan bir toplamı, istediğinizde oluşturur, değiştirir veya siler. Ayrıca, bağladığınız bir API'de, anahtarınızla, onu gösteren bir sayfa açıkken bir kez okuma yapabilir: API okunmadan önce sorulmasını seçtiyseniz, Şimdi okuyun düğmesine basana kadar bekler. Onu kullanan her widget, tüm sayfalarınızda bunu izler. Başkaları bu sayfalardan birini gördüğünde, önce size sorulur. Sildiği veriler kalıcı olarak gider. Biri sizinle bir sayfa paylaştığında, yalnızca o sayfayı değiştirebiliyorsanız verinin değerini değiştirir.",
       "list_spaces": "Paylaşılan alanlarınızın adlarını, e-posta adresleri ve rolleriyle birlikte içlerinde kimlerin olduğunu ve yanıt bekleyen davetleri okur. Hiçbir şeyi değiştirmez.",
       "change_space": "İçinde yalnızca sizin olduğunuz bir paylaşılan alan oluşturur veya yönettiğiniz bir alana yeni bir ad verir. Bir alandaki herkes adını görür; bu nedenle yeni bir ad, tıpkı Bragnan'ın harekete geçmeden önce sorduğu gibi, önce size sorar. Bir alanı asla silmez: bunu onun ekranından siz yaparsınız.",
@@ -17999,7 +18003,9 @@
       "rework": "Bu sayfada neyin değişmesi gerektiğini kendi kelimelerinizle söyleyin. Bragnan isteği hazırlar ve siz gönderene kadar hiçbir şey değişmez.",
       "pictureNext": "Sayfanın arkasındakine geçer: ücretsiz bir fotoğraf ya da kendi resminiz. Daha sonra sayfanın ayarlarından da seçilebilir.",
       "writeNow": "Bragnan hemen yeni bir metin yazar. Bu, bu bileşenin bir ayda ne kadar tutabileceğine sayılır; sonraki zamanlar aynı kalır.",
-      "writeAgain": "Bragnan bu metni bir sonraki zamanından itibaren, aylık sınırı dahilinde yeniden yazar."
+      "writeAgain": "Bragnan bu metni bir sonraki zamanından itibaren, aylık sınırı dahilinde yeniden yazar.",
+      "turnQuiet": "Bragnan bu bileşende sıranız geldiğinde artık size haber vermez. Yine de katılırsınız ve diğerleri için hiçbir şey değişmez.",
+      "turnTell": "Bragnan sıranız geldiğinde, bildirimlerinizin size ulaştığı yerde size haber verir."
     },
     "tryWebhook": "Otomasyonu, hizmet yeni çağırmış gibi başlatır. Yaptığı şey gerçektir: bir mesaj gönderilir, bir isteğin bir bedeli vardır.",
     "letSignIn": "Bu beklemeyi sonlandırır: bir sonraki deneme hemen kabul edilir. Sayım sıfırdan yeniden başlar.",
@@ -19222,7 +19228,7 @@
       "duty": "Yapılacak şey",
       "dutyHint": "Çöpü dışarı çıkarmak",
       "people": "Sırayla kimler yapar",
-      "peopleAbout": "Her satıra bir isim, sıralarına göre. En az iki tane.",
+      "peopleAbout": "Her satıra bir isim, sırasıyla. Burada hesabı olan birini seçmek için @ yazın: Bragnan sırası geldiğinde onlara haber verir. Grup olmadan en az iki kişi.",
       "rhythm": "Sıra kendisinden sonrakine geçer",
       "rhythms": {
         "day": "Birkaç gün sonra",
@@ -19249,7 +19255,22 @@
       "didDone": "{name} tarafından yapıldı.",
       "didSkip": "{name} bu sırayı atlıyor.",
       "didSwap": "{name}, {other} ile yer değiştirdi.",
-      "undo": "Geri al"
+      "undo": "Geri al",
+      "groups": "Tüm gruplar",
+      "groupsAbout": "Sonradan katılan da katılır, ayrılan artık katılmaz. Bu sayfayı açabilen herkes isimlerini görür.",
+      "noGroup": "Yok: yalnızca aşağıdaki isimler",
+      "everyonePage": "Bu sayfayı açabilen herkes",
+      "everyoneSpace": "{space} içindeki herkes",
+      "brought": "Bu gruplar aracılığıyla katılırlar: {names}.",
+      "ofPage": "Bu sayfada",
+      "choose": "Sıra alabilecek kişiler",
+      "searching": "Aranıyor",
+      "noneFound": "Burada bu isimde kimse yok. @ olmadan herhangi birinin adını yazabilirsiniz.",
+      "nobody": "{name}: listeden birini seçin ya da adı @ olmadan yazın.",
+      "told": "Bragnan sıranız geldiğinde size haber verir.",
+      "untold": "Bragnan sıranız geldiğinde size haber vermez.",
+      "quiet": "Bana haber vermeyi durdur",
+      "tell": "Bana haber ver"
     },
     "buttons": {
       "title": "Düğmeler",

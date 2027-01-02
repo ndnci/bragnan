@@ -1,5 +1,5 @@
 /** Pages people arrange (ADR-0260): the same as on the web, one tile under the other. */
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { LIVE_REREAD_MS } from "@bragnan/client/changes";
 import type { Place } from "@bragnan/client/grid";
 import { ticked } from "@bragnan/client/habits";
@@ -112,6 +112,32 @@ export const useChangeItem = (page: string) =>
       }),
     ),
   );
+
+/** The caller wants to be told of their turns of a widget (ADR-0308), or no longer. */
+export const useTellTurns = (page: string) =>
+  usePageChange((api, { tile, on }: { tile: string; on: boolean }) =>
+    unwrap(
+      api.PUT("/api/v1/pages/{id}/tiles/{tile_id}/turn-notices", {
+        params: { path: { id: page, tile_id: tile } },
+        body: { on },
+      }),
+    ),
+  );
+
+/** Whom a widget of turns can name: those of the page, and those of each shared space, by what their name holds. */
+export function usePagePeople(page: string, q = "", enabled = true) {
+  const api = useApi();
+  const { instance } = useApp();
+  return useQuery({
+    queryKey: ["pages", instance?.id, page, "people", q],
+    enabled,
+    placeholderData: keepPreviousData,
+    queryFn: () =>
+      unwrap(
+        api.GET("/api/v1/pages/{id}/people", { params: { path: { id: page }, query: { q: q || undefined } } }),
+      ),
+  });
+}
 
 /** The days the caller did the habits of a widget (ADR-0304): nobody else's are ever read. */
 export function usePageHabits(page: string, tile: string) {

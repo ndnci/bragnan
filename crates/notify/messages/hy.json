@@ -11,6 +11,8 @@
   "birthday_today": "{name}-ի ծննդյան օրն այսօր է",
   "birthday_soon": "{name}-ի ծննդյան օրը մեկ շաբաթից է",
   "birthday_age": "{name}-ը դառնում է {age} տարեկան։",
+  "turn_yours": "Ձեր հերթն է՝ {duty}։",
+  "turn_yours_after": "{page}։ Ձեզնից հետո՝ {name}։",
   "test_title": "Թեստային ծանուցում",
   "test_body": "Ծանուցումները հասնում են ձեզ այստեղ։",
   "outgoing_title": "Bragnan-ը կարող է նամակ ուղարկել",

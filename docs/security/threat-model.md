@@ -403,6 +403,8 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   screen, and each command is in the audit log.
 - A text that Bragnan keeps up to date on a page (ADR-0307) is an automation: each run has the permissions of a run without its person, and the last text is never given to the next one as an instruction. Its owner alone reads it, which the server
   decides, because it may come from their mail or their files. It cannot spend without end: the server refuses one without a cap for the month, its rhythm is a short list, and it stops when nobody looks at it or when it keeps failing.
+- The accounts that take turns on a page (ADR-0308) are offered by the database: those who can open the page, and those of the shared spaces that the person and the owner of the page are both in, by name, never by address, and only to who may change the page. Who can open the page reads the names of
+  those who take part, which the form says. A message goes only to who takes part, once for each turn, with the words of the widget as plain text; each person turns it off alone. The assistant asks before it names an account.
 - A link to an answer (ADR-0158) opens a copy made when it was, never the account: no id, no file, nothing an API of
   the person says. Its token is after the `#` of the address, stored as a hash, and works for 90 days at most. The assistant cannot
   make one, and a private conversation has none.

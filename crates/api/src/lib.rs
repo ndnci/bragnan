@@ -951,6 +951,11 @@ pub fn router(state: AppState) -> Router {
             axum::routing::patch(routes::pages::change_item),
         )
         .route("/pages/{id}/tiles/{tile_id}/habits", get(routes::pages::habits))
+        .route("/pages/{id}/people", get(routes::pages::people))
+        .route(
+            "/pages/{id}/tiles/{tile_id}/turn-notices",
+            axum::routing::put(routes::pages::turn_notices),
+        )
         .route("/pages/{id}/places", axum::routing::put(routes::pages::arrange))
         .route("/pages/{id}/versions", get(routes::pages::versions))
         .route(

@@ -1,16 +1,15 @@
 "use client";
 
-import { Button, Menu, NumberInput, Textarea, TextInput } from "@mantine/core";
-import { IconArrowsExchange, IconCheck, IconPlayerSkipForward } from "@tabler/icons-react";
+import { Button, Menu, NumberInput, TextInput } from "@mantine/core";
+import { IconArrowsExchange, IconBell, IconBellOff, IconCheck, IconPlayerSkipForward } from "@tabler/icons-react";
 import { useFormatter, useNow, useTranslations } from "next-intl";
 import { useState } from "react";
 import { addDays, utc } from "@bragnan/client/calendar";
-import { ITEM_WORDS, linesOf, type TileConfig, type TileItem } from "@bragnan/client/pages";
+import { type TileConfig, type TileItem } from "@bragnan/client/pages";
 import {
   DUTY_WORDS,
   keyOf,
   MOST_EACH,
-  MOST_PEOPLE,
   RHYTHMS,
   rhythmOf,
   turnInForm,
@@ -22,6 +21,7 @@ import {
 import {
   mayChange,
   useChangeItem,
+  useTellTurns,
   useUpdateTile,
   type ItemChange,
   type Page,
@@ -32,6 +32,7 @@ import { DateField } from "../DateField";
 import { Explained } from "../Explain";
 import { useNotify } from "../panels/ui";
 import { Select } from "../Select";
+import { PeopleField } from "./PeopleField";
 
 /** Whose turn it is to do something, and who comes after. Who may change the page says that it is done, passes or exchanges. */
 export function TurnsTile({ page, tile, config }: { page: Page; tile: PageTile; config: TileConfig }) {
@@ -137,6 +138,35 @@ export function TurnsTile({ page, tile, config }: { page: Page; tile: PageTile; 
           </p>
         </div>
       )}
+      {tile.told != null && <Told page={page} tile={tile} told={tile.told} alone={!mayChange(page)} />}
+    </div>
+  );
+}
+
+/** Whoever takes part under their account is told of their turns, until they say otherwise, and again when they want. */
+function Told({ page, tile, told, alone }: { page: Page; tile: PageTile; told: boolean; alone: boolean }) {
+  const t = useTranslations("pages.turns");
+  const tips = useTranslations("tips.pages");
+  const tell = useTellTurns(page.id);
+  const notify = useNotify();
+  const Icon = told ? IconBell : IconBellOff;
+  return (
+    <div className={`flex items-center justify-between gap-2 text-xs text-muted ${alone ? "mt-auto" : ""}`}>
+      <span className="inline-flex min-w-0 items-center gap-1.5">
+        <Icon size={14} className="shrink-0" aria-hidden="true" />
+        {t(told ? "told" : "untold")}
+      </span>
+      <Explained info={tips(told ? "turnQuiet" : "turnTell")}>
+        <Button
+          size="compact-xs"
+          variant="subtle"
+          className="shrink-0"
+          loading={tell.isPending}
+          onClick={() => tell.mutate({ tile: tile.id, on: !told }, { onError: notify.error })}
+        >
+          {t(told ? "quiet" : "tell")}
+        </Button>
+      </Explained>
     </div>
   );
 }
@@ -196,32 +226,26 @@ function Whose({ now, config, today }: { now: TurnNow; config: TileConfig; today
 
 /** What there is to do, who does it in which order, how the turn goes on, and whose it is now. */
 export function TurnFields({
+  page,
   config,
   errors,
   onChange,
 }: {
+  page: Page;
   config: TileConfig;
   errors: Record<string, string>;
   onChange: (config: TileConfig) => void;
 }) {
   const t = useTranslations("pages.turns");
-  const tl = useTranslations("pages.lines");
   const tz = useTimeZone();
   const today = zonedParts(useNow(), tz).date;
   // As it was when the form was opened: until somebody says whose turn it is, it stays that of the same person.
   const [was] = useState(config);
-  const [text, setText] = useState((config.items ?? []).map((i) => i.text).join("\n"));
   const people = config.items ?? [];
   const every = rhythmOf(config);
   const { who, since } = turnInForm(config, was, today);
   const say = (said: Partial<Turn>) =>
     onChange({ ...config, turn: { from: since, ...(who && { first: keyOf(who) }), ...said } });
-  const wrong =
-    people.length > MOST_PEOPLE
-      ? tl("many", { max: MOST_PEOPLE })
-      : people.some((p) => p.text.length > ITEM_WORDS)
-        ? tl("long", { max: ITEM_WORDS })
-        : errors.items;
   return (
     <>
       <TextInput
@@ -233,19 +257,7 @@ export function TurnFields({
         error={errors.text}
         onChange={(e) => onChange({ ...config, text: e.currentTarget.value })}
       />
-      <Textarea
-        label={t("people")}
-        description={t("peopleAbout")}
-        autosize
-        minRows={3}
-        maxRows={12}
-        value={text}
-        error={wrong}
-        onChange={(e) => {
-          setText(e.currentTarget.value);
-          onChange({ ...config, items: linesOf(e.currentTarget.value, was.items) });
-        }}
-      />
+      <PeopleField page={page.id} config={config} was={was} errors={errors} onChange={onChange} />
       <div className="flex flex-wrap items-start gap-3">
         <Select
           className="min-w-44 flex-1"

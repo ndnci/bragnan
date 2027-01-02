@@ -11,6 +11,8 @@
   "birthday_today": "{name} 的生日是今天",
   "birthday_soon": "{name} 的生日在一周后",
   "birthday_age": "{name} 满 {age} 岁了。",
+  "turn_yours": "轮到您了：{duty}",
+  "turn_yours_after": "{page}。您之后是：{name}。",
   "test_title": "测试通知",
   "test_body": "通知会在此处送达您。",
   "outgoing_title": "Bragnan 可以发送邮件",

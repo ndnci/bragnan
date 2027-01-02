@@ -11,6 +11,8 @@
   "birthday_today": "{name} is vandaag jarig",
   "birthday_soon": "{name} is over een week jarig",
   "birthday_age": "{name} wordt {age}.",
+  "turn_yours": "Jouw beurt: {duty}",
+  "turn_yours_after": "{page}. Na jou: {name}.",
   "test_title": "Testmelding",
   "test_body": "Meldingen bereiken je hier.",
   "outgoing_title": "Bragnan kan e-mail verzenden",

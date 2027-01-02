@@ -533,6 +533,20 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
                     });
                 }
             }
+            // Everyone who can open the page, or everyone in a shared space (ADR-0308).
+            "group" => {
+                let value = value.trim();
+                let id = if value == "page" {
+                    value.to_owned()
+                } else {
+                    let all = crate::spaces::shared(client).await?;
+                    text(pick(&all, value, "id", "name")?, "id").to_owned()
+                };
+                let all = config.entry("with").or_insert_with(|| json!([]));
+                if let Some(all) = all.as_array_mut() {
+                    all.push(json!(id));
+                }
+            }
             // How turns go on.
             "every" => {
                 config.insert("every".into(), json!(value.trim()));
@@ -706,6 +720,25 @@ pub async fn turn(
 ) -> Result<()> {
     let page = one(client, said).await?;
     let tile = pick(rows(&page["tiles"]), tile, "id", "title")?;
+    // Whether they are told of their own turns: it changes nothing for the others.
+    if let Some(on) = match act {
+        "tell" => Some(true),
+        "quiet" => Some(false),
+        _ => None,
+    } {
+        ensure!(tile["told"].is_boolean(), "you do not take turns in this widget");
+        let path = format!("{}/tiles/{}/turn-notices", at(text(&page, "id")), part(text(tile, "id")));
+        let now = client.call(Method::PUT, &path, Some(&json!({ "on": on }))).await?;
+        out.done(
+            &now,
+            if on {
+                "You are told when it is your turn"
+            } else {
+                "You are no longer told when it is your turn"
+            },
+        );
+        return Ok(());
+    }
     let mut body = json!({ "turn": act, "day": today() });
     if let Some(who) = with {
         body["with"] = pick(rows(&tile["config"]["items"]), who, "id", "text")?["id"].clone();

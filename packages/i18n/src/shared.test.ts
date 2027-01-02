@@ -440,6 +440,8 @@ function shared() {
                 skip: web.tips.pages.turnSkip,
                 swap: web.tips.pages.turnSwap,
                 undo: web.tips.pages.turnUndo,
+                quiet: web.tips.pages.turnQuiet,
+                tell: web.tips.pages.turnTell,
               },
               writtenInfo: {
                 again: web.tips.pages.writeAgain,

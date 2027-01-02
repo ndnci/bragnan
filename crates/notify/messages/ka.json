@@ -11,6 +11,8 @@
   "birthday_today": "{name}-ის დაბადების დღე დღეს არის",
   "birthday_soon": "{name}-ის დაბადების დღე ერთ კვირაშია",
   "birthday_age": "{name} {age} წლის ხდება.",
+  "turn_yours": "თქვენი ჯერია: {duty}",
+  "turn_yours_after": "{page}. თქვენს შემდეგ: {name}.",
   "test_title": "ტესტური შეტყობინება",
   "test_body": "შეტყობინებები თქვენამდე აქ მოდის.",
   "outgoing_title": "Bragnan-ს შეუძლია ელ.ფოსტის გაგზავნა",

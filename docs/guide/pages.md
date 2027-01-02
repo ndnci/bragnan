@@ -142,7 +142,7 @@ On a page you share, everyone ticks their own days. **Nobody sees yours**, not e
 
 ### Whose turn it is
 
-The bins, the plants, the notes of the weekly meeting: write what there is to do and who takes turns, one name per line. They are names, not accounts: anyone can be in it. The turn goes to the next person after some days, weeks or months, or once
+The bins, the plants, the notes of the weekly meeting: write what there is to do and who takes turns, one name per line. Anyone can be in it, with an account or without. The turn goes to the next person after some days, weeks or months, or once
 you press **Done**. Under **Whose turn it is now** and **Since**, you say where the order begins.
 
 - **Skip**: the next person takes this turn, and the order goes on from them.
@@ -150,6 +150,17 @@ you press **Done**. Under **Whose turn it is now** and **Since**, you say where 
 - **Undo**, under the buttons, puts everything back as it was before your press.
 
 Those who may change the page press these buttons; the others see whose turn it is. You can also ask Bragnan: "whose turn is it to water the plants?", "Nora swaps with Elias".
+
+#### Who takes part
+
+- **Names**, one per line: a child, a neighbour, a team.
+- **People who have an account here**: type `@` and choose them in the list, which shows those who can open the page, then those of your shared spaces. Bragnan tells them when it is their turn.
+- **Whole groups**: everyone who can open this page, or everyone in a shared space. Whoever joins later takes part too, after the others, and whoever leaves no longer does. The turn stays with the same person. The names you wrote come first.
+
+Everyone who can open the page sees these names. At most 50 people take part in one widget.
+
+When your turn begins, Bragnan tells you in the morning, or at once when somebody skips or swaps and it becomes yours. Under the widget, **Stop telling me** turns that off for this widget, and **Tell me** turns it on again. For all of them, choose where **Your turn** reaches you
+in **My Bragnan → Notifications**.
 
 ### On this day
 

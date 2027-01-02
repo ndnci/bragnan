@@ -30,6 +30,10 @@ pub struct Texts {
     pub birthday_soon: &'static str,
     /// `{name}`, `{age}`
     pub birthday_age: &'static str,
+    /// Whose turn it is on a page (ADR-0308): `{duty}`
+    pub turn_yours: &'static str,
+    /// `{page}`, `{name}`
+    pub turn_yours_after: &'static str,
     pub test_title: &'static str,
     pub test_body: &'static str,
     /// The test email of Administration, Outgoing email.

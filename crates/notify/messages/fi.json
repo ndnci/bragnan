@@ -11,6 +11,8 @@
   "birthday_today": "{name}:n syntymäpäivä on tänään",
   "birthday_soon": "{name}:n syntymäpäivä on viikon päästä",
   "birthday_age": "{name} täyttää {age} vuotta.",
+  "turn_yours": "Sinun vuorosi: {duty}",
+  "turn_yours_after": "{page}. Sinun jälkeesi: {name}.",
   "test_title": "Testi-ilmoitus",
   "test_body": "Ilmoitukset tavoittavat sinut tänne.",
   "outgoing_title": "Bragnan voi lähettää sähköpostia",

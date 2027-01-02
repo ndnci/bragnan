@@ -2330,7 +2330,8 @@
       "value_needed": "Muut tiedot lasketaan tästä. Muuta ensin sen kaavaa.",
       "not_in_space": "Tämä tiedosto on omassa tilassasi. Laita se ensin jaettuun tilaan: kaikki lukevat sen.",
       "in_a_space": "Kaikki jaetussa tilassa olevat lukevat tämän keskustelun. Jatka sitä siellä.",
-      "after_brief": "Se vastaa aamukatsauksesi jälkeen, joten katsaus ei voi kertoa sitä. Siirrä ensin katsaus myöhemmäksi."
+      "after_brief": "Se vastaa aamukatsauksesi jälkeen, joten katsaus ei voi kertoa sitä. Siirrä ensin katsaus myöhemmäksi.",
+      "several": "Usealla ihmisellä on tämä nimi: valitse yksi listasta."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -5044,6 +5045,9 @@
       "space": {
         "answered": "Vastaus jaetussa tilassa",
         "invited": "Kutsu jaettuun tilaan"
+      },
+      "turn": {
+        "yours": "Sinun vuorosi"
       }
     },
     "allRead": "Olet lukenut kaiken.",
@@ -14257,7 +14261,7 @@
       "copy_data": "Kopioi kokonaisen listan palvelusta, jonka yhdistit API-asetuksissa, kuten Notion-tietokannan tai Airtable-taulukon, yhteen taulukoistasi. Se lukee ensimmäisen sivun ennen aloittamista, minkä jälkeen tämä palvelin jatkaa taustalla riittävän hitaasti palvelun tahdissa. Virheen jälkeen se jatkaa viimeisestä rivistä, eikä mitään riviä lisätä kahdesti. Kyseessä on yksi kopio: palvelun myöhemmät muutokset eivät tule. Palveluun ei kirjoiteta eikä siitä poisteta mitään, eikä avaintasi viedä muualle. Jaetussa tilassa muut näkevät rivit.",
       "list_data_copies": "Lukee omien kopioidesi listan: mistä palvelusta, mihin taulukkoon, kuinka monta riviä, mitä se odottaa ja mitä ei voitu säilyttää. Se ei muuta mitään.",
       "list_pages": "Lukee sivujesi nimet ja yhdeltä sivulta, mitä kukin widget näyttää: tyyppinsä, otsikkonsa, muistiinpanon tai kiinnitetyn vastauksen ensimmäiset sanat. Se ei muuta mitään eikä koskaan näe toisten sivuja.",
-      "change_page": "Tekee sivun, antaa sille toisen nimen, symbolin tai värin, laittaa yhden kuvistasi tai valmiin kuvan sen taustalle tai poistaa sen, ja lisää, muuttaa tai poistaa sen widgetit, kun pyydät sitä. Kun muut näkevät sivun, sinulta kysytään ensin. Se, mitä sivu oli aiemmin, säilyy sen historiassa {$pageVersionDays} päivää, ja sinä tai Bragnan voit palauttaa sen. Sivun poistaminen on toinen toiminto, joka kysyy sinulta joka kerta. Se ei voi näyttää siellä mitään, mitä et voisi itse avata.",
+      "change_page": "Tekee sivun, antaa sille toisen nimen, symbolin tai värin, laittaa yhden kuvistasi tai valmiin kuvan sen taustalle tai poistaa sen, ja lisää, muuttaa tai poistaa sen widgetit, kun pyydät sitä. Kun muut näkevät sivun tai kun widget antaa vuoroja ihmisille, joilla on täällä tili ja joille niistä kerrotaan, sinulta kysytään ensin. Se, millainen sivu oli aiemmin, säilyy sen historiassa {$pageVersionDays} päivää, ja sinä tai Bragnan voitte palauttaa sen. Sivun poistaminen on toinen toiminto, josta kysytään sinulta joka kerta. Se ei voi näyttää siellä mitään, mitä et voisi itse avata.",
       "change_page_data": "Tekee, muuttaa tai poistaa sivujesi widgettien jakamia tietoja, kuten vieraiden määrän, päivämäärän, kaupungin tai taulukosta lasketun summan, kun pyydät sitä. Se voi myös lukea yhden kerran yhdistämästäsi API:sta omalla avaimellasi, kun sinulla on avoinna sivu, joka näyttää sen: jos valitsit, että sinulta kysytään ennen kuin API luetaan, se odottaa, kunnes painat Lue nyt. Jokainen widget, joka käyttää sitä, seuraa mukana kaikilla sivuillasi. Kun muut näkevät yhden näistä sivuista, sinulta kysytään ensin. Sen poistamat tiedot ovat lopullisesti poissa. Sivulla, jonka joku jakaa kanssasi, se muuttaa vain tietojen arvoa, kun sinulla on oikeus muuttaa kyseistä sivua.",
       "list_spaces": "Lukee jaettujen tilojesi nimet, ketkä niissä ovat sähköpostiosoitteineen ja rooleineen sekä vastausta odottavat kutsut. Se ei muuta mitään.",
       "change_space": "Luo jaetun tilan, jossa olet yksin, tai antaa uuden nimen tilalle, jota hallitset. Kaikki tilassa olevat näkevät sen nimen, joten uusi nimi kysyy sinulta ensin, kuten Bragnan kysyy ennen kuin se toimii. Se ei koskaan poista tilaa: teet sen sen näytöllä.",
@@ -17999,7 +18003,9 @@
       "rework": "Kerro omin sanoin, mitä tällä sivulla pitäisi muuttaa. Bragnan valmistelee pyynnön, eikä mikään muutu ennen kuin lähetät sen.",
       "pictureNext": "Siirtyy sivun taustalla olevaan: ilmaiseen kuvaan tai omaan kuvaasi. Sen voi valita myös myöhemmin sivun asetuksista.",
       "writeNow": "Bragnan kirjoittaa uuden tekstin heti. Se lasketaan siihen, mitä tämä widget saa kuukaudessa maksaa; seuraavat kerrat pysyvät ennallaan.",
-      "writeAgain": "Bragnan kirjoittaa tämän tekstin uudelleen seuraavasta kerrastaan alkaen kuukauden rajan puitteissa."
+      "writeAgain": "Bragnan kirjoittaa tämän tekstin uudelleen seuraavasta kerrastaan alkaen kuukauden rajan puitteissa.",
+      "turnQuiet": "Bragnan ei enää kerro sinulle, kun vuorosi tulee tässä widgetissä. Osallistut edelleen, eikä mikään muutu muiden kohdalla.",
+      "turnTell": "Bragnan kertoo sinulle, kun vuorosi tulee, sinne minne ilmoituksesi tulevat."
     },
     "tryWebhook": "Käynnistää automaation ikään kuin palvelu olisi juuri kutsunut. Se, mitä se tekee, on todellista: viesti lähetetään, pyyntö maksaa hintansa.",
     "letSignIn": "Lopettaa tämän odotuksen: seuraava yritys hyväksytään heti. Laskenta alkaa uudelleen nollasta.",
@@ -19222,7 +19228,7 @@
       "duty": "Mitä on tehtävä",
       "dutyHint": "Vie roskat",
       "people": "Ketkä vuorottelevat",
-      "peopleAbout": "Yksi nimi per rivi, heidän järjestyksessään. Vähintään kaksi.",
+      "peopleAbout": "Yksi nimi per rivi, heidän järjestyksessään. Kirjoita @ valitaksesi jonkun, jolla on täällä tili: Bragnan kertoo heille, kun on heidän vuoronsa. Ilman ryhmää vähintään kaksi ihmistä.",
       "rhythm": "Vuoro siirtyy seuraavalle",
       "rhythms": {
         "day": "Joidenkin päivien jälkeen",
@@ -19249,7 +19255,22 @@
       "didDone": "Tehnyt: {name}.",
       "didSkip": "{name} ohittaa tämän vuoron.",
       "didSwap": "{name} vaihtoi paikkaa käyttäjän {other} kanssa.",
-      "undo": "Kumoa"
+      "undo": "Kumoa",
+      "groups": "Kokonaiset ryhmät",
+      "groupsAbout": "Jokainen, joka liittyy myöhemmin, osallistuu myös, eikä kukaan, joka lähtee, enää osallistu. Kaikki, jotka voivat avata tämän sivun, näkevät heidän nimensä.",
+      "noGroup": "Ei mitään: vain alla olevat nimet",
+      "everyonePage": "Kaikki, jotka voivat avata tämän sivun",
+      "everyoneSpace": "Kaikki tilassa {space}",
+      "brought": "He osallistuvat näiden ryhmien kautta: {names}.",
+      "ofPage": "Tällä sivulla",
+      "choose": "Ihmiset, jotka voivat ottaa vuoroja",
+      "searching": "Haetaan",
+      "noneFound": "Täällä ei ole ketään tuolla nimellä. Ilman @-merkkiä voit kirjoittaa kenen tahansa nimen.",
+      "nobody": "{name}: valitse joku listasta tai kirjoita nimi ilman @-merkkiä.",
+      "told": "Bragnan kertoo sinulle, kun on sinun vuorosi.",
+      "untold": "Bragnan ei kerro sinulle, kun on sinun vuorosi.",
+      "quiet": "Älä enää kerro minulle",
+      "tell": "Kerro minulle"
     },
     "buttons": {
       "title": "Painikkeet",

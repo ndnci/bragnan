@@ -11,6 +11,8 @@
   "birthday_today": "{name}の誕生日は今日です",
   "birthday_soon": "{name}の誕生日は1週間後です",
   "birthday_age": "{name}は{age}歳になります。",
+  "turn_yours": "あなたの番です：{duty}",
+  "turn_yours_after": "{page}。あなたの次は{name}さんです。",
   "test_title": "テスト通知",
   "test_body": "ここに通知が届きます。",
   "outgoing_title": "Bragnanはメールを送信できます",

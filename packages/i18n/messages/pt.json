@@ -2330,7 +2330,8 @@
       "value_needed": "Outros dados são calculados a partir deste. Altere primeiro a fórmula deles.",
       "not_in_space": "Este ficheiro está no seu próprio espaço. Coloque-o primeiro no espaço partilhado: todos poderão lê-lo.",
       "in_a_space": "Esta conversa é lida por todos num espaço partilhado. Continue-a lá.",
-      "after_brief": "Responde depois do seu resumo matinal, que por isso não a pode incluir. Ponha primeiro o resumo a uma hora mais tardia."
+      "after_brief": "Responde depois do seu resumo matinal, que por isso não a pode incluir. Ponha primeiro o resumo a uma hora mais tardia.",
+      "several": "Várias pessoas têm este nome: escolha uma na lista."
     },
     "payload_too_large": "Isto é maior do que o permitido.",
     "demo": "Não faz parte da demonstração: no seu próprio Bragnan, isto funciona."
@@ -5044,6 +5045,9 @@
       "space": {
         "answered": "Resposta num espaço partilhado",
         "invited": "Convite para um espaço partilhado"
+      },
+      "turn": {
+        "yours": "A sua vez"
       }
     },
     "allRead": "Leu tudo.",
@@ -14257,7 +14261,7 @@
       "copy_data": "Copia uma lista inteira de um serviço que ligou em APIs, como uma base de dados do Notion ou uma tabela do Airtable, para uma das suas tabelas. Lê a primeira página antes de começar; depois, este servidor continua em segundo plano, devagar o suficiente para o serviço. Após um erro, continua a partir da última linha e nenhuma linha é adicionada duas vezes. É uma única cópia: alterações posteriores no serviço não são trazidas. Nada é escrito ou eliminado no serviço, e a sua chave não vai para mais nenhum lugar. Num espaço partilhado, os outros veem as linhas.",
       "list_data_copies": "Lê a lista das suas próprias cópias: de qual serviço, para qual tabela, quantas linhas, o que ela espera e o que não pôde ser mantido. Não altera nada.",
       "list_pages": "Lê os nomes das suas páginas e, para uma delas, o que cada widget mostra: o seu tipo, o seu título, as primeiras palavras de uma nota ou de uma resposta fixada. Não altera nada e nunca vê as páginas de outra pessoa.",
-      "change_page": "Cria uma página, dá-lhe outro nome, símbolo ou cor, coloca por trás dela uma das suas imagens ou uma fotografia pronta ou retira-a, e adiciona, altera ou remove os seus widgets, quando o pedir. Quando outros veem a página, pergunta-se-lhe primeiro. O que a página era antes fica no seu Histórico durante {$pageVersionDays} dias, e o utilizador ou o Bragnan podem repô-la. Eliminar uma página é outra ação, que pergunta ao utilizador de cada vez. Não pode mostrar lá nada que o próprio utilizador não conseguisse abrir.",
+      "change_page": "Cria uma página, dá-lhe outro nome, símbolo ou cor, coloca por trás dela uma das suas imagens ou uma fotografia pronta ou retira-a, e adiciona, altera ou remove os seus widgets, quando o pedir. Quando outros veem a página, ou quando um widget dá a vez a pessoas que têm conta aqui, que são depois avisadas, é-lhe perguntado primeiro. O que a página era antes fica no seu Histórico durante {$pageVersionDays} dias, e pode repô-la, tal como o Bragnan. Eliminar uma página é outra ação, que lhe pergunta a cada vez. Não pode mostrar aí nada que não pudesse abrir por si.",
       "change_page_data": "Cria, altera ou elimina os dados que os widgets das suas páginas partilham, como um número de convidados, uma data, uma cidade ou um total calculado a partir de uma tabela, quando o pedir. Também pode fazer uma leitura numa API que ligou, com a sua chave, enquanto tiver uma página aberta que a mostre: se escolheu ser perguntado antes de uma API ser lida, aguarda até premir Ler agora. Todo o widget que a utiliza segue, em todas as suas páginas. Quando outros veem uma destas páginas, é perguntado primeiro. Os dados que elimina perdem-se para sempre. Numa página que alguém partilha consigo, só altera o valor dos dados, quando pode alterar essa página.",
       "list_spaces": "Lê os nomes dos seus espaços partilhados, quem está neles com o seu endereço de e-mail e função, e os convites que aguardam resposta. Não altera nada.",
       "change_space": "Cria um espaço partilhado só consigo, ou dá um novo nome a um espaço que administra. Todos num espaço veem o seu nome, por isso um novo nome pergunta-lhe primeiro, tal como Bragnan pergunta antes de agir. Nunca elimina um espaço: faz isso no ecrã do espaço.",
@@ -17999,7 +18003,9 @@
       "rework": "Diga com as suas próprias palavras o que deve mudar nesta página. O Bragnan prepara o pedido, e nada muda até que o envie.",
       "pictureNext": "Passa para o que está atrás da página: uma foto gratuita ou uma imagem sua. Também pode ser escolhida mais tarde, nas definições da página.",
       "writeNow": "Bragnan escreve um novo texto imediatamente. Isso conta no que este widget pode custar num mês; as próximas vezes permanecem como estão.",
-      "writeAgain": "Bragnan reescreve este texto a partir da próxima vez, dentro do limite mensal."
+      "writeAgain": "Bragnan reescreve este texto a partir da próxima vez, dentro do limite mensal.",
+      "turnQuiet": "O Bragnan já não o avisa quando chega a sua vez neste widget. Continua a participar, e nada muda para os outros.",
+      "turnTell": "O Bragnan avisa-o quando chega a sua vez, onde as suas notificações lhe chegam."
     },
     "tryWebhook": "Inicia a automação como se o serviço tivesse acabado de chamar. O que ela faz é real: uma mensagem é enviada, um pedido tem o seu custo.",
     "letSignIn": "Encerra esta espera: a próxima tentativa é aceita imediatamente. A contagem recomeça do zero.",
@@ -19222,7 +19228,7 @@
       "duty": "O que há para fazer",
       "dutyHint": "Levar o lixo para fora",
       "people": "Quem se reveza",
-      "peopleAbout": "Um nome por linha, na ordem deles. Pelo menos dois.",
+      "peopleAbout": "Um nome por linha, pela sua ordem. Escreva @ para escolher alguém que tem conta aqui: o Bragnan avisa essa pessoa quando chega a sua vez. Sem um grupo, pelo menos duas pessoas.",
       "rhythm": "A vez passa para o seguinte",
       "rhythms": {
         "day": "Depois de alguns dias",
@@ -19249,7 +19255,22 @@
       "didDone": "Feito por {name}.",
       "didSkip": "{name} salta esta vez.",
       "didSwap": "{name} trocou com {other}.",
-      "undo": "Desfazer"
+      "undo": "Desfazer",
+      "groups": "Grupos inteiros",
+      "groupsAbout": "Quem se juntar mais tarde também participa, e quem sair deixa de participar. Todos os que podem abrir esta página veem os seus nomes.",
+      "noGroup": "Nenhum: apenas os nomes abaixo",
+      "everyonePage": "Todos os que podem abrir esta página",
+      "everyoneSpace": "Todos em {space}",
+      "brought": "Participam através destes grupos: {names}.",
+      "ofPage": "Nesta página",
+      "choose": "Pessoas que podem ter a vez",
+      "searching": "A procurar",
+      "noneFound": "Ninguém com esse nome aqui. Sem o @, pode escrever o nome de qualquer pessoa.",
+      "nobody": "{name}: escolha alguém na lista, ou escreva o nome sem o @.",
+      "told": "O Bragnan avisa-o quando chega a sua vez.",
+      "untold": "O Bragnan não o avisa quando chega a sua vez.",
+      "quiet": "Deixar de me avisar",
+      "tell": "Avisar-me"
     },
     "buttons": {
       "title": "Botões",

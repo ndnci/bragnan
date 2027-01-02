@@ -15,6 +15,7 @@ pub mod picture;
 pub mod public;
 pub mod sharing;
 mod timeline;
+pub mod people;
 pub mod turns;
 pub mod values;
 
@@ -63,6 +64,10 @@ pub struct Tile {
     #[serde(default)]
     #[schema(required = true)]
     pub marks: Vec<items::Mark>,
+    /// Of turns, when the caller takes part under their account (ADR-0308): whether they are told of their turns.
+    #[sqlx(skip)]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub told: Option<bool>,
 }
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow, ToSchema)]
@@ -198,13 +203,15 @@ pub async fn get(tx: &mut Tx, id: Uuid) -> Result<Page, Error> {
 }
 
 async fn tiles(tx: &mut Tx, page: Uuid) -> Result<Vec<Tile>, Error> {
-    sqlx::query_as(sqlx::AssertSqlSafe(format!(
+    let mut all: Vec<Tile> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "{TILE} WHERE page_id = $1 ORDER BY y, x, id"
     )))
     .bind(page)
     .fetch_all(&mut **tx)
     .await
-    .map_err(db_err)
+    .map_err(db_err)?;
+    people::live(tx, page, &mut all).await?;
+    Ok(all)
 }
 
 /// The page, held until the end of the transaction: what is worked out from its tiles stays true. Only who may change it holds it.
@@ -448,8 +455,11 @@ pub async fn add(tx: &mut Tx, page: Uuid, req: &TileRequest) -> Result<(Page, Uu
     if kind.once && there.iter().any(|t| t.kind == kind.id) {
         return Err(Error::field("kind", "exists"));
     }
-    let empty = Value::Object(Default::default());
-    let config = kinds::checked(tx, &kind.id, req.config.as_ref().unwrap_or(&empty)).await?;
+    let mut given = req.config.clone().unwrap_or_else(|| Value::Object(Default::default()));
+    if kind.id == "turns" {
+        given = people::resolved(tx, page, None, &given).await?;
+    }
+    let config = kinds::checked(tx, &kind.id, &given).await?;
     let title = words("title", req.title.as_deref().unwrap_or_default(), MAX_TITLE)?;
     let taken: Vec<At> = there.iter().map(|t| (t.x, t.y, t.w, t.h)).collect();
     let (x, y) = free(&taken, kind.w, kind.h);
@@ -466,6 +476,9 @@ pub async fn add(tx: &mut Tx, page: Uuid, req: &TileRequest) -> Result<(Page, Uu
     let used = values::used((!title.is_empty()).then_some(&title), &config);
     if !used.is_empty() {
         values::link(tx, page, id, &used).await?;
+    }
+    if kind.id == "turns" {
+        people::changed(tx, id, &config).await?;
     }
     Ok((get(tx, page).await?, id))
 }
@@ -485,8 +498,14 @@ pub async fn change(tx: &mut Tx, page: Uuid, id: Uuid, req: &TileRequest) -> Res
         tile.colour = colour;
     }
     if let Some(config) = &req.config {
+        let turns = tile.kind == "turns";
+        let config = if turns {
+            &people::resolved(tx, page, Some(&tile.config), config).await?
+        } else {
+            config
+        };
         let was = std::mem::replace(&mut tile.config, kinds::checked(tx, &tile.kind, config).await?);
-        if tile.kind == "turns" {
+        if turns {
             turns::stays(&was, &mut tile.config, today(tx).await?);
         }
     }
@@ -506,6 +525,9 @@ pub async fn change(tx: &mut Tx, page: Uuid, id: Uuid, req: &TileRequest) -> Res
     }
     if req.config.is_some() && items::has_items(&tile.kind) {
         items::forget(tx, &tile).await?;
+    }
+    if req.config.is_some() && tile.kind == "turns" {
+        people::changed(tx, id, &tile.config).await?;
     }
     get(tx, page).await
 }

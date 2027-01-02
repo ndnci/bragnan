@@ -11,6 +11,8 @@
   "birthday_today": "{name} का जन्मदिन आज है",
   "birthday_soon": "{name} का जन्मदिन एक सप्ताह में है",
   "birthday_age": "{name} {age} वर्ष के हो गए।",
+  "turn_yours": "आपकी बारी: {duty}",
+  "turn_yours_after": "{page}. आपके बाद: {name}.",
   "test_title": "परीक्षण सूचना",
   "test_body": "सूचनाएँ आप तक यहाँ पहुँचती हैं।",
   "outgoing_title": "Bragnan ईमेल भेज सकता है",

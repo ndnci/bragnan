@@ -73,6 +73,8 @@ fn explained(e: Error) -> ToolError {
         .map(|f| {
             let why = match f.code.as_str() {
                 "required" => "missing",
+                "unknown" => "nobody by that name among the people the user can choose: write the name without the `@`",
+                "several" => "several people have this name: the user chooses in the form of the widget",
                 "too_long" => "too long",
                 "too_many" => "there are already as many as there can be",
                 "out_of_range" => "outside of its limits (`min`, `max`)",
@@ -712,7 +714,7 @@ fn shows() -> Map<String, Value> {
         },
         "way": { "type": "string", "enum": ["walk", "bike", "car", "transit"], "description": "For map: how one goes from a place to the next" },
         "items": {
-            "type": "array", "maxItems": 100, "description": "For checklist, poll, habits and turns (the people): all the lines, in their order. Keep the `id` of those that stay, or what was ticked is lost",
+            "type": "array", "maxItems": 100, "description": "For checklist, poll, habits and turns (the people): all the lines, in their order. Keep the `id` of those that stay, or what was ticked is lost. For turns, `@Nora Lind` is somebody who has an account here, among the people of the page and of the user's shared spaces: they are told when it is their turn; a name alone is anyone",
             "items": {
                 "type": "object",
                 "properties": { "id": { "type": "string", "maxLength": 12 }, "text": { "type": "string", "maxLength": 200 },
@@ -729,6 +731,10 @@ fn shows() -> Map<String, Value> {
                 "from": { "type": "string", "description": "The first day of their turn: 2027-07-14" }
             },
             "required": ["first"], "additionalProperties": false
+        },
+        "with": {
+            "type": "array", "maxItems": 10, "items": { "type": "string" },
+            "description": "For turns: everyone of a group takes part, and is followed as people come and leave: `page` for everyone who can open the page, or the name of a shared space"
         },
         "many": { "type": "boolean", "description": "For poll: each person may choose several" },
         "buttons": {
@@ -863,7 +869,7 @@ static CHANGE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
                 "start": { "type": "string", "enum": starts, "description": "What a new page begins with: nothing, what the day holds, the work under way, or a page that is ready with its data and examples to replace: a trip, a budget with its table of expenses, an event with its guests, a project with the table of its steps, a home" },
                 "add": { "type": "array", "maxItems": 12, "items": { "type": "object", "properties": add, "required": ["kind"], "additionalProperties": false } },
                 "change": { "type": "array", "maxItems": 12, "items": { "type": "object", "properties": change, "required": ["id"], "additionalProperties": false } },
-                SEEN: { "type": "boolean", "description": "true when list_pages says that others see this page: the user is asked first" },
+                SEEN: { "type": "boolean", "description": "true when list_pages says that others see this page, or when a widget of turns names people with an account (`@`, `with`), who are told of their turn: the user is asked first" },
                 "remove": { "type": "array", "maxItems": 40, "items": { "type": "string" }, "description": "Ids of widgets to take away: only when the user asks" }
             },
             "additionalProperties": false
@@ -891,6 +897,28 @@ async fn view_of(tx: &mut Tx, table: Uuid, view: &str) -> Result<Uuid, ToolError
                 names.join(", ")
             ))
         })
+}
+
+/// People with an account who are given turns are told of them (ADR-0308): the user says yes first, as for a page that others see.
+fn asked_first(args: &Value, req: &TileRequest, was: Option<&Tile>) -> Result<(), ToolError> {
+    let Some(config) = &req.config else {
+        return Ok(());
+    };
+    let groups = &config["with"];
+    let new_group = groups.as_array().is_some_and(|w| !w.is_empty()) && was.is_none_or(|t| t.config["with"] != *groups);
+    let named = config["every"].is_string() || req.kind.as_deref() == Some("turns");
+    let named = named
+        && config["items"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .any(|i| i["text"].as_str().is_some_and(|t| t.trim_start().starts_with('@')));
+    if args[SEEN] != true && (new_group || named) {
+        return Err(ToolError::Invalid(format!(
+            "people with an account are told when it is their turn: call again with {SEEN} true, and the user is asked first"
+        )));
+    }
+    Ok(())
 }
 
 /// What the model said of a tile, for the server. `was`: the one it changes, whose other words stay.
@@ -949,6 +977,7 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
         "every",
         "each",
         "turn",
+        "with",
         "many",
         "buttons",
         "last",
@@ -1087,6 +1116,7 @@ impl Tool for ChangePage {
             for c in list(&args, "change") {
                 let was = tile(&now, said(c, "id"))?.clone();
                 let req = wanted(&mut tx, c, Some(&was)).await?;
+                asked_first(&args, &req, Some(&was))?;
                 now = pages::change(&mut tx, now.id, was.id, &req)
                     .await
                     .map_err(explained)?;
@@ -1120,6 +1150,7 @@ impl Tool for ChangePage {
             }
             for c in list(&args, "add") {
                 let req = wanted(&mut tx, c, None).await?;
+                asked_first(&args, &req, None)?;
                 now = pages::add(&mut tx, now.id, &req).await.map_err(explained)?.0;
             }
             let today = today(&mut tx, &now).await?;

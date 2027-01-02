@@ -2330,7 +2330,8 @@
       "value_needed": "Other data is computed from this one. Change its formula first.",
       "not_in_space": "This file is in your own space. Put it in the shared space first: everybody will read it.",
       "in_a_space": "This conversation is read by everybody in a shared space. Go on with it there.",
-      "after_brief": "It answers after your morning brief, so the brief cannot tell it. Set the brief at a later time first."
+      "after_brief": "It answers after your morning brief, so the brief cannot tell it. Set the brief at a later time first.",
+      "several": "Several people have this name: choose one in the list."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -5044,6 +5045,9 @@
       "space": {
         "answered": "Answer in a shared space",
         "invited": "Invitation into a shared space"
+      },
+      "turn": {
+        "yours": "Your turn"
       }
     },
     "allRead": "You have read everything.",
@@ -14257,7 +14261,7 @@
       "copy_data": "Copies a whole list of a service you connected in APIs, such as a Notion database or an Airtable table, into one of your tables. It reads the first page before it starts, then this server goes on in the background, slowly enough for the service. After an error it goes on from the last row, and no row is added twice. It is one copy: later changes in the service do not come. Nothing is written or deleted in the service, and your key goes nowhere else. In a shared space, the others see the rows.",
       "list_data_copies": "Reads the list of your own copies: from which service, into which table, how many rows, what it waits for, and what could not be kept. It changes nothing.",
       "list_pages": "Reads the names of your pages and, for one, what each widget shows: its kind, its title, the first words of a note or of a pinned answer. It changes nothing, and never sees the pages of somebody else.",
-      "change_page": "Makes a page, gives it another name, symbol or colour, puts one of your pictures or a ready photo behind it or takes it off, and adds, changes or removes its widgets, when you ask for it. When others see the page, you are asked first. What the page was before stays in its History for {$pageVersionDays} days, and you or Bragnan can put it back. Deleting a page is another action, which asks you each time. It cannot show there anything you could not open yourself.",
+      "change_page": "Makes a page, gives it another name, symbol or colour, puts one of your pictures or a ready photo behind it or takes it off, and adds, changes or removes its widgets, when you ask for it. When others see the page, or when a widget gives turns to people who have an account here, who are then told of them, you are asked first. What the page was before stays in its History for {$pageVersionDays} days, and you or Bragnan can put it back. Deleting a page is another action, which asks you each time. It cannot show there anything you could not open yourself.",
       "change_page_data": "Makes, changes or deletes the data that the widgets of your pages share, such as a number of guests, a date, a city or a total computed from a table, when you ask for it. It can also have one read in an API you connected, with your key, while you have a page open that shows it: if you chose to be asked before an API is read, it waits until you press Read now. Every widget that uses it follows, on all your pages. When others see one of these pages, you are asked first. Data it deletes is gone for good. On a page that somebody shares with you, it only changes what the data is worth, when you may change that page.",
       "list_spaces": "Reads the names of your shared spaces, who is in them with their email address and role, and the invitations that wait for an answer. It changes nothing.",
       "change_space": "Makes a shared space with you alone in it, or gives a new name to one that you run. Everyone in a space sees its name, so a new name asks you first where Bragnan asks before it acts. It never deletes a space: you do that on its screen.",
@@ -17999,7 +18003,9 @@
       "rework": "Say in your own words what should change on this page. Bragnan prepares the request, and nothing changes until you send it.",
       "pictureNext": "Goes on to what is behind the page: a free photo, or a picture of yours. It can also be chosen later, in the settings of the page.",
       "writeNow": "Bragnan writes a new text at once. It counts in what this widget may cost in a month; the next times stay as they are.",
-      "writeAgain": "Bragnan writes this text again from its next time on, within its limit for the month."
+      "writeAgain": "Bragnan writes this text again from its next time on, within its limit for the month.",
+      "turnQuiet": "Bragnan no longer tells you when your turn comes on this widget. You still take part, and nothing changes for the others.",
+      "turnTell": "Bragnan tells you when your turn comes, where your notifications reach you."
     },
     "tryWebhook": "Starts the automation as if the service had just called. What it does is real: a message is sent, a request costs its price.",
     "letSignIn": "Ends this wait: the next try is accepted at once. The count starts again from zero.",
@@ -19222,7 +19228,7 @@
       "duty": "What there is to do",
       "dutyHint": "Take out the bins",
       "people": "Who takes turns",
-      "peopleAbout": "One name per line, in their order. Two at least.",
+      "peopleAbout": "One name per line, in their order. Type @ to choose somebody who has an account here: Bragnan tells them when it is their turn. Without a group, two people at least.",
       "rhythm": "The turn goes to the one after",
       "rhythms": {
         "day": "After some days",
@@ -19249,7 +19255,22 @@
       "didDone": "Done by {name}.",
       "didSkip": "{name} skips this turn.",
       "didSwap": "{name} swapped with {other}.",
-      "undo": "Undo"
+      "undo": "Undo",
+      "groups": "Whole groups",
+      "groupsAbout": "Whoever joins later takes part too, and whoever leaves no longer does. Everyone who can open this page sees their names.",
+      "noGroup": "None: only the names below",
+      "everyonePage": "Everyone who can open this page",
+      "everyoneSpace": "Everyone in {space}",
+      "brought": "They take part through these groups: {names}.",
+      "ofPage": "On this page",
+      "choose": "People who can take turns",
+      "searching": "Searching",
+      "noneFound": "Nobody by that name here. Without the @, you can write anyone’s name.",
+      "nobody": "{name}: choose somebody in the list, or write the name without the @.",
+      "told": "Bragnan tells you when it is your turn.",
+      "untold": "Bragnan does not tell you when it is your turn.",
+      "quiet": "Stop telling me",
+      "tell": "Tell me"
     },
     "buttons": {
       "title": "Buttons",

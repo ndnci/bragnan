@@ -9,11 +9,11 @@ use time::Date;
 use uuid::Uuid;
 
 use crate::items::ItemRequest;
-use crate::{Page, Tile, get, hold, items, tiles};
+use crate::{Page, Tile, get, hold, items, people, tiles};
 
 /// People of one widget, the words of what there is to do, and how many days, weeks or months at most.
 pub(crate) const LEAST_PEOPLE: usize = 2;
-pub(crate) const MAX_PEOPLE: usize = 20;
+pub(crate) const MAX_PEOPLE: usize = 50;
 const MAX_DUTY: usize = 120;
 const MAX_EACH: i64 = 31;
 /// Exchanges that are still to come.
@@ -32,8 +32,18 @@ pub(crate) fn checked(given: &Map<String, Value>, today: Date) -> Result<Map<Str
     if duty.chars().count() > MAX_DUTY {
         return Err(Error::field("text", "too_long"));
     }
-    let people = items::checked(given, MAX_PEOPLE)?;
-    if people.len() < LEAST_PEOPLE {
+    let mut people = items::checked(given, MAX_PEOPLE)?;
+    // Who has an account, and came with a group: made sure of before (`crate::people`).
+    for (kept, said) in people.iter_mut().zip(given["items"].as_array().into_iter().flatten()) {
+        for key in ["user", "group"] {
+            if let Some(v) = said.get(key) {
+                kept[key] = v.clone();
+            }
+        }
+    }
+    let with = given.get("with").filter(|w| w.as_array().is_some_and(|w| !w.is_empty()));
+    // A group can be one person for now: the others come to it later.
+    if people.len() < if with.is_some() { 1 } else { LEAST_PEOPLE } {
         return Err(Error::field("items", "required"));
     }
     let every = text("every").unwrap_or("week");
@@ -55,7 +65,7 @@ pub(crate) fn checked(given: &Map<String, Value>, today: Date) -> Result<Map<Str
     };
     // By the name of their line, or by what it says: a line that is new has no name yet.
     let named = |who: &str| {
-        let who = who.trim();
+        let who = who.trim().trim_start_matches('@');
         people
             .iter()
             .find(|p| p["id"] == who)
@@ -103,6 +113,9 @@ pub(crate) fn checked(given: &Map<String, Value>, today: Date) -> Result<Map<Str
     let mut kept = Map::new();
     kept.insert("text".into(), json!(duty));
     kept.insert("items".into(), json!(people));
+    if let Some(with) = with {
+        kept.insert("with".into(), with.clone());
+    }
     kept.insert("every".into(), json!(every));
     kept.insert("each".into(), json!(each));
     kept.insert("turn".into(), json!(turn));
@@ -184,6 +197,7 @@ pub(crate) async fn act(tx: &mut Tx, page: Uuid, id: Uuid, req: &ItemRequest) ->
         .execute(&mut **tx)
         .await
         .map_err(db_err)?;
+    people::changed(tx, id, &tile.config).await?;
     get(tx, page).await
 }
 
