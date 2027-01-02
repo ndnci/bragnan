@@ -434,6 +434,7 @@ export function samplesOf(word: (key: SampleWord) => string, now: Date, zone: st
     state: "off",
     code: false,
     can: [],
+    hidden: false,
     ...more,
   });
   const devices: HomeDevice[] = [

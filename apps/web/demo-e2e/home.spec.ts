@@ -24,33 +24,33 @@ for (const theme of ["light", "dark"] as const)
     const of = (id: string) => home(page).locator(`[data-device="${id}"]`);
     await expect(home(page).getByTestId("home-device")).toHaveCount(8);
     await home(page).scrollIntoViewIfNeeded();
-    await expect(of("light.living_room")).toContainText("On · 60%");
-    await expect(of("sensor.garden_temperature")).toContainText(/12\.4\s°C/);
+    await expect(of("1/light.living_room")).toContainText("On · 60%");
+    await expect(of("1/sensor.garden_temperature")).toContainText(/12\.4\s°C/);
     await shot(page, `home-${theme}`);
 
-    await of("light.living_room").getByRole("button").first().click();
-    await expect(of("light.living_room")).toContainText("Off");
-    await of("climate.house")
+    await of("1/light.living_room").getByRole("button").first().click();
+    await expect(of("1/light.living_room")).toContainText("Off");
+    await of("1/climate.house")
       .getByRole("button", { name: /warmer/i })
       .click();
-    await expect(of("climate.house")).toContainText(/20\.5\s°C/);
+    await expect(of("1/climate.house")).toContainText(/20\.5\s°C/);
 
     // A shutter moves at once; the door of the garage and the lock let somebody in.
-    await of("cover.bedroom")
+    await of("1/cover.bedroom")
       .getByRole("button", { name: /^Close/ })
       .click();
     await expect(page.getByRole("dialog")).toHaveCount(0);
-    await expect(of("cover.bedroom")).toContainText("Closing");
-    await of("lock.front_door").getByRole("button").first().click();
+    await expect(of("1/cover.bedroom")).toContainText("Closing");
+    await of("1/lock.front_door").getByRole("button").first().click();
     const asked = page.getByRole("dialog");
     await expect(asked).toContainText("Front door");
     await shot(page, `unlock-${theme}`);
     await asked.getByRole("button", { name: "Cancel" }).click();
-    await expect(of("lock.front_door")).toContainText("Locked");
-    await of("cover.garage").getByRole("button", { name: /^Open/ }).click();
+    await expect(of("1/lock.front_door")).toContainText("Locked");
+    await of("1/cover.garage").getByRole("button", { name: /^Open/ }).click();
     await asked.getByRole("button").last().click();
-    await expect(of("cover.garage")).toContainText("Open");
-    await expect(of("cover.bedroom")).toContainText("Closed", { timeout: 10_000 });
+    await expect(of("1/cover.garage")).toContainText("Open");
+    await expect(of("1/cover.bedroom")).toContainText("Closed", { timeout: 10_000 });
 
     await page.setViewportSize({ width: 390, height: 844 });
     await home(page).scrollIntoViewIfNeeded();
@@ -91,5 +91,5 @@ for (const theme of ["light", "dark"] as const)
     await home(page)
       .getByRole("button", { name: /Hallway light/ })
       .click();
-    await expect(home(page).locator('[data-device="light.hallway"]')).toContainText("On");
+    await expect(home(page).locator('[data-device="1/light.hallway"]')).toContainText("On");
   });

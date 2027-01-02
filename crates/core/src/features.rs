@@ -56,6 +56,9 @@ pub struct Feature {
     /// It has screens in the menus of each person, who may hide them.
     #[serde(default)]
     pub menus: bool,
+    /// Those screens are out of the menus of each person until they show them (ADR-0309).
+    #[serde(default)]
+    pub hidden: bool,
 }
 
 impl Feature {
@@ -86,6 +89,25 @@ pub fn all() -> &'static [Feature] {
 
 pub fn get(id: &str) -> Option<&'static Feature> {
     FEATURES.iter().find(|f| f.id == id)
+}
+
+/// The features a person hides: those they chose, and those that are hidden until somebody shows them, but the ones they did.
+pub fn hidden(chosen: Vec<String>, shown: &[String]) -> Vec<String> {
+    let mut all = chosen;
+    for f in FEATURES.iter().filter(|f| f.hidden) {
+        if !all.contains(&f.id) && !shown.contains(&f.id) {
+            all.push(f.id.clone());
+        }
+    }
+    all
+}
+
+/// Of those that are hidden until somebody shows them, the ones that are not in `hidden`.
+pub fn shown(hidden: &[String]) -> Vec<String> {
+    let all = FEATURES.iter().filter(|f| f.hidden);
+    all.filter(|f| !hidden.contains(&f.id))
+        .map(|f| f.id.clone())
+        .collect()
 }
 
 /// Those that have a switch of their own.

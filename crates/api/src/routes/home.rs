@@ -27,7 +27,7 @@ pub struct Shown {
     pub devices: Option<String>,
 }
 
-fn not_too_often(state: &AppState, what: &str, user: Uuid) -> Result<(), Error> {
+pub(super) fn not_too_often(state: &AppState, what: &str, user: Uuid) -> Result<(), Error> {
     if state.app_call_limiter.check(&format!("home|{what}|{user}")) {
         Ok(())
     } else {
@@ -35,6 +35,15 @@ fn not_too_often(state: &AppState, what: &str, user: Uuid) -> Result<(), Error> 
             ErrorKind::RateLimited,
             "Too many questions to your home in a row. Try again in a minute.",
         ))
+    }
+}
+
+/// The ids of an address.
+pub(super) fn asked_ids(devices: Option<String>) -> Result<Option<Vec<String>>, Error> {
+    match devices {
+        Some(ids) if ids.len() > MAX_ASKED => Err(Error::field("devices", "too_long")),
+        Some(ids) => Ok(Some(ids.split(',').map(str::to_owned).collect())),
+        None => Ok(None),
     }
 }
 
@@ -55,11 +64,7 @@ pub async fn get(
         .await
         .map_err(db_err)?;
     not_too_often(&state, "read", ctx.user_id)?;
-    let only = match shown.devices {
-        Some(ids) if ids.len() > MAX_ASKED => return Err(Error::field("devices", "too_long").into()),
-        Some(ids) => Some(ids.split(',').map(str::to_owned).collect::<Vec<_>>()),
-        None => None,
-    };
+    let only = asked_ids(shown.devices)?;
     Ok(Json(
         super::live::live(&state, &ctx).home(id, only.as_deref()).await?,
     ))

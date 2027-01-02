@@ -59,6 +59,7 @@ const KINDS = [
   "call.over",
   "file.comment",
   "page.shared",
+  "home.shared",
   "space.invited",
   "turn.yours",
   "person.birthday",

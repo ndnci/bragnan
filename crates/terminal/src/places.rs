@@ -96,6 +96,8 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/calendar/week/{date}", Api("GET /calendar/events")),
     ("/calendar/month", Api("GET /calendar/events")),
     ("/calendar/month/{date}", Api("GET /calendar/events")),
+    ("/home", Command("home")),
+    ("/home/{id}", Command("home show <home>")),
     ("/automations", Command("automations")),
     ("/automations/{id}", Command("automations show <automation>")),
     ("/automations/{id}/ask", Command("automations ask <automation>")),

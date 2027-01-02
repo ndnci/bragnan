@@ -20049,6 +20049,749 @@
         }
       }
     },
+    "/api/v1/homes": {
+      "get": {
+        "tags": [
+          "homes"
+        ],
+        "summary": "The homes the caller can open: their own, then those somebody let them in.",
+        "operationId": "listHomes",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ConnectedHome"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "homes"
+        ],
+        "summary": "Makes a home, with no system yet.",
+        "operationId": "createHome",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HomeName"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectedHome"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/homes/{id}": {
+      "delete": {
+        "tags": [
+          "homes"
+        ],
+        "summary": "Deletes a home: nobody opens it any more. Its systems stay connected to who connected them.",
+        "operationId": "deleteHome",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "homes"
+        ],
+        "summary": "Gives a home another name.",
+        "operationId": "renameHome",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HomeName"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectedHome"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/homes/{id}/command": {
+      "post": {
+        "tags": [
+          "homes"
+        ],
+        "summary": "What a person asks of a device by pressing, in a home where they may. Its system answers once it is done.",
+        "operationId": "commandHomeDevice",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandHomeDevice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Done, or why it was not in `problem`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Commanded"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/homes/{id}/devices": {
+      "get": {
+        "tags": [
+          "homes"
+        ],
+        "summary": "The devices of a home, as they are now: each system is asked, and says by itself why it has nothing to show.",
+        "operationId": "listHomeDevices",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "devices",
+            "in": "query",
+            "description": "The ids of the devices, separated by commas, in the order they come back. Without it, all of them by their names.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "all",
+            "in": "query",
+            "description": "With those that are hidden, for who manages the home.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HomeDevices"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "homes"
+        ],
+        "summary": "Says how a device is called in a home, where it is, and whether it is shown; with nothing, it is as its system says again.",
+        "operationId": "arrangeHomeDevice",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HomeArrangement"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/homes/{id}/hubs": {
+      "post": {
+        "tags": [
+          "homes"
+        ],
+        "summary": "Adds a system to a home, with one of the caller's own connections: whoever opens the home sees its devices.",
+        "operationId": "addHomeHub",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewHub"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectedHome"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/homes/{id}/hubs/{number}": {
+      "delete": {
+        "tags": [
+          "homes"
+        ],
+        "summary": "Takes a system off a home, with the names and rooms its devices were given there.",
+        "operationId": "removeHomeHub",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/homes/{id}/mine": {
+      "delete": {
+        "tags": [
+          "homes"
+        ],
+        "summary": "Takes a home somebody let the caller in off their list.",
+        "operationId": "leaveHome",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "It is theirs, or open to a whole space",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/homes/{id}/shares": {
+      "get": {
+        "tags": [
+          "homes"
+        ],
+        "summary": "Who may open a home, and who can be let in: for who manages it.",
+        "operationId": "listHomeShares",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HomeShares"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "homes"
+        ],
+        "summary": "Lets a person or a whole space into a home, or changes what they may do there.",
+        "operationId": "shareHome",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HomeShareRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HomeShares"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/homes/{id}/shares/{share_id}": {
+      "delete": {
+        "tags": [
+          "homes"
+        ],
+        "summary": "They no longer open the home; the systems they connected to it leave with them.",
+        "operationId": "stopSharingHome",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "share_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/hooks/{id}": {
       "post": {
         "tags": [
@@ -54508,6 +55251,30 @@
           }
         }
       },
+      "CommandHomeDevice": {
+        "type": "object",
+        "required": [
+          "device",
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/HomeAction"
+          },
+          "device": {
+            "type": "string",
+            "description": "`1/light.kitchen`"
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "For `level`, in percent, and for `temperature`, in degrees."
+          }
+        }
+      },
       "Commanded": {
         "type": "object",
         "properties": {
@@ -55184,6 +55951,50 @@
           "token": {
             "type": "string",
             "description": "Access token (15 minutes). It opens the routes under `/computer` and no other."
+          }
+        }
+      },
+      "ConnectedHome": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "role",
+          "shared",
+          "hubs",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "hubs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HomeHub"
+            }
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "owner": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who made it, when it is somebody else."
+          },
+          "role": {
+            "$ref": "#/components/schemas/HomeRole"
+          },
+          "shared": {
+            "type": "boolean",
+            "description": "Somebody else may open it."
           }
         }
       },
@@ -60856,12 +61667,42 @@
           "pause"
         ]
       },
+      "HomeArrangement": {
+        "type": "object",
+        "description": "How a device is shown in a home, when that is not as its system says.",
+        "required": [
+          "device"
+        ],
+        "properties": {
+          "device": {
+            "type": "string",
+            "description": "`1/light.kitchen`"
+          },
+          "hidden": {
+            "type": "boolean",
+            "description": "Not shown, but to who arranges the home."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "room": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
       "HomeDevice": {
         "type": "object",
         "required": [
           "id",
           "kind",
           "name",
+          "hidden",
           "state",
           "code",
           "can"
@@ -60892,6 +61733,10 @@
             ],
             "format": "double",
             "description": "Of a heating: what it is now, what was asked, and between what it can be set."
+          },
+          "hidden": {
+            "type": "boolean",
+            "description": "Only who arranges the home sees it."
           },
           "id": {
             "type": "string",
@@ -60925,7 +61770,21 @@
           },
           "name": {
             "type": "string",
-            "description": "The name it has in Home Assistant."
+            "description": "The name it has in its system, or the one it was given in its home."
+          },
+          "own_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "How its system calls it, when its home gave it another name."
+          },
+          "own_room": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where its system says it is, when its home says where: empty when its system says nothing of it."
           },
           "playing": {
             "type": [
@@ -60933,6 +61792,13 @@
               "null"
             ],
             "description": "What is played."
+          },
+          "room": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where it is, for a device of a home that says it."
           },
           "state": {
             "type": "string",
@@ -60980,6 +61846,229 @@
           "binary_sensor",
           "person"
         ]
+      },
+      "HomeDevices": {
+        "type": "object",
+        "description": "What a home has now, all its systems together.",
+        "required": [
+          "devices",
+          "hubs"
+        ],
+        "properties": {
+          "devices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HomeDevice"
+            },
+            "description": "Their ids start with the number of their system: `1/light.kitchen`. What the caller can ask of each is in `can`."
+          },
+          "hubs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HubState"
+            }
+          }
+        }
+      },
+      "HomeHub": {
+        "type": "object",
+        "description": "A system of a home.",
+        "required": [
+          "number",
+          "connection_id",
+          "name",
+          "service",
+          "commands",
+          "connected_by",
+          "mine"
+        ],
+        "properties": {
+          "commands": {
+            "type": "boolean",
+            "description": "Its devices can be commanded; otherwise they are only read."
+          },
+          "connected_by": {
+            "type": "string",
+            "description": "The name of who connected it."
+          },
+          "connection_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The connection to its API, which only who connected it can open."
+          },
+          "mine": {
+            "type": "boolean",
+            "description": "It is the person who asks."
+          },
+          "name": {
+            "type": "string"
+          },
+          "number": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Its number in the home: the devices it gives are `1/light.kitchen`."
+          },
+          "service": {
+            "type": "string",
+            "description": "The ready-made API it is: `homeassistant`."
+          }
+        }
+      },
+      "HomeName": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1
+          }
+        }
+      },
+      "HomeRole": {
+        "type": "string",
+        "description": "What somebody may do in a home; each can do what those before it can.",
+        "enum": [
+          "see",
+          "command",
+          "manage",
+          "own"
+        ]
+      },
+      "HomeShare": {
+        "type": "object",
+        "description": "Somebody, or a space, who may open a home.",
+        "required": [
+          "id",
+          "name",
+          "role"
+        ],
+        "properties": {
+          "avatar": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PersonLook",
+                "description": "Of a person."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/HomeRole"
+          },
+          "user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "One of the two."
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "HomeShareCandidate": {
+        "type": "object",
+        "description": "Who can still be let in.",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "avatar": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PersonLook",
+                "description": "Of a person."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "HomeShareRequest": {
+        "type": "object",
+        "required": [
+          "role"
+        ],
+        "properties": {
+          "role": {
+            "$ref": "#/components/schemas/HomeRole",
+            "description": "`see`, `command` or `manage`."
+          },
+          "user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "One of the two."
+          },
+          "workspace_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "HomeShares": {
+        "type": "object",
+        "required": [
+          "shares",
+          "candidates"
+        ],
+        "properties": {
+          "candidates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HomeShareCandidate"
+            },
+            "description": "The shared spaces of the caller, then the people of those spaces."
+          },
+          "shares": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HomeShare"
+            }
+          }
+        }
       },
       "HostedInterval": {
         "type": "string",
@@ -61169,6 +62258,31 @@
           },
           "url": {
             "type": "string"
+          }
+        }
+      },
+      "HubState": {
+        "type": "object",
+        "description": "A system of a home, as it answered now.",
+        "required": [
+          "number",
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "number": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Its number in the home."
+          },
+          "problem": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why nothing of it is shown: the codes of `LiveView`, or `not_a_home`."
           }
         }
       },
@@ -67533,6 +68647,19 @@
           }
         },
         "additionalProperties": false
+      },
+      "NewHub": {
+        "type": "object",
+        "required": [
+          "connection_id"
+        ],
+        "properties": {
+          "connection_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "A connection of the caller to the system of a home."
+          }
+        }
       },
       "NewInstanceDomain": {
         "type": "object",
@@ -88337,6 +89464,10 @@
     {
       "name": "people",
       "description": "People the user knows: cards, birthdays, duplicates"
+    },
+    {
+      "name": "homes",
+      "description": "The homes people connect: their systems, their devices, and who opens them"
     },
     {
       "name": "pages",

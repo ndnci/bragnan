@@ -325,6 +325,8 @@ export interface TileConfig extends ChartLooks {
   automation_id?: string;
   /** Of the devices of a home: the connection to its Home Assistant, and which ones (`light.kitchen`). */
   connection_id?: string;
+  /** The home whose devices it shows (ADR-0309). */
+  home_id?: string;
   devices?: string[];
   /** Of the conversations of a shared space: that space, and one of them when it is always the same. */
   space_id?: string;

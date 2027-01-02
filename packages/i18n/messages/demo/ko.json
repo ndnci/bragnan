@@ -282,6 +282,19 @@
     "hallway": "복도 조명",
     "washing": "세탁기",
     "window": "주방 창문",
-    "power": "현재 전력 사용량"
+    "power": "현재 전력 사용량",
+    "living": "거실",
+    "kitchen": "주방",
+    "bedroom": "침실",
+    "hall": "복도",
+    "bedside": "침대 옆 램프",
+    "worktop": "조리대",
+    "windowBattery": "창문 배터리",
+    "watering": "물 주기",
+    "terrace": "테라스 조명",
+    "stove": "스토브",
+    "porch": "현관",
+    "shed": "정원 창고",
+    "cabin": "노라의 오두막"
   }
 }

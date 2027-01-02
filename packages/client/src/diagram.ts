@@ -77,7 +77,7 @@ export function layoutDiagram({ nodes, links, direction = "down" }: DiagramView)
   const settle = (rank: number[]) => rank.forEach((i, n) => place.set(i, n - (rank.length - 1) / 2));
   ranks.forEach(settle);
   for (let sweep = 0; sweep < 6; sweep++)
-    for (const rank of sweep % 2 === 0 ? ranks : ranks.toReversed()) {
+    for (const rank of sweep % 2 === 0 ? ranks : [...ranks].reverse()) {
       const middle = new Map(
         rank.map((i) => {
           const near = edges

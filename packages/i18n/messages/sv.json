@@ -140,6 +140,10 @@
         "label": "Automatiseringar",
         "description": "Återkommande och händelsestyrda arbeten"
       },
+      "home": {
+        "label": "Hem",
+        "description": "Dina lampor, persienner, värme och sensorer, rum för rum"
+      },
       "stats": {
         "label": "Statistik",
         "description": "Användning, budgetar och resurser"
@@ -3175,7 +3179,7 @@
         "misfit": "Svaret från {api} passar inte här.",
         "way_out": "Internetutgången som valts för API:er släppte inte igenom något. Kontrollera den, eller stäng av den, under Internetutgångar.",
         "address_refused": "Detta API nekar serverns adress. En internetutgång kan hjälpa: välj en för API:er under Internetutgångar.",
-        "not_a_home": "{api} är inte en Home Assistant."
+        "not_a_home": "{api} är inte systemet för ett hem."
       }
     },
     "media": {
@@ -5048,6 +5052,9 @@
       },
       "turn": {
         "yours": "Din tur"
+      },
+      "home": {
+        "shared": "Ett hem som öppnats för dig"
       }
     },
     "allRead": "Du har läst allt.",
@@ -9688,6 +9695,105 @@
       "vikunja": "Uppgifter, projekt och etiketter.",
       "x": "Inlägg, svar, gillamarkeringar och bokmärken, med ditt konto.",
       "zendesk": "Ärenden, användare och artiklar."
+    }
+  },
+  "homes": {
+    "which": "Hem",
+    "of": "{name}s hem",
+    "another": "Ett annat hem",
+    "first": "Hem",
+    "notOpen": "Detta hem är inte längre öppet för dig.",
+    "empty": {
+      "title": "Anslut ditt hem",
+      "body": "Dina lampor, persienner, värme, lås och sensorer, rum för rum: du ser hur de mår och styr dem härifrån, från dina sidor och i dina konversationer. Släpp sedan in personerna du bor med.",
+      "connect": "Anslut mitt hem",
+      "others": "Det du styr i Apple Home eller Google Home (Philips Hue, Sonos, Matter…) kan läggas till i Home Assistant: Bragnan hittar det sedan där av sig själv."
+    },
+    "arrange": "Ordna",
+    "arranged": "Klar",
+    "arranging": "Tryck på en enhet för att ändra dess namn eller rum, eller för att dölja den. Inget ändras i dess eget system.",
+    "noSystem": "Inget system är anslutet till detta hem ännu. Anslut ett: dess enheter visas här av sig själva.",
+    "noSystemSeen": "Inget system är anslutet till detta hem ännu. Den som hanterar det kan ansluta ett.",
+    "search": "Sök efter en enhet eller ett rum",
+    "noMatch": "Ingen enhet har detta namn.",
+    "noDevice": "Detta hem har ingen enhet att visa ännu.",
+    "onlySee": "Du ser detta hem men styr det inte. Den som hanterar det kan ändra det.",
+    "onTheWeb": "Ett system är anslutet på webben, där du anger dess adress och dess nyckel. Hemmet öppnas då även här.",
+    "noRoom": "I inget rum",
+    "lit": "{count, plural, one {# lampa tänd} other {# lampor tända}}",
+    "moreSensors": "{count, plural, one {# annan sensor} other {# andra sensorer}}",
+    "device": {
+      "open": "Ordna {name}",
+      "hidden": "Dold",
+      "name": "Namn",
+      "nameAbout": "Lämnas det tomt används dess namn i sitt eget system: {name}.",
+      "room": "Rum",
+      "roomChoose": "Välj ett rum eller skriv ett nytt",
+      "roomAbout": "Lämnas det tomt används rummet som dess eget system anger: {room}.",
+      "roomNone": "Dess eget system anger inget rum.",
+      "newRoom": "Ett nytt rum",
+      "shown": "Visad i detta hem",
+      "shownAbout": "Dold hittas den bara av dem som hanterar hemmet, genom att ordna det."
+    },
+    "connect": {
+      "open": "Anslut ett system",
+      "title": "Lägg till ett system i ”{name}”",
+      "first": "Anslut ditt hem",
+      "system": "Anslut {name}",
+      "yours": "Redan anslutet av dig",
+      "put": "Lägg till",
+      "putName": "Lägg till {name} i detta hem",
+      "new": "Ett till",
+      "systems": {
+        "homeassistant": "Dess adress och en nyckel som du skapar i din profil där. Den hittar alla enheter den känner till av sig själv."
+      },
+      "others": "Varje enhet kommer av sig själv, med sitt namn och sitt rum, och likaså den du lägger till där i morgon. Det som inget system känner till läggs till i själva systemet.",
+      "changes": "Styr enheterna: slå på, öppna, värm. Avstängt visar detta hem bara hur de mår. Din assistent frågar dig innan den styr något."
+    },
+    "settings": {
+      "open": "Inställningar",
+      "title": "Inställningar för ”{name}”",
+      "systems": "System",
+      "people": "Personer",
+      "home": "Detta hem",
+      "systemsAbout": "Ett hem kan samla flera system. Varje system tillfrågas med nyckeln från den som anslöt det, vilken ingen annan ser.",
+      "byYou": "Anslutet av dig",
+      "by": "Anslutet av {name}",
+      "reads": "Visas bara",
+      "readsAbout": "Denna anslutning läser bara: inget i detta system kan styras. Den som anslöt det kan låta det ändra saker, i sina API:er.",
+      "connection": "Anslutning",
+      "remove": "Ta bort {name}",
+      "add": "Anslut ett system",
+      "of": "Detta hem tillhör {name}.",
+      "name": "Hemmets namn",
+      "nameExample": "Sjöhuset",
+      "sameName": "Det är redan dess namn.",
+      "delete": "Ta bort detta hem",
+      "deleteAbout": "Ingen öppnar det längre. Dess system förblir anslutna till den som anslöt dem, och inget ändras i ditt verkliga hem.",
+      "leave": "Lämna detta hem",
+      "leaveAbout": "Det försvinner från din lista, och de system du anslöt till det följer med dig.",
+      "new": "Ett annat hem",
+      "create": "Skapa hemmet"
+    },
+    "people": {
+      "about": "De hittar detta hem bredvid sitt eget. Ingen ser nycklarna: det de styr går genom systemen som är anslutna här.",
+      "letIn": "Släpp in",
+      "alone": "Ett hem öppnas för personerna i dina delade utrymmen. Skapa ett utrymme och bjud in någon till det först.",
+      "open": "Vilka öppnar detta hem"
+    },
+    "roles": {
+      "see": {
+        "name": "Se",
+        "about": "De ser hur enheterna mår och styr ingenting."
+      },
+      "command": {
+        "name": "Styra",
+        "about": "De slår också på, öppnar, värmer och låser."
+      },
+      "manage": {
+        "name": "Hantera",
+        "about": "De ansluter också system, ordnar enheterna och släpper in folk."
+      }
     }
   },
   "proposals": {
@@ -15514,6 +15620,12 @@
         "value_on": "På: platser hittas och visas på en karta med gator",
         "value_off": "Av: inget efterfrågas från dessa tjänster, och en karta är en ritning"
       },
+      "feature_home": {
+        "name": "Hem",
+        "about": "Folk ansluter systemet i sitt hem (Home Assistant), ser dess enheter rum för rum, styr dem och släpper in dem de bor med. Skärmen väntar utanför menyn tills varje person visar den, i Mitt Bragnan. Denna server anropar varje hem med nyckeln från den som anslöt det. Att stänga av det raderar ingenting.",
+        "value_on": "På: alla kan ansluta ett hem",
+        "value_off": "Av: hemmen behålls, och ingen öppnar dem"
+      },
       "feature_tasks_alone": {
         "name": "Uppgifter som utförs på egen hand",
         "about": "Assistenten påbörjar på egen hand de uppgifter som människor lämnar till den, en i taget för varje person, och meddelar dem när de kan läsa resultatet.",
@@ -17535,6 +17647,26 @@
       "title": "Öppna ”{name}”?",
       "what": "Det öppnas nu och förblir öppet tills någon stänger det.",
       "do": "Öppna"
+    },
+    "home": {
+      "title": "Ta bort hemmet ”{name}”?",
+      "what": "Namnen, rummen och personerna som släppts in försvinner för gott, och widgetarna som visar det har inget att visa. Inget ändras i det verkliga hemmet: dess system förblir anslutna till den som anslöt dem.",
+      "do": "Ta bort"
+    },
+    "homeSystem": {
+      "title": "Ta bort {name} från detta hem?",
+      "what": "Dess enheter lämnar detta hem, med namnen och rummen de fick här. Själva anslutningen stannar i API:erna hos den som gjorde den.",
+      "do": "Ta bort"
+    },
+    "homeShare": {
+      "title": "Stäng detta hem för {name}?",
+      "what": "De slutar se och styra det genast. Systemen de anslöt till det följer med dem.",
+      "do": "Stäng"
+    },
+    "homeLeave": {
+      "title": "Lämna hemmet ”{name}”?",
+      "what": "Det försvinner från din lista, tillsammans med de system du anslöt till det. Den som hanterar det kan släppa in dig igen.",
+      "do": "Lämna"
     }
   },
   "brief": {
@@ -18010,6 +18142,16 @@
       "writeAgain": "Bragnan skriver den här texten igen från nästa gång och framåt, inom sin gräns för månaden.",
       "turnQuiet": "Bragnan säger inte längre till dig när det är din tur på den här widgeten. Du deltar fortfarande, och inget ändras för de andra.",
       "turnTell": "Bragnan säger till dig när det är din tur, där dina aviseringar når dig."
+    },
+    "home": {
+      "connect": "Visar de system Bragnan kan ansluta. Inget ansluts förrän du anger en adress och en nyckel.",
+      "put": "Dess enheter visas i detta hem genast, för alla som öppnar det.",
+      "arrange": "Ger enheter ett annat namn eller ett annat rum här, och döljer dem ingen behöver. Under tiden styr ett tryck ingenting.",
+      "arranged": "Går tillbaka till hemmet: ett tryck på en enhet styr den igen.",
+      "settings": "Systemen i detta hem, personerna som öppnar det, dess namn.",
+      "connection": "Öppnar dina API:er, där du kontrollerar nyckeln, eller låter den styra.",
+      "remove": "Frågar dig först. Dess namn, dess rum och personerna som släpps in försvinner sedan för gott.",
+      "leave": "Frågar dig först. Den som hanterar det kan släppa in dig igen."
     },
     "tryWebhook": "Startar automatiseringen som om tjänsten just hade anropat. Det den gör är på riktigt: ett meddelande skickas, en förfrågan kostar sitt pris.",
     "letSignIn": "Avslutar denna väntan: nästa försök godtas direkt. Räknaren börjar om från noll.",
@@ -19450,19 +19592,22 @@
       "devices": "Enheter",
       "devicesAbout": "Lampor, uttag, persienner, lås, värme, scener, sensorer: i den ordning du väljer dem. De styrs bara när du trycker.",
       "devicesChoose": "Välj enheter",
-      "devicesNone": "Home Assistant har ingen enhet med detta namn.",
-      "none": "Anslut din Home Assistant först: dess adress och en nyckel som du skapar i din profil där. Nyckeln stannar i ditt valv.",
-      "connect": "Anslut Home Assistant",
-      "notYours": "Detta är enheterna i någon annans hem: bara den som anslöt det ser dem.",
+      "devicesNone": "Ingen enhet har detta namn.",
+      "none": "Anslut ditt hem först: dess enheter kommer sedan hit av sig själva.",
+      "connect": "Anslut mitt hem",
+      "notYours": "Dessa är enheterna i någon annans hem: bara den som anslöt det ser dem.",
+      "notOpen": "Detta hem är inte öppet för dig. Den som hanterar det kan släppa in dig via dess inställningar.",
       "readOnly": "Din anslutning till Home Assistant är bara läsbar: inget kan styras härifrån.",
       "readOnlyFields": "Din anslutning till Home Assistant är bara läsbar. För att styra dina enheter från en sida, låt den ändra saker, i dina API:er.",
       "allow": "Låt den ändra saker",
       "gone": "{count, plural, one {Home Assistant har inte längre denna enhet:} other {Home Assistant har inte längre dessa enheter:}}",
+      "goneFrom": "{count, plural, one {En enhet i denna widget finns inte längre i detta hem.} other {# enheter i denna widget finns inte längre i detta hem.}}",
       "notDone": "{name} gjorde det inte.",
       "code": "Den begär en kod: använd Home Assistant",
       "now": "{degrees} nu",
       "again": "Försök igen",
       "againAbout": "Frågar din Home Assistant direkt.",
+      "againHome": "Frågar systemen i detta hem på en gång.",
       "level": "Nivå för {name}",
       "warmer": "{name}: varmare",
       "colder": "{name}: kallare",

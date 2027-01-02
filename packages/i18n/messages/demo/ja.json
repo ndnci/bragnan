@@ -282,6 +282,19 @@
     "hallway": "廊下の照明",
     "washing": "洗濯機",
     "window": "キッチンの窓",
-    "power": "現在の消費電力"
+    "power": "現在の消費電力",
+    "living": "リビングルーム",
+    "kitchen": "キッチン",
+    "bedroom": "ベッドルーム",
+    "hall": "廊下",
+    "bedside": "ベッドサイドランプ",
+    "worktop": "ワークトップ",
+    "windowBattery": "窓のバッテリー",
+    "watering": "水やり",
+    "terrace": "テラスライト",
+    "stove": "ストーブ",
+    "porch": "ポーチ",
+    "shed": "庭の物置",
+    "cabin": "ノラの小屋"
   }
 }

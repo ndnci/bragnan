@@ -535,6 +535,7 @@ pub async fn update_me(
                 timezone_kept: p.timezone_kept,
                 header: p.header,
                 hidden_features: p.hidden_features,
+                shown_features: None,
             }),
         },
     )

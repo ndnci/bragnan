@@ -140,6 +140,10 @@
         "label": "Automatizaciones",
         "description": "Trabajo recurrente y basado en eventos"
       },
+      "home": {
+        "label": "Casa",
+        "description": "Tus luces, persianas, calefacción y sensores, habitación por habitación"
+      },
       "stats": {
         "label": "Estadísticas",
         "description": "Uso, presupuestos y recursos"
@@ -3175,7 +3179,7 @@
         "misfit": "La respuesta de {api} no encaja aquí.",
         "way_out": "La vía de salida elegida para las API no dejó pasar nada. Revísala, o desactívala, en Vías de salida.",
         "address_refused": "Esta API rechaza la dirección del servidor. Una vía de salida puede ayudar: elige una para las APIs en Vías de salida.",
-        "not_a_home": "{api} no es un Home Assistant."
+        "not_a_home": "{api} no es el sistema de un hogar."
       }
     },
     "media": {
@@ -5048,6 +5052,9 @@
       },
       "turn": {
         "yours": "Tu turno"
+      },
+      "home": {
+        "shared": "Un hogar abierto para ti"
       }
     },
     "allRead": "Lo has leído todo.",
@@ -9688,6 +9695,105 @@
       "vikunja": "Tareas, proyectos y etiquetas.",
       "x": "Publicaciones, respuestas, «Me gusta» y marcadores, con tu cuenta.",
       "zendesk": "Tickets, usuarios y artículos."
+    }
+  },
+  "homes": {
+    "which": "Casa",
+    "of": "El hogar de {name}",
+    "another": "Otro hogar",
+    "first": "Casa",
+    "notOpen": "Este hogar ya no está abierto para ti.",
+    "empty": {
+      "title": "Conecta tu hogar",
+      "body": "Tus luces, persianas, calefacción, cerraduras y sensores, habitación por habitación: ves cómo están y los controlas desde aquí, desde tus páginas y en tus conversaciones. Luego deja entrar a las personas con las que vives.",
+      "connect": "Conectar mi hogar",
+      "others": "Lo que controlas en Apple Home o Google Home (Philips Hue, Sonos, Matter…) se puede añadir a Home Assistant: Bragnan lo encuentra allí por sí solo."
+    },
+    "arrange": "Organizar",
+    "arranged": "Listo",
+    "arranging": "Pulsa un dispositivo para cambiar su nombre o su habitación, u ocultarlo. Nada cambia en su propio sistema.",
+    "noSystem": "Aún no hay ningún sistema conectado a este hogar. Conecta uno: sus dispositivos aparecen aquí por sí solos.",
+    "noSystemSeen": "Aún no hay ningún sistema conectado a este hogar. Quien lo administra puede conectar uno.",
+    "search": "Buscar un dispositivo o una habitación",
+    "noMatch": "Ningún dispositivo tiene este nombre.",
+    "noDevice": "Este hogar aún no tiene ningún dispositivo que mostrar.",
+    "onlySee": "Ves este hogar, pero no lo controlas. Quien lo administra puede cambiar eso.",
+    "onTheWeb": "Un sistema está conectado en la web, donde proporcionas su dirección y su clave. El hogar, entonces, también se abre aquí.",
+    "noRoom": "Sin habitación",
+    "lit": "{count, plural, one {# luz encendida} other {# luces encendidas}}",
+    "moreSensors": "{count, plural, one {# sensor más} other {# sensores más}}",
+    "device": {
+      "open": "Organizar {name}",
+      "hidden": "Oculto",
+      "name": "Nombre",
+      "nameAbout": "Si se deja vacío, su nombre en su propio sistema: {name}.",
+      "room": "Habitación",
+      "roomChoose": "Elige una habitación o escribe una nueva",
+      "roomAbout": "Si se deja vacío, la habitación que indica su propio sistema: {room}.",
+      "roomNone": "Su propio sistema no indica ninguna habitación.",
+      "newRoom": "Una nueva habitación",
+      "shown": "Visible en este hogar",
+      "shownAbout": "Oculto, solo quienes administran el hogar lo encuentran, al organizarlo."
+    },
+    "connect": {
+      "open": "Conectar un sistema",
+      "title": "Añadir un sistema a «{name}»",
+      "first": "Conectar tu hogar",
+      "system": "Conectar {name}",
+      "yours": "Ya conectado por ti",
+      "put": "Añadir",
+      "putName": "Añadir {name} a este hogar",
+      "new": "Otro",
+      "systems": {
+        "homeassistant": "Su dirección y una clave que creas en tu perfil allí. Encuentra todos los dispositivos que conoce por sí solo."
+      },
+      "others": "Cada dispositivo llega por sí solo, con su nombre y su habitación, y también el que añadas allí mañana. Lo que ningún sistema conoce se añade en el propio sistema.",
+      "changes": "Controla los dispositivos: encender, abrir, calentar. Desactivado, este hogar solo muestra cómo están. Tu asistente te pregunta antes de controlar nada."
+    },
+    "settings": {
+      "open": "Ajustes",
+      "title": "Ajustes de «{name}»",
+      "systems": "Sistemas",
+      "people": "Personas",
+      "home": "Esta casa",
+      "systemsAbout": "Una casa puede reunir varios sistemas. A cada uno se le consulta con la clave de quien lo conectó, que nadie más ve.",
+      "byYou": "Conectado por ti",
+      "by": "Conectado por {name}",
+      "reads": "Solo se muestra",
+      "readsAbout": "Esta conexión solo lee: no se puede ordenar nada de este sistema. Quien lo conectó puede permitirle cambiar cosas, en sus API.",
+      "connection": "Conexión",
+      "remove": "Quitar {name}",
+      "add": "Conectar un sistema",
+      "of": "Esta casa pertenece a {name}.",
+      "name": "Nombre de la casa",
+      "nameExample": "La casa del lago",
+      "sameName": "Ya tiene ese nombre.",
+      "delete": "Eliminar esta casa",
+      "deleteAbout": "Nadie la abre ya. Sus sistemas siguen conectados a quien los conectó, y nada cambia en tu casa real.",
+      "leave": "Salir de esta casa",
+      "leaveAbout": "Sale de tu lista, y los sistemas que conectaste a ella se van contigo.",
+      "new": "Otra casa",
+      "create": "Crear la casa"
+    },
+    "people": {
+      "about": "La encuentran junto a la suya. Nadie ve las claves: lo que ordenan pasa por los sistemas conectados aquí.",
+      "letIn": "Dejar entrar",
+      "alone": "Una casa se abre a las personas de tus espacios compartidos. Crea primero un espacio e invita a alguien a él.",
+      "open": "Quién abre esta casa"
+    },
+    "roles": {
+      "see": {
+        "name": "Ver",
+        "about": "Ven cómo están los dispositivos y no ordenan nada."
+      },
+      "command": {
+        "name": "Controlar",
+        "about": "También encienden, abren, calientan y cierran con llave."
+      },
+      "manage": {
+        "name": "Gestionar",
+        "about": "También conectan sistemas, organizan los dispositivos y dejan entrar a personas."
+      }
     }
   },
   "proposals": {
@@ -15514,6 +15620,12 @@
         "value_on": "Activado: se encuentran lugares y se muestran en un mapa con calles",
         "value_off": "Desactivado: no se pregunta nada a estos servicios y un mapa es un dibujo"
       },
+      "feature_home": {
+        "name": "Casa",
+        "about": "Las personas conectan el sistema de su casa (Home Assistant), ven sus dispositivos habitación por habitación, los controlan y dejan entrar a quienes viven con ellas. La pantalla espera fuera del menú hasta que cada persona la muestra, en Mi Bragnan. Este servidor llama a cada casa con la clave de quien la conectó. Desactivarlo no elimina nada.",
+        "value_on": "Activado: todos pueden conectar una casa",
+        "value_off": "Desactivado: las casas se conservan y nadie las abre"
+      },
       "feature_tasks_alone": {
         "name": "Tareas realizadas solas",
         "about": "El asistente inicia por sí mismo las tareas que las personas le dejan, una a la vez por persona, y les avisa cuando pueden leer el resultado.",
@@ -17535,6 +17647,26 @@
       "title": "¿Abrir «{name}»?",
       "what": "Se abre ahora y permanece abierto hasta que alguien lo cierre.",
       "do": "Abrir"
+    },
+    "home": {
+      "title": "¿Eliminar la casa «{name}»?",
+      "what": "Los nombres, las habitaciones y las personas admitidas se pierden para siempre, y los widgets que la muestran no tienen nada que mostrar. Nada cambia en la casa real: sus sistemas siguen conectados a quien los conectó.",
+      "do": "Eliminar"
+    },
+    "homeSystem": {
+      "title": "¿Quitar {name} de esta casa?",
+      "what": "Sus dispositivos salen de esta casa, con los nombres y las habitaciones que se les dieron aquí. La conexión en sí permanece en las API de quien la hizo.",
+      "do": "Quitar"
+    },
+    "homeShare": {
+      "title": "¿Cerrar esta casa a {name}?",
+      "what": "La persona deja de verla y de controlarla al instante. Los sistemas que le conectó se van con esa persona.",
+      "do": "Cerrar"
+    },
+    "homeLeave": {
+      "title": "¿Salir de la casa «{name}»?",
+      "what": "Sale de tu lista, con los sistemas que conectaste a ella. Quien la gestiona puede dejarte entrar de nuevo.",
+      "do": "Salir"
     }
   },
   "brief": {
@@ -18010,6 +18142,16 @@
       "writeAgain": "Bragnan vuelve a escribir este texto a partir de su próxima vez, dentro de su límite para el mes.",
       "turnQuiet": "Bragnan ya no te avisa cuando te toca el turno en este widget. Sigues participando, y nada cambia para los demás.",
       "turnTell": "Bragnan te avisa cuando te toca el turno, donde te lleguen las notificaciones."
+    },
+    "home": {
+      "connect": "Muestra los sistemas que Bragnan puede conectar. No se conecta nada hasta que das una dirección y una clave.",
+      "put": "Sus dispositivos aparecen en esta casa al instante, para todos los que la abren.",
+      "arrange": "Da a los dispositivos otro nombre u otra habitación aquí, y oculta los que nadie necesita. Mientras tanto, pulsar uno no envía ninguna orden.",
+      "arranged": "Vuelve a la casa: pulsar un dispositivo vuelve a controlarlo.",
+      "settings": "Los sistemas de esta casa, las personas que la abren, su nombre.",
+      "connection": "Abre tus API, donde compruebas la clave, o deja que dé órdenes.",
+      "remove": "Te pregunta primero. Sus nombres, sus habitaciones y las personas admitidas se pierden para siempre.",
+      "leave": "Te pregunta primero. Quien lo gestiona puede volver a dejarte entrar."
     },
     "tryWebhook": "Inicia la automatización como si el servicio acabara de llamar. Lo que hace es real: se envía un mensaje, una solicitud cuesta su precio.",
     "letSignIn": "Termina esta espera: el siguiente intento se acepta de inmediato. El conteo vuelve a empezar desde cero.",
@@ -19450,19 +19592,22 @@
       "devices": "Dispositivos",
       "devicesAbout": "Luces, enchufes, persianas, cerraduras, calefacción, escenas, sensores: en el orden que elijas. Solo se controlan cuando pulsas.",
       "devicesChoose": "Elegir dispositivos",
-      "devicesNone": "Home Assistant no tiene ningún dispositivo con este nombre.",
-      "none": "Conecta primero tu Home Assistant: su dirección y una clave que crees en tu perfil allí. La clave permanece en tu bóveda.",
-      "connect": "Conectar Home Assistant",
-      "notYours": "Estos son los dispositivos de la casa de otra persona: solo los ve quien la conectó.",
+      "devicesNone": "Ningún dispositivo tiene este nombre.",
+      "none": "Conecta primero tu hogar: sus dispositivos vendrán aquí por sí solos.",
+      "connect": "Conectar mi hogar",
+      "notYours": "Estos son los dispositivos del hogar de otra persona: solo quien lo conectó los ve.",
+      "notOpen": "Este hogar no está abierto para ti. Quien lo gestiona puede dejarte entrar, en sus ajustes.",
       "readOnly": "Tu conexión a Home Assistant solo lee: no se puede controlar nada desde aquí.",
       "readOnlyFields": "Tu conexión a Home Assistant solo lee. Para controlar tus dispositivos desde una página, permite que cambie cosas, en tus APIs.",
       "allow": "Permitir que cambie cosas",
       "gone": "{count, plural, one {Home Assistant ya no tiene este dispositivo:} other {Home Assistant ya no tiene estos dispositivos:}}",
+      "goneFrom": "{count, plural, one {Un dispositivo de este widget ya no está en este hogar.} other {# dispositivos de este widget ya no están en este hogar.}}",
       "notDone": "{name} no lo hizo.",
       "code": "Pide un código: usar Home Assistant",
       "now": "{degrees} ahora",
       "again": "Intentar de nuevo",
       "againAbout": "Pregunta a tu Home Assistant de inmediato.",
+      "againHome": "Pregunta a los sistemas de este hogar de inmediato.",
       "level": "Nivel de {name}",
       "warmer": "{name}: más calor",
       "colder": "{name}: menos calor",

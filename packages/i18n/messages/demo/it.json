@@ -282,6 +282,19 @@
     "hallway": "Luce del corridoio",
     "washing": "Lavatrice",
     "window": "Finestra della cucina",
-    "power": "Potenza consumata ora"
+    "power": "Potenza consumata ora",
+    "living": "Soggiorno",
+    "kitchen": "Cucina",
+    "bedroom": "Camera da letto",
+    "hall": "Corridoio",
+    "bedside": "Lampada da comodino",
+    "worktop": "Piano di lavoro",
+    "windowBattery": "Batteria della finestra",
+    "watering": "Irrigazione",
+    "terrace": "Luci della terrazza",
+    "stove": "Stufa",
+    "porch": "Portico",
+    "shed": "Capanno da giardino",
+    "cabin": "La baita di Nora"
   }
 }

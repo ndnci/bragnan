@@ -17,6 +17,11 @@ pub fn page(id: Uuid) -> String {
     format!("/pages/{id}")
 }
 
+/// A home whose devices the person may open.
+pub fn home(id: Uuid) -> String {
+    format!("/home/{id}")
+}
+
 /// A shared space.
 pub fn space(id: Uuid) -> String {
     format!("/spaces/{id}")

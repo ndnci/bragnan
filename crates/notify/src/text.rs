@@ -13,6 +13,8 @@ pub struct Texts {
     pub open_link: &'static str,
     /// Somebody shares a page with the person: `{name}`
     pub page_shared: &'static str,
+    /// Somebody lets the person into a home: `{name}`
+    pub home_shared: &'static str,
     /// {name} invites the person into {space}, and what that means.
     pub space_invited: &'static str,
     pub space_invited_body: &'static str,

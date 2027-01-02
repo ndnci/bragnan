@@ -291,7 +291,7 @@
         "misfit": "Wat {api} antwoordde past hier niet.",
         "way_out": "De gekozen internetuitgang voor API's liet niets door. Controleer hem, of zet hem uit, in Internetuitgangen.",
         "address_refused": "Deze API weigert het adres van de server. Een internetuitgang kan helpen: kies er een voor API's in Internetuitgangen.",
-        "not_a_home": "{api} is geen Home Assistant."
+        "not_a_home": "{api} is niet het systeem van een woning."
       }
     },
     "media": {

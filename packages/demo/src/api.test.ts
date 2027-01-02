@@ -593,13 +593,13 @@ describe("every write of the API", () => {
     return (Array.isArray(value) ? {} : value) as Item;
   };
 
-  // Tables, pages, their data, the shared space and the texts kept up to date are no recording: tables.test.ts, pages.test.ts,
-  // values.test.ts, spaces.test.ts and kept.test.ts write to those they made.
+  // Tables, pages, their data, homes, the shared space and the texts kept up to date are no recording: tables.test.ts, pages.test.ts,
+  // values.test.ts, spaces.test.ts, kept.test.ts and home.test.ts write to those they made.
   const RECORDED = contract
     .names(WRITES)
     .filter(
       (name) =>
-        !/\/api\/v1\/(tables|pages|values|kept-texts|shared\/page|threads|workspaces\/\{id\}\/automations)/.test(
+        !/\/api\/v1\/(tables|pages|values|homes|kept-texts|shared\/page|threads|workspaces\/\{id\}\/automations)/.test(
           name,
         ),
     );

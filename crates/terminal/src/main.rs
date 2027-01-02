@@ -16,6 +16,7 @@ mod features;
 mod goals;
 mod guidance;
 mod health_data;
+mod homes;
 mod layouts;
 mod notes;
 mod packs;
@@ -262,6 +263,11 @@ enum Cmd {
     Pages {
         #[command(subcommand)]
         action: Option<PageCmd>,
+    },
+    /// Your homes: how their lights, shutters and sensors are, command them, and who else opens them
+    Home {
+        #[command(subcommand)]
+        action: Option<HomeCmd>,
     },
     /// Programs of yours that run before or after an action, and can ask you or refuse it
     Checks {
@@ -1027,6 +1033,91 @@ enum CallCmd {
         /// Do not ask first
         #[arg(long)]
         yes: bool,
+    },
+}
+
+#[derive(Subcommand)]
+enum HomeCmd {
+    /// Its devices by room, as they are now; the first home without a name
+    Show {
+        home: Option<String>,
+        /// Only those whose name or room has these words
+        #[arg(long)]
+        search: Option<String>,
+        /// Those that are hidden too, for who manages it
+        #[arg(long)]
+        all: bool,
+    },
+    /// Command a device
+    Press {
+        /// Its name, or its id
+        device: String,
+        /// on, off, open, close, stop, lock, unlock, run, play, pause, a level (40%) or degrees (20.5)
+        #[arg(value_name = "WHAT")]
+        act: String,
+        /// Its home; the first one without it
+        #[arg(long, value_name = "HOME")]
+        of: Option<String>,
+        /// Without asking, for what lets somebody in: a lock, a garage
+        #[arg(long)]
+        yes: bool,
+    },
+    /// Make a home, with no system yet
+    Add { name: String },
+    /// Give one another name
+    Rename { home: String, name: String },
+    /// Delete one of yours
+    Remove {
+        home: String,
+        #[arg(long)]
+        yes: bool,
+    },
+    /// Leave one that somebody opened to you
+    Leave {
+        home: String,
+        #[arg(long)]
+        yes: bool,
+    },
+    /// Add a system to a home, by the name of your connection to it; without one, those you can add
+    Connect {
+        #[arg(value_name = "API")]
+        api: Option<String>,
+        #[arg(long, value_name = "HOME")]
+        of: Option<String>,
+    },
+    /// Take a system off a home
+    Disconnect {
+        system: String,
+        #[arg(long, value_name = "HOME")]
+        of: Option<String>,
+        #[arg(long)]
+        yes: bool,
+    },
+    /// Give a device another name or another room in its home, or hide it
+    Arrange {
+        device: String,
+        #[arg(long, value_name = "HOME")]
+        of: Option<String>,
+        /// Empty: its own name again
+        #[arg(long)]
+        name: Option<String>,
+        /// Empty: the room its system says
+        #[arg(long)]
+        room: Option<String>,
+        #[arg(long)]
+        hide: bool,
+        #[arg(long, conflicts_with = "hide")]
+        show: bool,
+    },
+    /// Open a home to a person or a shared space; without a name, who opens it and who it can be opened to
+    Share {
+        #[arg(value_name = "PERSON|SPACE")]
+        with: Option<String>,
+        #[arg(long, value_name = "HOME")]
+        of: Option<String>,
+        /// What they may do; none closes it to them
+        #[arg(long = "as", default_value = "command", value_parser = ["see", "command", "manage", "none"])]
+        role: String,
     },
 }
 
@@ -2057,6 +2148,46 @@ async fn run(cli: Cli) -> Result<u8> {
                 };
                 pages::web(c, &page, how, out).await?;
             }
+        },
+        Cmd::Home { action } => match action {
+            None => homes::list(c, out).await?,
+            Some(HomeCmd::Show { home, search, all }) => {
+                homes::show(c, home.as_deref(), search.as_deref(), all, out).await?;
+            }
+            Some(HomeCmd::Press { device, act, of, yes }) => {
+                homes::press(c, &device, &act, of.as_deref(), yes, out).await?;
+            }
+            Some(HomeCmd::Add { name }) => homes::add(c, &name, out).await?,
+            Some(HomeCmd::Rename { home, name }) => homes::rename(c, &home, &name, out).await?,
+            Some(HomeCmd::Remove { home, yes }) => homes::remove(c, &home, false, yes, out).await?,
+            Some(HomeCmd::Leave { home, yes }) => homes::remove(c, &home, true, yes, out).await?,
+            Some(HomeCmd::Connect { api, of }) => {
+                homes::connect(c, api.as_deref(), of.as_deref(), out).await?;
+            }
+            Some(HomeCmd::Disconnect { system, of, yes }) => {
+                homes::disconnect(c, &system, of.as_deref(), yes, out).await?;
+            }
+            Some(HomeCmd::Arrange {
+                device,
+                of,
+                name,
+                room,
+                hide,
+                show,
+            }) => {
+                let shown = homes::Shown {
+                    name,
+                    room,
+                    hidden: if hide { Some(true) } else { show.then_some(false) },
+                };
+                homes::arrange(c, &device, of.as_deref(), shown, out).await?;
+            }
+            Some(HomeCmd::Share { with: None, of, .. }) => homes::shares(c, of.as_deref(), out).await?,
+            Some(HomeCmd::Share {
+                with: Some(with),
+                of,
+                role,
+            }) => homes::share(c, &with, of.as_deref(), &role, out).await?,
         },
         Cmd::Tables { action, search } => match action {
             None => tables::list(c, search.as_deref(), out).await?,

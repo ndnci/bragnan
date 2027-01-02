@@ -14,7 +14,7 @@ async fn person(db: &Db) -> Scope {
     for (ask, ids) in [
         ("INSERT INTO tenants (id, name) VALUES ($1, 't')", vec![tenant]),
         (
-            "INSERT INTO users (id, tenant_id, email, display_name) VALUES ($1, $2, 'ada@example.test', 'Ada')",
+            "INSERT INTO users (id, tenant_id, email, display_name) VALUES ($1, $2, $1 || '@example.test', 'Ada')",
             vec![user, tenant],
         ),
         (
@@ -277,6 +277,50 @@ async fn the_devices_of_a_home_are_named_and_its_connection_is_ones_own() {
         ),
         (
             json!({ "connection_id": home, "devices": ["light.a/../b"] }),
+            "devices: invalid",
+        ),
+    ] {
+        assert_eq!(kept(&mut tx, page, "devices", wrong).await.unwrap_err(), said);
+    }
+}
+
+#[tokio::test]
+async fn a_widget_shows_the_devices_of_a_home_that_is_open_to_its_owner() {
+    let db = fresh_db().await;
+    let (ada, grace) = (person(&db).await, person(&db).await);
+    let made = "INSERT INTO homes (tenant_id, user_id, name) VALUES (app_tenant(), app_user(), 'House') RETURNING id";
+    let mut tx = db.scoped(grace).await.unwrap();
+    let hers: uuid::Uuid = sqlx::query_scalar(made).fetch_one(&mut *tx).await.unwrap();
+    tx.commit().await.unwrap();
+    let mut tx = db.scoped(ada).await.unwrap();
+    let home: uuid::Uuid = sqlx::query_scalar(made).fetch_one(&mut *tx).await.unwrap();
+    let asked = PageRequest {
+        name: Some("House".into()),
+        ..PageRequest::default()
+    };
+    let page = create(&mut tx, &asked, &Here::assistant()).await.unwrap().id;
+    let config = json!({ "home_id": home, "devices": [" 1/light.kitchen ", "2/a:b#c", "1/light.kitchen"], "connection_id": hers });
+    assert_eq!(
+        kept(&mut tx, page, "devices", config).await.unwrap(),
+        json!({ "home_id": home, "devices": ["1/light.kitchen", "2/a:b#c"] })
+    );
+    for (wrong, said) in [
+        (
+            json!({ "home_id": hers, "devices": ["1/light.kitchen"] }),
+            "home_id: invalid",
+        ),
+        (json!({ "home_id": home }), "devices: required"),
+        // The number of its system is part of its name there.
+        (
+            json!({ "home_id": home, "devices": ["light.kitchen"] }),
+            "devices: invalid",
+        ),
+        (
+            json!({ "home_id": home, "devices": ["0/light.kitchen"] }),
+            "devices: invalid",
+        ),
+        (
+            json!({ "home_id": home, "devices": ["1/a,2/b"] }),
             "devices: invalid",
         ),
     ] {

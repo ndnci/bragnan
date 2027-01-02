@@ -7,7 +7,8 @@
 
 import pageTiles from "../../../contracts/page-tiles.json";
 import { around } from "./around";
-import { DemoHome } from "./home";
+import { HOME_ASSISTANT } from "./home";
+import { DemoHomes } from "./homes";
 import { DemoKept } from "./kept";
 import { DemoBoard } from "./board";
 import { Contract, isItem, type ApiDocument, type Item, type Operation } from "./contract";
@@ -35,7 +36,7 @@ const FILES = "/api/v1/files";
 const TABLES = "/api/v1/tables";
 const PAGES = "/api/v1/pages";
 const VALUES = "/api/v1/values";
-const HOME = "/api/v1/home/";
+const HOMES = "/api/v1/homes";
 const PUBLIC_PAGES = "/api/v1/me/public-pages";
 const PAGE_DOMAINS = "/api/v1/me/page-domains";
 const VISIT = "/api/v1/shared/page";
@@ -215,7 +216,7 @@ export class DemoApi {
   private readonly tables: DemoTables;
   private readonly pages: DemoPages;
   private readonly life: DemoLife;
-  private readonly home: DemoHome;
+  private readonly homes: DemoHomes;
   private readonly kept: DemoKept;
   private readonly spaces: DemoSpaces;
   private signedIn = true;
@@ -270,7 +271,7 @@ export class DemoApi {
       () => this.kept.first(),
     );
     this.life = new DemoLife(this.state);
-    this.home = new DemoHome(this.now);
+    this.homes = new DemoHomes(this.state, this.now);
     this.kept = new DemoKept(
       this.now,
       () => this.state.uuid(),
@@ -281,8 +282,20 @@ export class DemoApi {
       this.deal();
       this.life.fill();
       this.pages.fill(this.tables.fill());
+      this.home();
       this.spaces.fill();
     }
+  }
+
+  /** The homes, in the menu from the start: on a server, they wait out of it until each person shows them. */
+  private home() {
+    const me = this.state.object("/api/v1/me");
+    if (!me || !isItem(me.user) || !isItem(me.user.preferences)) return;
+    const { preferences } = me.user;
+    const words = (v: unknown) => (Array.isArray(v) ? v.filter((w) => typeof w === "string") : []);
+    me.features = [...new Set([...words(me.features), "home"])];
+    preferences.hidden_features = words(preferences.hidden_features).filter((f) => f !== "home");
+    this.homes.fill(this.pages.values.connect(HOME_ASSISTANT), String(me.user.display_name));
   }
 
   /** Cards to look at from the start: two requests at work side by side, the others over. */
@@ -326,7 +339,8 @@ export class DemoApi {
     if (path === PAGES || path.startsWith(`${PAGES}/`)) return this.page(m, url, isItem(input) ? input : {});
     if (this.spaces.has(m, path)) return this.thread(m, url, isItem(input) ? input : {});
     if (this.kept.has(m, path)) return this.written(m, url, isItem(input) ? input : {});
-    if (path.startsWith(HOME)) return this.devices(m, url, isItem(input) ? input : {});
+    if (path === HOMES || path.startsWith(`${HOMES}/`))
+      return this.devices(m, url, isItem(input) ? input : {});
     if (path === VALUES || path.startsWith(`${VALUES}/`))
       return this.value(m, url, isItem(input) ? input : {});
     if (m === "GET" || m === "HEAD") return this.read(url);
@@ -423,12 +437,13 @@ export class DemoApi {
     return this.kept.signature();
   }
 
-  /** The lights, the heating and the shutters of the fictional home (ADR-0306). */
+  /** The fictional homes: their lights, their shutters, and who opens them (ADR-0309). */
   private devices(method: string, url: URL, input: Item): Response {
-    const answer = this.home.answer(method, url, input);
-    return answer === undefined
-      ? problem(404, "No such home.", "not_found")
-      : json(200, this.inWords(answer));
+    const op = this.contract.find(method, url.pathname);
+    const answer = this.homes.answer(method, url, input);
+    if (answer instanceof Refused) return refused(answer);
+    if (answer === undefined || !op) return problem(404, "No such home.", "not_found");
+    return json(op.status, op.answer ? this.inWords(answer) : undefined);
   }
 
   /** Data that the widgets of pages share (ADR-0285). */

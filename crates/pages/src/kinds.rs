@@ -55,6 +55,8 @@ const TABLE: &str = "SELECT EXISTS (SELECT 1 FROM data_tables WHERE id = $1)";
 const SPACE: &str = "SELECT EXISTS (SELECT 1 FROM workspaces WHERE id = $1 AND kind <> 'personal')";
 /// An API that the caller connected.
 const CONNECTION: &str = "SELECT EXISTS (SELECT 1 FROM api_connections WHERE id = $1)";
+/// A home the caller may open.
+const HOME: &str = "SELECT app_home_access($1) IS NOT NULL";
 /// An automation of the caller that answers something.
 const WRITTEN: &str = "SELECT EXISTS (SELECT 1 FROM automations WHERE id = $1 AND user_id = app_user() AND action = 'agent_run')";
 const FOLDER: &str = "SELECT EXISTS (SELECT 1 FROM folders WHERE id = $1 AND deleted_at IS NULL)";
@@ -466,12 +468,19 @@ pub(crate) async fn checked(tx: &mut Tx, kind: &str, config: &Value) -> Result<V
                 kept.insert("outside".into(), json!(true));
             }
         }
-        // Devices of the home that the caller connected (ADR-0306): nobody else reads them, whoever sees the page.
+        // Devices of a home: whoever sees the page sees them only if that home is open to them (ADR-0309). Or of the Home Assistant
+        // that the caller connected, which nobody else reads (ADR-0306).
+        "devices" if given.get("home_id").is_some_and(|v| !v.is_null()) => {
+            let home = id("home_id")?.ok_or_else(|| Error::field("home_id", "required"))?;
+            there(tx, HOME, home, "home_id").await?;
+            kept.insert("home_id".into(), json!(home));
+            kept.insert("devices".into(), json!(devices(given, true)?));
+        }
         "devices" => {
             let home = id("connection_id")?.ok_or_else(|| Error::field("connection_id", "required"))?;
             there(tx, CONNECTION, home, "connection_id").await?;
             kept.insert("connection_id".into(), json!(home));
-            kept.insert("devices".into(), json!(devices(given)?));
+            kept.insert("devices".into(), json!(devices(given, false)?));
         }
         // What an automation of the caller last wrote (ADR-0307): nobody else reads it, whoever sees the page.
         "written" => {
@@ -865,8 +874,9 @@ fn feeds(given: &Map<String, Value>) -> Result<Vec<String>, Error> {
     }
 }
 
-/// The devices of a home that are shown, as Home Assistant names them (`light.kitchen`), each once.
-fn devices(given: &Map<String, Value>) -> Result<Vec<&str>, Error> {
+/// The devices that are shown, each once: as Home Assistant names them (`light.kitchen`), or as a home does, with the number of
+/// their system first (`1/light.kitchen`).
+fn devices(given: &Map<String, Value>, of_home: bool) -> Result<Vec<&str>, Error> {
     let mut all: Vec<&str> = Vec::new();
     for one in given
         .get("devices")
@@ -875,6 +885,14 @@ fn devices(given: &Map<String, Value>) -> Result<Vec<&str>, Error> {
         .flatten()
     {
         let said = one.as_str().map_or("", str::trim);
+        let in_home = || {
+            said.len() <= MAX_DEVICE
+                && said.split_once('/').is_some_and(|(hub, id)| {
+                    hub.parse::<i16>().is_ok_and(|n| n > 0)
+                        && !id.is_empty()
+                        && !id.chars().any(|c| c.is_control() || c == ',')
+                })
+        };
         let named = said.split_once('.').is_some_and(|(domain, name)| {
             let plain = |s: &str| {
                 !s.is_empty()
@@ -883,7 +901,7 @@ fn devices(given: &Map<String, Value>) -> Result<Vec<&str>, Error> {
             };
             said.len() <= MAX_DEVICE && plain(domain) && plain(name)
         });
-        if !named {
+        if !(if of_home { in_home() } else { named }) {
             return Err(Error::field("devices", "invalid"));
         }
         if !all.contains(&said) {

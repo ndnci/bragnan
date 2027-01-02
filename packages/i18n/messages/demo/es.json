@@ -282,6 +282,19 @@
     "hallway": "Luz del pasillo",
     "washing": "Lavadora",
     "window": "Ventana de la cocina",
-    "power": "Consumo actual"
+    "power": "Consumo actual",
+    "living": "Salón",
+    "kitchen": "Cocina",
+    "bedroom": "Dormitorio",
+    "hall": "Pasillo",
+    "bedside": "Lámpara de mesilla",
+    "worktop": "Encimera",
+    "windowBattery": "Batería de la ventana",
+    "watering": "Riego",
+    "terrace": "Luces de la terraza",
+    "stove": "Estufa",
+    "porch": "Porche",
+    "shed": "Cobertizo del jardín",
+    "cabin": "Cabaña de Nora"
   }
 }

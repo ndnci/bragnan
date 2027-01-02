@@ -140,6 +140,10 @@
         "label": "Automations",
         "description": "Recurring and event-driven work"
       },
+      "home": {
+        "label": "Home",
+        "description": "Your lights, shutters, heating and sensors, room by room"
+      },
       "stats": {
         "label": "Statistics",
         "description": "Usage, budgets and resources"
@@ -3175,7 +3179,7 @@
         "misfit": "What {api} answered does not fit here.",
         "way_out": "The way out chosen for APIs let nothing through. Check it, or turn it off, in Ways out.",
         "address_refused": "This API refuses the address of the server. A way out can help: choose one for APIs in Ways out.",
-        "not_a_home": "{api} is not a Home Assistant."
+        "not_a_home": "{api} is not the system of a home."
       }
     },
     "media": {
@@ -5048,6 +5052,9 @@
       },
       "turn": {
         "yours": "Your turn"
+      },
+      "home": {
+        "shared": "A home opened to you"
       }
     },
     "allRead": "You have read everything.",
@@ -9688,6 +9695,105 @@
       "vikunja": "Tasks, projects and labels.",
       "x": "Posts, replies, likes and bookmarks, with your account.",
       "zendesk": "Tickets, users and articles."
+    }
+  },
+  "homes": {
+    "which": "Home",
+    "of": "The home of {name}",
+    "another": "Another home",
+    "first": "Home",
+    "notOpen": "This home is not open to you any more.",
+    "empty": {
+      "title": "Connect your home",
+      "body": "Your lights, shutters, heating, locks and sensors, room by room: you see how they are, and you command them from here, from your pages and in your conversations. Then let in the people you live with.",
+      "connect": "Connect my home",
+      "others": "What you command in Apple Home or Google Home (Philips Hue, Sonos, Matter…) can be added to Home Assistant: Bragnan then finds it there by itself."
+    },
+    "arrange": "Arrange",
+    "arranged": "Done",
+    "arranging": "Press a device to change its name or its room, or to hide it. Nothing changes in its own system.",
+    "noSystem": "No system is connected to this home yet. Connect one: its devices appear here by themselves.",
+    "noSystemSeen": "No system is connected to this home yet. Whoever manages it can connect one.",
+    "search": "Look for a device or a room",
+    "noMatch": "No device has this name.",
+    "noDevice": "This home has no device to show yet.",
+    "onlySee": "You see this home, and do not command it. Whoever manages it can change that.",
+    "onTheWeb": "A system is connected on the web, where you give its address and its key. The home then opens here too.",
+    "noRoom": "In no room",
+    "lit": "{count, plural, one {# light on} other {# lights on}}",
+    "moreSensors": "{count, plural, one {# other sensor} other {# other sensors}}",
+    "device": {
+      "open": "Arrange {name}",
+      "hidden": "Hidden",
+      "name": "Name",
+      "nameAbout": "Left empty, its name in its own system: {name}.",
+      "room": "Room",
+      "roomChoose": "Choose a room, or type a new one",
+      "roomAbout": "Left empty, the room its own system says: {room}.",
+      "roomNone": "Its own system says no room.",
+      "newRoom": "A new room",
+      "shown": "Shown in this home",
+      "shownAbout": "Hidden, only those who manage the home find it, by arranging it."
+    },
+    "connect": {
+      "open": "Connect a system",
+      "title": "Add a system to “{name}”",
+      "first": "Connect your home",
+      "system": "Connect {name}",
+      "yours": "Already connected by you",
+      "put": "Add",
+      "putName": "Add {name} to this home",
+      "new": "Another one",
+      "systems": {
+        "homeassistant": "Its address, and a key that you make in your profile there. It finds all the devices it knows by itself."
+      },
+      "others": "Each device comes by itself, with its name and its room, and so does the one you add there tomorrow. What no system knows is added in the system itself.",
+      "changes": "Command the devices: turn on, open, heat. Off, this home only shows how they are. Your assistant asks you before it commands anything."
+    },
+    "settings": {
+      "open": "Settings",
+      "title": "Settings of “{name}”",
+      "systems": "Systems",
+      "people": "People",
+      "home": "This home",
+      "systemsAbout": "One home can gather several systems. Each is asked with the key of whoever connected it, which nobody else sees.",
+      "byYou": "Connected by you",
+      "by": "Connected by {name}",
+      "reads": "Only shown",
+      "readsAbout": "This connection only reads: nothing of this system can be commanded. Whoever connected it can let it change things, in their APIs.",
+      "connection": "Connection",
+      "remove": "Take off {name}",
+      "add": "Connect a system",
+      "of": "This home belongs to {name}.",
+      "name": "Name of the home",
+      "nameExample": "The lake house",
+      "sameName": "This is its name already.",
+      "delete": "Delete this home",
+      "deleteAbout": "Nobody opens it any more. Its systems stay connected to whoever connected them, and nothing changes in your real home.",
+      "leave": "Leave this home",
+      "leaveAbout": "It leaves your list, and the systems you connected to it leave with you.",
+      "new": "Another home",
+      "create": "Create the home"
+    },
+    "people": {
+      "about": "They find this home beside their own. Nobody sees the keys: what they command goes through the systems connected here.",
+      "letIn": "Let in",
+      "alone": "A home is opened to the people of your shared spaces. Create a space and invite somebody to it first.",
+      "open": "Who opens this home"
+    },
+    "roles": {
+      "see": {
+        "name": "See",
+        "about": "They see how the devices are, and command nothing."
+      },
+      "command": {
+        "name": "Command",
+        "about": "They also turn on, open, heat and lock."
+      },
+      "manage": {
+        "name": "Manage",
+        "about": "They also connect systems, arrange the devices and let people in."
+      }
     }
   },
   "proposals": {
@@ -15514,6 +15620,12 @@
         "value_on": "On: places are found and shown on a map with streets",
         "value_off": "Off: nothing is asked of these services, and a map is a drawing"
       },
+      "feature_home": {
+        "name": "Home",
+        "about": "People connect the system of their home (Home Assistant), see its devices room by room, command them, and let in those they live with. The screen waits out of the menu until each person shows it, in My Bragnan. This server calls each home with the key of whoever connected it. Turning it off deletes nothing.",
+        "value_on": "On: everyone can connect a home",
+        "value_off": "Off: the homes are kept, and nobody opens them"
+      },
       "feature_tasks_alone": {
         "name": "Tasks done alone",
         "about": "The assistant begins by itself the tasks people leave to it, one at a time for each person, and tells them when they can read the result.",
@@ -17535,6 +17647,26 @@
       "title": "Open “{name}”?",
       "what": "It opens now, and stays open until somebody closes it.",
       "do": "Open"
+    },
+    "home": {
+      "title": "Delete the home “{name}”?",
+      "what": "The names, the rooms and the people let in go for good, and the widgets that show it have nothing to show. Nothing changes in the real home: its systems stay connected to whoever connected them.",
+      "do": "Delete"
+    },
+    "homeSystem": {
+      "title": "Take {name} off this home?",
+      "what": "Its devices leave this home, with the names and the rooms they were given here. The connection itself stays in the APIs of whoever made it.",
+      "do": "Take off"
+    },
+    "homeShare": {
+      "title": "Close this home to {name}?",
+      "what": "They stop seeing and commanding it at once. The systems they connected to it leave with them.",
+      "do": "Close"
+    },
+    "homeLeave": {
+      "title": "Leave the home “{name}”?",
+      "what": "It leaves your list, with the systems you connected to it. Whoever manages it can let you in again.",
+      "do": "Leave"
     }
   },
   "brief": {
@@ -18010,6 +18142,16 @@
       "writeAgain": "Bragnan writes this text again from its next time on, within its limit for the month.",
       "turnQuiet": "Bragnan no longer tells you when your turn comes on this widget. You still take part, and nothing changes for the others.",
       "turnTell": "Bragnan tells you when your turn comes, where your notifications reach you."
+    },
+    "home": {
+      "connect": "Shows the systems Bragnan can connect. Nothing is connected until you give an address and a key.",
+      "put": "Its devices appear in this home at once, for everyone who opens it.",
+      "arrange": "Gives devices another name or another room here, and hides those nobody needs. Meanwhile, pressing one commands nothing.",
+      "arranged": "Goes back to the home: pressing a device commands it again.",
+      "settings": "The systems of this home, the people who open it, its name.",
+      "connection": "Opens your APIs, where you check the key, or let it command.",
+      "remove": "Asks you first. Its names, its rooms and the people let in then go for good.",
+      "leave": "Asks you first. Whoever manages it can let you in again."
     },
     "tryWebhook": "Starts the automation as if the service had just called. What it does is real: a message is sent, a request costs its price.",
     "letSignIn": "Ends this wait: the next try is accepted at once. The count starts again from zero.",
@@ -19450,19 +19592,22 @@
       "devices": "Devices",
       "devicesAbout": "Lights, sockets, shutters, locks, heating, scenes, sensors: in the order you choose them. They are commanded only when you press.",
       "devicesChoose": "Choose devices",
-      "devicesNone": "Home Assistant has no device of this name.",
-      "none": "Connect your Home Assistant first: its address and a key that you make in your profile there. The key stays in your vault.",
-      "connect": "Connect Home Assistant",
-      "notYours": "These are the devices of somebody else’s home: only the person who connected it sees them.",
+      "devicesNone": "No device has this name.",
+      "none": "Connect your home first: its devices then come here by themselves.",
+      "connect": "Connect my home",
+      "notYours": "These are the devices of somebody else’s home: only whoever connected it sees them.",
+      "notOpen": "This home is not open to you. Whoever manages it can let you in, in its settings.",
       "readOnly": "Your connection to Home Assistant only reads: nothing can be commanded from here.",
       "readOnlyFields": "Your connection to Home Assistant only reads. To command your devices from a page, let it change things, in your APIs.",
       "allow": "Let it change things",
       "gone": "{count, plural, one {Home Assistant no longer has this device:} other {Home Assistant no longer has these devices:}}",
+      "goneFrom": "{count, plural, one {A device of this widget is no longer in this home.} other {# devices of this widget are no longer in this home.}}",
       "notDone": "{name} did not do it.",
       "code": "It asks for a code: use Home Assistant",
       "now": "{degrees} now",
       "again": "Try again",
       "againAbout": "Asks your Home Assistant at once.",
+      "againHome": "Asks the systems of this home at once.",
       "level": "Level of {name}",
       "warmer": "{name}: warmer",
       "colder": "{name}: colder",

@@ -1082,6 +1082,7 @@ pub const UNITS: &[Unit] = &[
         "feature_kept_texts",
         &[switch("BRAGNAN_FEATURE_KEPT_TEXTS", "on")],
     ),
+    feature("feature_home", &[switch("BRAGNAN_FEATURE_HOME", "on")]),
     feature("feature_weather", &[switch("BRAGNAN_FEATURE_WEATHER", "on")]),
     feature("feature_news", &[switch("BRAGNAN_FEATURE_NEWS", "on")]),
     feature(

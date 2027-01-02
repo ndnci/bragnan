@@ -1,6 +1,7 @@
 {
   "open_link": "Bragnanı aç: {url}",
   "page_shared": "{name} bu səhifəni sizinlə paylaşdı.",
+  "home_shared": "{name} sizi bu evə buraxdı.",
   "space_invited": "{name} sizi {space} adlı məkana dəvət edir",
   "space_invited_body": "Bu ortaq məkana qoşulmaq üçün qəbul edin və ya rədd edin. Cavab verənə qədər heç nə dəyişmir.",
   "space_answered": "{name} soruşdu: {asked}",

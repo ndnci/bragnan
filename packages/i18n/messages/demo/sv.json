@@ -282,6 +282,19 @@
     "hallway": "Hallbelysning",
     "washing": "Tvättmaskin",
     "window": "Köksfönster",
-    "power": "Effekt som används just nu"
+    "power": "Effekt som används just nu",
+    "living": "Vardagsrum",
+    "kitchen": "Kök",
+    "bedroom": "Sovrum",
+    "hall": "Hall",
+    "bedside": "Sänglampa",
+    "worktop": "Bänkskiva",
+    "windowBattery": "Fönsterbatteri",
+    "watering": "Vattning",
+    "terrace": "Terrassbelysning",
+    "stove": "Kamin",
+    "porch": "Veranda",
+    "shed": "Trädgårdsbod",
+    "cabin": "Noras stuga"
   }
 }

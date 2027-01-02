@@ -282,6 +282,19 @@
     "hallway": "Luz do corredor",
     "washing": "Máquina de lavar",
     "window": "Janela da cozinha",
-    "power": "Potência utilizada agora"
+    "power": "Potência utilizada agora",
+    "living": "Sala de estar",
+    "kitchen": "Cozinha",
+    "bedroom": "Quarto",
+    "hall": "Corredor",
+    "bedside": "Candeeiro de cabeceira",
+    "worktop": "Bancada",
+    "windowBattery": "Bateria da janela",
+    "watering": "Rega",
+    "terrace": "Luzes do terraço",
+    "stove": "Fogão",
+    "porch": "Alpendre",
+    "shed": "Barracão do jardim",
+    "cabin": "Cabana da Nora"
   }
 }

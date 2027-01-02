@@ -487,6 +487,7 @@ pub fn link(public_url: &str, subject: &Value) -> String {
             .map(app_links::request),
         Some("file") => uuid.map(app_links::file),
         Some("page") => uuid.map(app_links::page),
+        Some("home") => uuid.map(app_links::home),
         Some("thread") => uuid.map(app_links::thread),
         Some("person") => uuid.map(app_links::person),
         Some("skill") => uuid.map(app_links::skill),

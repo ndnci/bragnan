@@ -140,6 +140,10 @@
         "label": "Automaatiot",
         "description": "Toistuva ja tapahtumapohjainen työ"
       },
+      "home": {
+        "label": "Koti",
+        "description": "Valosi, sälekaihtimesi, lämmityksesi ja anturisi huone huoneelta"
+      },
       "stats": {
         "label": "Tilastot",
         "description": "Käyttö, budjetit ja resurssit"
@@ -3175,7 +3179,7 @@
         "misfit": "Palvelun {api} vastaus ei sovi tähän.",
         "way_out": "API:ille valittu internet-reitti ei päästänyt mitään läpi. Tarkista se tai poista se käytöstä kohdassa Internet-reitit.",
         "address_refused": "Tämä API torjuu palvelimen osoitteen. Internet-reitti voi auttaa: valitse API:ille sellainen kohdassa Internet-reitit.",
-        "not_a_home": "{api} ei ole Home Assistant."
+        "not_a_home": "{api} ei ole kodin järjestelmä."
       }
     },
     "media": {
@@ -5048,6 +5052,9 @@
       },
       "turn": {
         "yours": "Sinun vuorosi"
+      },
+      "home": {
+        "shared": "Sinulle avattu koti"
       }
     },
     "allRead": "Olet lukenut kaiken.",
@@ -9688,6 +9695,105 @@
       "vikunja": "Tehtävät, projektit ja tunnisteet.",
       "x": "Julkaisut, vastaukset, tykkäykset ja kirjanmerkit omalla tililläsi.",
       "zendesk": "Tiketit, käyttäjät ja artikkelit."
+    }
+  },
+  "homes": {
+    "which": "Koti",
+    "of": "Koti: {name}",
+    "another": "Toinen koti",
+    "first": "Koti",
+    "notOpen": "Tämä koti ei ole enää avoinna sinulle.",
+    "empty": {
+      "title": "Yhdistä kotisi",
+      "body": "Valosi, sälekaihtimesi, lämmityksesi, lukkosi ja anturisi huone huoneelta: näet niiden tilan ja ohjaat niitä täältä, sivuiltasi ja keskusteluissasi. Päästä sitten sisään ihmiset, joiden kanssa asut.",
+      "connect": "Yhdistä kotini",
+      "others": "Se, mitä ohjaat Apple Home- tai Google Home -sovelluksessa (Philips Hue, Sonos, Matter…), voidaan lisätä Home Assistant -järjestelmään: Bragnan löytää sen sieltä itse."
+    },
+    "arrange": "Järjestä",
+    "arranged": "Valmis",
+    "arranging": "Paina laitetta vaihtaaksesi sen nimen tai huoneen tai piilottaaksesi sen. Mikään ei muutu sen omassa järjestelmässä.",
+    "noSystem": "Tähän kotiin ei ole vielä yhdistetty järjestelmää. Yhdistä sellainen: sen laitteet ilmestyvät tänne itsestään.",
+    "noSystemSeen": "Tähän kotiin ei ole vielä yhdistetty järjestelmää. Sen hallinnoija voi yhdistää sellaisen.",
+    "search": "Etsi laitetta tai huonetta",
+    "noMatch": "Yhdelläkään laitteella ei ole tätä nimeä.",
+    "noDevice": "Tässä kodissa ei ole vielä näytettäviä laitteita.",
+    "onlySee": "Näet tämän kodin, etkä ohjaa sitä. Sen hallinnoija voi muuttaa tämän.",
+    "onTheWeb": "Järjestelmä on yhdistetty verkossa, jossa annat sen osoitteen ja avaimen. Koti avautuu sitten myös täällä.",
+    "noRoom": "Ei huonetta",
+    "lit": "{count, plural, one {# valo päällä} other {# valoa päällä}}",
+    "moreSensors": "{count, plural, one {# muu anturi} other {# muuta anturia}}",
+    "device": {
+      "open": "Järjestä {name}",
+      "hidden": "Piilotettu",
+      "name": "Nimi",
+      "nameAbout": "Tyhjänä sen nimi omassa järjestelmässään: {name}.",
+      "room": "Huone",
+      "roomChoose": "Valitse huone tai kirjoita uusi",
+      "roomAbout": "Tyhjänä huone, jonka sen oma järjestelmä ilmoittaa: {room}.",
+      "roomNone": "Sen oma järjestelmä ei ilmoita huonetta.",
+      "newRoom": "Uusi huone",
+      "shown": "Näytetään tässä kodissa",
+      "shownAbout": "Piilotettuna vain kodin hallinnoijat löytävät sen järjestämällä."
+    },
+    "connect": {
+      "open": "Yhdistä järjestelmä",
+      "title": "Lisää järjestelmä kohteeseen ”{name}”",
+      "first": "Yhdistä kotisi",
+      "system": "Yhdistä {name}",
+      "yours": "Olet jo yhdistänyt",
+      "put": "Lisää",
+      "putName": "Lisää {name} tähän kotiin",
+      "new": "Toinen",
+      "systems": {
+        "homeassistant": "Sen osoite ja avain, jonka luot profiilissasi siellä. Se löytää kaikki tuntemansa laitteet itse."
+      },
+      "others": "Jokainen laite tulee itsestään nimensä ja huoneensa kanssa, samoin kuin se, jonka lisäät sinne huomenna. Se, mitä mikään järjestelmä ei tunne, lisätään itse järjestelmään.",
+      "changes": "Ohjaa laitteita: sytytä, avaa, lämmitä. Kun ohjaus on poistettu käytöstä, tämä koti vain näyttää niiden tilan. Avustajasi kysyy sinulta ennen kuin se ohjaa mitään."
+    },
+    "settings": {
+      "open": "Asetukset",
+      "title": "Kohteen ”{name}” asetukset",
+      "systems": "Järjestelmät",
+      "people": "Ihmiset",
+      "home": "Tämä koti",
+      "systemsAbout": "Yksi koti voi koota useita järjestelmiä. Jokaista kysytään sen yhdistäneen henkilön avaimella, jota kukaan muu ei näe.",
+      "byYou": "Sinun yhdistämäsi",
+      "by": "Yhdistäjä: {name}",
+      "reads": "Vain näytetään",
+      "readsAbout": "Tämä yhteys vain lukee: tätä järjestelmää ei voi ohjata millään tavalla. Sen yhdistänyt henkilö voi sallia sen muuttavan asioita omissa API-rajapinnoissaan.",
+      "connection": "Yhteys",
+      "remove": "Poista {name}",
+      "add": "Yhdistä järjestelmä",
+      "of": "Tämä koti kuuluu henkilölle {name}.",
+      "name": "Kodin nimi",
+      "nameExample": "Järvenrantamökki",
+      "sameName": "Tämä on jo sen nimi.",
+      "delete": "Poista tämä koti",
+      "deleteAbout": "Kukaan ei enää avaa sitä. Sen järjestelmät pysyvät yhdistettyinä niihin henkilöihin, jotka yhdistivät ne, eikä mikään muutu oikeassa kodissasi.",
+      "leave": "Poistu tästä kodista",
+      "leaveAbout": "Se poistuu listaltasi, ja siihen yhdistämäsi järjestelmät lähtevät mukanasi.",
+      "new": "Toinen koti",
+      "create": "Luo koti"
+    },
+    "people": {
+      "about": "He löytävät tämän kodin omansa vierestä. Kukaan ei näe avaimia: heidän antamansa komennot kulkevat tänne yhdistettyjen järjestelmien kautta.",
+      "letIn": "Päästä sisään",
+      "alone": "Koti avataan yhteisten tilojesi ihmisille. Luo ensin tila ja kutsu joku siihen.",
+      "open": "Kuka avaa tämän kodin"
+    },
+    "roles": {
+      "see": {
+        "name": "Näe",
+        "about": "He näkevät laitteiden tilan eivätkä ohjaa mitään."
+      },
+      "command": {
+        "name": "Ohjaa",
+        "about": "He myös kytkevät päälle, avaavat, lämmittävät ja lukitsevat."
+      },
+      "manage": {
+        "name": "Hallinnoi",
+        "about": "He myös yhdistävät järjestelmiä, järjestävät laitteita ja päästävät ihmisiä sisään."
+      }
     }
   },
   "proposals": {
@@ -15514,6 +15620,12 @@
         "value_on": "Päällä: paikat löydetään ja näytetään kartalla katuineen",
         "value_off": "Pois: näiltä palveluilta ei kysytä mitään, ja kartta on piirros"
       },
+      "feature_home": {
+        "name": "Koti",
+        "about": "Ihmiset yhdistävät kotinsa järjestelmän (Home Assistant), näkevät sen laitteet huoneittain, ohjaavat niitä ja päästävät sisään ne, joiden kanssa he asuvat. Näyttö odottaa valikon ulkopuolella, kunnes kukin henkilö näyttää sen kohdassa Oma Bragnan. Tämä palvelin kutsuu kutakin kotia sen yhdistäneen henkilön avaimella. Sen poistaminen käytöstä ei poista mitään.",
+        "value_on": "Päällä: kuka tahansa voi yhdistää kodin",
+        "value_off": "Pois: kodit säilytetään, eikä kukaan avaa niitä"
+      },
       "feature_tasks_alone": {
         "name": "Yksin tehtävät tehtävät",
         "about": "Avustaja aloittaa itsestään tehtävät, jotka ihmiset jättävät sille, yksi kerrallaan jokaiselle henkilölle, ja kertoo heille, milloin he voivat lukea tuloksen.",
@@ -17535,6 +17647,26 @@
       "title": "Avataanko ”{name}”?",
       "what": "Se avautuu nyt ja pysyy auki, kunnes joku sulkee sen.",
       "do": "Avaa"
+    },
+    "home": {
+      "title": "Poistetaanko koti ”{name}”?",
+      "what": "Nimet, huoneet ja sisään päästetyt ihmiset poistuvat pysyvästi, eikä sitä näyttävillä widgeteillä ole mitään näytettävää. Oikeassa kodissa ei muutu mikään: sen järjestelmät pysyvät yhdistettyinä niihin ihmisiin, jotka yhdistivät ne.",
+      "do": "Poista"
+    },
+    "homeSystem": {
+      "title": "Poistetaanko {name} tästä kodista?",
+      "what": "Sen laitteet poistuvat tästä kodista yhdessä tässä annettujen nimien ja huoneiden kanssa. Itse yhteys jää sen tehneen henkilön API-rajapintoihin.",
+      "do": "Poista"
+    },
+    "homeShare": {
+      "title": "Suljetaanko tämä koti henkilöltä {name}?",
+      "what": "Hän lakkaa heti näkemästä ja ohjaamasta sitä. Hänen siihen yhdistämänsä järjestelmät lähtevät hänen mukanaan.",
+      "do": "Sulje"
+    },
+    "homeLeave": {
+      "title": "Poistutaanko kodista ”{name}”?",
+      "what": "Se poistuu listaltasi yhdessä siihen yhdistämiesi järjestelmien kanssa. Sen hallinnoija voi päästää sinut uudelleen sisään.",
+      "do": "Poistu"
     }
   },
   "brief": {
@@ -18010,6 +18142,16 @@
       "writeAgain": "Bragnan kirjoittaa tämän tekstin uudelleen seuraavasta kerrastaan alkaen kuukauden rajan puitteissa.",
       "turnQuiet": "Bragnan ei enää kerro sinulle, kun vuorosi tulee tässä widgetissä. Osallistut edelleen, eikä mikään muutu muiden kohdalla.",
       "turnTell": "Bragnan kertoo sinulle, kun vuorosi tulee, sinne minne ilmoituksesi tulevat."
+    },
+    "home": {
+      "connect": "Näyttää järjestelmät, jotka Bragnan voi yhdistää. Mitään ei yhdistetä ennen kuin annat osoitteen ja avaimen.",
+      "put": "Sen laitteet ilmestyvät tähän kotiin heti kaikille, jotka avaavat sen.",
+      "arrange": "Antaa laitteille toisen nimen tai toisen huoneen täällä ja piilottaa ne, joita kukaan ei tarvitse. Sillä välin minkään painaminen ei ohjaa mitään.",
+      "arranged": "Palaa kotiin: laitteen painaminen komentaa sitä uudelleen.",
+      "settings": "Tämän kodin järjestelmät, sen avaavat ihmiset, sen nimi.",
+      "connection": "Avaa API:t, joissa voit tarkistaa avaimen tai antaa sen komentaa.",
+      "remove": "Kysyy sinulta ensin. Sen nimet, huoneet ja sisään päästetyt ihmiset poistuvat sitten pysyvästi.",
+      "leave": "Kysyy sinulta ensin. Sen hallinnoija voi päästää sinut takaisin sisään."
     },
     "tryWebhook": "Käynnistää automaation ikään kuin palvelu olisi juuri kutsunut. Se, mitä se tekee, on todellista: viesti lähetetään, pyyntö maksaa hintansa.",
     "letSignIn": "Lopettaa tämän odotuksen: seuraava yritys hyväksytään heti. Laskenta alkaa uudelleen nollasta.",
@@ -19450,19 +19592,22 @@
       "devices": "Laitteet",
       "devicesAbout": "Valot, pistorasiat, säleverhot, lukot, lämmitys, kohtaukset, anturit: valitsemassasi järjestyksessä. Niitä ohjataan vain, kun painat.",
       "devicesChoose": "Valitse laitteet",
-      "devicesNone": "Home Assistantissa ei ole tämän nimistä laitetta.",
-      "none": "Yhdistä ensin Home Assistantisi: sen osoite ja avain, jonka luot profiilissasi siellä. Avain pysyy holvissasi.",
-      "connect": "Yhdistä Home Assistant",
-      "notYours": "Nämä ovat jonkun toisen kodin laitteita: vain sen yhdistänyt henkilö näkee ne.",
+      "devicesNone": "Yhdelläkään laitteella ei ole tätä nimeä.",
+      "none": "Yhdistä kotisi ensin: sen laitteet tulevat sitten tänne itsestään.",
+      "connect": "Yhdistä kotini",
+      "notYours": "Nämä ovat jonkun toisen kodin laitteita: vain sen yhdistänyt näkee ne.",
+      "notOpen": "Tämä koti ei ole avoin sinulle. Sen hallinnoija voi päästää sinut sisään sen asetuksista.",
       "readOnly": "Yhteytesi Home Assistantiin on vain luku -yhteys: täältä ei voi ohjata mitään.",
       "readOnlyFields": "Yhteytesi Home Assistantiin on vain luku -yhteys. Jotta voit ohjata laitteitasi sivulta, salli sen muuttaa asioita API-rajapinnoissasi.",
       "allow": "Salli sen muuttaa asioita",
       "gone": "{count, plural, one {Home Assistantissa ei ole enää tätä laitetta:} other {Home Assistantissa ei ole enää näitä laitteita:}}",
+      "goneFrom": "{count, plural, one {Tämän widgetin laite ei ole enää tässä kodissa.} other {# tämän widgetin laitetta ei ole enää tässä kodissa.}}",
       "notDone": "{name} ei tehnyt sitä.",
       "code": "Se pyytää koodia: käytä Home Assistantia",
       "now": "{degrees} nyt",
       "again": "Yritä uudelleen",
       "againAbout": "Kysyy Home Assistantiltasi heti.",
+      "againHome": "Kysyy tämän kodin järjestelmiltä heti.",
       "level": "{name}: taso",
       "warmer": "{name}: lämpimämpi",
       "colder": "{name}: kylmempi",

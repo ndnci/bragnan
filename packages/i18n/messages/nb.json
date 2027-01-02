@@ -140,6 +140,10 @@
         "label": "Automatiseringer",
         "description": "Gjentakende og hendelsesdrevet arbeid"
       },
+      "home": {
+        "label": "Hjem",
+        "description": "Lysene, persiennene, varmen og sensorene dine, rom for rom"
+      },
       "stats": {
         "label": "Statistikk",
         "description": "Bruk, budsjetter og ressurser"
@@ -3175,7 +3179,7 @@
         "misfit": "Det {api} svarte passer ikke her.",
         "way_out": "Internettutgangen som er valgt for API-er, slapp ingenting gjennom. Sjekk den, eller slå den av, i Internettutganger.",
         "address_refused": "Denne API-en avviser adressen til serveren. En internettutgang kan hjelpe: velg en for API-er i Internettutganger.",
-        "not_a_home": "{api} er ikke en Home Assistant."
+        "not_a_home": "{api} er ikke systemet til et hjem."
       }
     },
     "media": {
@@ -5048,6 +5052,9 @@
       },
       "turn": {
         "yours": "Din tur"
+      },
+      "home": {
+        "shared": "Et hjem som er åpnet for deg"
       }
     },
     "allRead": "Du har lest alt.",
@@ -9688,6 +9695,105 @@
       "vikunja": "Oppgaver, prosjekter og etiketter.",
       "x": "Innlegg, svar, likerklikk og bokmerker, med kontoen din.",
       "zendesk": "Saker, brukere og artikler."
+    }
+  },
+  "homes": {
+    "which": "Hjem",
+    "of": "Hjemmet til {name}",
+    "another": "Et annet hjem",
+    "first": "Hjem",
+    "notOpen": "Dette hjemmet er ikke lenger åpent for deg.",
+    "empty": {
+      "title": "Koble til hjemmet ditt",
+      "body": "Lysene, persiennene, varmen, låsene og sensorene dine, rom for rom: du ser hvordan de har det, og du styrer dem herfra, fra sidene dine og i samtalene dine. Deretter slipper du inn personene du bor sammen med.",
+      "connect": "Koble til hjemmet mitt",
+      "others": "Det du styrer i Apple Home eller Google Home (Philips Hue, Sonos, Matter…) kan legges til i Home Assistant: Bragnan finner det der av seg selv."
+    },
+    "arrange": "Ordne",
+    "arranged": "Ferdig",
+    "arranging": "Trykk på en enhet for å endre navnet eller rommet, eller for å skjule den. Ingenting endres i dens eget system.",
+    "noSystem": "Ingen system er koblet til dette hjemmet ennå. Koble til ett: enhetene vises her av seg selv.",
+    "noSystemSeen": "Ingen system er koblet til dette hjemmet ennå. Den som administrerer det, kan koble til ett.",
+    "search": "Søk etter en enhet eller et rom",
+    "noMatch": "Ingen enhet har dette navnet.",
+    "noDevice": "Dette hjemmet har ingen enhet å vise ennå.",
+    "onlySee": "Du ser dette hjemmet, men styrer det ikke. Den som administrerer det, kan endre det.",
+    "onTheWeb": "Et system er koblet til på nettet, der du oppgir adressen og nøkkelen. Hjemmet åpnes da også her.",
+    "noRoom": "I ingen rom",
+    "lit": "{count, plural, one {# lys på} other {# lys på}}",
+    "moreSensors": "{count, plural, one {# annen sensor} other {# andre sensorer}}",
+    "device": {
+      "open": "Ordne {name}",
+      "hidden": "Skjult",
+      "name": "Navn",
+      "nameAbout": "Står tomt, brukes navnet i dens eget system: {name}.",
+      "room": "Rom",
+      "roomChoose": "Velg et rom, eller skriv inn et nytt",
+      "roomAbout": "Står tomt, brukes rommet som dens eget system oppgir: {room}.",
+      "roomNone": "Dens eget system oppgir ingen rom.",
+      "newRoom": "Et nytt rom",
+      "shown": "Vist i dette hjemmet",
+      "shownAbout": "Skjult, bare de som administrerer hjemmet finner den, ved å ordne det."
+    },
+    "connect": {
+      "open": "Koble til et system",
+      "title": "Legg til et system i «{name}»",
+      "first": "Koble til hjemmet ditt",
+      "system": "Koble til {name}",
+      "yours": "Allerede koblet til av deg",
+      "put": "Legg til",
+      "putName": "Legg til {name} i dette hjemmet",
+      "new": "Et annet",
+      "systems": {
+        "homeassistant": "Adressen, og en nøkkel som du lager i profilen din der. Den finner alle enhetene den kjenner av seg selv."
+      },
+      "others": "Hver enhet kommer av seg selv, med navnet og rommet sitt, og det samme gjør den du legger til der i morgen. Det ingen system kjenner, legges til i selve systemet.",
+      "changes": "Styr enhetene: slå på, åpne, varme opp. Av, viser dette hjemmet bare hvordan de har det. Assistenten din spør deg før den styrer noe."
+    },
+    "settings": {
+      "open": "Innstillinger",
+      "title": "Innstillinger for «{name}»",
+      "systems": "Systemer",
+      "people": "Personer",
+      "home": "Dette hjemmet",
+      "systemsAbout": "Ett hjem kan samle flere systemer. Hvert av dem spørres med nøkkelen til den som koblet det til, og ingen andre ser den.",
+      "byYou": "Koblet til av deg",
+      "by": "Koblet til av {name}",
+      "reads": "Bare vist",
+      "readsAbout": "Denne tilkoblingen leser bare: ingenting i dette systemet kan styres. Den som koblet det til, kan la det endre ting i sine API-er.",
+      "connection": "Tilkobling",
+      "remove": "Ta av {name}",
+      "add": "Koble til et system",
+      "of": "Dette hjemmet tilhører {name}.",
+      "name": "Navn på hjemmet",
+      "nameExample": "Hytten ved vannet",
+      "sameName": "Dette er allerede navnet.",
+      "delete": "Slett dette hjemmet",
+      "deleteAbout": "Ingen åpner det lenger. Systemene forblir koblet til den som koblet dem til, og ingenting endres i ditt virkelige hjem.",
+      "leave": "Forlat dette hjemmet",
+      "leaveAbout": "Det forsvinner fra listen din, og systemene du koblet til det, forsvinner sammen med deg.",
+      "new": "Et annet hjem",
+      "create": "Opprett hjemmet"
+    },
+    "people": {
+      "about": "De finner dette hjemmet ved siden av sitt eget. Ingen ser nøklene: det de styrer, går gjennom systemene som er koblet til her.",
+      "letIn": "Slipp inn",
+      "alone": "Et hjem åpnes for personene i dine delte rom. Opprett et rom og inviter noen til det først.",
+      "open": "Hvem som åpner dette hjemmet"
+    },
+    "roles": {
+      "see": {
+        "name": "Se",
+        "about": "De ser hvordan enhetene har det, og styrer ingenting."
+      },
+      "command": {
+        "name": "Styre",
+        "about": "De slår også på, åpner, varmer opp og låser."
+      },
+      "manage": {
+        "name": "Administrere",
+        "about": "De kobler også til systemer, ordner enhetene og slipper inn personer."
+      }
     }
   },
   "proposals": {
@@ -15514,6 +15620,12 @@
         "value_on": "På: steder blir funnet og vist på et kart med gater",
         "value_off": "Av: ingen av disse tjenestene blir spurt om noe, og et kart er en tegning"
       },
+      "feature_home": {
+        "name": "Hjem",
+        "about": "Personer kobler til systemet i hjemmet sitt (Home Assistant), ser enhetene rom for rom, styrer dem og slipper inn dem de bor sammen med. Skjermen venter utenfor menyen til hver person viser den, i Min Bragnan. Denne serveren kaller hvert hjem med nøkkelen til den som koblet det til. Å slå det av sletter ingenting.",
+        "value_on": "På: alle kan koble til et hjem",
+        "value_off": "Av: hjemmene beholdes, og ingen åpner dem"
+      },
       "feature_tasks_alone": {
         "name": "Oppgaver utført alene",
         "about": "Assistenten starter av seg selv oppgavene folk overlater til den, én om gangen for hver person, og forteller dem når de kan lese resultatet.",
@@ -17535,6 +17647,26 @@
       "title": "Åpne «{name}»?",
       "what": "Den åpnes nå og forblir åpen til noen lukker den.",
       "do": "Åpne"
+    },
+    "home": {
+      "title": "Slette hjemmet «{name}»?",
+      "what": "Navnene, rommene og personene som er sluppet inn, forsvinner for godt, og widgetene som viser det, har ingenting å vise. Ingenting endres i det virkelige hjemmet: systemene forblir koblet til den som koblet dem til.",
+      "do": "Slett"
+    },
+    "homeSystem": {
+      "title": "Ta {name} av dette hjemmet?",
+      "what": "Enhetene forlater dette hjemmet, sammen med navnene og rommene de fikk her. Selve tilkoblingen forblir i API-ene til den som opprettet den.",
+      "do": "Ta av"
+    },
+    "homeShare": {
+      "title": "Lukke dette hjemmet for {name}?",
+      "what": "De slutter umiddelbart å se og styre det. Systemene de koblet til det, forsvinner sammen med dem.",
+      "do": "Lukk"
+    },
+    "homeLeave": {
+      "title": "Forlate hjemmet «{name}»?",
+      "what": "Det forsvinner fra listen din, sammen med systemene du koblet til det. Den som administrerer det, kan slippe deg inn igjen.",
+      "do": "Forlat"
     }
   },
   "brief": {
@@ -18010,6 +18142,16 @@
       "writeAgain": "Bragnan skriver denne teksten på nytt fra neste gang av, innenfor grensen for måneden.",
       "turnQuiet": "Bragnan sier ikke lenger fra når det er din tur på denne widgeten. Du deltar fortsatt, og ingenting endres for de andre.",
       "turnTell": "Bragnan sier fra når det er din tur, der varslene dine når deg."
+    },
+    "home": {
+      "connect": "Viser systemene Bragnan kan koble til. Ingenting kobles til før du oppgir en adresse og en nøkkel.",
+      "put": "Enhetene vises i dette hjemmet med en gang, for alle som åpner det.",
+      "arrange": "Gir enheter et annet navn eller et annet rom her, og skjuler dem ingen trenger. I mellomtiden styrer et trykk ingenting.",
+      "arranged": "Går tilbake til hjemmet: å trykke på en enhet styrer den igjen.",
+      "settings": "Systemene i dette hjemmet, personene som åpner det, og navnet.",
+      "connection": "Åpner API-ene dine, der du sjekker nøkkelen, eller lar den gi kommandoer.",
+      "remove": "Spør deg først. Navnene, rommene og personene som er sluppet inn, forsvinner deretter for godt.",
+      "leave": "Spør deg først. Den som administrerer det, kan slippe deg inn igjen."
     },
     "tryWebhook": "Starter automatiseringen som om tjenesten nettopp hadde kalt. Det den gjør, er ekte: en melding sendes, en forespørsel koster sin pris.",
     "letSignIn": "Avslutter denne ventingen: neste forsøk godtas med en gang. Tellingen starter på nytt fra null.",
@@ -19450,19 +19592,22 @@
       "devices": "Enheter",
       "devicesAbout": "Lys, stikkontakter, persienner, låser, oppvarming, scener, sensorer: i den rekkefølgen du velger dem. De styres bare når du trykker.",
       "devicesChoose": "Velg enheter",
-      "devicesNone": "Home Assistant har ingen enhet med dette navnet.",
-      "none": "Koble til din Home Assistant først: adressen og en nøkkel som du lager i profilen din der. Nøkkelen blir i hvelvet ditt.",
-      "connect": "Koble til Home Assistant",
-      "notYours": "Dette er enhetene i noen andres hjem: bare personen som koblet det til, ser dem.",
+      "devicesNone": "Ingen enhet har dette navnet.",
+      "none": "Koble til hjemmet ditt først: enhetene kommer deretter hit av seg selv.",
+      "connect": "Koble til hjemmet mitt",
+      "notYours": "Dette er enhetene til noen andres hjem: bare den som koblet det til, ser dem.",
+      "notOpen": "Dette hjemmet er ikke åpent for deg. Den som administrerer det, kan slippe deg inn via innstillingene.",
       "readOnly": "Tilkoblingen din til Home Assistant er bare lesetilgang: ingenting kan styres herfra.",
       "readOnlyFields": "Tilkoblingen din til Home Assistant er bare lesetilgang. For å styre enhetene dine fra en side, la den endre ting i API-ene dine.",
       "allow": "La den endre ting",
       "gone": "{count, plural, one {Home Assistant har ikke lenger denne enheten:} other {Home Assistant har ikke lenger disse enhetene:}}",
+      "goneFrom": "{count, plural, one {En enhet fra denne widgeten er ikke lenger i dette hjemmet.} other {# enheter fra denne widgeten er ikke lenger i dette hjemmet.}}",
       "notDone": "{name} gjorde det ikke.",
       "code": "Den ber om en kode: bruk Home Assistant",
       "now": "{degrees} nå",
       "again": "Prøv igjen",
       "againAbout": "Spør din Home Assistant med en gang.",
+      "againHome": "Spør systemene i dette hjemmet med en gang.",
       "level": "Nivå for {name}",
       "warmer": "{name}: varmere",
       "colder": "{name}: kaldere",

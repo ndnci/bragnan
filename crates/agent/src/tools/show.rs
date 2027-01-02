@@ -44,6 +44,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("menu.tables", "tables people make, their rows and views"),
     ("menu.calendar", "events of the connected calendars and tasks due, by day, week or month"),
     ("menu.automations", "work done on a schedule or on an event"),
+    ("menu.home", "the homes of the person: their lights, shutters, heating and sensors by room"),
     ("menu.stats", "tokens and costs"),
     ("menu.apps", "apps: the catalog, installed apps, updates, publishing"),
     ("menu.skills", "skills"),

@@ -26,6 +26,7 @@ const KINDS = [
   "bank",
   "spending",
   "values",
+  "homes",
 ] as const;
 export type ChangeKind = (typeof KINDS)[number];
 

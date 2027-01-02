@@ -116,11 +116,23 @@ pub struct Preferences {
     /// The features of the instance this person does not use: their screens are out of this person's menus, and of no
     /// one else's (ADR-0238). Ids of `contracts/features.json`.
     pub hidden_features: Vec<String>,
+    /// Those that are hidden until somebody shows them (ADR-0309), and that this person shows. Written by the server alone:
+    /// whoever reads the preferences finds the rest in `hidden_features`.
+    pub shown_features: Vec<String>,
+}
+
+impl Preferences {
+    /// As they were kept, with the features that are hidden until somebody shows them among the hidden ones.
+    pub fn settled(mut self) -> Self {
+        let hidden = std::mem::take(&mut self.hidden_features);
+        self.hidden_features = features::hidden(hidden, &self.shown_features);
+        self
+    }
 }
 
 /// The rows of the avatar's menu, besides the workspaces: the places of `apps/web/src/lib/menu.ts` in
 /// their order, the theme and signing out.
-pub const HEADER_ITEMS: [&str; 16] = [
+pub const HEADER_ITEMS: [&str; 17] = [
     "activity",
     "files",
     "memory",
@@ -129,6 +141,7 @@ pub const HEADER_ITEMS: [&str; 16] = [
     "tables",
     "calendar",
     "automations",
+    "home",
     "stats",
     "apps",
     "skills",
@@ -243,6 +256,7 @@ impl Default for Preferences {
             timezone_kept: String::new(),
             header: Vec::new(),
             hidden_features: Vec::new(),
+            shown_features: Vec::new(),
         }
     }
 }
@@ -367,6 +381,9 @@ pub struct PreferencesUpdate {
     pub header: Option<Vec<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub hidden_features: Option<Vec<String>>,
+    /// Worked out from the one before when it is written.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub shown_features: Option<Vec<String>>,
 }
 
 impl PreferencesUpdate {
@@ -577,6 +594,22 @@ mod tests {
         };
         assert!(check(&[]) && check(&["computers", "contacts"]));
         assert!(!check(&["computers", "computers"]) && !check(&["another"]));
+    }
+
+    #[test]
+    fn a_feature_hidden_at_first_stays_so_until_it_is_shown() {
+        let read = |kept: &str| {
+            serde_json::from_str::<Preferences>(kept)
+                .unwrap()
+                .settled()
+                .hidden_features
+        };
+        assert_eq!(read("{}"), ["home"]);
+        assert_eq!(read(r#"{"hidden_features":["contacts"]}"#), ["contacts", "home"]);
+        assert_eq!(read(r#"{"hidden_features":["home"]}"#), ["home"]);
+        assert!(read(r#"{"shown_features":["home"]}"#).is_empty());
+        assert_eq!(features::shown(&["contacts".into()]), ["home"]);
+        assert!(features::shown(&["home".into()]).is_empty());
     }
 
     #[test]

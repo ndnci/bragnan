@@ -282,6 +282,19 @@
     "hallway": "Ganglys",
     "washing": "Vaskemaskine",
     "window": "Køkkenvindue",
-    "power": "Strømforbrug nu"
+    "power": "Strømforbrug nu",
+    "living": "Stue",
+    "kitchen": "Køkken",
+    "bedroom": "Soveværelse",
+    "hall": "Gang",
+    "bedside": "Sengelampe",
+    "worktop": "Køkkenbordplade",
+    "windowBattery": "Batteri til vinduet",
+    "watering": "Vanding",
+    "terrace": "Terrassebelysning",
+    "stove": "Brændeovn",
+    "porch": "Veranda",
+    "shed": "Haveskur",
+    "cabin": "Noras hytte"
   }
 }

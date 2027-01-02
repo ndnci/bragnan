@@ -43,6 +43,7 @@ pub const KINDS: &[(&str, Follow)] = &[
     ("github.review_requested", Follow::Opened),
     ("goal.paused", Follow::Opened),
     ("goal.reached", Follow::Opened),
+    ("home.shared", Follow::Opened),
     ("import.copy", Follow::Opened),
     ("instance.domain_failing", Follow::Opened),
     ("instance.domain_former", Follow::Opened),

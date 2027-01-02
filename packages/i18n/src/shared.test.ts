@@ -63,7 +63,8 @@ interface Web {
   serverTerminal: Texts;
   healthData: Texts & { days: Texts };
   files: Texts & { linked: Texts; comments: Texts; explorer: Texts; choose: Texts };
-  menu: { items: { tables: { label: string }; spaces: { label: string } } };
+  menu: { items: { tables: { label: string }; home: { label: string }; spaces: { label: string } } };
+  homes: Texts;
   spaces: Texts;
   automations: Texts;
   lanes: { moveOne: string };
@@ -460,9 +461,11 @@ function shared() {
               symbols: web.workspaces.symbols,
               sure: only(
                 web.confirms,
-                "page pageTile pageShare pageLeave pageValue publicPage deviceUnlock deviceOpen",
+                "page pageTile pageShare pageLeave pageValue publicPage deviceUnlock deviceOpen home homeSystem homeShare homeLeave",
               ),
             },
+            // The homes people connect (ADR-0309).
+            homes: { title: web.menu.items.home.label, ...web.homes },
             // Who is in a shared space, and what is set for everybody there (ADR-0302).
             people: {
               ...only(

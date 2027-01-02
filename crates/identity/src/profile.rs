@@ -1,6 +1,6 @@
 //! The caller's profile, agent and workspaces (RLS-scoped).
 
-use bragnan_core::Error;
+use bragnan_core::{Error, features};
 use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
 use serde::Serialize;
 use time::OffsetDateTime;
@@ -111,6 +111,7 @@ pub async fn me(db: &Db, scope: Scope) -> Result<Me, Error> {
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;
+    user.preferences = std::mem::take(&mut user.preferences).settled();
     // The page that opened first is gone: the home screen is back by itself.
     let first = &mut user.preferences.first_page;
     if !first.is_empty() && !page_there(&mut tx, first).await? {
@@ -186,14 +187,16 @@ pub async fn preferences(tx: &mut Tx) -> Result<Preferences, Error> {
             .fetch_one(&mut **tx)
             .await
             .map_err(db_err)?;
-    Ok(kept.0)
+    Ok(kept.0.settled())
 }
 
 /// Puts the screens of a feature back in the person's own menus (ADR-0238).
 pub async fn show_feature(tx: &mut Tx, id: &str) -> Result<(), Error> {
     sqlx::query(
-        "UPDATE users SET preferences = jsonb_set(preferences, '{hidden_features}', (preferences->'hidden_features') - $1)
-          WHERE id = app_user() AND jsonb_typeof(preferences->'hidden_features') = 'array'",
+        "UPDATE users SET preferences = preferences || jsonb_build_object(
+                'hidden_features', coalesce(preferences->'hidden_features', '[]') - $1::text,
+                'shown_features', (coalesce(preferences->'shown_features', '[]') - $1::text) || to_jsonb($1::text))
+          WHERE id = app_user()",
     )
     .bind(id)
     .execute(&mut **tx)
@@ -202,7 +205,7 @@ pub async fn show_feature(tx: &mut Tx, id: &str) -> Result<(), Error> {
     Ok(())
 }
 
-pub async fn update(db: &Db, scope: Scope, u: ProfileUpdate) -> Result<Me, Error> {
+pub async fn update(db: &Db, scope: Scope, mut u: ProfileUpdate) -> Result<Me, Error> {
     let whole = u.display_name.as_deref().map(PersonName::split).transpose()?;
     let given = |one: Option<&str>, check: fn(&str) -> Result<String, Error>, of: fn(&PersonName) -> &str| {
         Ok::<_, Error>(match one {
@@ -217,6 +220,9 @@ pub async fn update(db: &Db, scope: Scope, u: ProfileUpdate) -> Result<Me, Error
     let timezone = u.timezone.as_deref().map(validate::timezone).transpose()?;
     u.preferences.as_ref().map(PreferencesUpdate::check).transpose()?;
 
+    if let Some(p) = &mut u.preferences {
+        p.shown_features = p.hidden_features.as_deref().map(features::shown);
+    }
     let mut tx = db.scoped(scope).await?;
     if let Some(p) = &u.preferences {
         home_layouts::chosen(&mut tx, "layout", p.layout.as_deref()).await?;

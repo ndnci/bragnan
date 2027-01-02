@@ -140,6 +140,10 @@
         "label": "Automatiseringen",
         "description": "Terugkerend en gebeurtenisgestuurd werk"
       },
+      "home": {
+        "label": "Huis",
+        "description": "Je lampen, rolluiken, verwarming en sensoren, kamer per kamer"
+      },
       "stats": {
         "label": "Statistieken",
         "description": "Gebruik, budgetten en bronnen"
@@ -3175,7 +3179,7 @@
         "misfit": "Wat {api} antwoordde past hier niet.",
         "way_out": "De gekozen internetuitgang voor API's liet niets door. Controleer hem, of zet hem uit, in Internetuitgangen.",
         "address_refused": "Deze API weigert het adres van de server. Een internetuitgang kan helpen: kies er een voor API's in Internetuitgangen.",
-        "not_a_home": "{api} is geen Home Assistant."
+        "not_a_home": "{api} is niet het systeem van een woning."
       }
     },
     "media": {
@@ -5048,6 +5052,9 @@
       },
       "turn": {
         "yours": "Jouw beurt"
+      },
+      "home": {
+        "shared": "Een woning die voor je is opengesteld"
       }
     },
     "allRead": "Je hebt alles gelezen.",
@@ -9688,6 +9695,105 @@
       "vikunja": "Taken, projecten en labels.",
       "x": "Berichten, antwoorden, likes en bladwijzers, met jouw account.",
       "zendesk": "Tickets, gebruikers en artikelen."
+    }
+  },
+  "homes": {
+    "which": "Huis",
+    "of": "De woning van {name}",
+    "another": "Een andere woning",
+    "first": "Huis",
+    "notOpen": "Deze woning is niet meer voor je opengesteld.",
+    "empty": {
+      "title": "Verbind je huis",
+      "body": "Je lampen, rolluiken, verwarming, sloten en sensoren, kamer per kamer: je ziet hoe ze ervoor staan en je bedient ze vanaf hier, vanuit je pagina's en in je gesprekken. Laat daarna de mensen met wie je woont binnen.",
+      "connect": "Mijn woning verbinden",
+      "others": "Wat je bedient in Apple Home of Google Home (Philips Hue, Sonos, Matter…) kan aan Home Assistant worden toegevoegd: Bragnan vindt het daar dan vanzelf."
+    },
+    "arrange": "Inrichten",
+    "arranged": "Klaar",
+    "arranging": "Druk op een apparaat om de naam of de kamer te wijzigen, of om het te verbergen. Er verandert niets in het eigen systeem.",
+    "noSystem": "Er is nog geen systeem aan deze woning verbonden. Verbind er een: de apparaten verschijnen hier vanzelf.",
+    "noSystemSeen": "Er is nog geen systeem aan deze woning verbonden. Wie de woning beheert, kan er een verbinden.",
+    "search": "Zoek een apparaat of een kamer",
+    "noMatch": "Geen enkel apparaat heeft deze naam.",
+    "noDevice": "Deze woning heeft nog geen apparaat om te tonen.",
+    "onlySee": "Je ziet deze woning, maar bedient ze niet. Wie de woning beheert, kan dat wijzigen.",
+    "onTheWeb": "Er is een systeem verbonden op het web, waar je het adres en de sleutel opgeeft. De woning gaat dan ook hier open.",
+    "noRoom": "In geen enkele kamer",
+    "lit": "{count, plural, one {# lamp aan} other {# lampen aan}}",
+    "moreSensors": "{count, plural, one {# andere sensor} other {# andere sensoren}}",
+    "device": {
+      "open": "{name} inrichten",
+      "hidden": "Verborgen",
+      "name": "Naam",
+      "nameAbout": "Als je dit leeg laat, geldt de naam in het eigen systeem: {name}.",
+      "room": "Kamer",
+      "roomChoose": "Kies een kamer, of typ een nieuwe",
+      "roomAbout": "Als je dit leeg laat, geldt de kamer die het eigen systeem aangeeft: {room}.",
+      "roomNone": "Het eigen systeem geeft geen kamer aan.",
+      "newRoom": "Een nieuwe kamer",
+      "shown": "Getoond in deze woning",
+      "shownAbout": "Verborgen: alleen wie de woning beheert, vindt het, door de woning in te richten."
+    },
+    "connect": {
+      "open": "Een systeem verbinden",
+      "title": "Een systeem toevoegen aan “{name}”",
+      "first": "Verbind je woning",
+      "system": "{name} verbinden",
+      "yours": "Al door jou verbonden",
+      "put": "Toevoegen",
+      "putName": "{name} aan deze woning toevoegen",
+      "new": "Nog een",
+      "systems": {
+        "homeassistant": "Het adres, en een sleutel die je daar in je profiel maakt. Het vindt alle apparaten die het kent vanzelf."
+      },
+      "others": "Elk apparaat komt vanzelf, met zijn naam en zijn kamer, en zo ook het apparaat dat je daar morgen toevoegt. Wat geen enkel systeem kent, wordt in het systeem zelf toegevoegd.",
+      "changes": "Bedien de apparaten: aanzetten, openen, verwarmen. Als dit uit staat, toont deze woning alleen hoe ze ervoor staan. Je assistent vraagt het je voordat hij iets bedient."
+    },
+    "settings": {
+      "open": "Instellingen",
+      "title": "Instellingen van “{name}”",
+      "systems": "Systemen",
+      "people": "Mensen",
+      "home": "Dit huis",
+      "systemsAbout": "Eén huis kan meerdere systemen verzamelen. Elk systeem wordt bevraagd met de sleutel van wie het heeft verbonden, die niemand anders ziet.",
+      "byYou": "Door jou verbonden",
+      "by": "Verbonden door {name}",
+      "reads": "Alleen weergegeven",
+      "readsAbout": "Deze verbinding leest alleen: niets van dit systeem kan worden aangestuurd. Wie het heeft verbonden kan het dingen laten veranderen, in hun API's.",
+      "connection": "Verbinding",
+      "remove": "{name} verwijderen",
+      "add": "Een systeem verbinden",
+      "of": "Dit huis is van {name}.",
+      "name": "Naam van het huis",
+      "nameExample": "Het huis aan het meer",
+      "sameName": "Dit is al de naam.",
+      "delete": "Dit huis verwijderen",
+      "deleteAbout": "Niemand opent het meer. De systemen blijven verbonden met wie ze heeft verbonden, en er verandert niets in je echte huis.",
+      "leave": "Dit huis verlaten",
+      "leaveAbout": "Het verdwijnt uit je lijst, en de systemen die je ermee hebt verbonden, gaan met je mee.",
+      "new": "Nog een huis",
+      "create": "Het huis aanmaken"
+    },
+    "people": {
+      "about": "Zij vinden dit huis naast hun eigen huis. Niemand ziet de sleutels: wat zij aansturen, gaat via de hier verbonden systemen.",
+      "letIn": "Toelaten",
+      "alone": "Een huis wordt opengesteld voor de mensen van je gedeelde ruimtes. Maak eerst een ruimte aan en nodig iemand daarvoor uit.",
+      "open": "Wie dit huis opent"
+    },
+    "roles": {
+      "see": {
+        "name": "Zien",
+        "about": "Zij zien hoe de apparaten zijn, en sturen niets aan."
+      },
+      "command": {
+        "name": "Aansturen",
+        "about": "Zij zetten ook aan, openen, verwarmen en vergrendelen."
+      },
+      "manage": {
+        "name": "Beheren",
+        "about": "Zij verbinden ook systemen, ordenen de apparaten en laten mensen binnen."
+      }
     }
   },
   "proposals": {
@@ -15514,6 +15620,12 @@
         "value_on": "Aan: plaatsen worden gevonden en getoond op een kaart met straten",
         "value_off": "Uit: er wordt niets aan deze diensten gevraagd, en een kaart is een tekening"
       },
+      "feature_home": {
+        "name": "Huis",
+        "about": "Mensen verbinden het systeem van hun huis (Home Assistant), zien de apparaten kamer per kamer, sturen ze aan en laten degenen met wie ze samenwonen binnen. Het scherm wacht buiten het menu tot iedere persoon het toont, in Mijn Bragnan. Deze server roept elk huis aan met de sleutel van wie het heeft verbonden. Uitzetten verwijdert niets.",
+        "value_on": "Aan: iedereen kan een huis verbinden",
+        "value_off": "Uit: de huizen blijven bewaard, en niemand opent ze"
+      },
       "feature_tasks_alone": {
         "name": "Taken alleen uitvoeren",
         "about": "De assistent start zelfstandig de taken die mensen aan hem overlaten, één voor één per persoon, en vertelt hen wanneer ze het resultaat kunnen lezen.",
@@ -17535,6 +17647,26 @@
       "title": "“{name}” openen?",
       "what": "Het gaat nu open en blijft open tot iemand het sluit.",
       "do": "Openen"
+    },
+    "home": {
+      "title": "Het huis “{name}” verwijderen?",
+      "what": "De namen, de kamers en de toegelaten mensen verdwijnen definitief, en de widgets die het tonen hebben niets meer te tonen. Er verandert niets in het echte huis: de systemen blijven verbonden met wie ze heeft verbonden.",
+      "do": "Verwijderen"
+    },
+    "homeSystem": {
+      "title": "{name} van dit huis verwijderen?",
+      "what": "De apparaten verlaten dit huis, met de namen en de kamers die ze hier kregen. De verbinding zelf blijft in de API's van wie ze heeft gemaakt.",
+      "do": "Verwijderen"
+    },
+    "homeShare": {
+      "title": "Dit huis sluiten voor {name}?",
+      "what": "Zij zien en sturen het onmiddellijk niet meer aan. De systemen die zij ermee hebben verbonden, gaan met hen mee.",
+      "do": "Sluiten"
+    },
+    "homeLeave": {
+      "title": "Het huis “{name}” verlaten?",
+      "what": "Het verdwijnt uit je lijst, samen met de systemen die je ermee hebt verbonden. Wie het beheert, kan je opnieuw toelaten.",
+      "do": "Verlaten"
     }
   },
   "brief": {
@@ -18010,6 +18142,16 @@
       "writeAgain": "Bragnan schrijft deze tekst opnieuw vanaf de volgende keer, binnen de limiet voor de maand.",
       "turnQuiet": "Bragnan laat je niet meer weten wanneer je aan de beurt bent op deze widget. Je doet nog steeds mee, en er verandert niets voor de anderen.",
       "turnTell": "Bragnan laat je weten wanneer je aan de beurt bent, waar je meldingen je bereiken."
+    },
+    "home": {
+      "connect": "Toont de systemen die Bragnan kan verbinden. Er is niets verbonden tot je een adres en een sleutel geeft.",
+      "put": "De apparaten verschijnen onmiddellijk in dit huis, voor iedereen die het opent.",
+      "arrange": "Geeft apparaten hier een andere naam of een andere kamer, en verbergt degenen die niemand nodig heeft. Ondertussen stuurt indrukken niets aan.",
+      "arranged": "Gaat terug naar het huis: door een apparaat in te drukken, stuur je het weer aan.",
+      "settings": "De systemen van dit huis, de mensen die het openen, de naam ervan.",
+      "connection": "Opent je API's, waar je de sleutel controleert of hem opdrachten laat geven.",
+      "remove": "Vraagt het je eerst. De namen, de kamers en de toegelaten mensen verdwijnen dan definitief.",
+      "leave": "Vraagt het je eerst. Wie het beheert, kan je weer binnenlaten."
     },
     "tryWebhook": "Start de automatisering alsof de service zojuist heeft aangeroepen. Wat het doet is echt: er wordt een bericht verzonden, een verzoek kost geld.",
     "letSignIn": "Beëindigt dit wachten: de volgende poging wordt direct geaccepteerd. De telling begint weer bij nul.",
@@ -19450,19 +19592,22 @@
       "devices": "Apparaten",
       "devicesAbout": "Lampen, stopcontacten, rolluiken, sloten, verwarming, scènes, sensoren: in de volgorde die jij kiest. Ze worden alleen bediend wanneer je drukt.",
       "devicesChoose": "Apparaten kiezen",
-      "devicesNone": "Home Assistant heeft geen apparaat met deze naam.",
-      "none": "Verbind eerst je Home Assistant: het adres en een sleutel die je in je profiel daar maakt. De sleutel blijft in je kluis.",
-      "connect": "Home Assistant verbinden",
-      "notYours": "Dit zijn de apparaten van het huis van iemand anders: alleen de persoon die het heeft verbonden, ziet ze.",
+      "devicesNone": "Geen enkel apparaat heeft deze naam.",
+      "none": "Verbind eerst je huis: de apparaten komen dan vanzelf hierheen.",
+      "connect": "Mijn huis verbinden",
+      "notYours": "Dit zijn de apparaten van het huis van iemand anders: alleen wie het verbonden heeft, ziet ze.",
+      "notOpen": "Dit huis staat niet voor je open. Wie het beheert, kan je binnenlaten in de instellingen ervan.",
       "readOnly": "Je verbinding met Home Assistant leest alleen: er kan vanaf hier niets worden bediend.",
       "readOnlyFields": "Je verbinding met Home Assistant leest alleen. Om je apparaten vanaf een pagina te bedienen, laat het dingen wijzigen in je API's.",
       "allow": "Toestaan dat het dingen wijzigt",
       "gone": "{count, plural, one {Home Assistant heeft dit apparaat niet meer:} other {Home Assistant heeft deze apparaten niet meer:}}",
+      "goneFrom": "{count, plural, one {Een apparaat van deze widget bevindt zich niet meer in dit huis.} other {# apparaten van deze widget bevinden zich niet meer in dit huis.}}",
       "notDone": "{name} heeft het niet gedaan.",
       "code": "Het vraagt om een code: gebruik Home Assistant",
       "now": "{degrees} nu",
       "again": "Opnieuw proberen",
       "againAbout": "Vraagt het direct aan je Home Assistant.",
+      "againHome": "Vraagt de systemen van dit huis onmiddellijk.",
       "level": "Niveau van {name}",
       "warmer": "{name}: warmer",
       "colder": "{name}: kouder",

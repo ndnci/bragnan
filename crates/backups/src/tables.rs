@@ -92,6 +92,13 @@ pub const TABLES: &[Table] = &[
     t("topic_corrections", Member),
     t("topic_guidance", Member),
     t("home_layouts", Member),
+    t("homes", Member),
+    // What somebody else connected to it is theirs.
+    Table {
+        only: Some("user_id = (SELECT h.user_id FROM homes h WHERE h.id = home_id)"),
+        ..t("home_hubs", Row("home_id", "homes"))
+    },
+    t("home_devices", Row("home_id", "homes")),
     t("pages", Member),
     t("page_tiles", Row("page_id", "pages")),
     t("page_values", Member),
@@ -268,6 +275,7 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("answer_links", RIGHT),
     ("public_apps", RIGHT),
     ("page_shares", RIGHT),
+    ("home_shares", RIGHT),
     ("page_versions", EARLIER),
     ("public_pages", RIGHT),
     ("space_threads", RIGHT),

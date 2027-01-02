@@ -282,6 +282,19 @@
     "hallway": "走廊灯",
     "washing": "洗衣机",
     "window": "厨房窗户",
-    "power": "当前用电量"
+    "power": "当前用电量",
+    "living": "客厅",
+    "kitchen": "厨房",
+    "bedroom": "卧室",
+    "hall": "走廊",
+    "bedside": "床头灯",
+    "worktop": "台面",
+    "windowBattery": "窗户电池",
+    "watering": "浇水",
+    "terrace": "露台灯",
+    "stove": "炉灶",
+    "porch": "门廊",
+    "shed": "花园棚屋",
+    "cabin": "诺拉的小屋"
   }
 }

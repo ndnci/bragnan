@@ -135,6 +135,23 @@ async fn connected(tx: &mut Tx, name: &str) -> Result<Uuid, ToolError> {
         })
 }
 
+/// A home the user can open, by its name or its id.
+async fn home(tx: &mut Tx, name: &str) -> Result<Uuid, ToolError> {
+    let all = bragnan_homes::list(tx).await?;
+    let low = name.to_lowercase();
+    all.iter()
+        .find(|h| h.id.to_string() == low || h.name.to_lowercase() == low)
+        .map(|h| h.id)
+        .ok_or_else(|| {
+            let names: Vec<&str> = all.iter().map(|h| h.name.as_str()).collect();
+            ToolError::Invalid(if names.is_empty() {
+                "home: the user has no home yet; they connect one in Home (/home)".into()
+            } else {
+                format!("home: no home named “{name}”; there are: {}", names.join(", "))
+            })
+        })
+}
+
 /// A folder of the user, by its name or its id.
 async fn folder(tx: &mut Tx, wanted: &str) -> Result<Uuid, ToolError> {
     if let Ok(id) = Uuid::parse_str(wanted) {
@@ -569,8 +586,10 @@ const KINDS: &[(&str, &str)] = &[
     ),
     (
         "devices",
-        "devices of the user's home (`devices`), with their buttons, from the Home Assistant they connected (`api`, its name in \
-         api_list): read GET /states there first for their ids, never guess one. Only the user sees and commands them",
+        "devices of a home of the user (`home`, its name, and `devices`), with their buttons. Read their ids in their Home \
+         Assistant first (GET /states, with api_read), never guess one; each begins with the number of its system in the home, \
+         1 for the first: `1/light.kitchen`. Only those the home is open to see them. With no home yet, `api` in place of \
+         `home`, and the ids alone",
     ),
     ("weather", "the weather of a place (`place`, `lat` and `lon`)"),
     (
@@ -769,9 +788,10 @@ fn shows() -> Map<String, Value> {
             "items": { "type": "string", "maxLength": 500 }
         },
         "automation_id": { "type": "string", "format": "uuid", "description": "For written" },
-        "api": { "type": "string", "maxLength": 120, "description": "For devices: the Home Assistant, by its name in api_list" },
+        "home": { "type": "string", "maxLength": 120, "description": "For devices: the home, by its name" },
+        "api": { "type": "string", "maxLength": 120, "description": "For devices, with no home: the Home Assistant, by its name in api_list" },
         "devices": {
-            "type": "array", "maxItems": 30, "description": "For devices: their entity ids, such as light.kitchen, in the order they are shown",
+            "type": "array", "maxItems": 30, "description": "For devices: their ids, such as 1/light.kitchen in a home, in the order they are shown",
             "items": { "type": "string", "maxLength": 255 }
         },
         "space": { "type": "string", "maxLength": 120, "description": "For space: its name or id" },
@@ -1029,8 +1049,12 @@ async fn wanted(tx: &mut Tx, c: &Value, was: Option<&Tile>) -> Result<TileReques
         }
         config.insert("space_id".into(), space);
     }
-    if let Some(name) = said(c, "api") {
+    if let Some(name) = said(c, "home") {
+        config.insert("home_id".into(), json!(home(tx, name).await?));
+        config.remove("connection_id");
+    } else if let Some(name) = said(c, "api") {
         config.insert("connection_id".into(), json!(connected(tx, name).await?));
+        config.remove("home_id");
     }
     if said(c, "table").is_some() {
         let table = json!(super::tables::table(tx, c).await?.id);

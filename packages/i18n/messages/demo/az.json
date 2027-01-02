@@ -282,6 +282,19 @@
     "hallway": "Dəhliz işığı",
     "washing": "Paltaryuyan maşın",
     "window": "Mətbəx pəncərəsi",
-    "power": "Hazırda istifadə olunan güc"
+    "power": "Hazırda istifadə olunan güc",
+    "living": "Qonaq otağı",
+    "kitchen": "Mətbəx",
+    "bedroom": "Yataq otağı",
+    "hall": "Dəhliz",
+    "bedside": "Çarpayı yanı lampası",
+    "worktop": "İş səthi",
+    "windowBattery": "Pəncərənin batareyası",
+    "watering": "Suvarma",
+    "terrace": "Terras işıqları",
+    "stove": "Soba",
+    "porch": "Eyvan",
+    "shed": "Bağ anbarı",
+    "cabin": "Noranın daxması"
   }
 }

@@ -264,6 +264,12 @@ A [table](tables.md) is a list with the columns you choose: job applications, pr
 assistant fills it, and your automations add what they find, never twice. Filters, groups, totals and views you keep; computed columns;
 links to people, files, tasks and rows of other tables; and who changed what. Your assistant counts in them without guessing.
 
+## Home
+
+[Home](home.md) shows the lights, the shutters, the heating and the sensors of your home, room by room, and commands them. Connect Home Assistant once: your devices and
+their rooms come by themselves. You can have several homes, and open each to the people you live with. Turn it on in **My Bragnan → Features**.
+([ADR-0309](../architecture/adr/0309-homes.md))
+
 ## Tasks and automations
 
 The agent writes tasks with due dates and reminders, and you can too. A task can come back: choose how

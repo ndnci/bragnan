@@ -282,6 +282,19 @@
     "hallway": "Ganglamp",
     "washing": "Wasmachine",
     "window": "Keukenraam",
-    "power": "Huidig stroomverbruik"
+    "power": "Huidig stroomverbruik",
+    "living": "Woonkamer",
+    "kitchen": "Keuken",
+    "bedroom": "Slaapkamer",
+    "hall": "Gang",
+    "bedside": "Nachtlampje",
+    "worktop": "Werkblad",
+    "windowBattery": "Batterij van het raam",
+    "watering": "Bewatering",
+    "terrace": "Terrasverlichting",
+    "stove": "Kachel",
+    "porch": "Veranda",
+    "shed": "Tuinhuis",
+    "cabin": "Nora’s hut"
   }
 }
