@@ -38,6 +38,7 @@ pub mod finish_later;
 pub mod github;
 pub mod goals;
 pub mod health_data;
+pub mod homes;
 pub mod import_work;
 pub mod instance_settings;
 pub mod mail;
@@ -434,6 +435,12 @@ pub trait Tool: Send + Sync {
         false
     }
 
+    /// The tools whose answers this one acts on by nature: having read them is no reason for an outgoing call of it to ask
+    /// (ADR-0310), as any other outside content is (ADR-0039). Default: none.
+    fn reads_first(&self) -> &'static [&'static str] {
+        &[]
+    }
+
     /// For a request that has read outside content: whether this outgoing call stays on a site
     /// the request already opened (acting on that page, opening it again), so it needs no new
     /// approval (ADR-0039). Default: no.
@@ -794,7 +801,12 @@ impl Registry {
     pub fn with_apis(mut self, private: Arc<Vec<String>>) -> Self {
         self.apis_private = private.clone();
         let copies = copies::all(private.clone(), self.tunnels.clone());
-        for t in apis::all(private, self.tunnels.clone()).into_iter().chain(copies) {
+        let homes = homes::all(private.clone(), self.tunnels.clone());
+        for t in apis::all(private, self.tunnels.clone())
+            .into_iter()
+            .chain(copies)
+            .chain(homes)
+        {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "API tool rejected");
             }

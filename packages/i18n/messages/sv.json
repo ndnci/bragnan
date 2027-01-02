@@ -3179,7 +3179,8 @@
         "misfit": "Svaret från {api} passar inte här.",
         "way_out": "Internetutgången som valts för API:er släppte inte igenom något. Kontrollera den, eller stäng av den, under Internetutgångar.",
         "address_refused": "Detta API nekar serverns adress. En internetutgång kan hjälpa: välj en för API:er under Internetutgångar.",
-        "not_a_home": "{api} är inte systemet för ett hem."
+        "not_a_home": "{api} är inte systemet för ett hem.",
+        "home_only": "{api} är ett system för ett hem: det styrs från Hem, inte härifrån."
       }
     },
     "media": {
@@ -9694,7 +9695,11 @@
       "vercel": "Projekt, distributioner och domäner.",
       "vikunja": "Uppgifter, projekt och etiketter.",
       "x": "Inlägg, svar, gillamarkeringar och bokmärken, med ditt konto.",
-      "zendesk": "Ärenden, användare och artiklar."
+      "zendesk": "Ärenden, användare och artiklar.",
+      "openhab": "Objekten, rummen och reglerna i ditt hem.",
+      "jeedom": "Utrustningen, rummen och scenarierna i ditt hem.",
+      "homey": "Enheterna, rummen och flödena i ditt hem.",
+      "hubitat": "Enheterna i ditt hem som du valde i Maker API."
     }
   },
   "homes": {
@@ -9745,7 +9750,11 @@
       "putName": "Lägg till {name} i detta hem",
       "new": "Ett till",
       "systems": {
-        "homeassistant": "Dess adress och en nyckel som du skapar i din profil där. Den hittar alla enheter den känner till av sig själv."
+        "homeassistant": "Dess adress och en nyckel som du skapar i din profil där. Den hittar alla enheter den känner till av sig själv.",
+        "openhab": "Dess adress och en API-token som en administratör skapar i sin profil där. Lås och strömbrytare på en dörr visas bara: openHAB anger inte om ”på” öppnar eller stänger dem.",
+        "jeedom": "Dess adress och API-nyckeln i profilen för din användare där. Bragnan visar utrustningen vars kommandon har en generisk typ.",
+        "homey": "En Homey Pro från 2023 eller senare: dess adress i ditt nätverk och en API-nyckel som du skapar på my.homey.app, under Inställningar, API-nycklar, med rättigheter för enheter, zoner och stämningar.",
+        "hubitat": "Lägg till Maker API-appen där och välj dina enheter i den. Ange sedan adressen som visas, vilken slutar med numret efter apps/api/, och dess åtkomsttoken."
       },
       "others": "Varje enhet kommer av sig själv, med sitt namn och sitt rum, och likaså den du lägger till där i morgon. Det som inget system känner till läggs till i själva systemet.",
       "changes": "Styr enheterna: slå på, öppna, värm. Avstängt visar detta hem bara hur de mår. Din assistent frågar dig innan den styr något."
@@ -13801,7 +13810,8 @@
       "general": "Allmänt",
       "installed": "Installerade appar",
       "pages": "Sidor",
-      "spaces": "Delade utrymmen"
+      "spaces": "Delade utrymmen",
+      "home": "Hem"
     },
     "names": {
       "addresses_create": "Skapa en adress",
@@ -13993,7 +14003,9 @@
       "change_space_people": "Välj vilka som är i ett delat utrymme",
       "find_things": "Hitta något via dess adress eller namn",
       "delete_things": "Radera saker",
-      "addresses_remove": "Ta bort en adress"
+      "addresses_remove": "Ta bort en adress",
+      "home_devices": "Titta på hemmet",
+      "home_command": "Styr hemmet"
     },
     "about": {
       "addresses_create": "Skapar ett alias eller en tillfällig adress som levererar till dig.",
@@ -14185,7 +14197,9 @@
       "change_space_people": "Bjuder in personer till ett delat utrymme, ändrar vad de får göra där eller tar bort dem.",
       "find_things": "Berättar vad som ligger bakom en adress i Bragnan som du klistrar in, eller hittar det du har efter dess namn.",
       "delete_things": "Raderar det du ber den radera: valvobjekt, automatiseringar, tabeller, sidor, färdigheter, filer…",
-      "addresses_remove": "Tar bort ett av dina alias eller en av dina tillfälliga adresser."
+      "addresses_remove": "Tar bort ett av dina alias eller en av dina tillfälliga adresser.",
+      "home_devices": "Berättar hur lamporna, persiennerna, värmen, låsen och sensorerna i ditt hem ser ut just nu.",
+      "home_command": "Sätter på, öppnar, värmer, låser eller spelar det du ber om i ditt hem."
     },
     "details": {
       "addresses_create": "Skapar en adress på denna servers domän som levererar till din huvudadress: ett alias med det namn du vill ha, eller en tillfällig adress med ett slumpmässigt namn, till exempel för en registrering. En tillfällig adress slutar ta emot efter angiven tid, från en timme till {$addressDays} dagar. Du godkänner varje adress innan den skapas.",
@@ -14377,7 +14391,9 @@
       "change_space_people": "Bjuder in personer via deras e-postadress, ändrar rollen för någon i ett utrymme, tar bort någon eller avbryter en inbjudan. Det frågar dig varje gång, med varje namn och varje roll, även i en konversation där du godkänner allt i förväg. Det fungerar bara i de utrymmen som du styr över. Ett e-postmeddelande med en länk skickas till varje inbjuden person; Bragnan ser aldrig den länken själv. Det gör aldrig någon till ägare och gör aldrig detta från en automatisering.",
       "find_things": "Klistra in adressen till något i Bragnan, eller ange dess namn: ett valvobjekt, en fil, en uppgift, en tabell, en sida, en automatisering, en färdighet, en app. Bragnan läser vilken typ av sak det är, dess namn, några fakta som dess status eller storlek, och vad som använder den. Den läser aldrig lösenordet eller nyckeln till ett valvobjekt, och den ser bara det du själv kan öppna. Den ändrar ingenting.",
       "delete_things": "Raderar det du ber om, en sak eller flera samtidigt: valvobjekt, automatiseringar, tabeller eller deras kolumner, sidor, personer, färdigheter, paket och appar, för gott. Filer och mappar hamnar i papperskorgen, där du kan lägga tillbaka dem. Du ser först namnet på varje sak och vad som använder den, och du svarar varje gång; för ett valvobjekt svarar ingen inställning för dig. Om en av dem inte kan raderas, raderas ingen. Det en app behåller stannar kvar, ifall du installerar den igen. Ett objekt som kommer från din lösenordshanterare, eller som någon har delat med dig, raderas aldrig.",
-      "addresses_remove": "Tar bort ett alias eller en tillfällig adress på domänen för denna Bragnan, för gott: den tar inte emot något från och med då, och det den har tagit emot stannar kvar. Du svarar varje gång. Din huvudadress håller din brevlåda, så bara du kan ta bort den, i Min Bragnan, Adresser."
+      "addresses_remove": "Tar bort ett alias eller en tillfällig adress på domänen för denna Bragnan, för gott: den tar inte emot något från och med då, och det den har tagit emot stannar kvar. Du svarar varje gång. Din huvudadress håller din brevlåda, så bara du kan ta bort den, i Min Bragnan, Adresser.",
+      "home_devices": "Läser hur enheterna i ett hem ser ut just nu, rum för rum, när du frågar något om det. Den ser bara de hem som är öppna för dig, och aldrig en enhet som är dold där. Inget förändras i ditt hem.",
+      "home_command": "Styr lamporna, uttagen, persiennerna, värmen, låsen, musiken och scenerna i ett hem som är öppet för dig, om du får styra det. Den frågar dig först, med namnet på varje enhet, om du inte bestämmer något annat här. Att låsa upp eller öppna ett garage, en dörr eller en grind gör att den frågar dig varje gång, även i en konversation där du godkänner allt i förväg. Tänk på en scen, ett skript eller en knapp: vad den gör bestäms i ditt eget system, och Bragnan vet inte om den öppnar något. Den ansluter aldrig ett system, ordnar aldrig ett rum eller släpper aldrig in någon."
     }
   },
   "notFound": {
@@ -15622,7 +15638,7 @@
       },
       "feature_home": {
         "name": "Hem",
-        "about": "Folk ansluter systemet i sitt hem (Home Assistant), ser dess enheter rum för rum, styr dem och släpper in dem de bor med. Skärmen väntar utanför menyn tills varje person visar den, i Mitt Bragnan. Denna server anropar varje hem med nyckeln från den som anslöt det. Att stänga av det raderar ingenting.",
+        "about": "Folk ansluter systemet i sitt hem (Home Assistant, openHAB, Jeedom, Homey, Hubitat), ser dess enheter rum för rum, styr dem och släpper in dem de bor med. Skärmen väntar utanför menyn tills varje person visar den, i Mitt Bragnan. Denna server anropar varje hem med nyckeln från den som anslöt det. Att stänga av det raderar ingenting.",
         "value_on": "På: alla kan ansluta ett hem",
         "value_off": "Av: hemmen behålls, och ingen öppnar dem"
       },
@@ -15870,7 +15886,7 @@
       },
       "feature_accept_all": {
         "name": "Acceptera allt",
-        "about": "Personer kan stoppa frågorna i en konversation: assistenten agerar då utan att fråga dem först. Den frågar fortfarande innan den betalar, raderar en post i valvet eller ändrar instansens inställningar, och när en sida försöker manipulera den.",
+        "about": "Personer kan stoppa frågorna i en konversation: assistenten agerar då utan att fråga dem först. Den frågar fortfarande innan den betalar, raderar en post i valvet eller ändrar instansens inställningar, och när en sida försöker manipulera den. Den frågar alltid innan den öppnar ett lås, en dörr eller ett garage i hemmet.",
         "value_on": "På: varje person kan slå på det i en konversation",
         "value_off": "Av: assistenten frågar i varje konversation, enligt valet i Autonomi"
       },
@@ -18222,7 +18238,7 @@
     "title": "Acceptera allt",
     "hint": "I den här konversationen slutar Bragnan fråga innan den agerar, och det som väntar på dig fortsätter direkt.",
     "chip": "Allt accepterat",
-    "about": "I den här konversationen skickar, ändrar och raderar Bragnan utan att fråga dig först. Den frågar fortfarande innan den betalar, innan den raderar en post i ditt valv, innan den bjuder in eller tar bort någon från ett delat utrymme, innan den ändrar instansens inställningar och innan en sida försöker styra den.",
+    "about": "I den här konversationen skickar, ändrar och raderar Bragnan utan att fråga dig först. Den frågar fortfarande innan den betalar, innan den raderar en post i ditt valv, innan den bjuder in eller tar bort någon från ett delat utrymme, innan den ändrar instansens inställningar och innan en sida försöker styra den. Den frågar alltid innan den öppnar ett lås, en dörr eller ett garage i hemmet.",
     "remove": "Fråga mig igen",
     "offAbout": "Från nästa åtgärd frågar Bragnan dig innan den agerar i den här konversationen.",
     "shared": "Andra skriver i den här konversationen: det som görs där accepteras en i taget.",
@@ -18618,7 +18634,7 @@
       },
       "devices": {
         "name": "Anslutet hem",
-        "about": "Lamporna, persiennerna, värmen och sensorerna i din Home Assistant, med deras knappar."
+        "about": "Lamporna, jalusierna, värmen och sensorerna i ditt hem, med deras knappar."
       }
     },
     "groups": {

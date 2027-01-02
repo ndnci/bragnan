@@ -436,5 +436,21 @@
   "made_the_shared_space": "Gedeelde ruimte “{name}” aangemaakt.",
   "invited_to_the_space": "Uitgenodigd voor “{space}”: {n}.",
   "changed_who_is_in_the_space": "Gewijzigd wie er in “{space}” zit.",
-  "put_the_page_back": "De pagina “{page}” terugzetten zoals die was."
+  "put_the_page_back": "De pagina “{page}” terugzetten zoals die was.",
+  "looked_at_the_devices_of": "De apparaten van “{name}” bekeken.",
+  "home_turn_on": "Inschakelen in “{home}”",
+  "home_turn_off": "Uitschakelen in “{home}”",
+  "home_set_level": "Instellen op {n} % in “{home}”",
+  "home_set_degrees": "Instellen op {n}° in “{home}”",
+  "home_open": "Openen in “{home}”",
+  "home_close": "Sluiten in “{home}”",
+  "home_stop": "Stoppen in “{home}”",
+  "home_lock": "Vergrendelen in “{home}”",
+  "home_unlock": "Ontgrendelen in “{home}”",
+  "home_start": "Starten in “{home}”",
+  "home_play": "Afspelen in “{home}”",
+  "home_pause": "Pauzeren in “{home}”",
+  "home_what_names": "{what}: {names}",
+  "home_somebody_could_come_in": "Iemand zou binnen kunnen komen. Het wordt je elke keer gevraagd.",
+  "home_nothing_was_asked": "Er is niets van het huis gevraagd."
 }

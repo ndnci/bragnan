@@ -239,6 +239,12 @@ fn said(body: &str) -> Option<String> {
     .filter(|s| !s.is_empty())
 }
 
+/// A refusal that comes with a status of 200, where an API speaks JSON-RPC, with what it says of it.
+fn rpc_refused(body: &str) -> Option<Option<String>> {
+    let answer = serde_json::from_str(body).ok()?;
+    bragnan_apis::connect::rpc_error(&answer).map(|_| said(body))
+}
+
 impl Live<'_> {
     fn caller(&self) -> Caller<'_> {
         Caller {
@@ -248,6 +254,7 @@ impl Live<'_> {
             private: self.private,
             tunnels: self.tunnels,
             most: MAX_ANSWER,
+            for_the_home: false,
         }
     }
 
@@ -531,21 +538,30 @@ impl Live<'_> {
         if told["graphql"].is_string() && value["data"].is_null() && !value["errors"].is_null() {
             return problem("refused", said(&answer.body).unwrap_or_default());
         }
+        if let Some(why) = rpc_refused(&answer.body) {
+            return problem("refused", why.unwrap_or_default());
+        }
         Ok(Ok(value))
     }
 
-    /// Sends what a person just asked for: why it was not done, and what the API said of it.
+    /// Sends to a system of a home one of the orders its devices take: why it was not done, and what it said of it.
     pub(crate) async fn sent(
         &self,
         c: &Connection,
         told: &Value,
     ) -> Result<Result<(), (String, Option<String>)>, Error> {
-        let caller = self.caller();
+        let caller = Caller {
+            for_the_home: true,
+            ..self.caller()
+        };
         let answer: BoxFuture<'_, _> = Box::pin(async { caller.send(c, &caller.target(c)?, told).await });
         Ok(match answer.await {
             Err(why) => Err((unsent(why)?.0, None)),
             Ok(answer) => match refused(answer.status) {
-                None => Ok(()),
+                None => match rpc_refused(&answer.body) {
+                    Some(why) => Err(("refused".into(), why)),
+                    None => Ok(()),
+                },
                 // It answers, and could not do it.
                 Some("unreachable") if answer.status == 500 => Err(("refused".into(), said(&answer.body))),
                 Some(code) => Err((code.into(), said(&answer.body))),
@@ -699,9 +715,15 @@ impl Live<'_> {
             }
         };
         // Said before the person agrees to anything: it would be refused after.
-        if !c.allow_changes && !caller.reads(&target, &sent).unwrap_or(false) {
-            tx.commit().await.map_err(db_err)?;
-            return failed("read_only");
+        if !caller.reads(&target, &sent).unwrap_or(false) {
+            let code = match apis::only_by_its_devices(c, &target, &sent) {
+                Some(_) => Some("home_only"),
+                None => (!c.allow_changes).then_some("read_only"),
+            };
+            if let Some(code) = code {
+                tx.commit().await.map_err(db_err)?;
+                return failed(code);
+            }
         }
         if press.approve {
             self.approve(&mut tx, place, &button).await?;
@@ -742,7 +764,8 @@ impl Live<'_> {
         };
         let graphql_refused = call["graphql"].is_string()
             && serde_json::from_str::<Value>(&answer.body).is_ok_and(|b| !b["errors"].is_null());
-        let problem = refused(answer.status).or(graphql_refused.then_some("refused"));
+        let rpc_refused = rpc_refused(&answer.body).is_some();
+        let problem = refused(answer.status).or((graphql_refused || rpc_refused).then_some("refused"));
         Ok(match problem {
             Some(code) => Pressed {
                 said: said(&answer.body),

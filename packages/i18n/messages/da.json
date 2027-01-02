@@ -3179,7 +3179,8 @@
         "misfit": "Svaret fra {api} passer ikke her.",
         "way_out": "Den internetudgang, der er valgt til API'er, lod intet slippe igennem. Kontrollér den, eller slå den fra, under Internetudgange.",
         "address_refused": "Denne API afviser serverens adresse. En internetudgang kan hjælpe: vælg en til API'er under Internetudgange.",
-        "not_a_home": "{api} er ikke et hjems system."
+        "not_a_home": "{api} er ikke et hjems system.",
+        "home_only": "{api} er et system i et hjem: det styres fra Hjem, ikke herfra."
       }
     },
     "media": {
@@ -9694,7 +9695,11 @@
       "vercel": "Projekter, udrulninger og domæner.",
       "vikunja": "Opgaver, projekter og labels.",
       "x": "Opslag, svar, likes og bogmærker, med din konto.",
-      "zendesk": "Billetter, brugere og artikler."
+      "zendesk": "Billetter, brugere og artikler.",
+      "openhab": "Dit hjems elementer, rum og regler.",
+      "jeedom": "Dit hjems udstyr, rum og scenarier.",
+      "homey": "Dit hjems enheder, rum og flows.",
+      "hubitat": "Dit hjems enheder, som du valgte i Maker API."
     }
   },
   "homes": {
@@ -9745,7 +9750,11 @@
       "putName": "Tilføj {name} til dette hjem",
       "new": "Endnu et",
       "systems": {
-        "homeassistant": "Dets adresse og en nøgle, som du laver i din profil der. Det finder selv alle de enheder, det kender."
+        "homeassistant": "Dets adresse og en nøgle, som du laver i din profil der. Det finder selv alle de enheder, det kender.",
+        "openhab": "Dens adresse og et API-token, som en administrator opretter i sin profil der. Låse og kontakter på en dør vises kun: openHAB siger ikke, om “til” åbner eller lukker dem.",
+        "jeedom": "Dens adresse og API-nøglen i din brugers profil der. Bragnan viser det udstyr, hvis kommandoer har en generisk type.",
+        "homey": "En Homey Pro fra 2023 eller nyere: dens adresse på dit netværk og en API-nøgle, som du opretter på my.homey.app under Indstillinger, API-nøgler, med rettigheder til enheder, zoner og stemninger.",
+        "hubitat": "Tilføj Maker API-appen der, og vælg dine enheder i den. Angiv derefter den adresse, den viser, som slutter med nummeret efter apps/api/, og dens adgangstoken."
       },
       "others": "Hver enhed kommer af sig selv, med sit navn og sit rum, og det samme gør den, du tilføjer der i morgen. Det, som intet system kender, tilføjes i selve systemet.",
       "changes": "Styr enhederne: tænd, åbn, varm op. Slået fra viser dette hjem kun, hvordan de har det. Din assistent spørger dig, før den styrer noget."
@@ -13801,7 +13810,8 @@
       "general": "Generelt",
       "installed": "Installerede apps",
       "pages": "Sider",
-      "spaces": "Delte rum"
+      "spaces": "Delte rum",
+      "home": "Hjem"
     },
     "names": {
       "addresses_create": "Opret en adresse",
@@ -13993,7 +14003,9 @@
       "change_space_people": "Vælg, hvem der er i et delt rum",
       "find_things": "Find noget ud fra dets adresse eller navn",
       "delete_things": "Slet ting",
-      "addresses_remove": "Fjern en adresse"
+      "addresses_remove": "Fjern en adresse",
+      "home_devices": "Se på hjemmet",
+      "home_command": "Styr hjemmet"
     },
     "about": {
       "addresses_create": "Opretter et alias eller en midlertidig adresse, der leverer til dig.",
@@ -14185,7 +14197,9 @@
       "change_space_people": "Inviterer folk til et delt rum, ændrer, hvad de må gøre der, eller fjerner dem.",
       "find_things": "Fortæller, hvad der ligger bag en adresse på Bragnan, som du indsætter, eller finder det, du har, ud fra dets navn.",
       "delete_things": "Sletter det, du beder den om at slette: boks-elementer, automatiseringer, tabeller, sider, færdigheder, filer…",
-      "addresses_remove": "Fjerner et af dine aliaser eller en af dine midlertidige adresser."
+      "addresses_remove": "Fjerner et af dine aliaser eller en af dine midlertidige adresser.",
+      "home_devices": "Fortæller, hvordan lysene, skodderne, varmen, låsene og sensorerne i dit hjem har det nu.",
+      "home_command": "Tænder, åbner, opvarmer, låser eller afspiller det, du beder om i dit hjem."
     },
     "details": {
       "addresses_create": "Opretter en adresse på denne servers domæne, der leverer til din hovedadresse: et alias med det navn, du ønsker, eller en midlertidig adresse med et tilfældigt navn, f.eks. til en tilmelding. En midlertidig adresse stopper med at modtage efter den angivne tid, fra en time til {$addressDays} dage. Du godkender hver adresse, før den oprettes.",
@@ -14377,7 +14391,9 @@
       "change_space_people": "Inviterer folk via deres e-mailadresse, ændrer rollen for nogen i et rum, fjerner nogen eller annullerer en invitation. Det spørger dig hver gang, med hvert navn og hver rolle, selv i en samtale, hvor du accepterer alt på forhånd. Det virker kun i de rum, du styrer. En e-mail med et link sendes til hver inviteret person; Bragnan ser aldrig selve linket. Det gør aldrig nogen til ejer og gør aldrig dette fra en automatisering.",
       "find_things": "Indsæt adressen på noget i Bragnan, eller angiv dets navn: et boks-element, en fil, en opgave, en tabel, en side, en automatisering, en færdighed, en app. Bragnan læser, hvilken slags ting det er, dens navn, nogle få fakta såsom dens status eller størrelse, og hvad der bruger den. Den læser aldrig adgangskoden eller nøglen til et boks-element, og den ser kun det, du selv kan åbne. Den ændrer intet.",
       "delete_things": "Sletter det, du beder om, én ting eller flere på én gang: boks-elementer, automatiseringer, tabeller eller deres kolonner, sider, personer, færdigheder, pakker og apps, for altid. Filer og mapper ryger i papirkurven, hvor du kan lægge dem tilbage. Du ser først navnet på hver ting og hvad der bruger den, og du svarer hver gang; for et boks-element svarer ingen indstilling for dig. Hvis én af dem ikke kan slettes, slettes ingen af dem. Det, en app gemmer, bliver, i tilfælde af at du installerer den igen. Et element, der kommer fra din adgangskodeadministrator, eller som nogen har delt med dig, slettes aldrig.",
-      "addresses_remove": "Fjerner et alias eller en midlertidig adresse på domænet for denne Bragnan, for altid: den modtager intet fra da af, og det, den har modtaget, bliver. Du svarer hver gang. Din hovedadresse rummer din postkasse, så kun du kan fjerne den, i Min Bragnan, Adresser."
+      "addresses_remove": "Fjerner et alias eller en midlertidig adresse på domænet for denne Bragnan, for altid: den modtager intet fra da af, og det, den har modtaget, bliver. Du svarer hver gang. Din hovedadresse rummer din postkasse, så kun du kan fjerne den, i Min Bragnan, Adresser.",
+      "home_devices": "Læser, hvordan enhederne i et hjem har det nu, rum for rum, når du spørger om noget vedrørende det. Den ser kun de hjem, der er åbne for dig, og aldrig en enhed, der er skjult der. Intet ændres i dit hjem.",
+      "home_command": "Styrer lysene, stikkontakterne, skodderne, varmen, låsene, musikken og scenerne i et hjem, der er åbent for dig, hvis du må styre det. Den spørger dig først, med navnet på hver enhed, medmindre du beslutter andet her. At låse op og åbne en garage, en dør eller en port spørger dig hver gang, selv i en samtale, hvor du accepterer alt på forhånd. Vær opmærksom på en scene, et script eller en knap: hvad den gør, besluttes i dit eget system, og Bragnan ved ikke, om den åbner noget. Den forbinder aldrig et system, indretter aldrig et rum eller lukker nogen ind."
     }
   },
   "notFound": {
@@ -15622,7 +15638,7 @@
       },
       "feature_home": {
         "name": "Hjem",
-        "about": "Personer forbinder systemet i deres hjem (Home Assistant), ser dets enheder rum for rum, styrer dem og lukker dem, de bor sammen med, ind. Skærmen venter uden for menuen, indtil hver person viser den, i Mit Bragnan. Denne server kalder hvert hjem med nøglen fra den, der har tilknyttet det. At slå det fra sletter intet.",
+        "about": "Personer forbinder systemet i deres hjem (Home Assistant, openHAB, Jeedom, Homey, Hubitat), ser dets enheder rum for rum, styrer dem og lukker dem, de bor sammen med, ind. Skærmen venter uden for menuen, indtil hver person viser den, i Mit Bragnan. Denne server kalder hvert hjem med nøglen fra den, der har tilknyttet det. At slå det fra sletter intet.",
         "value_on": "Til: alle kan forbinde et hjem",
         "value_off": "Fra: hjemmene bevares, og ingen åbner dem"
       },
@@ -15870,7 +15886,7 @@
       },
       "feature_accept_all": {
         "name": "Accepter alt",
-        "about": "Folk kan stoppe spørgsmålene i én samtale: assistenten handler derefter uden først at spørge dem. Den spørger stadig, før den betaler, sletter en post i boksen eller ændrer indstillingerne for instansen, og når en side forsøger at manipulere den.",
+        "about": "Folk kan stoppe spørgsmålene i én samtale: assistenten handler derefter uden først at spørge dem. Den spørger stadig, før den betaler, sletter en post i boksen eller ændrer indstillingerne for instansen, og når en side forsøger at manipulere den. Den spørger altid, før den åbner en lås, en dør eller en garage i hjemmet.",
         "value_on": "Til: hver person kan slå det til i en samtale",
         "value_off": "Fra: assistenten spørger i hver samtale, som valgt i Autonomi"
       },
@@ -18222,7 +18238,7 @@
     "title": "Accepter alt",
     "hint": "I denne samtale holder Bragnan op med at spørge, før den handler, og det, der venter på dig, fortsætter med det samme.",
     "chip": "Alt accepteret",
-    "about": "I denne samtale sender, ændrer og sletter Bragnan uden først at spørge dig. Den spørger stadig, før den betaler, sletter en post i din boks, inviterer eller fjerner nogen fra et delt rum eller ændrer indstillingerne for instansen, og når en side forsøger at styre den.",
+    "about": "I denne samtale sender, ændrer og sletter Bragnan uden først at spørge dig. Den spørger stadig, før den betaler, sletter en post i din boks, inviterer eller fjerner nogen fra et delt rum eller ændrer indstillingerne for instansen, og når en side forsøger at styre den. Den spørger altid, før den åbner en lås, en dør eller en garage i hjemmet.",
     "remove": "Spørg mig igen",
     "offAbout": "Fra og med den næste handling spørger Bragnan dig, før den handler i denne samtale.",
     "shared": "Andre skriver i denne samtale: det, der gøres der, accepteres én ad gangen.",
@@ -18618,7 +18634,7 @@
       },
       "devices": {
         "name": "Tilknyttet hjem",
-        "about": "Lysene, skodderne, varmen og sensorerne i din Home Assistant, med deres knapper."
+        "about": "Dit hjems lys, skodder, varme og sensorer med deres knapper."
       }
     },
     "groups": {

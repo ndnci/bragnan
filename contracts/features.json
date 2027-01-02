@@ -398,7 +398,7 @@
       "switch": "own",
       "default": true,
       "section": "features",
-      "tools": ["list_pages", "change_page"]
+      "tools": ["list_pages", "change_page", "change_page_data"]
     },
     {
       "id": "kept_texts",
@@ -412,14 +412,15 @@
     {
       "id": "home",
       "name": "Home",
-      "about": "People connect the systems of their home, such as Home Assistant, see and command its devices, and let others in",
+      "about": "People connect the systems of their home, such as Home Assistant or openHAB, see and command its devices, and let others in",
       "group": "work",
       "switch": "own",
       "default": true,
       "section": "features",
       "menus": true,
       "hidden": true,
-      "paths": ["/homes"]
+      "paths": ["/homes"],
+      "tools": ["home_devices", "home_command"]
     },
     {
       "id": "weather",

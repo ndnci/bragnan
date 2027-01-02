@@ -16,6 +16,7 @@ ADFS
 adkim
 adpcm
 adrs
+advancedflow
 aformat
 aeskey
 agentclientprotocol
@@ -45,6 +46,7 @@ anull
 anythingllm
 Aoede
 apikey
+apitokens
 apksigner
 appdb
 appendonly
@@ -354,6 +356,7 @@ hotp
 hrefs
 hsts
 httpdate
+hubvariables
 huggingface
 HYPERV
 Iapetus
@@ -400,6 +403,7 @@ IVPN
 jaegertracing
 Jalr
 JBSWY
+jeeapi
 jellyfin
 journalctl
 jsqr
@@ -1253,3 +1257,14 @@ remoteip
 familyname
 Moondream
 pread
+garagedoor
+hassio
+homealarm
+Hubitat
+Jeedom
+Rollershutter
+runnow
+setable
+windowcoverings
+Zigbee
+openhab

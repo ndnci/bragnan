@@ -436,5 +436,21 @@
   "made_the_shared_space": "Створено спільний простір «{name}».",
   "invited_to_the_space": "Запрошено до «{space}»: {n}.",
   "changed_who_is_in_the_space": "Змінено склад учасників у «{space}».",
-  "put_the_page_back": "Сторінку «{page}» повернуто до попереднього стану."
+  "put_the_page_back": "Сторінку «{page}» повернуто до попереднього стану.",
+  "looked_at_the_devices_of": "Переглянуто пристрої «{name}».",
+  "home_turn_on": "Увімкнути в «{home}»",
+  "home_turn_off": "Вимкнути в «{home}»",
+  "home_set_level": "Встановити на {n} % у «{home}»",
+  "home_set_degrees": "Встановити на {n}° у «{home}»",
+  "home_open": "Відчинити в «{home}»",
+  "home_close": "Зачинити в «{home}»",
+  "home_stop": "Зупинити в «{home}»",
+  "home_lock": "Замкнути в «{home}»",
+  "home_unlock": "Відімкнути в «{home}»",
+  "home_start": "Запустити в «{home}»",
+  "home_play": "Відтворити в «{home}»",
+  "home_pause": "Призупинити в «{home}»",
+  "home_what_names": "{what}: {names}",
+  "home_somebody_could_come_in": "Хтось може зайти. Вас запитують щоразу.",
+  "home_nothing_was_asked": "Дому нічого не було доручено."
 }

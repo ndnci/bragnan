@@ -48204,6 +48204,25 @@
                 "type": "string"
               }
             }
+          },
+          {
+            "type": "object",
+            "description": "In the JSON body of each call, at this place (`/params/apikey`). Only for a ready-made service whose\nevery call is one body sent to one address; nobody describes an API this way by hand.",
+            "required": [
+              "pointer",
+              "as"
+            ],
+            "properties": {
+              "as": {
+                "type": "string",
+                "enum": [
+                  "body"
+                ]
+              },
+              "pointer": {
+                "type": "string"
+              }
+            }
           }
         ],
         "description": "How an API is signed in to. Nothing here is secret: the key is an item of the vault."

@@ -436,5 +436,21 @@
   "made_the_shared_space": "Создано общее пространство «{name}».",
   "invited_to_the_space": "Приглашены в «{space}»: {n}.",
   "changed_who_is_in_the_space": "Изменён состав участников «{space}».",
-  "put_the_page_back": "Страница «{page}» возвращена в исходное состояние."
+  "put_the_page_back": "Страница «{page}» возвращена в исходное состояние.",
+  "looked_at_the_devices_of": "Устройства «{name}» просмотрены.",
+  "home_turn_on": "Включить в «{home}»",
+  "home_turn_off": "Выключить в «{home}»",
+  "home_set_level": "Установить на {n} % в «{home}»",
+  "home_set_degrees": "Установить на {n}° в «{home}»",
+  "home_open": "Открыть в «{home}»",
+  "home_close": "Закрыть в «{home}»",
+  "home_stop": "Остановить в «{home}»",
+  "home_lock": "Запереть в «{home}»",
+  "home_unlock": "Отпереть в «{home}»",
+  "home_start": "Запустить в «{home}»",
+  "home_play": "Воспроизвести в «{home}»",
+  "home_pause": "Приостановить в «{home}»",
+  "home_what_names": "{what}: {names}",
+  "home_somebody_could_come_in": "Кто-то может войти. Вас спрашивают каждый раз.",
+  "home_nothing_was_asked": "Дому ничего не было поручено."
 }

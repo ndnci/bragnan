@@ -436,5 +436,21 @@
   "made_the_shared_space": "Skapade det delade utrymmet ”{name}”.",
   "invited_to_the_space": "Bjöd in till ”{space}”: {n}.",
   "changed_who_is_in_the_space": "Ändrade vilka som är i ”{space}”.",
-  "put_the_page_back": "Sidan ”{page}” återställd som den var."
+  "put_the_page_back": "Sidan ”{page}” återställd som den var.",
+  "looked_at_the_devices_of": "Tittade på enheterna för ”{name}”.",
+  "home_turn_on": "Slå på i ”{home}”",
+  "home_turn_off": "Stäng av i ”{home}”",
+  "home_set_level": "Ställ in på {n} % i ”{home}”",
+  "home_set_degrees": "Ställ in på {n}° i ”{home}”",
+  "home_open": "Öppna i ”{home}”",
+  "home_close": "Stäng i ”{home}”",
+  "home_stop": "Stoppa i ”{home}”",
+  "home_lock": "Lås i ”{home}”",
+  "home_unlock": "Lås upp i ”{home}”",
+  "home_start": "Starta i ”{home}”",
+  "home_play": "Spela upp i ”{home}”",
+  "home_pause": "Pausa i ”{home}”",
+  "home_what_names": "{what}: {names}",
+  "home_somebody_could_come_in": "Någon skulle kunna komma in. Du tillfrågas varje gång.",
+  "home_nothing_was_asked": "Inget begärdes av hemmet."
 }

@@ -742,7 +742,8 @@ function ServiceAddress({
 type Custom = {
   kind: "rest" | "graphql";
   base_url: string;
-  as: ApiAuth["as"];
+  /** Only a ready-made service has its key in the body. */
+  as: Exclude<ApiAuth["as"], "body">;
   name: string;
   prefix: string;
   authorize_url: string;
@@ -777,7 +778,7 @@ const customOf = (s: ApiSetup): Custom => ({
   ...blank,
   kind: s.kind,
   base_url: s.base_url,
-  as: s.auth.as,
+  as: s.auth.as === "body" ? "bearer" : s.auth.as,
   name: s.auth.as === "header" || s.auth.as === "query" ? s.auth.name : "",
   prefix: s.auth.as === "header" ? (s.auth.prefix ?? "") : "",
   authorize_url: s.auth.as === "account" ? s.auth.authorize_url : "",
@@ -1017,8 +1018,8 @@ export function AddApi({
   onClose,
 }: {
   opened: boolean;
-  /** Opened for the service of `start` and no other, from the screen that uses it: its title, and what changing means there. */
-  only?: { title: string; changes: string };
+  /** Opened for the service of `start` and no other, from the screen that uses it: its title, where its key is, and what changing means there. */
+  only?: { title: string; about: string; changes: string };
   /** What an app says of the API it needs (ADR-0139): only the key is left to give. */
   start?: { service?: string; setup?: ApiSetup; name: string; changes: boolean };
   onAdded?: (connection: ApiConnection) => void;
@@ -1082,6 +1083,7 @@ export function AddApi({
           );
         }}
       >
+        {only && <p className="m-0 text-sm text-muted">{only.about}</p>}
         {!only && (
           <Select
             label={t("service")}

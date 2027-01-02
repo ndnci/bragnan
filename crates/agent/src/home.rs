@@ -3,15 +3,14 @@
 //!
 //! - It is read and commanded through the connection that a person made in their APIs, with their key, which never leaves the
 //!   server. Somebody else sees or commands a home only once they were let in (`bragnan_homes`).
-//! - A device is commanded when a person presses, never by itself nor by the assistant from here: what the assistant does goes
-//!   through its tools, which ask. A connection that only reads commands nothing.
+//! - A device is commanded when a person presses, or by the assistant when they ask it to, through its tools, which ask
+//!   (`crate::tools::homes`, ADR-0310); never by itself. A connection that only reads commands nothing.
 //! - What can be asked is a short list, for the kinds of devices that are known: never any other service of Home Assistant.
 
 use std::collections::HashMap;
 use std::sync::{Arc, LazyLock, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
-use bragnan_apis::Setup;
 use bragnan_apis::store::{self, Connection};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, db_err};
@@ -25,8 +24,13 @@ use crate::live::Live;
 use crate::policy::{self, Decision};
 use crate::tools::apis;
 
-/// The ready-made API it is (`crates/apis/services.json`).
-const SERVICE: &str = "homeassistant";
+mod homey;
+mod hubitat;
+mod jeedom;
+mod openhab;
+mod systems;
+
+pub use systems::System;
 
 /// A home of thousands of entities says more than what is read of another API.
 const MOST_BYTES: usize = 8 * 1024 * 1024;
@@ -114,6 +118,53 @@ pub enum Action {
     Run,
     Play,
     Pause,
+}
+
+impl Action {
+    pub const ALL: [Self; 12] = [
+        Self::On,
+        Self::Off,
+        Self::Level,
+        Self::Open,
+        Self::Close,
+        Self::Stop,
+        Self::Lock,
+        Self::Unlock,
+        Self::Temperature,
+        Self::Run,
+        Self::Play,
+        Self::Pause,
+    ];
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::On => "on",
+            Self::Off => "off",
+            Self::Level => "level",
+            Self::Open => "open",
+            Self::Close => "close",
+            Self::Stop => "stop",
+            Self::Lock => "lock",
+            Self::Unlock => "unlock",
+            Self::Temperature => "temperature",
+            Self::Run => "run",
+            Self::Play => "play",
+            Self::Pause => "pause",
+        }
+    }
+
+    pub fn parse(word: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|a| a.as_str() == word)
+    }
+}
+
+/// Who commands a device.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum By {
+    /// The person, who pressed.
+    Person,
+    /// The assistant, for this request of theirs.
+    Assistant(Uuid),
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, ToSchema)]
@@ -214,7 +265,17 @@ fn percent(part: f64, whole: f64) -> Option<u8> {
     (part.is_finite()).then(|| of.clamp(0.0, 100.0) as u8)
 }
 
+/// What covers a window or moves air: the other covers let somebody in.
+const ONLY_COVERS: [&str; 7] = [
+    "awning", "blind", "curtain", "damper", "shade", "shutter", "window",
+];
+
 impl Device {
+    /// Whether opening it lets somebody in: a garage, a door, a gate, and what opens without saying what it is.
+    pub fn lets_in(&self) -> bool {
+        self.kind == Kind::Cover && !self.class.as_deref().is_some_and(|c| ONLY_COVERS.contains(&c))
+    }
+
     /// A state of Home Assistant; nothing for what is not shown on a page.
     fn read(state: &Value) -> Option<Self> {
         let id = state["entity_id"].as_str()?;
@@ -327,7 +388,7 @@ impl Device {
 
     /// As a home shows it: with its room, and what was said of it there.
     fn placed(mut self, hub: i16, rooms: &Rooms, said: &HashMap<&str, &Arranged>, commands: bool) -> Self {
-        self.room = rooms.get(&self.id).cloned();
+        self.room = rooms.get(&self.id).cloned().or(self.room);
         self.id = format!("{hub}/{}", self.id);
         if let Some(said) = said.get(self.id.as_str()) {
             if let Some(name) = &said.name {
@@ -413,9 +474,9 @@ fn call(id: &str, action: Action, value: Option<f64>) -> Result<(String, Value),
     Ok((format!("/services/{domain}/{service}"), body))
 }
 
-/// A connection to the ready-made Home Assistant.
+/// A connection to a system whose devices are known.
 pub fn is_home(c: &Connection) -> bool {
-    matches!(c.setup.as_ref().map(|s| &s.0), Some(Setup::Service { service, .. }) if service == SERVICE)
+    System::of(c).is_some()
 }
 
 impl Live<'_> {
@@ -455,9 +516,23 @@ impl Live<'_> {
                 });
             }
         };
+        let commands = c.allow_changes;
+        if let Some(system) = System::of(&c).filter(|s| *s != System::HomeAssistant) {
+            return Ok(match self.of_system(&c, system).await? {
+                Err(problem) => Home {
+                    commands,
+                    problem: Some(problem),
+                    devices: None,
+                },
+                Ok(all) => Home {
+                    commands,
+                    problem: None,
+                    devices: Some(among(all, only)),
+                },
+            });
+        }
         let told = json!({ "method": "GET", "path": "/states" });
         let read = self.asked_up_to(&c, &told, "GET /states", MOST_BYTES).await?;
-        let commands = c.allow_changes;
         Ok(match read {
             Err((problem, _)) => Home {
                 commands,
@@ -480,7 +555,8 @@ impl Live<'_> {
         action: Action,
         value: Option<f64>,
     ) -> Result<Commanded, Error> {
-        self.asked_of(*self, connection, device, action, value).await
+        self.asked_of(*self, connection, device, action, value, By::Person)
+            .await
     }
 
     /// The same, through the connection of `owner`: who let the caller in, or the caller.
@@ -491,8 +567,8 @@ impl Live<'_> {
         device: &str,
         action: Action,
         value: Option<f64>,
+        by: By,
     ) -> Result<Commanded, Error> {
-        let (path, body) = call(device, action, value)?;
         let not = |problem: String, said: Option<String>| Commanded {
             problem: Some(problem),
             said,
@@ -501,12 +577,27 @@ impl Live<'_> {
             Ok(c) => c,
             Err(problem) => return Ok(not(problem, None)),
         };
-        let told = json!({ "method": "POST", "path": path, "body": body });
+        let (asks, told) = match System::of(&c) {
+            Some(system) if system != System::HomeAssistant => {
+                match owner.order_of(&c, system, device, action).await? {
+                    Ok(order) => (order.shown(), order.told(value)?),
+                    Err(problem) => return Ok(not(problem, None)),
+                }
+            }
+            _ => {
+                let (path, body) = call(device, action, value)?;
+                let told = json!({ "method": "POST", "path": path, "body": body });
+                (path, told)
+            }
+        };
         let sent = owner.sent(&c, &told).await?;
         let mut tx = self.db.scoped(self.scope).await?;
         let entry = AuditEntry {
             tenant_id: Some(self.scope.tenant_id),
-            actor_type: "user",
+            actor_type: match by {
+                By::Person => "user",
+                By::Assistant(_) => "agent",
+            },
             actor_id: Some(self.scope.user_id),
             action: "home.commanded",
             target_type: Some("api"),
@@ -514,7 +605,12 @@ impl Live<'_> {
             outcome: if sent.is_ok() { "success" } else { "failure" },
             ip: None,
             request_id: None,
-            metadata: json!({ "api": c.slug, "device": device, "asks": path }),
+            metadata: match by {
+                By::Person => json!({ "api": c.slug, "device": device, "asks": asks }),
+                By::Assistant(run) => {
+                    json!({ "api": c.slug, "device": device, "asks": asks, "run_id": run })
+                }
+            },
         };
         bragnan_db::audit(&mut tx, entry).await?;
         tx.commit().await.map_err(db_err)?;
@@ -600,13 +696,15 @@ impl Live<'_> {
         })
     }
 
-    /// Asks a device of a home for something, for who may command it: what they press is their agreement.
+    /// Asks a device of a home for something, for who may command it. What they press is their agreement; the assistant asked
+    /// for it before, when it has to.
     pub async fn command_device(
         &self,
         home: Uuid,
         device: &str,
         action: Action,
         value: Option<f64>,
+        by: By,
     ) -> Result<Commanded, Error> {
         let (number, own) = homes::device_of(device).ok_or_else(|| Error::field("device", "invalid"))?;
         let mut tx = self.db.scoped(self.scope).await?;
@@ -621,7 +719,8 @@ impl Live<'_> {
             scope: hub.owner(self.scope.tenant_id),
             ..*self
         };
-        self.asked_of(owner, hub.connection_id, own, action, value).await
+        self.asked_of(owner, hub.connection_id, own, action, value, by)
+            .await
     }
 
     /// The rooms of a system; none when it does not tell them, which only a key of an administrator of Home Assistant reads.
@@ -636,6 +735,10 @@ impl Live<'_> {
         let Ok(c) = self.home_of(connection, &apis::READ_DEF).await? else {
             return Ok(Rooms::default());
         };
+        // The others say the room of each device with it.
+        if System::of(&c) != Some(System::HomeAssistant) {
+            return Ok(Rooms::default());
+        }
         let told = json!({ "method": "POST", "path": "/template", "body": { "template": ROOMS } });
         let read = self.asked_up_to(&c, &told, "POST /template", MOST_BYTES).await?;
         let rooms = Arc::new(read.map(|areas| rooms_in(&areas)).unwrap_or_default());
@@ -649,6 +752,16 @@ impl Live<'_> {
         known.insert(connection, (Instant::now(), rooms.clone()));
         Ok(rooms)
     }
+}
+
+/// All of them by their names, or these ones, in this order.
+fn among(mut all: Vec<Device>, only: Option<&[String]>) -> Vec<Device> {
+    let Some(only) = only else {
+        all.sort_by_cached_key(|d| d.name.to_lowercase());
+        return all;
+    };
+    let mut by_id: HashMap<String, Device> = all.into_iter().map(|d| (d.id.clone(), d)).collect();
+    only.iter().filter_map(|id| by_id.remove(id)).collect()
 }
 
 /// What is shown of every state of a home.

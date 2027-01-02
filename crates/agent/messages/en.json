@@ -436,5 +436,21 @@
   "made_the_shared_space": "Made the shared space “{name}”.",
   "invited_to_the_space": "Invited to “{space}”: {n}.",
   "changed_who_is_in_the_space": "Changed who is in “{space}”.",
-  "put_the_page_back": "Put the page “{page}” back as it was."
+  "put_the_page_back": "Put the page “{page}” back as it was.",
+  "looked_at_the_devices_of": "Looked at the devices of “{name}”.",
+  "home_turn_on": "Turn on in “{home}”",
+  "home_turn_off": "Turn off in “{home}”",
+  "home_set_level": "Set to {n} % in “{home}”",
+  "home_set_degrees": "Set to {n}° in “{home}”",
+  "home_open": "Open in “{home}”",
+  "home_close": "Close in “{home}”",
+  "home_stop": "Stop in “{home}”",
+  "home_lock": "Lock in “{home}”",
+  "home_unlock": "Unlock in “{home}”",
+  "home_start": "Start in “{home}”",
+  "home_play": "Play in “{home}”",
+  "home_pause": "Pause in “{home}”",
+  "home_what_names": "{what}: {names}",
+  "home_somebody_could_come_in": "Somebody could come in. You are asked every time.",
+  "home_nothing_was_asked": "Nothing was asked of the home."
 }

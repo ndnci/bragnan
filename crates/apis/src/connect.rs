@@ -128,9 +128,10 @@ pub async fn check(
     let refused_at = refused_at.filter(|_| target.check.is_none() && target.kind == Kind::Rest);
     let graphql_query;
     let asked = match (&target.check, target.kind) {
-        (Some(Check::Rest { method, path }), _) => Request {
+        (Some(Check::Rest { method, path, body }), _) => Request {
             method: Method::from_bytes(method.as_bytes()).ok(),
             path,
+            body: body.as_ref(),
             max: 64 * 1024,
             ..Request::default()
         },
@@ -201,6 +202,13 @@ fn where_it_refused(answer: &Answer) -> Checked {
     }
 }
 
+/// What a service that speaks JSON-RPC says when it refuses, which it does with a status of 200.
+pub fn rpc_error(answer: &serde_json::Value) -> Option<&str> {
+    answer.get("jsonrpc")?;
+    let error = answer.get("error").filter(|e| !e.is_null())?;
+    Some(error["message"].as_str().unwrap_or_default())
+}
+
 /// What an answer says of the connection.
 fn state_of(kind: Kind, answer: &Answer) -> Result<(), &'static str> {
     match answer.status {
@@ -210,9 +218,9 @@ fn state_of(kind: Kind, answer: &Answer) -> Result<(), &'static str> {
         s if s >= 500 => Err("unreachable"),
         s if (200..300).contains(&s) => {
             if kind == Kind::Rest {
-                // Slack answers 200 to a refused key, and says so in the body.
-                let refused =
-                    serde_json::from_str::<serde_json::Value>(&answer.body).is_ok_and(|b| b["ok"] == false);
+                // Slack answers 200 to a refused key, and says so in the body; so does what speaks JSON-RPC.
+                let refused = serde_json::from_str::<serde_json::Value>(&answer.body)
+                    .is_ok_and(|b| b["ok"] == false || rpc_error(&b).is_some());
                 return if refused { Err("unauthorized") } else { Ok(()) };
             }
             // GraphQL answers 200 to a refused key, with errors and no data.

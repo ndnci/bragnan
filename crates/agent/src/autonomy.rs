@@ -27,8 +27,8 @@ pub enum Stake {
     Erase,
     /// The answer has to be the person's: it changes what the assistant may do (ADR-0091) or a setting
     /// for everyone (ADR-0111), it reaches their own computer (ADR-0144), it calls somebody (ADR-0205), it changes a
-    /// page that others see (ADR-0270) or who is in a shared space (ADR-0292), or asking them is all it does. No
-    /// setting answers for them.
+    /// page that others see (ADR-0270) or who is in a shared space (ADR-0292), it opens a way into their home
+    /// (ADR-0310), or asking them is all it does. No setting answers for them.
     Person,
 }
 
@@ -62,6 +62,12 @@ pub fn stake(def: &ToolDef, args: Option<&Value>) -> Option<Stake> {
         {
             Some(Stake::Person)
         }
+        // A way into their home is opened by nobody else (ADR-0310), whichever tool would do it.
+        crate::tools::homes::COMMAND => crate::tools::homes::stake(args),
+        crate::tools::apis::WRITE if arg("path").is_some_and(crate::tools::homes::opens_a_way_in) => {
+            Some(Stake::Person)
+        }
+        "call_api" if args.is_some_and(crate::tools::credentials::opens_a_way_in) => Some(Stake::Person),
         "card_issue" => Some(Stake::Pay),
         "browser_act" if arg("action") == Some("pay") => Some(Stake::Pay),
         "find_credentials" if arg("for") == Some("payment") => Some(Stake::Pay),

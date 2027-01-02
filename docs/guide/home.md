@@ -7,12 +7,20 @@ Home is available on every instance, and waits out of your menu until you want i
 ## Connect your home
 
 1. Open **Home** and press **Connect my home**.
-2. Choose its system, [Home Assistant](https://www.home-assistant.io/), then give its address and a key. You make the key in your profile there, under **Security**. It stays in your vault.
+2. Choose its system, then give its address and a key. The key stays in your vault.
 3. Leave **Let it change things** on to command your devices. Off, this home only shows how they are.
 
-If you had already connected Home Assistant among your APIs, it is in the list: one press adds it.
+If you had already connected your system among your APIs, it is in the list: one press adds it.
 
-**The devices come by themselves**, with their names and their rooms, and so does the one you add to Home Assistant tomorrow. There is nothing to type for each of them. A device that Home Assistant does not know is added there.
+**The devices come by themselves**, with their names and their rooms, and so does the one you add to your system tomorrow. There is nothing to type for each of them. A device that your system does not know is added there.
+
+| System | Where its key is | Good to know |
+|---|---|---|
+| [Home Assistant](https://www.home-assistant.io/) | In your profile there, under **Security** | It commands the most kinds of devices |
+| [openHAB](https://www.openhab.org/) | An API token, in the profile of an administrator | Locks, and switches on a door, are only shown: openHAB does not say whether “on” opens them or closes them |
+| [Jeedom](https://jeedom.com/) | The API key in the profile of your user | It shows the equipment whose commands have a generic type |
+| [Homey Pro](https://homey.app/), 2023 or later | [my.homey.app](https://my.homey.app), **Settings → API Keys**, with the rights on devices, zones and moods | A garage opened by a simple relay is only shown |
+| [Hubitat Elevation](https://hubitat.com/) | The **Maker API** app, where you choose your devices. Give the address it shows, which ends with the number after `apps/api/` (leave out what follows it), and its access token | Only the devices you chose there are in Bragnan |
 
 If your home is on a private network, as most are, an administrator has to [allow its address](../operations/settings.md) first: Bragnan does not call private addresses otherwise.
 
@@ -58,7 +66,12 @@ The widget **Connected home** puts the devices you choose on a [page](pages.md#a
 
 ## With your assistant
 
-Ask it what you want to know, or to change something: “Is the garage closed?”, “Turn off the living room”. It asks you before it changes anything, unless you decided otherwise in **My Bragnan → Permissions**. It cannot connect a system by itself, nor let anybody in.
+Ask it what you want to know, or to change something: “Is the garage closed?”, “How warm is it upstairs?”, “Turn off the living room”. It works in the homes that are open to you, with what you may do there.
+
+- **It asks you before it changes anything**, with the name of each device. To stop being asked for your lights, allow **Command the home** in **My Bragnan → Permissions**.
+- **Unlocking, and opening a garage, a door or a gate, asks you every time**, whatever you allowed. So does a cover whose system does not say what it is.
+- **Mind your scenes, scripts and buttons**: Bragnan does not know what each of them does in your system. If one opens your gate, keep being asked.
+- It cannot connect a system by itself, arrange your home, nor let anybody in.
 
 ## In a terminal
 

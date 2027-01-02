@@ -436,5 +436,21 @@
   "made_the_shared_space": "공유 공간 “{name}”을(를) 만들었습니다.",
   "invited_to_the_space": "“{space}”에 초대했습니다: {n}.",
   "changed_who_is_in_the_space": "“{space}”의 참여자를 변경했습니다.",
-  "put_the_page_back": "“{page}” 페이지를 원래대로 되돌려 놓았습니다."
+  "put_the_page_back": "“{page}” 페이지를 원래대로 되돌려 놓았습니다.",
+  "looked_at_the_devices_of": "“{name}”의 기기를 확인했습니다.",
+  "home_turn_on": "“{home}”에서 켜기",
+  "home_turn_off": "“{home}”에서 끄기",
+  "home_set_level": "“{home}”에서 {n}%로 설정",
+  "home_set_degrees": "“{home}”에서 {n}°로 설정",
+  "home_open": "“{home}”에서 열기",
+  "home_close": "“{home}”에서 닫기",
+  "home_stop": "“{home}”에서 정지",
+  "home_lock": "“{home}”에서 잠그기",
+  "home_unlock": "“{home}”에서 잠금 해제",
+  "home_start": "“{home}”에서 시작",
+  "home_play": "“{home}”에서 재생",
+  "home_pause": "“{home}”에서 일시정지",
+  "home_what_names": "{what}: {names}",
+  "home_somebody_could_come_in": "누군가 들어올 수 있습니다. 매번 확인을 요청받습니다.",
+  "home_nothing_was_asked": "집에 아무것도 요청되지 않았습니다."
 }

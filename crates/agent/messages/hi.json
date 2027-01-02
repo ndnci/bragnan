@@ -436,5 +436,21 @@
   "made_the_shared_space": "साझा स्थान “{name}” बनाया गया।",
   "invited_to_the_space": "“{space}” में आमंत्रित किया गया: {n}।",
   "changed_who_is_in_the_space": "“{space}” में कौन है, यह बदला गया।",
-  "put_the_page_back": "पृष्ठ “{page}” को वापस पहले जैसा कर दिया गया।"
+  "put_the_page_back": "पृष्ठ “{page}” को वापस पहले जैसा कर दिया गया।",
+  "looked_at_the_devices_of": "“{name}” के डिवाइस देखे गए।",
+  "home_turn_on": "“{home}” में चालू करें",
+  "home_turn_off": "“{home}” में बंद (ऑफ़) करें",
+  "home_set_level": "“{home}” में {n} % पर सेट करें",
+  "home_set_degrees": "“{home}” में {n}° पर सेट करें",
+  "home_open": "“{home}” में खोलें",
+  "home_close": "“{home}” में बंद करें",
+  "home_stop": "“{home}” में रोकें",
+  "home_lock": "“{home}” में लॉक करें",
+  "home_unlock": "“{home}” में अनलॉक करें",
+  "home_start": "“{home}” में शुरू करें",
+  "home_play": "“{home}” में चलाएँ",
+  "home_pause": "“{home}” में पॉज़ करें",
+  "home_what_names": "{what}: {names}",
+  "home_somebody_could_come_in": "कोई अंदर आ सकता है। हर बार आपसे पूछा जाता है।",
+  "home_nothing_was_asked": "घर से कुछ करने को नहीं कहा गया।"
 }

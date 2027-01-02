@@ -24,6 +24,7 @@ use crate::tools::browser;
 use crate::tools::builtin::FIND_TOOLS;
 use crate::tools::computer::COMPUTER_LOOK;
 use crate::tools::features::REQUEST;
+use crate::tools::homes;
 use crate::tools::my_browser;
 use crate::tools::skills::{IMPROVE_SKILL, USE_SKILL};
 use crate::tools::tables;
@@ -227,6 +228,12 @@ pub fn discovered(transcript: &[ChatMessage]) -> BTreeSet<String> {
                 is_error: false,
                 ..
             } if name == things::FIND => Some(THING_TOOLS),
+            // “Is the garage closed?”, then “close it”.
+            Part::ToolResult {
+                name,
+                is_error: false,
+                ..
+            } if name == homes::DEVICES => Some(homes::COMMAND),
             _ => None,
         })
         .flat_map(|line| line.trim_end_matches('.').split(", "))
@@ -371,6 +378,7 @@ mod tests {
             assert!(after(table, true).is_empty());
         }
         assert!(after(my_browser::READ, false).contains(my_browser::ACT));
+        assert!(after(homes::DEVICES, false).contains(homes::COMMAND));
     }
 
     #[tokio::test]

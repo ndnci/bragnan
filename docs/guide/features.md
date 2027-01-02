@@ -266,9 +266,10 @@ links to people, files, tasks and rows of other tables; and who changed what. Yo
 
 ## Home
 
-[Home](home.md) shows the lights, the shutters, the heating and the sensors of your home, room by room, and commands them. Connect Home Assistant once: your devices and
-their rooms come by themselves. You can have several homes, and open each to the people you live with. Turn it on in **My Bragnan → Features**.
-([ADR-0309](../architecture/adr/0309-homes.md))
+[Home](home.md) shows the lights, the shutters, the heating and the sensors of your home, room by room, and commands them. Connect Home Assistant, openHAB, Jeedom, Homey or Hubitat once: your devices and
+their rooms come by themselves. You can have several homes, and open each to the people you live with. Your assistant reads and commands them when you ask it to, and never
+unlocks or opens a door without you. Turn it on in **My Bragnan → Features**.
+([ADR-0309](../architecture/adr/0309-homes.md), [ADR-0310](../architecture/adr/0310-the-assistant-commands-the-home.md))
 
 ## Tasks and automations
 

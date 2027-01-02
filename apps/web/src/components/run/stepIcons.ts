@@ -14,6 +14,7 @@ import {
   IconDeviceDesktop,
   IconFile,
   IconFileText,
+  IconHome,
   IconKey,
   IconLayoutDashboard,
   IconListCheck,
@@ -89,6 +90,7 @@ export const SUBJECT_ICONS: Record<Subject, Icon> = {
   installed: IconPuzzle,
   helper: IconUsers,
   spaces: IconUsersGroup,
+  home: IconHome,
 };
 
 /** The colour that goes with each subject: a name of the palette of Mantine. */
@@ -114,6 +116,7 @@ const SUBJECT_COLORS: Record<Subject, string> = {
   installed: "indigo",
   helper: "teal",
   spaces: "blue",
+  home: "orange",
 };
 
 /** What a request does besides its actions. */

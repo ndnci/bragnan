@@ -436,5 +436,21 @@
   "made_the_shared_space": "共有スペース「{name}」を作成しました。",
   "invited_to_the_space": "「{space}」に招待しました：{n}。",
   "changed_who_is_in_the_space": "「{space}」のメンバーを変更しました。",
-  "put_the_page_back": "ページ「{page}」を元の状態に戻しました。"
+  "put_the_page_back": "ページ「{page}」を元の状態に戻しました。",
+  "looked_at_the_devices_of": "「{name}」のデバイスを確認しました。",
+  "home_turn_on": "「{home}」でオンにする",
+  "home_turn_off": "「{home}」でオフにする",
+  "home_set_level": "「{home}」で{n}%に設定する",
+  "home_set_degrees": "「{home}」で{n}°に設定する",
+  "home_open": "「{home}」で開ける",
+  "home_close": "「{home}」で閉める",
+  "home_stop": "「{home}」で停止する",
+  "home_lock": "「{home}」で施錠する",
+  "home_unlock": "「{home}」で解錠する",
+  "home_start": "「{home}」で開始する",
+  "home_play": "「{home}」で再生する",
+  "home_pause": "「{home}」で一時停止する",
+  "home_what_names": "{what}: {names}",
+  "home_somebody_could_come_in": "誰かが入ってくる可能性があります。毎回確認を求められます。",
+  "home_nothing_was_asked": "家には何も指示されませんでした。"
 }

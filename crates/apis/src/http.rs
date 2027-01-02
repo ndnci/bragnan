@@ -13,7 +13,7 @@ use bragnan_net::{Policy, Url, reqwest, way_out};
 use bragnan_vault::broker;
 use bragnan_vault::store::SecretKind;
 use bragnan_ways_out::Refused;
-use serde_json::Value;
+use serde_json::{Map, Value};
 use zeroize::Zeroizing;
 
 use crate::Auth;
@@ -290,8 +290,31 @@ impl Key {
                 self.add_to_query(url, name, &secret);
             }
             Auth::Oauth2 { .. } | Auth::Account { .. } => return Err(Failure::Key("not_exchanged")),
+            // See `in_body`.
+            Auth::Body { .. } => {}
         }
         Ok(())
+    }
+
+    /// `body` with the key at `pointer`, which whoever wrote the body left to it.
+    fn in_body(&self, body: &[u8], pointer: &str) -> Result<Vec<u8>, Failure> {
+        let invalid = |m: &str| Failure::Invalid(m.to_owned());
+        let mut body: Value = serde_json::from_slice(body)
+            .ok()
+            .filter(Value::is_object)
+            .ok_or_else(|| invalid("the body is one JSON object"))?;
+        let mut at = &mut body;
+        for name in pointer.split('/').skip(1) {
+            let map = at
+                .as_object_mut()
+                .ok_or_else(|| invalid("the body has something else where the key goes"))?;
+            at = map.entry(name).or_insert_with(|| Value::Object(Map::default()));
+        }
+        if at.as_object().is_none_or(|o| !o.is_empty()) {
+            return Err(invalid("the key is added by itself, from the vault"));
+        }
+        *at = Value::String(self.secret().to_owned());
+        serde_json::to_vec(&body).map_err(|_| invalid("the body cannot be written"))
     }
 }
 
@@ -390,6 +413,9 @@ pub async fn send(
 ) -> Result<Answer, Failure> {
     if let Some(key) = key.as_deref_mut() {
         key.apply(auth, &mut call.url, &mut call.headers)?;
+        if let Auth::Body { pointer } = auth {
+            call.body = key.in_body(&call.body, pointer)?;
+        }
     }
     let client = way_out::client_by(&call.url, call.policy, call.timeout, out).await?;
     let mut request = client.request(call.method, call.url).headers(call.headers);
@@ -533,6 +559,27 @@ mod tests {
             key.apply(&Auth::Basic { username: None }, &mut url, &mut headers)
                 .is_err()
         );
+    }
+
+    #[test]
+    fn a_key_goes_in_the_body_where_the_service_reads_it() {
+        let key = Key::new(None, "s3cret-key");
+        let put = |body: &str| key.in_body(body.as_bytes(), "/params/apikey");
+        let read = |body: &str| serde_json::from_slice::<Value>(&put(body).unwrap()).unwrap();
+        let sent = json!({ "method": "a", "params": { "apikey": "s3cret-key" } });
+        assert_eq!(read(r#"{"method":"a"}"#), sent);
+        assert_eq!(read(r#"{"method":"a","params":{}}"#), sent);
+        assert_eq!(read(r#"{"params":{"id":1}}"#)["params"]["id"], 1);
+        for bad in [
+            "",
+            "[]",
+            "words",
+            r#"[{"method":"a"}]"#,
+            r#"{"params":[1]}"#,
+            r#"{"params":{"apikey":"mine"}}"#,
+        ] {
+            assert!(put(bad).is_err(), "{bad}");
+        }
     }
 
     #[test]

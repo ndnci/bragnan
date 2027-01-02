@@ -5448,7 +5448,7 @@ impl AgentLoop<'_> {
         if minds
             && autonomy.asks_after_reading(def, opens.is_some())
             && !def.internal
-            && self.read_outside_content(run).await?
+            && self.read_outside_content_besides(run, tool.reads_first()).await?
             && !(autonomy.excused_on_site(def, stake) && tool.stays_on_site(ctx, args).await)
         {
             reason = match opens {
@@ -5765,7 +5765,13 @@ impl AgentLoop<'_> {
 
     /// Whether the request (this run, its parent and their helpers) has read outside content.
     async fn read_outside_content(&self, run: &Run) -> Result<bool, JobError> {
-        let tools = self.registry.outside_content_tools();
+        self.read_outside_content_besides(run, &[]).await
+    }
+
+    /// The same, without what `own` tools brought.
+    async fn read_outside_content_besides(&self, run: &Run, own: &[&str]) -> Result<bool, JobError> {
+        let mut tools = self.registry.outside_content_tools();
+        tools.retain(|t| !own.contains(&t.as_str()));
         let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
         let root = run.parent_run_id.unwrap_or(run.id);
         let read = policy::read_outside_content(&mut tx, root, &tools)

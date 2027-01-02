@@ -4,6 +4,7 @@ import { Linking, StyleSheet, View } from "react-native";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useLocale, useTranslations } from "use-intl";
 import {
+  isHomeSystem,
   lit,
   mayIn,
   roomsOf,
@@ -56,7 +57,7 @@ function NoHome() {
   const t = useTranslations("shared.homes");
   const theme = useTheme();
   const connect = useConnect();
-  const ready = useConnections().data?.find((c) => c.setup?.service === "homeassistant");
+  const ready = useConnections().data?.find((c) => isHomeSystem(c.setup?.service));
   const [making, setMaking] = useState(false);
   useWayBack(making ? () => setMaking(false) : null);
   if (making) return <NewHome onDone={() => setMaking(false)} />;

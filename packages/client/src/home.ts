@@ -16,9 +16,15 @@ export type HomeArrangement = Schemas["HomeArrangement"];
 
 export type HomeShares = Schemas["HomeShares"];
 
-/** The systems a home is made of, as the ready-made APIs call them (`HOMES` of `crates/agent/src/home.rs`). */
-export const HOME_SYSTEMS = ["homeassistant"] as const;
+/** The systems a home is made of, as the ready-made APIs call them (`System` of `crates/agent/src/home/systems.rs`). */
+export const HOME_SYSTEMS = ["homeassistant", "openhab", "jeedom", "homey", "hubitat"] as const;
 export type HomeSystem = (typeof HOME_SYSTEMS)[number];
+
+/** Their names, which find the widget of a home too: people look for what they have. */
+export const HOME_SYSTEM_NAMES = "Home Assistant openHAB Jeedom Homey Hubitat";
+/** Whether what a person connected is a system of a home. */
+export const isHomeSystem = (service: string | null | undefined): boolean =>
+  (HOME_SYSTEMS as readonly (string | null | undefined)[]).includes(service);
 
 /** What somebody who is let in can be given, the least first. */
 export const HOME_ROLES = ["see", "command", "manage"] as const;
@@ -32,7 +38,7 @@ export const mayIn = (home: Pick<ConnectedHome, "role">, least: HomeRole): boole
 /** Devices of one widget at most (`MAX_DEVICES` of `crates/pages/src/kinds.rs`). */
 export const MOST_DEVICES = 30;
 
-/** Home Assistant tells Bragnan nothing by itself: it is asked again while a page shows it, sooner while something moves. */
+/** The systems tell Bragnan nothing by themselves: they are asked again while a page shows them, sooner while something moves. */
 const READ_MS = 15_000;
 const MOVING_MS = 2_000;
 /** When it did not answer. */
@@ -135,7 +141,8 @@ export function isActive({ kind, state }: Pick<HomeDevice, "kind" | "state">): b
     case "media_player":
       return state === "playing" || state === "buffering" || state === "on";
     default:
-      return !["off", "closed", "unavailable", "unknown"].includes(state);
+      // A heating that says its temperatures only has an empty state.
+      return !["", "off", "closed", "unavailable", "unknown"].includes(state);
   }
 }
 

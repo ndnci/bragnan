@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "use-intl";
 import { frameAddress } from "@bragnan/client/embeds";
+import { HOME_SYSTEM_NAMES } from "@bragnan/client/home";
 import { keptReady } from "@bragnan/client/kept";
 import {
   addable,
@@ -171,7 +172,8 @@ function Kinds({
     const needs = SWITCH[k];
     const role = ROLE[k];
     if (role && !me.data?.role.capabilities.some((c) => c === role)) return false;
-    const text = fold(`${t(`kinds.${k}.name`)} ${aboutOf(k)}`);
+    const also = k === "devices" ? HOME_SYSTEM_NAMES : "";
+    const text = fold(`${t(`kinds.${k}.name`)} ${aboutOf(k)} ${also}`);
     return here && (!needs || !!me.data?.features?.includes(needs)) && words.every((w) => text.includes(w));
   });
   const choose = (k: TileKind) =>

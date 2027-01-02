@@ -51,6 +51,7 @@ export const SUBJECTS: Record<Subject, IconName> = {
   installed: "puzzle",
   helper: "people",
   spaces: "people",
+  home: "home",
 };
 
 export type PhoneStage<A extends Titled = RunStep> = Stage<A, Subject>;

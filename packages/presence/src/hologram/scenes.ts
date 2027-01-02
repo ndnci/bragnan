@@ -166,6 +166,8 @@ export const SCENE_OF_TOOL = {
   api_connect: "service",
   api_update: "service",
   api_remove: "service",
+  home_devices: "service",
+  home_command: "service",
   list_mcp_servers: "service",
   connect_mcp_server: "service",
   update_mcp_server: "service",

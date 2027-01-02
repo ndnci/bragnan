@@ -436,5 +436,21 @@
   "made_the_shared_space": "“{name}” ortaq məkanı yaradıldı.",
   "invited_to_the_space": "“{space}” məkanına dəvət edildi: {n}.",
   "changed_who_is_in_the_space": "“{space}” məkanında kimin olduğu dəyişdirildi.",
-  "put_the_page_back": "“{page}” səhifəsi əvvəlki vəziyyətinə qaytarıldı."
+  "put_the_page_back": "“{page}” səhifəsi əvvəlki vəziyyətinə qaytarıldı.",
+  "looked_at_the_devices_of": "“{name}” cihazlarına baxıldı.",
+  "home_turn_on": "“{home}” evində yandırmaq",
+  "home_turn_off": "“{home}” evində söndürmək",
+  "home_set_level": "“{home}” evində {n} %-ə qurmaq",
+  "home_set_degrees": "“{home}” evində {n}°-yə qurmaq",
+  "home_open": "“{home}” evində açmaq",
+  "home_close": "“{home}” evində bağlamaq",
+  "home_stop": "“{home}” evində dayandırmaq",
+  "home_lock": "“{home}” evində kilidləmək",
+  "home_unlock": "“{home}” evində kilidi açmaq",
+  "home_start": "“{home}” evində başlatmaq",
+  "home_play": "“{home}” evində oxutmaq",
+  "home_pause": "“{home}” evində fasilə vermək",
+  "home_what_names": "{what}: {names}",
+  "home_somebody_could_come_in": "Kimsə içəri girə bilər. Hər dəfə sizdən soruşulur.",
+  "home_nothing_was_asked": "Evdən heç nə soruşulmadı."
 }

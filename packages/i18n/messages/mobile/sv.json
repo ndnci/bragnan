@@ -291,7 +291,8 @@
         "misfit": "Svaret från {api} passar inte här.",
         "way_out": "Internetutgången som valts för API:er släppte inte igenom något. Kontrollera den, eller stäng av den, under Internetutgångar.",
         "address_refused": "Detta API nekar serverns adress. En internetutgång kan hjälpa: välj en för API:er under Internetutgångar.",
-        "not_a_home": "{api} är inte systemet för ett hem."
+        "not_a_home": "{api} är inte systemet för ett hem.",
+        "home_only": "{api} är ett system för ett hem: det styrs från Hem, inte härifrån."
       }
     },
     "media": {

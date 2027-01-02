@@ -407,8 +407,11 @@ fn reads(target: &Target, args: &Value) -> Result<bool, ToolError> {
     }
     let path = text(args, "path").ok_or_else(|| ToolError::Invalid("path is required".into()))?;
     Ok(match text(args, "method") {
-        None | Some("GET" | "HEAD") => true,
-        Some("POST") => target.post_reads(path),
+        None | Some("GET" | "HEAD") => {
+            target.get_reads(path)
+                && !super::homes::orders_a_home("GET", &format!("{}{path}", target.base_url), &Value::Null)
+        }
+        Some("POST") => target.post_reads(path, args),
         Some(_) => false,
     })
 }
@@ -468,6 +471,8 @@ pub(crate) struct Caller<'a> {
     pub tunnels: Option<&'a Tunnels>,
     /// Most bytes read of an answer.
     pub most: usize,
+    /// What is sent is an order that a device of a home takes (`crate::home`), not an address somebody wrote.
+    pub for_the_home: bool,
 }
 
 impl Caller<'_> {
@@ -490,8 +495,13 @@ impl Caller<'_> {
 
     /// Sends `args` (`method`, `path`, `query`, `body`, `headers`, or `graphql` and `variables`).
     pub async fn send(&self, c: &Connection, target: &Target, args: &Value) -> Result<Answer, Unsent> {
-        if !self.reads(target, args)? && !c.allow_changes {
-            return Err(Unsent::NotReady("read_only", read_only(c)));
+        if !self.reads(target, args)? {
+            if !c.allow_changes {
+                return Err(Unsent::NotReady("read_only", read_only(c)));
+            }
+            if let Some(why) = only_by_its_devices(c, target, args).filter(|_| !self.for_the_home) {
+                return Err(Unsent::NotReady("home_only", why));
+            }
         }
         let graphql_body;
         let body = if target.kind == Kind::Graphql {
@@ -522,7 +532,7 @@ impl Caller<'_> {
         let request = Request {
             method: Some(method),
             path,
-            query: args.get("query"),
+            query: args.get("query").filter(|q| !q.is_null()),
             headers,
             body,
             max: self.most,
@@ -652,6 +662,7 @@ impl CallTool {
             private: &self.private,
             most: MAX_ANSWER,
             tunnels: self.tunnels.as_ref(),
+            for_the_home: false,
         };
         let target = caller.target(&c)?;
         let reads = caller.reads(&target, args)?;
@@ -691,6 +702,31 @@ fn sign_in_needed(c: &Connection) -> String {
         c.name,
         bragnan_core::app_links::section("apis").unwrap_or("/account")
     )
+}
+
+/// Why nothing but an order of its devices is sent to this system of a home (ADR-0311): a lamp and a lock have the same address
+/// there, and nobody could tell what a call opens.
+pub(crate) fn only_by_its_devices(c: &Connection, target: &Target, args: &Value) -> Option<String> {
+    let how = super::homes::COMMAND;
+    if let Some(system) = crate::home::System::of(c) {
+        return (!system.says_what_it_opens()).then(|| {
+            format!(
+                "Nothing is changed in {} ({}) by its API: its devices are commanded with {how}, once it is one of the \
+                 systems of a home. {READ} reads it.",
+                c.name,
+                system.service()
+            )
+        });
+    }
+    let address = format!("{}{}", target.base_url, text(args, "path").unwrap_or_default());
+    let method = text(args, "method").unwrap_or("GET");
+    super::homes::orders_a_home(method, &address, &args["body"]).then(|| {
+        format!(
+            "{} commands a home, and this call does not say what it opens: the person connects this system in Home, and its \
+             devices are then commanded with {how}.",
+            c.name
+        )
+    })
 }
 
 fn read_only(c: &Connection) -> String {
@@ -795,7 +831,8 @@ impl Tool for CallTool {
 
     /// Deleting is asked every time.
     fn risk_for(&self, args: &Value) -> Risk {
-        if self.writes && text(args, "method") == Some("DELETE") {
+        let way_in = || text(args, "path").is_some_and(super::homes::opens_a_way_in);
+        if self.writes && (text(args, "method") == Some("DELETE") || way_in()) {
             Risk::Critical
         } else {
             self.def().risk
@@ -818,7 +855,11 @@ impl Tool for CallTool {
             let c = named(ctx, args).await.ok()?;
             let told = unusable(&c)
                 .map(|(_, words)| words)
-                .or_else(|| (!c.allow_changes).then(|| read_only(&c)))?;
+                .or_else(|| (!c.allow_changes).then(|| read_only(&c)))
+                .or_else(|| {
+                    let target = c.setup.as_ref()?.target(&self.private).ok()?;
+                    only_by_its_devices(&c, &target, args)
+                })?;
             Some(Refusal {
                 summary: "This API connection may not change anything.",
                 told,

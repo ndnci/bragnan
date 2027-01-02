@@ -291,7 +291,8 @@
         "misfit": "{api} yanıtı buraya uymuyor.",
         "way_out": "API'ler için seçilen internet çıkışı hiçbir şeyi geçirmedi. İnternet çıkışları bölümünde kontrol edin veya kapatın.",
         "address_refused": "Bu API, sunucunun adresini reddediyor. Bir internet çıkışı yardımcı olabilir: İnternet çıkışları bölümünde API'ler için bir tane seçin.",
-        "not_a_home": "{api} bir evin sistemi değil."
+        "not_a_home": "{api} bir evin sistemi değil.",
+        "home_only": "{api} bir evin sistemidir: buradan değil, Ev'den komut alır."
       }
     },
     "media": {
