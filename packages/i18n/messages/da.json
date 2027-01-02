@@ -3179,7 +3179,8 @@
         "misfit": "Svaret fra {api} passer ikke her.",
         "way_out": "Den internetudgang, der er valgt til API'er, lod intet slippe igennem. Kontrollér den, eller slå den fra, under Internetudgange.",
         "address_refused": "Denne API afviser serverens adresse. En internetudgang kan hjælpe: vælg en til API'er under Internetudgange.",
-        "not_a_home": "{api} er ikke et hjems system."
+        "not_a_home": "{api} er ikke et hjems system.",
+        "home_only": "{api} er et system i et hjem: det styres fra Hjem, ikke herfra."
       }
     },
     "media": {
@@ -9694,7 +9695,11 @@
       "vercel": "Projekter, udrulninger og domæner.",
       "vikunja": "Opgaver, projekter og labels.",
       "x": "Opslag, svar, likes og bogmærker, med din konto.",
-      "zendesk": "Billetter, brugere og artikler."
+      "zendesk": "Billetter, brugere og artikler.",
+      "openhab": "Dit hjems elementer, rum og regler.",
+      "jeedom": "Dit hjems udstyr, rum og scenarier.",
+      "homey": "Dit hjems enheder, rum og flows.",
+      "hubitat": "Dit hjems enheder, som du valgte i Maker API."
     }
   },
   "homes": {
@@ -9745,7 +9750,11 @@
       "putName": "Tilføj {name} til dette hjem",
       "new": "Endnu et",
       "systems": {
-        "homeassistant": "Dets adresse og en nøgle, som du laver i din profil der. Det finder selv alle de enheder, det kender."
+        "homeassistant": "Dets adresse og en nøgle, som du laver i din profil der. Det finder selv alle de enheder, det kender.",
+        "openhab": "Dens adresse og et API-token, som en administrator opretter i sin profil der. Låse og kontakter på en dør vises kun: openHAB siger ikke, om “til” åbner eller lukker dem.",
+        "jeedom": "Dens adresse og API-nøglen i din brugers profil der. Bragnan viser det udstyr, hvis kommandoer har en generisk type.",
+        "homey": "En Homey Pro fra 2023 eller nyere: dens adresse på dit netværk og en API-nøgle, som du opretter på my.homey.app under Indstillinger, API-nøgler, med rettigheder til enheder, zoner og stemninger.",
+        "hubitat": "Tilføj Maker API-appen der, og vælg dine enheder i den. Angiv derefter den adresse, den viser, som slutter med nummeret efter apps/api/, og dens adgangstoken."
       },
       "others": "Hver enhed kommer af sig selv, med sit navn og sit rum, og det samme gør den, du tilføjer der i morgen. Det, som intet system kender, tilføjes i selve systemet.",
       "changes": "Styr enhederne: tænd, åbn, varm op. Slået fra viser dette hjem kun, hvordan de har det. Din assistent spørger dig, før den styrer noget."
@@ -15629,7 +15638,7 @@
       },
       "feature_home": {
         "name": "Hjem",
-        "about": "Personer forbinder systemet i deres hjem (Home Assistant), ser dets enheder rum for rum, styrer dem og lukker dem, de bor sammen med, ind. Skærmen venter uden for menuen, indtil hver person viser den, i Mit Bragnan. Denne server kalder hvert hjem med nøglen fra den, der har tilknyttet det. At slå det fra sletter intet.",
+        "about": "Personer forbinder systemet i deres hjem (Home Assistant, openHAB, Jeedom, Homey, Hubitat), ser dets enheder rum for rum, styrer dem og lukker dem, de bor sammen med, ind. Skærmen venter uden for menuen, indtil hver person viser den, i Mit Bragnan. Denne server kalder hvert hjem med nøglen fra den, der har tilknyttet det. At slå det fra sletter intet.",
         "value_on": "Til: alle kan forbinde et hjem",
         "value_off": "Fra: hjemmene bevares, og ingen åbner dem"
       },
@@ -18625,7 +18634,7 @@
       },
       "devices": {
         "name": "Tilknyttet hjem",
-        "about": "Lysene, skodderne, varmen og sensorerne i din Home Assistant, med deres knapper."
+        "about": "Dit hjems lys, skodder, varme og sensorer med deres knapper."
       }
     },
     "groups": {

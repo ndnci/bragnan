@@ -164,9 +164,9 @@ fn one(eq: &Equipment, what: &str, n: usize) -> Option<Known> {
             let gate = eq.of("BARRIER_STATE", n).is_some();
             it.device.class = Some(if gate { "gate" } else { "garage" }.into());
             it.device.state = match eq.figure(&["GARAGE_STATE", "BARRIER_STATE"], n) {
-                Some(s) if s == 0.0 => "closed",
-                Some(s) if s == 252.0 => "closing",
-                Some(s) if s == 254.0 => "opening",
+                Some(0.0) => "closed",
+                Some(252.0) => "closing",
+                Some(254.0) => "opening",
                 Some(_) => "open",
                 None => "unknown",
             }
@@ -179,8 +179,8 @@ fn one(eq: &Equipment, what: &str, n: usize) -> Option<Known> {
         "lock" => {
             let mut it = new(Kind::Lock);
             it.device.state = match eq.figure(&["LOCK_STATE"], n) {
-                Some(s) if s == 1.0 => "locked",
-                Some(s) if s == 0.0 => "unlocked",
+                Some(1.0) => "locked",
+                Some(0.0) => "unlocked",
                 // Some locks have codes of their own.
                 _ => "unknown",
             }

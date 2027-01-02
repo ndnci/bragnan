@@ -3179,7 +3179,8 @@
         "misfit": "La réponse de {api} ne correspond pas à ce qui était prévu ici.",
         "way_out": "La voie de sortie choisie pour les API n’a rien laissé passer. Vérifiez-la, ou désactivez-la, dans Voies de sortie.",
         "address_refused": "Cette API refuse l’adresse du serveur. Une voie de sortie peut aider : choisissez-en une pour les API dans Voies de sortie.",
-        "not_a_home": "{api} n’est pas le système d’une maison."
+        "not_a_home": "{api} n’est pas le système d’une maison.",
+        "home_only": "{api} est un système d’une maison : il se commande depuis « Maison », pas d’ici."
       }
     },
     "media": {
@@ -9694,7 +9695,11 @@
       "vercel": "Projets, déploiements et domaines.",
       "vikunja": "Tâches, projets et étiquettes.",
       "x": "Posts, réponses, « J’aime » et signets, avec votre compte.",
-      "zendesk": "Tickets, utilisateurs et articles."
+      "zendesk": "Tickets, utilisateurs et articles.",
+      "openhab": "Les objets, les pièces et les règles de votre maison.",
+      "jeedom": "Les équipements, les pièces et les scénarios de votre maison.",
+      "homey": "Les appareils, les pièces et les flux de votre maison.",
+      "hubitat": "Les appareils de votre maison que vous avez choisis dans Maker API."
     }
   },
   "homes": {
@@ -9745,7 +9750,11 @@
       "putName": "Ajouter {name} à cette maison",
       "new": "Un autre",
       "systems": {
-        "homeassistant": "Son adresse, et une clé que vous créez dans votre profil là-bas. Il trouve tout seul tous les appareils qu’il connaît."
+        "homeassistant": "Son adresse, et une clé que vous créez dans votre profil là-bas. Il trouve tout seul tous les appareils qu’il connaît.",
+        "openhab": "Son adresse, et un jeton d’API qu’un administrateur crée dans son profil là-bas. Les serrures et les interrupteurs d’une porte sont seulement affichés : openHAB ne précise pas si « on » les ouvre ou les ferme.",
+        "jeedom": "Son adresse, et la clé d’API dans le profil de votre utilisateur là-bas. Bragnan affiche les équipements dont les commandes ont un type générique.",
+        "homey": "Un Homey Pro de 2023 ou plus récent : son adresse sur votre réseau, et une clé d’API que vous créez sur my.homey.app, dans les réglages, Clés d’API, avec les droits sur les appareils, les zones et les ambiances.",
+        "hubitat": "Ajoutez-y l’app Maker API, puis choisissez vos appareils dans celle-ci. Donnez ensuite l’adresse qu’elle affiche, qui se termine par le numéro après apps/api/, ainsi que son jeton d’accès."
       },
       "others": "Chaque appareil arrive tout seul, avec son nom et sa pièce, et de même celui que vous y ajouterez demain. Ce qu’aucun système ne connaît est ajouté dans le système lui-même.",
       "changes": "Commandez les appareils : allumer, ouvrir, chauffer. Désactivé, cette maison montre seulement comment ils sont. Votre assistant vous demande avant de commander quoi que ce soit."
@@ -15629,7 +15638,7 @@
       },
       "feature_home": {
         "name": "Maison",
-        "about": "Les personnes connectent le système de leur maison (Home Assistant), voient ses appareils pièce par pièce, les commandent et laissent entrer ceux avec qui elles vivent. L’écran reste hors du menu jusqu’à ce que chaque personne l’affiche, dans Mon Bragnan. Ce serveur appelle chaque maison avec la clé de la personne qui l’a connectée. Le désactiver ne supprime rien.",
+        "about": "Les personnes connectent le système de leur maison (Home Assistant, openHAB, Jeedom, Homey, Hubitat), voient ses appareils pièce par pièce, les commandent et laissent entrer ceux avec qui elles vivent. L’écran reste hors du menu jusqu’à ce que chaque personne l’affiche, dans Mon Bragnan. Ce serveur appelle chaque maison avec la clé de la personne qui l’a connectée. Le désactiver ne supprime rien.",
         "value_on": "Activé : tout le monde peut connecter une maison",
         "value_off": "Désactivé : les maisons sont conservées, et personne ne les ouvre"
       },
@@ -18625,7 +18634,7 @@
       },
       "devices": {
         "name": "Maison connectée",
-        "about": "Les lumières, les volets, le chauffage et les capteurs de votre Home Assistant, avec leurs boutons."
+        "about": "Les lumières, les volets, le chauffage et les capteurs de votre maison, avec leurs boutons."
       }
     },
     "groups": {

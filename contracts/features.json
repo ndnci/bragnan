@@ -412,7 +412,7 @@
     {
       "id": "home",
       "name": "Home",
-      "about": "People connect the systems of their home, such as Home Assistant, see and command its devices, and let others in",
+      "about": "People connect the systems of their home, such as Home Assistant or openHAB, see and command its devices, and let others in",
       "group": "work",
       "switch": "own",
       "default": true,

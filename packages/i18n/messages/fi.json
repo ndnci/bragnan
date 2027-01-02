@@ -3179,7 +3179,8 @@
         "misfit": "Palvelun {api} vastaus ei sovi tähän.",
         "way_out": "API:ille valittu internet-reitti ei päästänyt mitään läpi. Tarkista se tai poista se käytöstä kohdassa Internet-reitit.",
         "address_refused": "Tämä API torjuu palvelimen osoitteen. Internet-reitti voi auttaa: valitse API:ille sellainen kohdassa Internet-reitit.",
-        "not_a_home": "{api} ei ole kodin järjestelmä."
+        "not_a_home": "{api} ei ole kodin järjestelmä.",
+        "home_only": "{api} on kodin järjestelmä: sitä ohjataan Kodista, ei täältä."
       }
     },
     "media": {
@@ -9694,7 +9695,11 @@
       "vercel": "Projektit, käyttöönotot ja verkkotunnukset.",
       "vikunja": "Tehtävät, projektit ja tunnisteet.",
       "x": "Julkaisut, vastaukset, tykkäykset ja kirjanmerkit omalla tililläsi.",
-      "zendesk": "Tiketit, käyttäjät ja artikkelit."
+      "zendesk": "Tiketit, käyttäjät ja artikkelit.",
+      "openhab": "Kotisi kohteet, huoneet ja säännöt.",
+      "jeedom": "Kotisi laitteet, huoneet ja skenaariot.",
+      "homey": "Kotisi laitteet, huoneet ja flow't.",
+      "hubitat": "Kotisi laitteet, jotka valitsit Maker APIssa."
     }
   },
   "homes": {
@@ -9745,7 +9750,11 @@
       "putName": "Lisää {name} tähän kotiin",
       "new": "Toinen",
       "systems": {
-        "homeassistant": "Sen osoite ja avain, jonka luot profiilissasi siellä. Se löytää kaikki tuntemansa laitteet itse."
+        "homeassistant": "Sen osoite ja avain, jonka luot profiilissasi siellä. Se löytää kaikki tuntemansa laitteet itse.",
+        "openhab": "Sen osoite ja API-tunnus, jonka järjestelmänvalvoja luo profiilissaan siellä. Lukot ja oven kytkimet vain näytetään: openHAB ei kerro, avaako ”päällä” ne vai sulkeeko se ne.",
+        "jeedom": "Sen osoite ja API-avain, joka on käyttäjäsi profiilissa siellä. Bragnan näyttää laitteet, joiden komennoilla on yleinen tyyppi.",
+        "homey": "Homey Pro vuodelta 2023 tai uudempi: sen osoite verkossasi ja API-avain, jonka luot osoitteessa my.homey.app kohdassa Asetukset, API-avaimet, ja jolla on oikeudet laitteisiin, vyöhykkeisiin ja tunnelmiin.",
+        "hubitat": "Lisää Maker API -sovellus sinne ja valitse laitteesi siinä. Anna sitten sen näyttämä osoite, joka päättyy apps/api/-polun jälkeiseen numeroon, sekä sen käyttöoikeustunnus."
       },
       "others": "Jokainen laite tulee itsestään nimensä ja huoneensa kanssa, samoin kuin se, jonka lisäät sinne huomenna. Se, mitä mikään järjestelmä ei tunne, lisätään itse järjestelmään.",
       "changes": "Ohjaa laitteita: sytytä, avaa, lämmitä. Kun ohjaus on poistettu käytöstä, tämä koti vain näyttää niiden tilan. Avustajasi kysyy sinulta ennen kuin se ohjaa mitään."
@@ -15629,7 +15638,7 @@
       },
       "feature_home": {
         "name": "Koti",
-        "about": "Ihmiset yhdistävät kotinsa järjestelmän (Home Assistant), näkevät sen laitteet huoneittain, ohjaavat niitä ja päästävät sisään ne, joiden kanssa he asuvat. Näyttö odottaa valikon ulkopuolella, kunnes kukin henkilö näyttää sen kohdassa Oma Bragnan. Tämä palvelin kutsuu kutakin kotia sen yhdistäneen henkilön avaimella. Sen poistaminen käytöstä ei poista mitään.",
+        "about": "Ihmiset yhdistävät kotinsa järjestelmän (Home Assistant, openHAB, Jeedom, Homey, Hubitat), näkevät sen laitteet huoneittain, ohjaavat niitä ja päästävät sisään ne, joiden kanssa he asuvat. Näyttö odottaa valikon ulkopuolella, kunnes kukin henkilö näyttää sen kohdassa Oma Bragnan. Tämä palvelin kutsuu kutakin kotia sen yhdistäneen henkilön avaimella. Sen poistaminen käytöstä ei poista mitään.",
         "value_on": "Päällä: kuka tahansa voi yhdistää kodin",
         "value_off": "Pois: kodit säilytetään, eikä kukaan avaa niitä"
       },
@@ -18625,7 +18634,7 @@
       },
       "devices": {
         "name": "Yhdistetty koti",
-        "about": "Home Assistantisi valot, säleverhot, lämmitys ja anturit painikkeineen."
+        "about": "Kotisi valot, kaihtimet, lämmitys ja anturit painikkeineen."
       }
     },
     "groups": {

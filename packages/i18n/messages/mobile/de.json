@@ -291,7 +291,8 @@
         "misfit": "Was {api} geantwortet hat, passt nicht hierher.",
         "way_out": "Der für APIs gewählte Internet-Ausgang hat nichts durchgelassen. Prüfe ihn oder schalte ihn unter „Internet-Ausgänge“ aus.",
         "address_refused": "Diese API lehnt die Adresse des Servers ab. Ein Internet-Ausgang kann helfen: Wähle unter „Internet-Ausgänge“ einen für APIs.",
-        "not_a_home": "{api} ist nicht das System eines Zuhauses."
+        "not_a_home": "{api} ist nicht das System eines Zuhauses.",
+        "home_only": "{api} ist ein System eines Zuhauses: Es wird von „Zuhause“ aus gesteuert, nicht von hier."
       }
     },
     "media": {

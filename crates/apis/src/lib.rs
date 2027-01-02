@@ -774,7 +774,7 @@ mod tests {
             "/devices/12/unlock",
             "/devices/12/events/../unlock",
             "/devices/%2e%2e",
-            "/devices/12%2Funlock",
+            "/devices/12%2Fon",
             "/devices/12;x",
             "/devices//events",
             "/modes/1",

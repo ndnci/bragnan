@@ -103,11 +103,11 @@ fn main(thing: &Thing) -> Option<Known> {
     }
     if thing.is("Valve") {
         let mut it = new(Kind::Valve);
-        it.device.state = match thing.says("valve") {
-            Some(state @ ("open" | "closed")) => state,
-            _ => "unknown",
-        }
-        .into();
+        it.device.state = thing
+            .says("valve")
+            .filter(|s| matches!(*s, "open" | "closed"))
+            .unwrap_or("unknown")
+            .into();
         put(&mut it, Action::Open, thing.order("open"));
         put(&mut it, Action::Close, thing.order("close"));
         return Some(it);

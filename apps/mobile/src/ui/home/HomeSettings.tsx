@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Alert, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
-import { HOME_ROLES, mayIn, type ConnectedHome, type GivenRole } from "@bragnan/client/home";
+import { HOME_ROLES, isHomeSystem, mayIn, type ConnectedHome, type GivenRole } from "@bragnan/client/home";
 import {
   useAddHub,
   useCreateHome,
@@ -48,7 +48,7 @@ export function HomeSystems({ home, onConnect }: { home: ConnectedHome; onConnec
   const add = useAddHub(home.id);
   const there = new Set(home.hubs.map((h) => h.connection_id));
   const ready = (useConnections().data ?? []).filter(
-    (c) => c.setup?.service === "homeassistant" && !there.has(c.id),
+    (c) => isHomeSystem(c.setup?.service) && !there.has(c.id),
   );
   const failed = remove.error ?? add.error;
   const card = [styles.card, { borderColor: theme.line, backgroundColor: theme.surface }];

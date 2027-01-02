@@ -3179,7 +3179,8 @@
         "misfit": "Was {api} geantwortet hat, passt nicht hierher.",
         "way_out": "Der für APIs gewählte Internet-Ausgang hat nichts durchgelassen. Prüfe ihn oder schalte ihn unter „Internet-Ausgänge“ aus.",
         "address_refused": "Diese API lehnt die Adresse des Servers ab. Ein Internet-Ausgang kann helfen: Wähle unter „Internet-Ausgänge“ einen für APIs.",
-        "not_a_home": "{api} ist nicht das System eines Zuhauses."
+        "not_a_home": "{api} ist nicht das System eines Zuhauses.",
+        "home_only": "{api} ist ein System eines Zuhauses: Es wird von „Zuhause“ aus gesteuert, nicht von hier."
       }
     },
     "media": {
@@ -9694,7 +9695,11 @@
       "vercel": "Projekte, Deployments und Domains.",
       "vikunja": "Aufgaben, Projekte und Labels.",
       "x": "Beiträge, Antworten, „Gefällt mir“ und Lesezeichen, mit deinem Konto.",
-      "zendesk": "Tickets, Benutzer und Artikel."
+      "zendesk": "Tickets, Benutzer und Artikel.",
+      "openhab": "Die Items, Räume und Regeln deines Zuhauses.",
+      "jeedom": "Die Geräte, Räume und Szenarien deines Zuhauses.",
+      "homey": "Die Geräte, Räume und Flows deines Zuhauses.",
+      "hubitat": "Die Geräte deines Zuhauses, die du in der Maker API ausgewählt hast."
     }
   },
   "homes": {
@@ -9745,7 +9750,11 @@
       "putName": "{name} zu diesem Zuhause hinzufügen",
       "new": "Ein weiteres",
       "systems": {
-        "homeassistant": "Seine Adresse und ein Schlüssel, den du dort in deinem Profil erstellst. Es findet alle Geräte, die es kennt, von selbst."
+        "homeassistant": "Seine Adresse und ein Schlüssel, den du dort in deinem Profil erstellst. Es findet alle Geräte, die es kennt, von selbst.",
+        "openhab": "Seine Adresse und ein API-Token, das ein Administrator dort in seinem Profil erstellt. Schlösser und Schalter an einer Tür werden nur angezeigt: openHAB sagt nicht, ob „Ein“ sie öffnet oder schließt.",
+        "jeedom": "Seine Adresse und der API-Schlüssel im Profil deines Benutzers dort. Bragnan zeigt die Geräte, deren Befehle einen generischen Typ haben.",
+        "homey": "Ein Homey Pro von 2023 oder später: seine Adresse in deinem Netzwerk und ein API-Schlüssel, den du auf my.homey.app unter Einstellungen, API-Schlüssel, mit den Rechten für Geräte, Zonen und Stimmungen erstellst.",
+        "hubitat": "Füge dort die Maker-API-App hinzu und wähle darin deine Geräte aus. Gib dann die angezeigte Adresse an, die mit der Zahl nach apps/api/ endet, sowie ihr Zugriffstoken."
       },
       "others": "Jedes Gerät kommt von selbst, mit seinem Namen und seinem Raum, und ebenso das, was du dort morgen hinzufügst. Was kein System kennt, wird im System selbst hinzugefügt.",
       "changes": "Steuere die Geräte: einschalten, öffnen, heizen. Ausgeschaltet zeigt dieses Zuhause nur, wie sie sind. Dein Assistent fragt dich, bevor er etwas steuert."
@@ -15629,7 +15638,7 @@
       },
       "feature_home": {
         "name": "Zuhause",
-        "about": "Personen verbinden das System ihres Zuhauses (Home Assistant), sehen dessen Geräte Raum für Raum, steuern sie und lassen die zu, mit denen sie zusammenleben. Der Bildschirm wartet außerhalb des Menüs, bis jede Person ihn in Mein Bragnan zeigt. Dieser Server ruft jedes Zuhause mit dem Schlüssel der Person auf, die es verbunden hat. Das Ausschalten löscht nichts.",
+        "about": "Personen verbinden das System ihres Zuhauses (Home Assistant, openHAB, Jeedom, Homey, Hubitat), sehen dessen Geräte Raum für Raum, steuern sie und lassen die zu, mit denen sie zusammenleben. Der Bildschirm wartet außerhalb des Menüs, bis jede Person ihn in Mein Bragnan zeigt. Dieser Server ruft jedes Zuhause mit dem Schlüssel der Person auf, die es verbunden hat. Das Ausschalten löscht nichts.",
         "value_on": "An: Alle können ein Zuhause verbinden",
         "value_off": "Aus: Die Zuhause bleiben erhalten, und niemand öffnet sie"
       },
@@ -18625,7 +18634,7 @@
       },
       "devices": {
         "name": "Vernetztes Zuhause",
-        "about": "Die Lichter, die Rollläden, die Heizung und die Sensoren deines Home Assistant, mit ihren Schaltflächen."
+        "about": "Die Lichter, die Rollläden, die Heizung und die Sensoren deines Zuhauses, mit ihren Schaltflächen."
       }
     },
     "groups": {

@@ -3179,7 +3179,8 @@
         "misfit": "{api} cavabı bura uyğun gəlmir.",
         "way_out": "API-lər üçün seçilmiş internet çıxışı heç nəyi buraxmadı. Onu “İnternet çıxışları” bölməsində yoxlayın və ya söndürün.",
         "address_refused": "Bu API serverin ünvanını rədd edir. İnternet çıxışı kömək edə bilər: “İnternet çıxışları” bölməsində API-lər üçün birini seçin.",
-        "not_a_home": "{api} bir evin sistemi deyil."
+        "not_a_home": "{api} bir evin sistemi deyil.",
+        "home_only": "{api} ev sistemidir: buradan deyil, Evdən idarə olunur."
       }
     },
     "media": {
@@ -9694,7 +9695,11 @@
       "vercel": "Layihələr, yerləşdirmələr və domenlər.",
       "vikunja": "Tapşırıqlar, layihələr və etiketlər.",
       "x": "Öz hesabınızla paylaşımlar, cavablar, bəyənmələr və əlfəcinlər.",
-      "zendesk": "Biletlər, istifadəçilər və məqalələr."
+      "zendesk": "Biletlər, istifadəçilər və məqalələr.",
+      "openhab": "Evinizin elementləri, otaqları və qaydaları.",
+      "jeedom": "Evinizin avadanlıqları, otaqları və ssenariləri.",
+      "homey": "Evinizin cihazları, otaqları və axınları.",
+      "hubitat": "Maker API-də seçdiyiniz evinizin cihazları."
     }
   },
   "homes": {
@@ -9745,7 +9750,11 @@
       "putName": "{name} bu evə əlavə et",
       "new": "Başqa biri",
       "systems": {
-        "homeassistant": "Ünvanı və orada profilinizdə yaratdığınız açar. Bildiyi bütün cihazları özü tapır."
+        "homeassistant": "Ünvanı və orada profilinizdə yaratdığınız açar. Bildiyi bütün cihazları özü tapır.",
+        "openhab": "Onun ünvanı və administratorun orada öz profilində yaratdığı API tokeni. Qıfıllar və qapıdakı açarlar yalnız göstərilir: openHAB “on”un onları açdığını, yoxsa bağladığını bildirmir.",
+        "jeedom": "Onun ünvanı və oradakı istifadəçinizin profilindəki API açarı. Bragnan əmrləri ümumi tipə malik olan avadanlıqları göstərir.",
+        "homey": "2023 və ya daha yeni Homey Pro: şəbəkənizdəki ünvanı və my.homey.app-də, Parametrlər, API Açarları bölməsində cihazlar, zonalar və əhval-ruhiyyələr üzrə hüquqlarla yaratdığınız API açarı.",
+        "hubitat": "Orada Maker API tətbiqini əlavə edin və cihazlarınızı onun içində seçin. Sonra onun göstərdiyi, apps/api/ sonrası rəqəmlə bitən ünvanı və giriş tokenini verin."
       },
       "others": "Hər cihaz öz adı və otağı ilə öz-özünə gəlir, sabah orada əlavə etdiyiniz də belə. Heç bir sistemin bilmədiyi şey sistemin özündə əlavə edilir.",
       "changes": "Cihazları idarə edin: yandırın, açın, qızdırın. Söndürüldükdə, bu ev yalnız onların vəziyyətini göstərir. Köməkçiniz hər hansı bir şeyi idarə etməzdən əvvəl sizdən soruşur."
@@ -15629,7 +15638,7 @@
       },
       "feature_home": {
         "name": "Ev",
-        "about": "İnsanlar öz evlərinin sistemini (Home Assistant) qoşur, cihazlarını otaq-otaq görür, onlara əmr verir və birlikdə yaşadıqları şəxsləri buraxırlar. Ekran hər kəs onu “Mənim Bragnan” bölməsində göstərənə qədər menyudan kənarda qalır. Bu server hər evi onu qoşan şəxsin açarı ilə çağırır. Onu söndürmək heç nəyi silmir.",
+        "about": "İnsanlar öz evlərinin sistemini (Home Assistant, openHAB, Jeedom, Homey, Hubitat) qoşur, cihazlarını otaq-otaq görür, onlara əmr verir və birlikdə yaşadıqları şəxsləri buraxırlar. Ekran hər kəs onu “Mənim Bragnan” bölməsində göstərənə qədər menyudan kənarda qalır. Bu server hər evi onu qoşan şəxsin açarı ilə çağırır. Onu söndürmək heç nəyi silmir.",
         "value_on": "Açıq: hər kəs ev qoşa bilər",
         "value_off": "Bağlı: evlər saxlanılır və heç kim onları açmır"
       },
@@ -18625,7 +18634,7 @@
       },
       "devices": {
         "name": "Qoşulmuş ev",
-        "about": "Home Assistant-ınızın işıqları, pərdələri, istilik sistemi və sensorları, düymələri ilə birlikdə."
+        "about": "Evinizin işıqları, panjurları, istilik sistemi və sensorları, düymələri ilə birlikdə."
       }
     },
     "groups": {

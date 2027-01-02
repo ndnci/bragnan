@@ -3179,7 +3179,8 @@
         "misfit": "La risposta di {api} non è adatta qui.",
         "way_out": "La via d'uscita scelta per le API non ha lasciato passare nulla. Controllala o disattivala in Vie d'uscita.",
         "address_refused": "Questa API rifiuta l'indirizzo del server. Una via d'uscita può aiutare: scegline una per le API in Vie d'uscita.",
-        "not_a_home": "{api} non è il sistema di una casa."
+        "not_a_home": "{api} non è il sistema di una casa.",
+        "home_only": "{api} è un sistema di una casa: si comanda da Casa, non da qui."
       }
     },
     "media": {
@@ -9694,7 +9695,11 @@
       "vercel": "Progetti, deployment e domini.",
       "vikunja": "Attività, progetti ed etichette.",
       "x": "Post, risposte, «Mi piace» e segnalibri, con il tuo account.",
-      "zendesk": "Ticket, utenti e articoli."
+      "zendesk": "Ticket, utenti e articoli.",
+      "openhab": "Gli elementi, le stanze e le regole della tua casa.",
+      "jeedom": "Le apparecchiature, le stanze e gli scenari della tua casa.",
+      "homey": "I dispositivi, le stanze e i flussi della tua casa.",
+      "hubitat": "I dispositivi della tua casa che hai scelto in Maker API."
     }
   },
   "homes": {
@@ -9745,7 +9750,11 @@
       "putName": "Aggiungi {name} a questa casa",
       "new": "Un altro",
       "systems": {
-        "homeassistant": "Il suo indirizzo e una chiave che crei nel tuo profilo lì. Trova da solo tutti i dispositivi che conosce."
+        "homeassistant": "Il suo indirizzo e una chiave che crei nel tuo profilo lì. Trova da solo tutti i dispositivi che conosce.",
+        "openhab": "Il suo indirizzo e un token API che un amministratore crea nel proprio profilo lì. Serrature e interruttori su una porta vengono solo mostrati: openHAB non indica se «on» li apre o li chiude.",
+        "jeedom": "Il suo indirizzo e la chiave API nel profilo del tuo utente lì. Bragnan mostra le apparecchiature i cui comandi hanno un tipo generico.",
+        "homey": "Un Homey Pro del 2023 o successivo: il suo indirizzo sulla tua rete e una chiave API che crei su my.homey.app, in Impostazioni, Chiavi API, con i diritti su dispositivi, zone e stati d'animo.",
+        "hubitat": "Aggiungi lì l'app Maker API e scegli i tuoi dispositivi al suo interno. Poi fornisci l'indirizzo che mostra, che termina con il numero dopo apps/api/, e il relativo token di accesso."
       },
       "others": "Ogni dispositivo arriva da solo, con il suo nome e la sua stanza, e così quello che aggiungi lì domani. Ciò che nessun sistema conosce si aggiunge nel sistema stesso.",
       "changes": "Comanda i dispositivi: accendi, apri, riscalda. Spento, questa casa mostra solo come stanno. Il tuo assistente ti chiede prima di comandare qualsiasi cosa."
@@ -15629,7 +15638,7 @@
       },
       "feature_home": {
         "name": "Casa",
-        "about": "Le persone collegano il sistema della propria casa (Home Assistant), vedono i suoi dispositivi stanza per stanza, li comandano e fanno entrare chi vive con loro. La schermata resta fuori dal menu finché ciascuno non la mostra, in Il mio Bragnan. Questo server chiama ogni casa con la chiave di chi l'ha collegata. Disattivarla non elimina nulla.",
+        "about": "Le persone collegano il sistema della propria casa (Home Assistant, openHAB, Jeedom, Homey, Hubitat), vedono i suoi dispositivi stanza per stanza, li comandano e fanno entrare chi vive con loro. La schermata resta fuori dal menu finché ciascuno non la mostra, in Il mio Bragnan. Questo server chiama ogni casa con la chiave di chi l'ha collegata. Disattivarla non elimina nulla.",
         "value_on": "Attivo: tutti possono collegare una casa",
         "value_off": "Disattivo: le case vengono conservate e nessuno le apre"
       },
@@ -18625,7 +18634,7 @@
       },
       "devices": {
         "name": "Casa connessa",
-        "about": "Le luci, le tapparelle, il riscaldamento e i sensori del tuo Home Assistant, con i loro pulsanti."
+        "about": "Le luci, le tapparelle, il riscaldamento e i sensori della tua casa, con i loro pulsanti."
       }
     },
     "groups": {

@@ -68,6 +68,7 @@ export const LIVE_PROBLEMS = [
   "off",
   "no_key",
   "read_only",
+  "home_only",
   "no_connection",
   "not_allowed",
   "unauthorized",

@@ -14273,6 +14273,10 @@ export interface components {
             authorize_url: string;
             scopes?: string[];
             token_url: string;
+        } | {
+            /** @enum {string} */
+            as: "body";
+            pointer: string;
         };
         ApiConnection: {
             /** @description The assistant may also create, change and delete things there. */

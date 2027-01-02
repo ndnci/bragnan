@@ -4,7 +4,7 @@ import { Button, UnstyledButton } from "@mantine/core";
 import { IconChevronRight } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { HOME_SYSTEMS, type ConnectedHome, type HomeSystem } from "@bragnan/client/home";
+import { HOME_SYSTEMS, isHomeSystem, type ConnectedHome, type HomeSystem } from "@bragnan/client/home";
 import { useApiConnections, useApiServices } from "@/lib/api";
 import { useAddHub, useCreateHome } from "@/lib/home";
 import { useUi } from "@/lib/store";
@@ -27,9 +27,7 @@ export function ConnectWindow({ home, onClose }: { home: ConnectedHome | null; o
   const add = useAddHub();
   const [system, setSystem] = useState<HomeSystem | null>(null);
   const there = new Set(home?.hubs.map((h) => h.connection_id));
-  const ready = (connections.data ?? []).filter(
-    (c) => HOME_SYSTEMS.some((s) => s === c.setup?.service) && !there.has(c.id),
-  );
+  const ready = (connections.data ?? []).filter((c) => isHomeSystem(c.setup?.service) && !there.has(c.id));
   const nameOf = (id: string) => services.data?.find((s) => s.id === id)?.name ?? id;
   const put = async (connection_id: string) => {
     try {
@@ -46,7 +44,11 @@ export function ConnectWindow({ home, onClose }: { home: ConnectedHome | null; o
       <AddApi
         opened
         start={{ service: system, name: "", changes: true }}
-        only={{ title: t("system", { name: nameOf(system) }), changes: t("changes") }}
+        only={{
+          title: t("system", { name: nameOf(system) }),
+          about: t(`systems.${system}`),
+          changes: t("changes"),
+        }}
         onAdded={(c) => void put(c.id)}
         onClose={() => setSystem(null)}
       />

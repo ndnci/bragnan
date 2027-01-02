@@ -3179,7 +3179,8 @@
         "misfit": "{api} yanıtı buraya uymuyor.",
         "way_out": "API'ler için seçilen internet çıkışı hiçbir şeyi geçirmedi. İnternet çıkışları bölümünde kontrol edin veya kapatın.",
         "address_refused": "Bu API, sunucunun adresini reddediyor. Bir internet çıkışı yardımcı olabilir: İnternet çıkışları bölümünde API'ler için bir tane seçin.",
-        "not_a_home": "{api} bir evin sistemi değil."
+        "not_a_home": "{api} bir evin sistemi değil.",
+        "home_only": "{api} bir evin sistemidir: buradan değil, Ev'den komut alır."
       }
     },
     "media": {
@@ -9694,7 +9695,11 @@
       "vercel": "Projeler, dağıtımlar ve alan adları.",
       "vikunja": "Görevler, projeler ve etiketler.",
       "x": "Kendi hesabınızla gönderiler, yanıtlar, beğeniler ve yer işaretleri.",
-      "zendesk": "Biletler, kullanıcılar ve makaleler."
+      "zendesk": "Biletler, kullanıcılar ve makaleler.",
+      "openhab": "Evinizin öğeleri, odaları ve kuralları.",
+      "jeedom": "Evinizin ekipmanları, odaları ve senaryoları.",
+      "homey": "Evinizin cihazları, odaları ve akışları.",
+      "hubitat": "Evinizin Maker API'de seçtiğiniz cihazları."
     }
   },
   "homes": {
@@ -9745,7 +9750,11 @@
       "putName": "{name} sistemini bu eve ekle",
       "new": "Bir tane daha",
       "systems": {
-        "homeassistant": "Adresi ve oradaki profilinizde oluşturduğunuz bir anahtar. Bildiği tüm cihazları kendiliğinden bulur."
+        "homeassistant": "Adresi ve oradaki profilinizde oluşturduğunuz bir anahtar. Bildiği tüm cihazları kendiliğinden bulur.",
+        "openhab": "Adresi ve bir yöneticinin oradaki profilinde oluşturduğu bir API belirteci. Kilitler ve bir kapıdaki anahtarlar yalnızca gösterilir: openHAB, “açık” konumunun bunları açtığını mı yoksa kapattığını mı söylemez.",
+        "jeedom": "Adresi ve oradaki kullanıcınızın profilindeki API anahtarı. Bragnan, komutları genel bir türe sahip olan ekipmanları gösterir.",
+        "homey": "2023 veya sonrası bir Homey Pro: ağınızdaki adresi ve my.homey.app'te Ayarlar, API Anahtarları bölümünde cihazlar, bölgeler ve ruh halleri üzerinde haklarla oluşturduğunuz bir API anahtarı.",
+        "hubitat": "Orada Maker API uygulamasını ekleyin ve cihazlarınızı seçin. Ardından, gösterdiği ve apps/api/ sonrasındaki sayıyla biten adresi ve erişim belirtecini girin."
       },
       "others": "Her cihaz adı ve odasıyla kendiliğinden gelir; yarın oraya eklediğiniz cihaz da öyle. Hiçbir sistemin bilmediği şeyler sistemin kendisinde eklenir.",
       "changes": "Cihazlara kumanda edin: açın, kapatın, ısıtın. Kapalıyken bu ev yalnızca cihazların nasıl olduğunu gösterir. Asistanınız bir şeye kumanda etmeden önce size sorar."
@@ -15629,7 +15638,7 @@
       },
       "feature_home": {
         "name": "Ev",
-        "about": "İnsanlar evlerinin sistemini (Home Assistant) bağlar, cihazlarını oda oda görür, komut verir ve birlikte yaşadıkları kişileri içeri alır. Ekran, her kişi bunu Bragnan'ım bölümünde gösterene kadar menünün dışında bekler. Bu sunucu her evi, onu bağlayan kişinin anahtarıyla çağırır. Kapatmak hiçbir şeyi silmez.",
+        "about": "İnsanlar evlerinin sistemini (Home Assistant, openHAB, Jeedom, Homey, Hubitat) bağlar, cihazlarını oda oda görür, komut verir ve birlikte yaşadıkları kişileri içeri alır. Ekran, her kişi bunu Bragnan'ım bölümünde gösterene kadar menünün dışında bekler. Bu sunucu her evi, onu bağlayan kişinin anahtarıyla çağırır. Kapatmak hiçbir şeyi silmez.",
         "value_on": "Açık: herkes bir ev bağlayabilir",
         "value_off": "Kapalı: evler korunur ve kimse onları açamaz"
       },
@@ -18625,7 +18634,7 @@
       },
       "devices": {
         "name": "Bağlı ev",
-        "about": "Home Assistant'ınızın ışıkları, panjurları, ısıtması ve sensörleri, düğmeleriyle birlikte."
+        "about": "Evinizin ışıkları, panjurları, ısıtması ve sensörleri, düğmeleriyle birlikte."
       }
     },
     "groups": {

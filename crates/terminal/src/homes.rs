@@ -14,6 +14,8 @@ use bragnan_paired::http::{Client, part};
 const HOMES: &str = "/api/v1/homes";
 /// The devices of one connection, for widgets made before there were homes (ADR-0306).
 const CONNECTION: &str = "/api/v1/home";
+/// The ready-made APIs that are a system of a home (`System` of `crates/agent/src/home/systems.rs`).
+const SYSTEMS: [&str; 5] = ["homeassistant", "openhab", "jeedom", "homey", "hubitat"];
 const APIS: &str = "/api/v1/apis";
 
 fn at(id: &str) -> String {
@@ -170,11 +172,10 @@ pub async fn connect(client: &mut Client, api: Option<&str>, to: Option<&str>, o
     let apis = client.get(APIS).await?;
     let systems = rows(&apis)
         .iter()
-        .filter(|a| text(&a["setup"], "service") == "homeassistant")
+        .filter(|a| SYSTEMS.contains(&text(&a["setup"], "service")))
         .cloned()
         .collect::<Vec<_>>();
-    let none =
-        "No system of a home is connected to your account. Connect Home Assistant on the web, in Home.";
+    let none = "No system of a home is connected to your account. Connect one on the web, in Home: Home Assistant, openHAB, Jeedom, Homey or Hubitat.";
     let Some(api) = api else {
         let table = systems
             .iter()
@@ -409,7 +410,7 @@ pub async fn act_on(
     ensure!(problem.is_empty(), "{}", home_problem(problem));
     ensure!(
         read["commands"] != false,
-        "your connection to Home Assistant only reads: let it change things on the web, in My Bragnan, APIs"
+        "your connection to this home only reads: let it change things on the web, in My Bragnan, APIs"
     );
     let device = match pick(rows(&read["devices"]), device, "id", "name") {
         Ok(device) => device,
@@ -497,7 +498,7 @@ pub fn device_says(device: &Value) -> String {
 pub fn home_problem(code: &str) -> String {
     match code {
         "no_connection" => "the devices of somebody else's home".into(),
-        "unreachable" | "timeout" => "Home Assistant does not answer".into(),
+        "unreachable" | "timeout" => "its system does not answer".into(),
         other => format!("not read: {}", other.replace('_', " ")),
     }
 }

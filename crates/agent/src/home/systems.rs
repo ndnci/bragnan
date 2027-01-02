@@ -505,6 +505,19 @@ mod tests {
     }
 
     #[test]
+    fn the_apps_and_the_terminal_know_the_same_systems() {
+        for list in [
+            include_str!("../../../../packages/client/src/home.ts"),
+            include_str!("../../../terminal/src/homes.rs"),
+        ] {
+            let at = list.find("SYSTEMS").unwrap();
+            let line = list[at..].split(';').find(|part| part.contains('"')).unwrap();
+            let listed: Vec<&str> = line.split('"').skip(1).step_by(2).collect();
+            assert_eq!(listed, System::ALL.map(System::service));
+        }
+    }
+
+    #[test]
     fn every_system_is_a_ready_made_api_of_homes() {
         for system in System::ALL {
             let service = bragnan_apis::services::find(system.service()).unwrap();

@@ -3179,7 +3179,8 @@
         "misfit": "What {api} answered does not fit here.",
         "way_out": "The way out chosen for APIs let nothing through. Check it, or turn it off, in Ways out.",
         "address_refused": "This API refuses the address of the server. A way out can help: choose one for APIs in Ways out.",
-        "not_a_home": "{api} is not the system of a home."
+        "not_a_home": "{api} is not the system of a home.",
+        "home_only": "{api} is a system of a home: it is commanded from Home, not from here."
       }
     },
     "media": {
@@ -9694,7 +9695,11 @@
       "vercel": "Projects, deployments and domains.",
       "vikunja": "Tasks, projects and labels.",
       "x": "Posts, replies, likes and bookmarks, with your account.",
-      "zendesk": "Tickets, users and articles."
+      "zendesk": "Tickets, users and articles.",
+      "openhab": "The items, rooms and rules of your home.",
+      "jeedom": "The equipment, rooms and scenarios of your home.",
+      "homey": "The devices, rooms and flows of your home.",
+      "hubitat": "The devices of your home that you chose in Maker API."
     }
   },
   "homes": {
@@ -9745,7 +9750,11 @@
       "putName": "Add {name} to this home",
       "new": "Another one",
       "systems": {
-        "homeassistant": "Its address, and a key that you make in your profile there. It finds all the devices it knows by itself."
+        "homeassistant": "Its address, and a key that you make in your profile there. It finds all the devices it knows by itself.",
+        "openhab": "Its address, and an API token that an administrator makes in their profile there. Locks, and switches on a door, are only shown: openHAB does not say whether “on” opens them or closes them.",
+        "jeedom": "Its address, and the API key in the profile of your user there. Bragnan shows the equipment whose commands have a generic type.",
+        "homey": "A Homey Pro of 2023 or later: its address on your network, and an API key that you make on my.homey.app, in Settings, API Keys, with the rights on devices, zones and moods.",
+        "hubitat": "Add the Maker API app there and choose your devices in it. Then give the address it shows, which ends with the number after apps/api/, and its access token."
       },
       "others": "Each device comes by itself, with its name and its room, and so does the one you add there tomorrow. What no system knows is added in the system itself.",
       "changes": "Command the devices: turn on, open, heat. Off, this home only shows how they are. Your assistant asks you before it commands anything."
@@ -15629,7 +15638,7 @@
       },
       "feature_home": {
         "name": "Home",
-        "about": "People connect the system of their home (Home Assistant), see its devices room by room, command them, and let in those they live with. The screen waits out of the menu until each person shows it, in My Bragnan. This server calls each home with the key of whoever connected it. Turning it off deletes nothing.",
+        "about": "People connect the system of their home (Home Assistant, openHAB, Jeedom, Homey, Hubitat), see its devices room by room, command them, and let in those they live with. The screen waits out of the menu until each person shows it, in My Bragnan. This server calls each home with the key of whoever connected it. Turning it off deletes nothing.",
         "value_on": "On: everyone can connect a home",
         "value_off": "Off: the homes are kept, and nobody opens them"
       },
@@ -18625,7 +18634,7 @@
       },
       "devices": {
         "name": "Connected home",
-        "about": "The lights, the shutters, the heating and the sensors of your Home Assistant, with their buttons."
+        "about": "The lights, the shutters, the heating and the sensors of your home, with their buttons."
       }
     },
     "groups": {

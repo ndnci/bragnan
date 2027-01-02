@@ -504,7 +504,7 @@ async fn a_system_whose_get_opens_a_door_is_commanded_by_its_devices_only() {
     // By its address, as a reading or as a change, nothing is opened, whatever was allowed.
     for path in [
         "/devices/13/unlock",
-        "/devices/13/%75nlock",
+        "/devices/13/un%6Cock",
         "/devices/12/../13/unlock",
     ] {
         let read = json!({ "api": "house", "method": "GET", "path": path });

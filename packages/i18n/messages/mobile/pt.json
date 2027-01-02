@@ -291,7 +291,8 @@
         "misfit": "A resposta de {api} não se adequa aqui.",
         "way_out": "A via de saída escolhida para as APIs não deixou passar nada. Verifique-a, ou desligue-a, em Vias de saída.",
         "address_refused": "Esta API recusa o endereço do servidor. Uma via de saída pode ajudar: escolha uma para as APIs em Vias de saída.",
-        "not_a_home": "{api} não é o sistema de uma casa."
+        "not_a_home": "{api} não é o sistema de uma casa.",
+        "home_only": "{api} é um sistema de uma casa: é comandado a partir de Casa, não daqui."
       }
     },
     "media": {

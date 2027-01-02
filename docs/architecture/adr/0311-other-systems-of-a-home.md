@@ -20,7 +20,9 @@ how a key is sent, what a device is, what 0 and 100 mean, how an order is given,
   minutes. A press sends one of them; no address ever comes from who presses, nor from the assistant.
 - **The call alone does not say what it opens.** Turning on a lamp and opening a lock are the same address in these systems, with
   another number. So the assistant commands them by the devices of the home only (`home_command`): its general tool that writes to
-  an API (`api_write`) refuses these four. Home Assistant says `lock` in the address, and keeps its rule.
+  an API (`api_write`) refuses these four, and so do the buttons of an answer. An order sent to one of them through a connection
+  made by hand is known by its address and refused the same way; with a whole address (`call_api`), it asks every time. Home
+  Assistant says `lock` in the address, and keeps its rule.
 - **What is not sure is shown, and not commanded**: a switch that is on a door, a gate or a lock in openHAB, where ON may lock or
   unlock; a relay that the owner of a Homey says is a garage; a Jeedom garage with a single button for both ways.
 - **A GET may change something.** The Maker API of Hubitat opens a lock with a GET. A ready-made API can list the only GETs that

@@ -95,3 +95,43 @@ test("every place of the menu fits around the sphere in a low window", async ({ 
   });
   expect(over).toEqual([]);
 });
+
+for (const theme of ["light", "dark"] as const)
+  test(`each system of a home says where its key is, ${theme}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce", colorScheme: theme });
+    await page.route("**/demo-data.json", async (route) => {
+      const response = await route.fetch();
+      const data = JSON.parse((await response.text()).replaceAll(/(theme\\?":\\?")\w+/g, `$1${theme}`));
+      // The recording may be older than these systems: they are asked for as Home Assistant is.
+      for (const { responses } of Object.values<{ responses: Record<string, { body: string }> }>(
+        data.accounts,
+      )) {
+        const listed = responses["GET /api/v1/apis/services"];
+        if (!listed) continue;
+        const all = JSON.parse(listed.body) as { id: string; name: string }[];
+        const first = all.find((s) => s.id === "homeassistant")!;
+        const names = { openhab: "openHAB", jeedom: "Jeedom", homey: "Homey", hubitat: "Hubitat" };
+        for (const [id, name] of Object.entries(names))
+          if (!all.some((s) => s.id === id)) all.push({ ...first, id, name });
+        listed.body = JSON.stringify(all);
+      }
+      await route.fulfill({ response, json: data });
+    });
+    await open(page);
+    await page.getByRole("button", { name: "Open menu" }).click();
+    await page.getByRole("menuitem", { name: "Home", exact: true }).click();
+    const panel = page.getByRole("dialog");
+    await panel.getByRole("button", { name: "Settings", exact: true }).click();
+    const settings = page.getByRole("dialog", { name: "Settings of “Our house”" });
+    await settings.getByRole("button", { name: "Connect a system" }).click();
+    for (const name of ["Home Assistant", "openHAB", "Jeedom", "Homey", "Hubitat"])
+      await expect(page.getByRole("button", { name: new RegExp(`^${name}`) })).toBeVisible();
+    await shot(page, `home-systems-all-${theme}`);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await shot(page, `home-systems-phone-${theme}`);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.getByRole("button", { name: /^Hubitat/ }).click();
+    const form = page.getByRole("dialog", { name: "Connect Hubitat" });
+    await expect(form.getByText("Add the Maker API app there", { exact: false })).toBeVisible();
+    await shot(page, `home-hubitat-${theme}`);
+  });

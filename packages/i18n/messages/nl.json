@@ -3179,7 +3179,8 @@
         "misfit": "Wat {api} antwoordde past hier niet.",
         "way_out": "De gekozen internetuitgang voor API's liet niets door. Controleer hem, of zet hem uit, in Internetuitgangen.",
         "address_refused": "Deze API weigert het adres van de server. Een internetuitgang kan helpen: kies er een voor API's in Internetuitgangen.",
-        "not_a_home": "{api} is niet het systeem van een woning."
+        "not_a_home": "{api} is niet het systeem van een woning.",
+        "home_only": "{api} is een systeem van een woning: het wordt aangestuurd vanuit Huis, niet vanaf hier."
       }
     },
     "media": {
@@ -9694,7 +9695,11 @@
       "vercel": "Projecten, deployments en domeinen.",
       "vikunja": "Taken, projecten en labels.",
       "x": "Berichten, antwoorden, likes en bladwijzers, met jouw account.",
-      "zendesk": "Tickets, gebruikers en artikelen."
+      "zendesk": "Tickets, gebruikers en artikelen.",
+      "openhab": "De items, kamers en regels van je woning.",
+      "jeedom": "De apparatuur, kamers en scenario's van je woning.",
+      "homey": "De apparaten, kamers en flows van je woning.",
+      "hubitat": "De apparaten van je woning die je hebt gekozen in Maker API."
     }
   },
   "homes": {
@@ -9745,7 +9750,11 @@
       "putName": "{name} aan deze woning toevoegen",
       "new": "Nog een",
       "systems": {
-        "homeassistant": "Het adres, en een sleutel die je daar in je profiel maakt. Het vindt alle apparaten die het kent vanzelf."
+        "homeassistant": "Het adres, en een sleutel die je daar in je profiel maakt. Het vindt alle apparaten die het kent vanzelf.",
+        "openhab": "Het adres en een API-token dat een beheerder daar in zijn profiel aanmaakt. Sloten en schakelaars op een deur worden alleen weergegeven: openHAB geeft niet aan of “aan” ze opent of sluit.",
+        "jeedom": "Het adres, en de API-sleutel in het profiel van je gebruiker daar. Bragnan toont de apparatuur waarvan de opdrachten een generiek type hebben.",
+        "homey": "Een Homey Pro van 2023 of later: het adres op je netwerk, en een API-sleutel die je maakt op my.homey.app, in Instellingen, API-sleutels, met de rechten op apparaten, zones en stemmingen.",
+        "hubitat": "Voeg daar de Maker API-app toe en kies daarin je apparaten. Geef vervolgens het adres dat deze toont, dat eindigt met het nummer na apps/api/, en het toegangstoken."
       },
       "others": "Elk apparaat komt vanzelf, met zijn naam en zijn kamer, en zo ook het apparaat dat je daar morgen toevoegt. Wat geen enkel systeem kent, wordt in het systeem zelf toegevoegd.",
       "changes": "Bedien de apparaten: aanzetten, openen, verwarmen. Als dit uit staat, toont deze woning alleen hoe ze ervoor staan. Je assistent vraagt het je voordat hij iets bedient."
@@ -15629,7 +15638,7 @@
       },
       "feature_home": {
         "name": "Huis",
-        "about": "Mensen verbinden het systeem van hun huis (Home Assistant), zien de apparaten kamer per kamer, sturen ze aan en laten degenen met wie ze samenwonen binnen. Het scherm wacht buiten het menu tot iedere persoon het toont, in Mijn Bragnan. Deze server roept elk huis aan met de sleutel van wie het heeft verbonden. Uitzetten verwijdert niets.",
+        "about": "Mensen verbinden het systeem van hun huis (Home Assistant, openHAB, Jeedom, Homey, Hubitat), zien de apparaten kamer per kamer, sturen ze aan en laten degenen met wie ze samenwonen binnen. Het scherm wacht buiten het menu tot iedere persoon het toont, in Mijn Bragnan. Deze server roept elk huis aan met de sleutel van wie het heeft verbonden. Uitzetten verwijdert niets.",
         "value_on": "Aan: iedereen kan een huis verbinden",
         "value_off": "Uit: de huizen blijven bewaard, en niemand opent ze"
       },
@@ -18625,7 +18634,7 @@
       },
       "devices": {
         "name": "Verbonden huis",
-        "about": "De lampen, de rolluiken, de verwarming en de sensoren van je Home Assistant, met hun knoppen."
+        "about": "De lampen, de rolluiken, de verwarming en de sensoren van je woning, met hun knoppen."
       }
     },
     "groups": {

@@ -3179,7 +3179,8 @@
         "misfit": "Svaret från {api} passar inte här.",
         "way_out": "Internetutgången som valts för API:er släppte inte igenom något. Kontrollera den, eller stäng av den, under Internetutgångar.",
         "address_refused": "Detta API nekar serverns adress. En internetutgång kan hjälpa: välj en för API:er under Internetutgångar.",
-        "not_a_home": "{api} är inte systemet för ett hem."
+        "not_a_home": "{api} är inte systemet för ett hem.",
+        "home_only": "{api} är ett system för ett hem: det styrs från Hem, inte härifrån."
       }
     },
     "media": {
@@ -9694,7 +9695,11 @@
       "vercel": "Projekt, distributioner och domäner.",
       "vikunja": "Uppgifter, projekt och etiketter.",
       "x": "Inlägg, svar, gillamarkeringar och bokmärken, med ditt konto.",
-      "zendesk": "Ärenden, användare och artiklar."
+      "zendesk": "Ärenden, användare och artiklar.",
+      "openhab": "Objekten, rummen och reglerna i ditt hem.",
+      "jeedom": "Utrustningen, rummen och scenarierna i ditt hem.",
+      "homey": "Enheterna, rummen och flödena i ditt hem.",
+      "hubitat": "Enheterna i ditt hem som du valde i Maker API."
     }
   },
   "homes": {
@@ -9745,7 +9750,11 @@
       "putName": "Lägg till {name} i detta hem",
       "new": "Ett till",
       "systems": {
-        "homeassistant": "Dess adress och en nyckel som du skapar i din profil där. Den hittar alla enheter den känner till av sig själv."
+        "homeassistant": "Dess adress och en nyckel som du skapar i din profil där. Den hittar alla enheter den känner till av sig själv.",
+        "openhab": "Dess adress och en API-token som en administratör skapar i sin profil där. Lås och strömbrytare på en dörr visas bara: openHAB anger inte om ”på” öppnar eller stänger dem.",
+        "jeedom": "Dess adress och API-nyckeln i profilen för din användare där. Bragnan visar utrustningen vars kommandon har en generisk typ.",
+        "homey": "En Homey Pro från 2023 eller senare: dess adress i ditt nätverk och en API-nyckel som du skapar på my.homey.app, under Inställningar, API-nycklar, med rättigheter för enheter, zoner och stämningar.",
+        "hubitat": "Lägg till Maker API-appen där och välj dina enheter i den. Ange sedan adressen som visas, vilken slutar med numret efter apps/api/, och dess åtkomsttoken."
       },
       "others": "Varje enhet kommer av sig själv, med sitt namn och sitt rum, och likaså den du lägger till där i morgon. Det som inget system känner till läggs till i själva systemet.",
       "changes": "Styr enheterna: slå på, öppna, värm. Avstängt visar detta hem bara hur de mår. Din assistent frågar dig innan den styr något."
@@ -15629,7 +15638,7 @@
       },
       "feature_home": {
         "name": "Hem",
-        "about": "Folk ansluter systemet i sitt hem (Home Assistant), ser dess enheter rum för rum, styr dem och släpper in dem de bor med. Skärmen väntar utanför menyn tills varje person visar den, i Mitt Bragnan. Denna server anropar varje hem med nyckeln från den som anslöt det. Att stänga av det raderar ingenting.",
+        "about": "Folk ansluter systemet i sitt hem (Home Assistant, openHAB, Jeedom, Homey, Hubitat), ser dess enheter rum för rum, styr dem och släpper in dem de bor med. Skärmen väntar utanför menyn tills varje person visar den, i Mitt Bragnan. Denna server anropar varje hem med nyckeln från den som anslöt det. Att stänga av det raderar ingenting.",
         "value_on": "På: alla kan ansluta ett hem",
         "value_off": "Av: hemmen behålls, och ingen öppnar dem"
       },
@@ -18625,7 +18634,7 @@
       },
       "devices": {
         "name": "Anslutet hem",
-        "about": "Lamporna, persiennerna, värmen och sensorerna i din Home Assistant, med deras knappar."
+        "about": "Lamporna, jalusierna, värmen och sensorerna i ditt hem, med deras knappar."
       }
     },
     "groups": {

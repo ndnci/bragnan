@@ -3179,7 +3179,8 @@
         "misfit": "A resposta de {api} não se adequa aqui.",
         "way_out": "A via de saída escolhida para as APIs não deixou passar nada. Verifique-a, ou desligue-a, em Vias de saída.",
         "address_refused": "Esta API recusa o endereço do servidor. Uma via de saída pode ajudar: escolha uma para as APIs em Vias de saída.",
-        "not_a_home": "{api} não é o sistema de uma casa."
+        "not_a_home": "{api} não é o sistema de uma casa.",
+        "home_only": "{api} é um sistema de uma casa: é comandado a partir de Casa, não daqui."
       }
     },
     "media": {
@@ -9694,7 +9695,11 @@
       "vercel": "Projetos, implementações e domínios.",
       "vikunja": "Tarefas, projetos e etiquetas.",
       "x": "Publicações, respostas, gostos e marcadores, com a sua conta.",
-      "zendesk": "Tickets, utilizadores e artigos."
+      "zendesk": "Tickets, utilizadores e artigos.",
+      "openhab": "Os itens, os quartos e as regras da sua casa.",
+      "jeedom": "Os equipamentos, os quartos e os cenários da sua casa.",
+      "homey": "Os dispositivos, os quartos e os fluxos da sua casa.",
+      "hubitat": "Os dispositivos da sua casa que escolheu na Maker API."
     }
   },
   "homes": {
@@ -9745,7 +9750,11 @@
       "putName": "Adicionar {name} a esta casa",
       "new": "Outro",
       "systems": {
-        "homeassistant": "O seu endereço e uma chave que cria no seu perfil lá. Encontra por si só todos os dispositivos que conhece."
+        "homeassistant": "O seu endereço e uma chave que cria no seu perfil lá. Encontra por si só todos os dispositivos que conhece.",
+        "openhab": "O seu endereço e um token de API que um administrador cria no perfil dele lá. Fechaduras e interruptores numa porta são apenas exibidos: o openHAB não indica se “ligado” os abre ou os fecha.",
+        "jeedom": "O seu endereço, e a chave de API no perfil do seu utilizador lá. O Bragnan mostra os equipamentos cujos comandos têm um tipo genérico.",
+        "homey": "Um Homey Pro de 2023 ou posterior: o seu endereço na sua rede, e uma chave de API que cria em my.homey.app, em Definições, Chaves de API, com os direitos sobre dispositivos, zonas e ambientes.",
+        "hubitat": "Adicione lá a aplicação Maker API e escolha os seus dispositivos nela. Depois, forneça o endereço que ela mostra, que termina com o número após apps/api/, e o respetivo token de acesso."
       },
       "others": "Cada dispositivo chega por si só, com o seu nome e a sua sala, e também aquele que adicionar lá amanhã. O que nenhum sistema conhece é adicionado no próprio sistema.",
       "changes": "Comande os dispositivos: acender, abrir, aquecer. Desligado, esta casa apenas mostra como estão. O seu assistente pergunta-lhe antes de comandar algo."
@@ -15629,7 +15638,7 @@
       },
       "feature_home": {
         "name": "Casa",
-        "about": "As pessoas ligam o sistema da sua casa (Home Assistant), veem os seus dispositivos divisão a divisão, comandam-nos e deixam entrar quem mora com elas. O ecrã fica fora do menu até cada pessoa o mostrar, no meu Bragnan. Este servidor chama cada casa com a chave de quem a ligou. Desativar não elimina nada.",
+        "about": "As pessoas ligam o sistema da sua casa (Home Assistant, openHAB, Jeedom, Homey, Hubitat), veem os seus dispositivos divisão a divisão, comandam-nos e deixam entrar quem mora com elas. O ecrã fica fora do menu até cada pessoa o mostrar, no meu Bragnan. Este servidor chama cada casa com a chave de quem a ligou. Desativar não elimina nada.",
         "value_on": "Ativado: todos podem ligar uma casa",
         "value_off": "Desativado: as casas são mantidas, e ninguém as abre"
       },
@@ -18625,7 +18634,7 @@
       },
       "devices": {
         "name": "Casa ligada",
-        "about": "As luzes, as persianas, o aquecimento e os sensores do seu Home Assistant, com os respetivos botões."
+        "about": "As luzes, as persianas, o aquecimento e os sensores da sua casa, com os seus botões."
       }
     },
     "groups": {

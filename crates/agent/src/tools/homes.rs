@@ -166,7 +166,7 @@ async fn meant(ctx: &ToolCtx, args: &Value) -> Result<Home, ToolError> {
     if all.is_empty() {
         return Err(ToolError::Invalid(
             "The user has no home here yet. They make one and connect its system on the screen Home (/home): give them that \
-             link. If Home Assistant is already among their APIs (api_list), one press there adds it. You cannot do it for \
+             link. If it is already among their APIs (api_list), one press there adds it. You cannot do it for \
              them."
                 .into(),
         ));
@@ -258,6 +258,10 @@ fn line(d: &Device) -> String {
     }
     if d.code {
         out.push_str("; it wants a code, so it is commanded in its own system");
+    }
+    if d.state.is_empty() {
+        // Some heatings say their temperatures, and nothing of what they do.
+        out = out.replacen("]: , ", "]: ", 1);
     }
     let can = can(d);
     if !can.is_empty() {
@@ -703,7 +707,7 @@ mod tests {
             ("GET", format!("{hub}/devices/12/unlock"), Value::Null),
             (
                 "GET",
-                format!("{hub}/devices/12/%75nlock?access_token=x"),
+                format!("{hub}/devices/12/un%6Cock?access_token=x"),
                 Value::Null,
             ),
             ("GET", format!("{hub}/modes/2"), Value::Null),

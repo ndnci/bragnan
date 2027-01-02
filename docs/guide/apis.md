@@ -29,7 +29,8 @@ To bring what a service holds into Bragnan once and for all, see
 | Customers, forms, newsletters | Brevo, HubSpot, Mailchimp, Pipedrive, Tally, Typeform |
 | Code, servers and hosting | Cloudflare, DigitalOcean, GitHub, GitLab, Hetzner Cloud, n8n, Netlify, Nextcloud, Supabase, Vercel |
 | Monitoring and statistics | Grafana, Plausible, PostHog, Sentry |
-| Others | DeepL, Home Assistant, OpenWeather, Stripe |
+| Home | Home Assistant, Homey, Hubitat, Jeedom, openHAB |
+| Others | DeepL, OpenWeather, Stripe |
 
 For GitHub repositories, [the GitHub connection](github.md) does more: branches, pull requests and
 notifications.
