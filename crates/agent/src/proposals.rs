@@ -10,6 +10,7 @@ use std::collections::{BTreeMap, HashMap};
 
 use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
+use bragnan_core::features;
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
 use bragnan_notify::{New, Priority, notify_system, text};
 use bragnan_settings::{Accept, Environment, Field, Kind as FieldKind, Stored, Unit, texts};
@@ -25,6 +26,8 @@ use crate::settings_catalog::{self as mine, Setting, Snapshot};
 pub const MAX_NOTE: usize = 500;
 /// How the assistant names a part of the server: `part.voice`.
 pub const PART: &str = "part.";
+/// How it names a feature the person hid from their own menus: `show.tables`.
+pub const SHOW: &str = "show.";
 /// The parts the manager installs (`bragnan_manager::Component`, compared by a test of the API).
 pub const PARTS: [&str; 8] = [
     "antivirus",
@@ -53,6 +56,13 @@ pub enum Thing {
     Personal(&'static Setting),
     /// A part of the server to install.
     Part(&'static str),
+    /// A feature to put back in the person's own menus (ADR-0238): it works, and they hid its screens.
+    Shown(&'static features::Feature),
+}
+
+/// The features whose screens a person may hide, so that they can be shown again.
+fn hideable(id: &str) -> Option<&'static features::Feature> {
+    features::get(id).filter(|f| f.menus)
 }
 
 impl Thing {
@@ -60,6 +70,9 @@ impl Thing {
     pub fn named(id: &str) -> Option<Self> {
         if let Some(part) = id.strip_prefix(PART) {
             return PARTS.into_iter().find(|p| *p == part).map(Self::Part);
+        }
+        if let Some(id) = id.strip_prefix(SHOW) {
+            return hideable(id).map(Self::Shown);
         }
         match mine::get(id) {
             Some(s) if s.kind != mine::Kind::ScreenOnly => Some(Self::Personal(s)),
@@ -73,6 +86,7 @@ impl Thing {
             "instance" => bragnan_settings::catalog::unit(target).map(Self::Instance),
             "personal" => mine::get(target).map(Self::Personal),
             "part" => PARTS.into_iter().find(|p| *p == target).map(Self::Part),
+            "show" => hideable(target).map(Self::Shown),
             _ => None,
         }
     }
@@ -83,6 +97,7 @@ impl Thing {
             Self::Instance(_) => "instance",
             Self::Personal(_) => "personal",
             Self::Part(_) => "part",
+            Self::Shown(_) => "show",
         }
     }
 
@@ -92,15 +107,16 @@ impl Thing {
             Self::Instance(u) => u.id,
             Self::Personal(s) => s.id,
             Self::Part(p) => p,
+            Self::Shown(f) => &f.id,
         }
     }
 
-    /// What a role must cover to accept it; none for a setting of the person alone.
+    /// What a role must cover to accept it; none for what is the person's alone.
     pub fn capability(self) -> Option<Capability> {
         match self {
             Self::Feature(f) => Some(f.capability()),
             Self::Instance(u) => Some(u.capability()),
-            Self::Personal(_) => None,
+            Self::Personal(_) | Self::Shown(_) => None,
             Self::Part(_) => Some(Capability::Server),
         }
     }
@@ -112,6 +128,7 @@ impl Thing {
             Self::Instance(u) => texts::name(locale, u),
             Self::Personal(s) => texts::personal(locale, s.id).unwrap_or(s.id),
             Self::Part(p) => texts::part(locale, p).unwrap_or(p),
+            Self::Shown(f) => switch_of(f).map_or(f.name.as_str(), |u| texts::name(locale, u)),
         }
     }
 
@@ -125,6 +142,9 @@ impl Thing {
                 (!services.is_empty())
                     .then(|| text::fill(text::texts(locale).feature_services, &[("services", &services)]))
             }
+            Self::Shown(f) => switch_of(f)
+                .and_then(|u| texts::purpose(locale, u.id))
+                .map(str::to_owned),
             Self::Personal(_) => None,
         }
     }
@@ -137,6 +157,7 @@ impl Thing {
             Self::Personal(s) => s.section,
             Self::Part("models") => "localModels",
             Self::Part(_) => "server",
+            Self::Shown(_) => "offered",
         }
     }
 
@@ -144,8 +165,8 @@ impl Thing {
     pub fn check(self, values: &serde_json::Map<String, Value>) -> Result<Wanted, Error> {
         let bad = |why: String| Error::new(ErrorKind::Validation, why);
         match self {
-            Self::Feature(_) | Self::Part(_) if values.is_empty() => Ok(Wanted::new()),
-            Self::Feature(_) | Self::Part(_) => Err(bad("This takes no values.".into())),
+            Self::Feature(_) | Self::Part(_) | Self::Shown(_) if values.is_empty() => Ok(Wanted::new()),
+            Self::Feature(_) | Self::Part(_) | Self::Shown(_) => Err(bad("This takes no values.".into())),
             Self::Personal(s) => {
                 let value = values
                     .get(VALUE)
@@ -189,6 +210,11 @@ impl Thing {
             }
         }
     }
+}
+
+/// The setting that turns a feature on, which has its words in every language.
+fn switch_of(f: &features::Feature) -> Option<&'static Unit> {
+    bragnan_settings::catalog::unit(&f.setting()?)
 }
 
 /// A value as it is kept and compared.
@@ -631,7 +657,7 @@ pub fn accept(thing: Thing) -> Accept {
     match thing {
         Thing::Instance(unit) => unit.accept(),
         Thing::Part(_) => Accept::Password,
-        Thing::Personal(_) | Thing::Feature(_) => Accept::Apply,
+        Thing::Personal(_) | Thing::Feature(_) | Thing::Shown(_) => Accept::Apply,
     }
 }
 
@@ -642,6 +668,22 @@ mod tests {
 
     fn values(v: Value) -> serde_json::Map<String, Value> {
         v.as_object().unwrap().clone()
+    }
+
+    #[test]
+    fn what_a_person_may_hide_can_be_shown_again() {
+        for f in features::all() {
+            let id = format!("{SHOW}{}", f.id);
+            assert_eq!(Thing::named(&id).is_some(), f.menus, "{id}");
+            let Some(thing) = Thing::named(&id) else { continue };
+            assert_eq!(Thing::kept(thing.kind(), thing.target()).unwrap().target(), f.id);
+            assert!(thing.capability().is_none() && thing.check(&values(json!({}))).is_ok());
+            assert!(thing.check(&values(json!({ "value": "on" }))).is_err());
+            for locale in bragnan_core::locale::codes() {
+                assert!(!thing.name(locale).is_empty() && thing.about(locale).is_some(), "{id} in {locale}");
+            }
+        }
+        assert!(Thing::named("show.another").is_none());
     }
 
     #[test]

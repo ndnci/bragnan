@@ -38,7 +38,13 @@ export function ProposalReview({
   if (!p || p.status === "replaced") return null;
   if (p.step !== "answered") return <ProposalCard proposal={p} />;
   const accepted = p.status === "accepted";
-  const said = !accepted ? "declined" : p.kind === "part" ? "installing" : "accepted";
+  const said = !accepted
+    ? "declined"
+    : p.kind === "part"
+      ? "installing"
+      : p.kind === "show"
+        ? "shown"
+        : "accepted";
   return (
     <div
       className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-bg px-4 py-3 text-sm"
@@ -70,6 +76,7 @@ export function ProposalCard({ proposal: p }: { proposal: Proposal }) {
   const [password, setPassword] = useState("");
   const [filling, setFilling] = useState(false);
   const { step } = p;
+  const mine = p.kind === "personal" || p.kind === "show";
   // Signed in without a password, too long ago: only a new sign-in proves who it is.
   const signInAgain = p.needs_password && !p.has_password;
   const asks = p.needs_password && p.has_password;
@@ -96,7 +103,9 @@ export function ProposalCard({ proposal: p }: { proposal: Proposal }) {
                 ? t("command")
                 : signInAgain
                   ? to("signInAgain")
-                  : null;
+                  : p.kind === "show"
+                    ? t("showInfo")
+                    : null;
   return (
     <section
       aria-label={t("title")}
@@ -126,7 +135,7 @@ export function ProposalCard({ proposal: p }: { proposal: Proposal }) {
             )}
             <b className="block text-sm font-medium">{p.name}</b>
             <span className="block text-xs text-muted">
-              {t(p.kind === "personal" ? "onlyYou" : p.kind === "part" ? "install" : "everyone")}
+              {t(mine ? "onlyYou" : p.kind === "part" ? "install" : "everyone")}
             </span>
             {p.about && <p className="m-0 mt-1 text-xs text-muted">{p.about}</p>}
             {p.note && (
@@ -184,7 +193,7 @@ export function ProposalCard({ proposal: p }: { proposal: Proposal }) {
               loading={accept.isPending}
               disabled={(busy && !accept.isPending) || (asks && !password)}
             >
-              {t(p.kind === "part" ? "acceptInstall" : "accept")}
+              {t(p.kind === "part" ? "acceptInstall" : p.kind === "show" ? "show" : "accept")}
             </SubmitButton>
           )}
           {step === "done" && !p.mine && (

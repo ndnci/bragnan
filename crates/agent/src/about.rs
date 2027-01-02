@@ -395,6 +395,8 @@ pub struct Person<'a> {
     pub has: Capabilities,
     /// Every tool of the instance.
     pub tools: &'a [&'static str],
+    /// The features whose screens they took out of their own menus (ADR-0238).
+    pub hidden: &'a [String],
 }
 
 impl Person<'_> {
@@ -500,6 +502,26 @@ pub enum About {
 }
 
 impl Person<'_> {
+    /// What the person hid from their own menus, and that is on: it works, and they may look for it.
+    pub fn hidden(&self) -> String {
+        let hid: Vec<String> = self
+            .hidden
+            .iter()
+            .filter_map(|id| features::get(id))
+            .filter(|f| f.switch != features::Switch::Own || self.here.setup.switches.has(&f.id))
+            .map(|f| format!("{} (`{}{}`)", f.name, crate::proposals::SHOW, f.id))
+            .collect();
+        if hid.is_empty() {
+            return String::new();
+        }
+        format!(
+            "\nThe person took these out of their own menus; they work all the same, and your tools too: {}. When they \
+             look for one, cannot find its screen or want to use it there, say that they hid it and call \
+             propose_setting with that id at once: one click on the card puts it back. Otherwise do not mention it.",
+            hid.join(", ")
+        )
+    }
+
     /// Where this Bragnan is. Without it, a model that helps to set up another service answers with the site of the
     /// project, and the sign-in goes there.
     fn address(&self) -> String {
@@ -552,6 +574,7 @@ impl Person<'_> {
                 list.join(", ")
             ));
         }
+        said.push_str(&self.hidden());
         if !self.parts.meaning {
             said.push_str(
                 "\nMemory and files are searched by their words only, not by meaning: when nothing is found, \
@@ -741,6 +764,7 @@ mod tests {
             accounts: Accounts::default(),
             has,
             tools: &[],
+            hidden: &[],
         };
         let of = |name: &str| THINGS.iter().find(|t| t.name == name).unwrap();
         let p = person(member);
@@ -777,6 +801,28 @@ mod tests {
     }
 
     #[test]
+    fn what_the_person_hid_is_shown_again_from_a_card() {
+        let here = Here {
+            features: Features::default(),
+            sandbox: true,
+            setup: Setup::default(),
+        };
+        let hid = ["tables".to_owned(), "ways_out".to_owned()];
+        let person = Person {
+            here: &here,
+            parts: Parts::default(),
+            accounts: Accounts::default(),
+            has: Capability::ALL.iter().copied().collect(),
+            tools: &[],
+            hidden: &hid,
+        };
+        let said = person.without();
+        assert!(said.contains("Tables (`show.tables`)"), "{said}");
+        // Off for everyone: showing its screens would bring nothing.
+        assert!(!said.contains("show.ways_out"), "{said}");
+    }
+
+    #[test]
     fn the_instructions_say_what_is_not_there() {
         let here = Here {
             features: Features::default(),
@@ -789,6 +835,7 @@ mod tests {
             accounts,
             has,
             tools: &[],
+            hidden: &[],
         };
         let member: Capabilities = [Capability::Code, Capability::Connect].into_iter().collect();
         let said = none(member, Accounts::default()).without();
@@ -846,6 +893,7 @@ mod tests {
             },
             has: all,
             tools: &[],
+            hidden: &[],
         };
         assert_eq!(everything.without(), "");
     }
@@ -860,6 +908,7 @@ mod tests {
             accounts: Accounts::default(),
             has: Capabilities::default(),
             tools: &[],
+            hidden: &[],
         };
         for said in [
             person.without(),
@@ -890,6 +939,7 @@ mod tests {
             accounts: Accounts::default(),
             has,
             tools: &[],
+            hidden: &[],
         };
         let member: Capabilities = [Capability::Connect, Capability::Media].into_iter().collect();
         let said = person(member).whole(About::Person);

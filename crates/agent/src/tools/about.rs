@@ -80,6 +80,9 @@ impl Tool for About {
             let on = features::current(&mut tx, self.initial).await?;
             let accounts = Accounts::read(&mut tx).await?;
             let has = bragnan_db::capabilities(&mut tx).await?;
+            let hidden = bragnan_identity::profile::preferences(&mut tx)
+                .await?
+                .hidden_features;
             tx.commit().await.map_err(db_err)?;
             let here = Here {
                 features: on,
@@ -92,6 +95,7 @@ impl Tool for About {
                 accounts,
                 has,
                 tools: &self.tools,
+                hidden: &hidden,
             };
             let query = args["query"].as_str().unwrap_or_default();
             let mut found = find(query);
@@ -111,7 +115,7 @@ impl Tool for About {
                 found.iter().map(|t| person.line(t, true)).collect()
             };
             Ok(ToolOutput {
-                content: format!("{}\n{}{HOW}", lines.join("\n"), others(&found)),
+                content: format!("{}\n{}{HOW}{}", lines.join("\n"), others(&found), person.hidden()),
                 summary: said!("Looked up {n} features of Bragnan.", n = lines.len()),
                 subject: None,
             })

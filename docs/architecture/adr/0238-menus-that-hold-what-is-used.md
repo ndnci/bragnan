@@ -29,6 +29,9 @@ trace of it. And the search finds words: it does not help who does not know what
   it goes on working, and nobody else sees a change (`preferences.hidden_features`). What is off they ask for, and what is on they can ask to be
   turned off, with a reason. The request is a proposal like those of the assistant (ADR-0140), so the administrators have one list to
   answer, on top of their switches.
+- **The assistant knows what somebody hid**, and only that it is hidden. When they look for it, it shows a card (ADR-0140, kind `show`) whose button puts the screens back in
+  their menus. It is theirs alone: no role is needed and no administrator is asked. What is off already has its card, which an administrator accepts and the others send.
+  The assistant shows nothing again by itself.
 - **Search with Bragnan**: the last line of the search hands what was typed to the assistant, as when it looks for a past request
   (ADR-0119): a private request, with tools that only read what the server holds. It answers with addresses, and only those that the app has
   are shown.

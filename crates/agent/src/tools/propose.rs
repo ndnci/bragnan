@@ -40,7 +40,8 @@ static DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                   explaining where to click: a limit, a service to set up, a preference, a part of the \
                   server to install. Call it at once, without asking whether you should: the card is the \
                   question. Nothing changes until they accept. Take the id and the fields from \
-                  find_settings, or `part.` with the name of a part. Never propose a key or a password: the \
+                  find_settings, or `part.` with the name of a part. `show.` with a feature that the person hid puts its screens back in their \
+                  own menus. Never propose a key or a password: the \
                   person types it. One card for one need, never a change nobody needs.",
     parameters: json!({
         "type": "object",
@@ -49,13 +50,15 @@ static DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                 "type": "string",
                 "maxLength": 64,
                 "description": format!(
-                    "The setting's id from find_settings, or a part of the server: {}",
-                    proposals::PARTS.map(|p| format!("{}{p}", proposals::PART)).join(", ")
+                    "The setting's id from find_settings, a part of the server ({}), or `{}` and a feature that your \
+                     instructions say they hid",
+                    proposals::PARTS.map(|p| format!("{}{p}", proposals::PART)).join(", "),
+                    proposals::SHOW
                 )
             },
             "values": {
                 "type": "object",
-                "description": "The fields to change, by name; `value` for a setting of the person. For a list, only what to add: what is in it stays. Empty for a part.",
+                "description": "The fields to change, by name; `value` for a setting of the person. For a list, only what to add: what is in it stays. Empty for a part, and for a feature to show.",
                 "additionalProperties": { "type": ["string", "number", "boolean"] }
             },
             "reason": {
@@ -137,6 +140,19 @@ impl ProposeSetting {
             Thing::Personal(setting) => {
                 let now = settings_catalog::snapshot(&ctx.db, ctx.scope).await?;
                 proposals::my_changes(setting, &now, wanted, "en").is_empty()
+            }
+            Thing::Shown(f) => {
+                let mut tx = ctx.db.scoped(ctx.scope).await?;
+                let now = bragnan_identity::profile::preferences(&mut tx).await?;
+                tx.commit().await.map_err(db_err)?;
+                if !now.hidden_features.contains(&f.id) {
+                    return Ok(Some(
+                        "It is in their menus already. Give them the address of its screen from about_bragnan; when \
+                         it is off on this instance, that says how to ask for it."
+                            .into(),
+                    ));
+                }
+                false
             }
             Thing::Part(_) | Thing::Feature(_) => false,
         };
