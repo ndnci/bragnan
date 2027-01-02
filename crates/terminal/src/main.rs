@@ -1036,7 +1036,8 @@ enum PageCmd {
     /// Make one
     Add {
         name: String,
-        /// What it begins with: blank, day or work
+        /// What it begins with: blank, day, work, trip, budget, event, project, home or open_source. The last six come
+        /// with examples to replace
         #[arg(long)]
         start: Option<String>,
     },

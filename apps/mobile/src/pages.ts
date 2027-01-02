@@ -202,19 +202,22 @@ export const useUnpublish = () =>
     unwrap(api.DELETE("/api/v1/pages/{id}/public", { params: { path: { id } } })),
   );
 
-/** Whether the person may put a page on the web here (ADR-0270). */
-export function useWebHere(): boolean {
+/** The person signed in: what they may do, and what their instance has. */
+export function useMe() {
   const api = useApi();
   const { instance } = useApp();
-  const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) }).data;
+  return useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) }).data;
+}
+
+/** Whether the person may put a page on the web here (ADR-0270). */
+export function useWebHere(): boolean {
+  const me = useMe();
   return !!me?.features?.includes("public_pages") && !!me.role?.capabilities.includes("share_links");
 }
 
 /** Whether this person has pages: an older instance has none, and they can be turned off. */
 export function usePagesHere(): boolean {
-  const api = useApi();
-  const { instance } = useApp();
-  const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) });
-  const hidden: string[] = me.data?.user.preferences.hidden_features ?? [];
-  return !!me.data?.features?.includes("pages") && !hidden.includes("pages");
+  const me = useMe();
+  const hidden: string[] = me?.user.preferences.hidden_features ?? [];
+  return !!me?.features?.includes("pages") && !hidden.includes("pages");
 }

@@ -27,6 +27,7 @@ import {
   sizeOf,
   skyOf,
   STARTS,
+  startsFor,
   startTiles,
   TILE_GROUPS,
   TILE_KINDS,
@@ -43,6 +44,16 @@ test("the kinds and the starts are those of the server", () => {
   expect(leastOf("of a later version")).toEqual([1, 1]);
   expect(startTiles("blank")).toEqual([]);
   expect(startTiles("day").map((t) => t.kind)).toContain("agenda");
+});
+
+test("a page begins with what the instance has and the person may do", () => {
+  const me = (features: string[], capabilities: string[]) => ({ features, role: { capabilities } });
+  expect(startsFor(me(["tables"], ["connect"]))).toEqual(STARTS);
+  expect(startsFor(me([], ["connect"]))).not.toContain("budget");
+  expect(startsFor(me(["tables"], []))).not.toContain("open_source");
+  const kinds = (features: string[]) => startTiles("day", me(features, [])).map((t) => t.kind);
+  expect(kinds(["weather"])).toContain("weather");
+  expect(kinds([])).not.toContain("weather");
 });
 
 test("what one page needs once is offered once", () => {

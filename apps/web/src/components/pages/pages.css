@@ -89,6 +89,23 @@
   color: var(--text);
 }
 
+@media (max-width: 640px) {
+  /* Three beside each other, as in the phone app: what follows them is not a long way down. */
+  .page-photos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* The steps of a new page: on a phone, the name of the one that is open alone. */
+.page-steps .mantine-Stepper-steps {
+  flex-wrap: nowrap;
+}
+@media (max-width: 640px) {
+  .page-steps .mantine-Stepper-step:not([data-progress]) .mantine-Stepper-stepBody {
+    display: none;
+  }
+}
+
 /* A page in small. */
 .page-miniature {
   position: relative;

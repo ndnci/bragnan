@@ -51,7 +51,12 @@ export function PictureFields({
               accessibilityRole="radio"
               accessibilityState={{ checked }}
               accessibilityLabel={t(`photos.${id}`)}
-              onPress={() => onChange({ ...choice, file: null, ready: id })}
+              // Pressed again, the one that is chosen is taken off.
+              onPress={() =>
+                onChange(
+                  checked ? { ...choice, ready: null, kept: false } : { ...choice, file: null, ready: id },
+                )
+              }
             >
               <Image
                 source={PHOTOS[readyPath(id)]}
@@ -115,7 +120,8 @@ const styles = StyleSheet.create({
   about: { fontSize: 13, lineHeight: 18 },
   photos: { flexDirection: "row", flexWrap: "wrap", margin: -4 },
   photo: { width: "33.33%", padding: 4, gap: 4 },
-  small: { width: "100%", aspectRatio: 1.6, borderRadius: 10, borderWidth: 2 },
+  // A picture of the app brings its own height: without "auto", it keeps it and covers its neighbours.
+  small: { width: "100%", height: "auto", aspectRatio: 1.6, borderRadius: 10, borderWidth: 2 },
   name: { fontSize: 12, lineHeight: 16 },
   row: { flexDirection: "row", alignItems: "center", gap: 12 },
   wide: { flex: 1 },

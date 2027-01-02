@@ -17922,7 +17922,8 @@
       "goBack": "Sayfanın adı, görünümü ve widget'ları bu değişiklikten önceki hallerine döner. İşaretli olanlar işaretli kalır ve bunu geri alabilirsiniz.",
       "dataTry": "API'yi anahtarınızla bir kez sorgular ve ne yanıt verdiğini gösterir. Yalnızca okur: orada hiçbir şey değişmez ve henüz hiçbir şey kaydedilmez.",
       "dataRead": "Bir sonraki seferi beklemek yerine API'yi hemen sorgular. Yalnızca okur.",
-      "rework": "Bu sayfada neyin değişmesi gerektiğini kendi kelimelerinizle söyleyin. Bragnan isteği hazırlar ve siz gönderene kadar hiçbir şey değişmez."
+      "rework": "Bu sayfada neyin değişmesi gerektiğini kendi kelimelerinizle söyleyin. Bragnan isteği hazırlar ve siz gönderene kadar hiçbir şey değişmez.",
+      "pictureNext": "Sayfanın arkasındakine geçer: ücretsiz bir fotoğraf ya da kendi resminiz. Daha sonra sayfanın ayarlarından da seçilebilir."
     },
     "tryWebhook": "Otomasyonu, hizmet yeni çağırmış gibi başlatır. Yaptığı şey gerçektir: bir mesaj gönderilir, bir isteğin bir bedeli vardır.",
     "letSignIn": "Bu beklemeyi sonlandırır: bir sonraki deneme hemen kabul edilir. Sayım sıfırdan yeniden başlar.",
@@ -18119,17 +18120,46 @@
     },
     "starts": {
       "title": "Neyle başlasın?",
+      "about": "Hazır olanlar örneklerle gelir: bunları kendinizinkilerle değiştirirsiniz.",
+      "ask": {
+        "name": "Bragnan'a sorun",
+        "about": "Üzerinde görmek istediğinizi kendi kelimelerinizle söyleyin."
+      },
       "blank": {
         "name": "Boş",
         "about": "Her şeyi kendiniz koyarsınız."
       },
       "day": {
         "name": "Günüm",
-        "about": "Takviminiz, görevleriniz, sizi bekleyenler, saat ve soru sormak için bir alan."
+        "about": "Takviminiz, günün görevleri, sizi bekleyenler, hava durumu ve soru sormak için bir alan."
       },
       "work": {
         "name": "İşte",
-        "about": "Görevleriniz, bir not, sizi bekleyenler ve otomasyonlarınız."
+        "about": "Görevleriniz, bir not, sizi bekleyenler, otomasyonlarınız, hedefleriniz ve bir zamanlayıcı."
+      },
+      "trip": {
+        "name": "Bir seyahat",
+        "about": "Nerede, ne zaman ve kiminle: hava durumu, harita, kalan günler ve bütçe bunu izler."
+      },
+      "budget": {
+        "name": "Bir bütçe",
+        "about": "Bir gider tablosu. Harcanan, kalan ve grafikler bundan gelir."
+      },
+      "event": {
+        "name": "Bir etkinlik",
+        "about": "Misafirleri bir düğmeyle sayın: ne alınacağı ve neye mal olacağı bunu izler. Bir anketle."
+      },
+      "project": {
+        "name": "Bir proje",
+        "about": "Adımları bir tabloda, zamana ve duruma göre görülür; hâlâ karar verilmesi gerekenler de vardır."
+      },
+      "home": {
+        "name": "Ev",
+        "about": "Alışveriş, doğum günleri, ay, hatırlatıcılar ve bilinmesi iyi olan şeyler."
+      },
+      "open_source": {
+        "name": "Bir açık kaynak projesi",
+        "about": "En son sürümü, yıldızları ve açık sorunları hesap olmadan GitHub'da okunur."
       }
     },
     "wish": {
@@ -18684,7 +18714,7 @@
       "title": "Sayfanın arkasındaki resim",
       "about": "Dosyalarınızdan biri veya yeni bir dosya. Sayfayı gören herkes resmi görür, ancak dosyayı almaz.",
       "ready": "Kullanıma hazır",
-      "readyAbout": "Bragnan ile birlikte gelen ücretsiz fotoğraflar.",
+      "readyAbout": "Bragnan ile gelen ücretsiz fotoğraflar. Seçtiğinize tekrar basarak kaldırın.",
       "photos": {
         "lisbon": "Lizbon",
         "sea": "Deniz",
@@ -18898,7 +18928,8 @@
         "nothingThere": "{api} yanıt verdi, ancak artık bu konumda hiçbir şey yok. Başka bir tane seçmek için bu veriyi değiştirin.",
         "old": "Bu tekrar okunamadı. Gördüğünüz şey eski olabilir.",
         "yourApi": "API"
-      }
+      },
+      "toFill": "“{label}” bekleniyor: bu sayfada doldurun, bu widget da onu izler."
     },
     "map": {
       "places": "Bu haritanın yerleri",
@@ -19135,6 +19166,15 @@
         "missing": "Burada eksik olanları önerin"
       },
       "request": "“{name}” sayfamı değiştirin: {wish}"
+    },
+    "steps": {
+      "label": "Yeni bir sayfanın adımları",
+      "begin": "Başlangıç",
+      "looks": "Ad ve görünüm",
+      "picture": "Resim",
+      "wish": "İsteğiniz",
+      "addPicture": "Bir resim ekleyin",
+      "optional": "İsteğe bağlı"
     }
   },
   "signInProtection": {

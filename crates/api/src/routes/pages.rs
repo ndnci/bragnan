@@ -6,6 +6,7 @@ use axum::{
     http::{HeaderValue, StatusCode, header},
     response::Response,
 };
+use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Tx, db_err};
 use bragnan_identity::avatar::StoredPicture;
@@ -59,7 +60,11 @@ pub async fn create(
     Json(req): Json<PageRequest>,
 ) -> ApiResult<(StatusCode, Json<Page>)> {
     let mut tx = open(&state, &ctx).await?;
-    let made = pages::create(&mut tx, &req).await?;
+    let here = pages::Here {
+        has: &|switch| state.cfg.features.has(switch),
+        may_connect: ctx.can(Capability::Connect),
+    };
+    let made = pages::create(&mut tx, &req, &here).await?;
     commit(tx).await?;
     Ok((StatusCode::CREATED, Json(made)))
 }

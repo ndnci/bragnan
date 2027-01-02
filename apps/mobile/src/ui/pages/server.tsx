@@ -7,6 +7,7 @@ import { careOf } from "@bragnan/client/pages";
 import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { Button, Note } from "../kit";
+import { useMe } from "@/pages";
 import { TileSkeleton } from "./Waiting";
 import { useTheme } from "../theme";
 import { Text } from "../Text";
@@ -14,12 +15,6 @@ import { Failed, Line, styles } from "./parts";
 
 /** Between two readings of the machine. */
 const EVERY_MS = 10_000;
-
-function useMe() {
-  const api = useApi();
-  const { instance } = useApp();
-  return useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) }).data;
-}
 
 /** What the machine uses, and what the checks of Health found. */
 export function ServerTile({ tone }: { tone: string }) {

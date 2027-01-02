@@ -7,6 +7,7 @@ import { LISBON, SIGHTS } from "./around";
 import { isItem, type Item } from "./contract";
 import { LEAVES_IN } from "./life";
 import type { State } from "./state";
+import { begin, type StartTexts } from "./starts";
 import { DemoValues } from "./values";
 import { namesData } from "./words";
 
@@ -103,6 +104,10 @@ export class DemoPages {
     private readonly state: State,
     private readonly address: string,
     counted: (source: Item) => number | null = () => null,
+    /** Asks the tables of the demo. */
+    private readonly tables: (path: string, input: Item) => unknown = () => undefined,
+    /** What the pages to begin with say, in the language of the page. */
+    private readonly texts: () => StartTexts = () => ({}),
   ) {
     this.values = new DemoValues(state, () => this.pages, counted);
     // A recording made before them says nothing of these.
@@ -121,7 +126,15 @@ export class DemoPages {
 
   /** The pages of the account that has a past; one shows a table. */
   fill(table: string | undefined) {
-    this.make({ name: "My day", icon: "coffee", colour: "violet", start: "day" });
+    const mine = this.make({ name: "My day", icon: "coffee", colour: "violet" });
+    for (const kind of ["ask", "clock", "inbox", "agenda", "tasks"]) this.add(mine, { kind });
+    this.place(mine, [
+      [0, 0, 8, 7],
+      [8, 0, 4, 3],
+      [8, 3, 4, 4],
+      [0, 7, 6, 6],
+      [6, 7, 6, 6],
+    ]);
     const house = this.make({ name: "House repairs", icon: "home", colour: "amber" });
     if (table) this.add(house, { kind: "table", config: { table_id: table } });
     this.add(house, {
@@ -427,9 +440,21 @@ export class DemoPages {
       spaces: [],
       tiles: [],
     }) as Page;
-    const start = contract.starts.find((s) => s.id === text(input.start));
-    for (const { kind } of start?.tiles ?? []) this.add(page, { kind });
-    this.place(page, (start?.tiles.map((t) => t.at) ?? []) as [number, number, number, number][]);
+    const { features } = this.person();
+    begin(page, text(input.start), {
+      state: this.state,
+      values: this.values,
+      texts: this.texts,
+      tables: this.tables,
+      has: (part) => !Array.isArray(features) || features.includes(part),
+      add: (to, tile, [x, y, w, h]) => {
+        const there = new Set(to.tiles);
+        this.add(to, tile);
+        const one = to.tiles.find((t) => !there.has(t));
+        if (one) Object.assign(one, { x, y, w, h });
+        this.changed(to);
+      },
+    });
     this.pages.push(page);
     return page;
   }

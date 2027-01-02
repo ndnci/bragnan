@@ -17,6 +17,7 @@ import { holds, State, type Entry } from "./state";
 import { DemoLife } from "./life";
 import { DemoPages, Refused } from "./pages";
 import { DemoSpaces } from "./spaces";
+import type { StartTexts } from "./starts";
 import { DemoTables, NOT_HERE } from "./tables";
 import type { DemoAccount, DemoEvent, RecordedRun } from "./types";
 
@@ -182,6 +183,8 @@ export interface DemoOptions {
   recordedRequest?: (text: string) => string | undefined;
   /** A recorded text in the page's language; a text the demo does not know stays as it is. */
   shown?: (text: string) => string;
+  /** What the pages to begin with say (crates/pages/messages), in the page's language. English without it. */
+  starts?: () => StartTexts;
   /** The recorded requests have their cards when the page opens, the first two still at work. */
   cards?: boolean;
   /**
@@ -256,6 +259,9 @@ export class DemoApi {
       this.state,
       options.visited ?? "https://bragnan.example.test/page/demo",
       (source) => this.counted(source),
+      (path, input) =>
+        this.tables.answer("POST", new URL(`https://demo.example.test/api/v1/tables${path}`), input),
+      options.starts,
     );
     this.life = new DemoLife(this.state);
     this.spaces = new DemoSpaces(this.state);

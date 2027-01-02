@@ -148,6 +148,9 @@ test("a page is asked of Bragnan where one is made, and the request is read befo
 }) => {
   await open(page, "./pages/");
   await page.getByRole("button", { name: "New page" }).click();
+  const made = page.getByRole("dialog", { name: "New page" });
+  await expect(made.getByRole("textbox")).toHaveCount(0);
+  await made.getByRole("button", { name: /^Ask Bragnan/ }).click();
   const ask = page.getByRole("form", { name: "Ask Bragnan to make it" });
   await expect(ask.getByRole("button", { name: "Prepare the request" })).toBeDisabled();
   // An idea is a beginning: it is changed like what one writes.
@@ -160,6 +163,49 @@ test("a page is asked of Bragnan where one is made, and the request is read befo
   await expect(page).not.toHaveURL(/\/pages\//);
   await expect(page.getByText("Make me a page: My garden and the weather")).toBeVisible();
 });
+
+for (const [theme, width] of [
+  ["dark", 1280],
+  ["light", 1280],
+  ["light", 390],
+] as const)
+  test(`a new page is made one step at a time, ${theme}, ${width} px wide`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 860 });
+    await goesAs(page, [], theme);
+    await open(page, "./pages/");
+    await page.getByRole("button", { name: "New page" }).click();
+    const form = page.getByRole("dialog", { name: "New page" });
+    await shot(page, `steps-1-${theme}-${width}`);
+    await form.getByRole("button", { name: /^Ask Bragnan/ }).click();
+    await shot(page, `steps-ask-${theme}-${width}`);
+    await form.getByRole("button", { name: "Back" }).click();
+    await form.getByRole("button", { name: /^A budget/ }).click();
+    await expect(form.getByLabel("Name")).toHaveValue("A budget");
+    await form.getByLabel("Name").fill("Our budget");
+    await shot(page, `steps-2-${theme}-${width}`);
+
+    // What was written is still there after a look at the other steps.
+    await form.getByRole("button", { name: "Back" }).click();
+    await expect(form.getByRole("button", { name: /^A budget/ })).toHaveAttribute("aria-pressed", "true");
+    await form.getByRole("button", { name: /^A budget/ }).click();
+    await expect(form.getByLabel("Name")).toHaveValue("Our budget");
+
+    // The photo that is chosen is taken off by pressing it again.
+    await form.getByRole("button", { name: "Add a picture" }).click();
+    const photo = form.getByRole("radiogroup", { name: "Ready to use" }).getByRole("radio").first();
+    await photo.click({ force: true });
+    await expect(photo).toBeChecked();
+    await shot(page, `steps-3-${theme}-${width}`);
+    await photo.click({ force: true });
+    await expect(photo).not.toBeChecked();
+    await expect(form.getByRole("button", { name: "Take the picture off" })).toHaveCount(0);
+
+    await form.getByRole("button", { name: "Create the page" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Our budget" })).toBeVisible();
+    await expect(page.getByTestId("page-tile")).toHaveCount(5);
+    await expect(page.getByText("€1,008.80").first()).toBeVisible();
+    await shot(page, `made-budget-${theme}-${width}`);
+  });
 
 test("what one widget changes, the others follow at once", async ({ page }) => {
   await open(page, "./pages/");

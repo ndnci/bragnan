@@ -3,10 +3,10 @@ import { useState } from "react";
 import { Alert, Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
 import { Stack, useRouter } from "expo-router";
 import { useFormatter, useTranslations } from "use-intl";
-import { MOST_PAGES, pagesWith, STARTS, startTiles, type Start } from "@bragnan/client/pages";
+import { MOST_PAGES, pagesWith, startsFor, startTiles, type Start } from "@bragnan/client/pages";
 import { fold } from "@bragnan/client/table";
 import { useFirstPage } from "@/layout";
-import { isOwn, mayChange, useDeletePage, useLeavePage, usePages, type Page } from "@/pages";
+import { isOwn, mayChange, useDeletePage, useLeavePage, useMe, usePages, type Page } from "@/pages";
 import { MenuSheet } from "@/ui/AnswerMenu";
 import { useFailure } from "@/ui/failure";
 import { Badge, Button, Field, IconButton, Note, Notice } from "@/ui/kit";
@@ -30,6 +30,7 @@ export default function Pages() {
   const router = useRouter();
   const failure = useFailure();
   const pages = usePages();
+  const me = useMe();
   const remove = useDeletePage();
   const opening = useFirstPage();
   const leave = useLeavePage();
@@ -107,7 +108,8 @@ export default function Pages() {
           <Text accessibilityRole="header" style={[styles.name, { color: theme.text }]}>
             {t("starts.title")}
           </Text>
-          {STARTS.map((start) => (
+          <Note>{t("starts.about")}</Note>
+          {startsFor(me).map((start) => (
             <Pressable
               key={start}
               accessibilityRole="button"
@@ -115,7 +117,7 @@ export default function Pages() {
               onPress={() => setForm({ start })}
               style={[styles.card, { borderColor: theme.line, backgroundColor: theme.surface }]}
             >
-              <Miniature tiles={startTiles(start)} />
+              <Miniature tiles={startTiles(start, me)} />
               <View style={styles.words}>
                 <Text style={[styles.name, { color: theme.text }]}>{t(`starts.${start}.name`)}</Text>
                 <Note>{t(`starts.${start}.about`)}</Note>

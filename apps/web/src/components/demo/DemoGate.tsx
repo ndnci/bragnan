@@ -17,6 +17,7 @@ import {
   type DemoData,
   type DemoTexts,
   type Fiction,
+  type StartTexts,
 } from "@bragnan/demo";
 import { direction, isLocale, negotiateLocale, type Locale } from "@bragnan/i18n";
 import { withLimits } from "@bragnan/i18n/limits";
@@ -67,6 +68,12 @@ async function stepsOf(locale: Locale): Promise<Record<string, string>> {
   >;
 }
 
+/** What the pages to begin with say, in one language: the server's own catalogs too. */
+async function startsOf(locale: Locale): Promise<StartTexts> {
+  if (process.env.NEXT_PUBLIC_BRAGNAN_DEMO !== "1") throw new Error("not the demo");
+  return (await import(`../../../../../crates/pages/messages/${locale}.json`)).default as StartTexts;
+}
+
 type Loaded = { data: DemoData; account: AccountName };
 
 async function messagesOf(locale: Locale): Promise<AbstractIntlMessages> {
@@ -108,17 +115,19 @@ export function DemoGate({ children }: { children: React.ReactNode }) {
   const source = english as unknown as Said;
   const said = useRef(source);
   const shown = useRef((text: string) => text);
+  const starts = useRef<StartTexts>({});
   const queries = useQueryClient();
 
   const choose = useCallback(
     async (locale: Locale) => {
       window.sessionStorage.setItem(LOCALE, locale);
-      const [messages, told, recorded, steps, recordedSteps] = await Promise.all([
+      const [messages, told, recorded, steps, recordedSteps, begins] = await Promise.all([
         messagesOf(locale),
         fictionOf(locale),
         fictionOf("en"),
         stepsOf(locale),
         stepsOf("en"),
+        startsOf(locale),
         missingFormats(locale),
       ]);
       document.documentElement.lang = locale;
@@ -128,6 +137,7 @@ export function DemoGate({ children }: { children: React.ReactNode }) {
         { demo: source.demo, fiction: recorded, steps: recordedSteps },
         { demo: said.current.demo, fiction: told, steps },
       );
+      starts.current = begins;
       setIntl({ locale, messages });
       // What was read before is in the other language.
       void queries.invalidateQueries();
@@ -166,6 +176,7 @@ export function DemoGate({ children }: { children: React.ReactNode }) {
           },
           recordedRequest: (text) => inLanguage(text, said.current.demo, source.demo),
           shown: (text) => shown.current(text),
+          starts: () => starts.current,
           roles: {
             owner: CAPABILITIES,
             member: CAPABILITIES.filter((c) => !ADMINISTRATION.includes(c)),

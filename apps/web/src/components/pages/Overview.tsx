@@ -13,8 +13,9 @@ import {
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { MOST_PAGES, pagesWith, startTiles, STARTS, type Start } from "@bragnan/client/pages";
+import { MOST_PAGES, pagesWith, startsFor, startTiles, type Start } from "@bragnan/client/pages";
 import { fold } from "@bragnan/client/table";
+import { useMe } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { isOwn, mayChange, useDeletePage, useLeavePage, usePages, type Page } from "@/lib/pages";
 import { useFirstPage } from "@/lib/preferences";
@@ -127,16 +128,18 @@ export function Overview() {
 /** Nobody has a page yet: what each start gives, in a picture. */
 function Starts({ onStart }: { onStart: (start: Start) => void }) {
   const t = useTranslations("pages.starts");
+  const me = useMe().data;
   return (
     <section aria-labelledby="page-starts" className="flex flex-col gap-3">
       <h2 id="page-starts" className="m-0 text-base font-medium">
         {t("title")}
       </h2>
+      <p className="m-0 text-sm text-muted">{t("about")}</p>
       <ul className="page-cards">
-        {STARTS.map((start) => (
+        {startsFor(me).map((start) => (
           <li key={start} className="page-card">
             <UnstyledButton className="page-card-open" onClick={() => onStart(start)}>
-              <Miniature tiles={startTiles(start)} />
+              <Miniature tiles={startTiles(start, me)} />
               <span className="block px-4 pb-4 pt-3">
                 <span className="block text-[15px] font-medium">{t(`${start}.name`)}</span>
                 <span className="block text-[13px] text-muted">{t(`${start}.about`)}</span>

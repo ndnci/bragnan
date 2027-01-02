@@ -141,7 +141,9 @@ async fn a_page_opens_first_by_its_name_until_it_is_gone() {
                 name: Some(name.into()),
                 ..Default::default()
             };
-            let page = bragnan_pages::create(&mut tx, &asked).await.unwrap();
+            let page = bragnan_pages::create(&mut tx, &asked, &bragnan_pages::Here::assistant())
+                .await
+                .unwrap();
             tx.commit().await.unwrap();
             page.id
         }

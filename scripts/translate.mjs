@@ -28,6 +28,7 @@ const CATALOGS = {
   server: "crates/notify/messages",
   packs: "crates/agent/packs/messages",
   steps: "crates/agent/messages",
+  starts: "crates/pages/messages",
 };
 const WORDING = JSON.parse(readFileSync(join(ROOT, "packages/i18n/wording.json"), "utf8"));
 /** What the texts of a catalog are, when their keys and their English do not say it. */

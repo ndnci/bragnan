@@ -26,12 +26,26 @@ const sensor = (times: number, at: string) => ({
   battery: { level: 86, charging: false },
 });
 
+const SENSORS: Item = {
+  name: "Garden sensors",
+  kind: "rest",
+  base_url: "https://sensors.example",
+  key_hosts: ["sensors.example"],
+  auth: { as: "bearer" },
+};
+
 /** What its documentation says it can be asked. */
 const DOCUMENTED = [
   { name: "now", path: "/v1/sensors/garden", summary: "What the garden sensor measures now" },
   { name: "hours", path: "/v1/sensors/garden/hours", summary: "Each hour of today" },
   { name: "one", path: "/v1/sensors/{sensor}", summary: "Another sensor, by its name" },
 ].map((o) => ({ kind: "rest", method: "GET", detail: "", ...o }));
+
+/** What GitHub answered about Bragnan on 1 January 2027: the demo asks nobody. */
+const GITHUB: Record<string, Item> = {
+  "/repos/ndnci/bragnan": { stargazers_count: 21, open_issues_count: 4 },
+  "/repos/ndnci/bragnan/releases/latest": { tag_name: "v0.35.0", published_at: "2027-01-01T10:17:43Z" },
+};
 
 /** What is at a place of an answer: `/now/temperature`. */
 const inside = (answer: unknown, pointer: string): unknown =>
@@ -79,34 +93,32 @@ export class DemoValues {
     private readonly counted: (source: Item) => number | null,
   ) {}
 
-  /** The API of the demo, among those that are connected. */
-  connect(): string {
-    const setup = this.state.make("ApiSetup", {
-      kind: "rest",
-      base_url: "https://sensors.example",
-      key_hosts: ["sensors.example"],
-      auth: { as: "bearer" },
-      headers: {},
-      secret_headers: {},
-    });
+  /** An API among those that are connected, once: that of the demo, or the one a page begins with. */
+  connect(given: Item = SENSORS): string {
+    const { name, ...asked } = given;
+    const { body } = this.state.entries.get(`GET ${APIS}`) ?? {};
+    const all = Array.isArray(body) ? body.filter(isItem) : [];
+    const there = all.find((a) => isItem(a.setup) && a.setup.base_url === asked.base_url);
+    if (there) return text(there.id);
+    const setup = this.state.make("ApiSetup", { headers: {}, secret_headers: {}, ...asked });
+    const documented = given === SENSORS ? DOCUMENTED : [];
     const api = this.state.make("ApiConnection", {
-      name: "Garden sensors",
-      slug: "garden_sensors",
+      name,
+      slug: fold(text(name)).replace(/[^a-z0-9]+/g, "_"),
       enabled: true,
       allow_changes: false,
       key_missing: false,
-      operations: 3,
+      operations: documented.length,
       source: "written",
       status: "ok",
       setup,
       proposal: null,
       checked_at: this.state.now(),
     });
-    const { body } = this.state.entries.get(`GET ${APIS}`) ?? {};
-    this.state.put(APIS, [...(Array.isArray(body) ? (body as unknown[]) : []), api]);
+    this.state.put(APIS, [...all, api]);
     this.state.put(`${APIS}/${text(api.id)}/operations`, {
-      operations: DOCUMENTED,
-      total: DOCUMENTED.length,
+      operations: documented,
+      total: documented.length,
     });
     return text(api.id);
   }
@@ -114,9 +126,12 @@ export class DemoValues {
   /** Reads one in the API, as the server does when it is time. */
   read(value: Value): void {
     const at = this.state.now();
-    const found = inside(sensor(this.times++, at), text((value.source as Item | null)?.pointer));
+    const { path, pointer } = (value.source ?? {}) as Item;
+    const found = inside(GITHUB[text(path)] ?? sensor(this.times++, at), text(pointer));
     const there = found !== undefined && !isItem(found);
-    if (there) value.value = value.kind === "text" ? String(found) : found;
+    if (there)
+      value.value =
+        value.kind === "text" ? String(found) : value.kind === "date" ? String(found).slice(0, 10) : found;
     value.asked = { at: there ? at : (value.asked?.at ?? null), problem: there ? null : "nothing_there" };
   }
 

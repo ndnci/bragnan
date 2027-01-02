@@ -207,7 +207,10 @@ async fn a_saved_card_pays_a_checkout_only_through_pay() {
     assert!(matches!(e, ToolError::Invalid(_)), "{e:?}");
     let read = call(browser::READ, "read", json!({})).await.unwrap().content;
     assert!(read.contains("Card number"), "{read}");
-    assert!(!read.contains("4111") && !read.contains("01/30"), "{read}");
+    // The address of the page is in it, and its port can hold the first digits of the card, such as 41111.
+    for hidden in ["411111", "4111 1", "01/30"] {
+        assert!(!read.contains(hidden), "{read}");
+    }
     assert!(read.contains("[hidden]"), "{read}");
     assert!(call(browser::SCREENSHOT, "shot", json!({})).await.is_err());
     // Only `pay` may click now.

@@ -5,6 +5,7 @@
 //! It can be shown to others: to people and spaces of the instance (`sharing`), and on the web (`public`, ADR-0270).
 //! Everything runs in the caller's scope; the agent uses the same functions through its tools.
 
+mod begin;
 mod chart;
 pub mod history;
 pub mod items;
@@ -24,6 +25,7 @@ use time::OffsetDateTime;
 use utoipa::ToSchema;
 use uuid::Uuid;
 
+pub use begin::Here;
 pub use kinds::{COLUMNS, Kind, Start, kind, kinds, rates, start, starts, table_part};
 
 pub const FEATURE: &str = "pages";
@@ -268,7 +270,7 @@ fn icon(said: Option<&str>) -> Result<Said, Error> {
     }
 }
 
-pub async fn create(tx: &mut Tx, req: &PageRequest) -> Result<Page, Error> {
+pub async fn create(tx: &mut Tx, req: &PageRequest, here: &Here<'_>) -> Result<Page, Error> {
     let name = words("name", req.name.as_deref().unwrap_or_default(), MAX_NAME)?;
     if name.is_empty() {
         return Err(Error::field("name", "required"));
@@ -295,18 +297,8 @@ pub async fn create(tx: &mut Tx, req: &PageRequest) -> Result<Page, Error> {
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)?;
-    for tile in begins.into_iter().flat_map(|s| &s.tiles) {
-        let [x, y, w, h] = tile.at;
-        put(
-            tx,
-            id,
-            &tile.kind,
-            None,
-            None,
-            &Value::Object(Default::default()),
-            (x, y, w, h),
-        )
-        .await?;
+    if let Some(start) = begins {
+        begin::fill(tx, id, start, here).await?;
     }
     get(tx, id).await
 }
