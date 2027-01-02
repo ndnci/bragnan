@@ -13,7 +13,14 @@ const demoFile = join(messages, "shared", "mobile-demo.json");
 type Texts = Record<string, unknown>;
 
 interface Web {
-  common: { copy: string; cancel: string; save: string; saved: string; currencies: { common: string } };
+  common: {
+    copy: string;
+    cancel: string;
+    save: string;
+    saved: string;
+    done: string;
+    currencies: { common: string };
+  };
   apps: { public: Texts };
   tools: { names: Record<string, string>; groups: Record<string, string> };
   run: Texts & {
