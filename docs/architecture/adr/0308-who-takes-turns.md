@@ -1,6 +1,6 @@
 # ADR-0308: Who takes turns: names, accounts and groups
 
-Status: Accepted · Date: 2027-01-02 · Amends [ADR-0304](0304-habits-turns-and-pictures-of-this-day.md), completes [ADR-0270](0270-pages-shown-to-others.md), [ADR-0068](0068-notifications-by-subject.md)
+Status: Accepted · Date: 2027-01-02 · Amends [ADR-0304](0304-habits-turns-and-pictures-of-this-day.md), completes [ADR-0270](0270-pages-shown-to-others.md), [ADR-0068](0068-subjects-reminders-and-alerts.md)
 
 ## Context
 ADR-0304 made the people of an order names, and nothing else: a child or a neighbour takes a turn too. That leaves two things out. Somebody who has an account here is never told that their turn came, which is most of the use of such a list. And a list of names written once is wrong as soon as
