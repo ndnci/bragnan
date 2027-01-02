@@ -1996,6 +1996,7 @@
       "too_short": "Bu çok kısa.",
       "destroys": "Hizmet, bu eylemin bir şeyi yok ettiğini söylüyor: bunu kendi başına izin verin, her şeyle birlikte değil.",
       "invalid": "Bu değer geçerli değil.",
+      "no_feed": "Bu site, Bragnan'ın okuyabileceği bir akış yayımlamıyor. Sitede “RSS” arayın ve o adresi verin.",
       "unsupported": "Bu seçenek desteklenmiyor.",
       "contains_email": "Parolanıza e-posta adresinizi eklemeyin.",
       "too_repetitive": "Bu parola çok tekrarlı.",
@@ -15476,6 +15477,12 @@
         "value_on": "Açık: hava durumu bir sayfaya konabilir",
         "value_off": "Kapalı: Open-Meteo'dan hiçbir şey istenmez"
       },
+      "feature_news": {
+        "name": "Haberler",
+        "about": "Bir sayfa, insanların seçtiği sitelerin neler yayımladığını gösterebilir. Bu sunucu onların RSS veya Atom beslemelerini okur: siteler kimin okuduğunu asla öğrenmez.",
+        "value_on": "Açık: haberler bir sayfaya konabilir",
+        "value_off": "Kapalı: hiçbir siteden haber istenmez"
+      },
       "feature_currency_rates": {
         "name": "Döviz kurları",
         "about": "Bir sayfa, bir tutarı diğer para birimlerinde gösterebilir. Bu sunucu, her iş günü yayımlanan ve kullanımı ücretsiz olan Avrupa Merkez Bankası referans kurlarını okur: ne tutarlar ne de para birimleri sunucudan çıkar.",
@@ -17960,6 +17967,7 @@
       "buttonNew": "Bu widget'a bir düğme ekler: basıldığında bir sayfa açar, verileri değiştirir, Bragnan'a sorar veya bir otomasyon çalıştırır.",
       "stepNew": "Ne olduğunu yazmak için günü, saati ve notuyla birlikte bir satır ekler.",
       "siteShow": "Site, biri bu sayfayı her açtığında okunur ve o kişinin adresini alır. Bileşeni istediğiniz zaman kaldırabilirsiniz.",
+      "newsRead": "Bu sunucu, sayfa açıkken bu adresleri zaman zaman okur. Kimin baktığını asla öğrenmezler.",
       "htmlAlone": "Kod şu anki haliyle kalır: başka bir yerden hiçbir şey yüklemez. Ayarları bunu sonradan değiştirebilir.",
       "htmlOutside": "Kod, başka sitelerden güvenli bir bağlantı üzerinden resim, betik ve sayı yükleyebilir. Yine de hesabınızı okuyamaz.",
       "keepChange": "Sayfayı Bragnan'ın yaptığı haliyle bırakır ve bu mesajı gizler. Geçmiş yine de bunu geri alabilir.",
@@ -18304,6 +18312,14 @@
         "name": "Otomasyonlar",
         "about": "Açık olanlar ve her birinin bir sonraki çalışma zamanı."
       },
+      "brief": {
+        "name": "Sabah özeti",
+        "about": "Bragnan'ın bu sabah size söyledikleri ve bir sonrakinin ne zaman geleceği."
+      },
+      "space": {
+        "name": "Bir alanın sohbeti",
+        "about": "Ailenizin veya ekibinizin Bragnan'a birlikte söyledikleri. Sayfadan ayrılmadan yanıtlarsınız."
+      },
       "clock": {
         "name": "Saat",
         "about": "Saat ve tarih, burada veya başka bir şehirde."
@@ -18392,6 +18408,10 @@
         "name": "HTML",
         "about": "Kendi kodunuz ya da bir sitenin yapıştırmanız için verdiği kod: bir sayaç, bir rozet, küçük bir araç. Hesabınızdan ayrı çalışır."
       },
+      "news": {
+        "name": "Haberler",
+        "about": "Seçtiğiniz sitelerin son makaleleri, hepsi tek bir listede."
+      },
       "spending": {
         "name": "Harcama",
         "about": "Modellerin bu ay ne kadar tuttuğu ve limitlerinize ne kadar yakın olduğunuz."
@@ -18441,6 +18461,7 @@
       "bank": "Bankanız",
       "booksDue": "Kitaplarınızın son günü Cuma",
       "breathe": "Yavaşça nefes alın",
+      "brief": "**Bugün iki şey**\n\n- Ekip toplantısı saat 14.00'te: geçen ayın rakamları dosyalarınızda.\n- Fatura bu akşam ödenmeli.\n\nHava 19 °C ve güneşli olacak: bitkileri sulamak için güzel bir gün.",
       "budget": "Bütçe",
       "call": "Tesisatçıyı arayın",
       "cinema": "Sinema",
@@ -18466,6 +18487,10 @@
       "market": "Pazar",
       "meeting": "Ekip toplantısı",
       "morning": "Sabahın özeti",
+      "newsHall": "Eski pazar salonu ilkbaharda yeniden açılıyor",
+      "newsPaths": "Nehir boyunca on iki kilometre yeni bisiklet yolu",
+      "newsSite": "Kasabanın gazetesi",
+      "newsSundays": "Kütüphane artık pazar günleri de açık",
       "oldTown": "Eski şehirde yürüyüş",
       "oneMore": "Bir misafir daha",
       "outside": "Bahçede",
@@ -18618,7 +18643,10 @@
       "app": "Bu uygulama şimdilik bir bilgisayarda açılır.",
       "ask": "Ana ekrandaki mesaj kutusuna tek basış.",
       "play": "“{name}” oynat",
-      "pause": "“{name}” duraklat"
+      "pause": "“{name}” duraklat",
+      "talk": "Bu sohbeti aç",
+      "write": "Bu alana yaz",
+      "brief": "Bragnan'dan sabah özeti isteyin veya webde, Benim Bragnan'ım bölümünde ayarlayın."
     },
     "files": {
       "none": "Henüz dosya yok."
@@ -19253,6 +19281,34 @@
       "none": "Önceki yıllarda bu güne ait bir resim yok. Resimleriniz çekildikleri tarihe göre burada tekrar görünür.",
       "around": "Tam o gün hiçbir şey yok: bunlar o günün çevresindeki günlere ait.",
       "ago": "{years, plural, one {# yıl önce} other {# yıl önce}}"
+    },
+    "news": {
+      "feeds": "Siteler",
+      "feedsAbout": "Bir sitenin adresi yeterlidir: Bragnan onun haberlerini (RSS veya Atom akışını) bulur. Bu sunucu onları okur, böylece site bu sayfaya kimin baktığını bilmez.",
+      "looking": "Haberleri aranıyor…",
+      "found": "Bulundu: {name}",
+      "none": "Bu siteler henüz hiçbir şey yayımlamadı.",
+      "off": "Bir yönetici sayfalardaki haberleri kapattı.",
+      "waits": "{count, plural, one {Bragnan bu siteyi buraya koydu. Adresine bakın: siz kabul edene kadar hiçbir şey okunmaz.} other {Bragnan bu siteleri buraya koydu. Adreslerine bakın: siz kabul edene kadar hiçbir şey okunmaz.}}",
+      "waitsOther": "{count, plural, one {Bragnan bu siteyi buraya koydu. Bu sayfayı değiştirebilecek biri kabul edene kadar hiçbir şey okunmaz.} other {Bragnan bu siteleri buraya koydu. Bu sayfayı değiştirebilecek biri kabul edene kadar hiçbir şey okunmaz.}}",
+      "read": "{count, plural, one {Bu siteyi oku} other {Bu siteleri oku}}",
+      "silent": "Şu anda yanıt vermiyor. Birkaç dakika içinde tekrar sorulacak."
+    },
+    "brief": {
+      "none": "Bragnan her sabah takviminize, görevlerinize ve e-postanıza bakabilir ve bugün önemli olanları burada size söyleyebilir.",
+      "set": "Sabah özetimi ayarla"
+    },
+    "space": {
+      "which": "Alan",
+      "whichAbout": "Bu alanda olmayan biri, bu sayfayı onunla paylaşsanız bile ondan hiçbir şey görmez.",
+      "choose": "Bir alan seçin",
+      "shown": "Gösterilenler",
+      "all": "Tüm sohbetleri",
+      "allAbout": "En son olanlar önce, ve yeni bir sohbet başlatmak için bir kutu",
+      "empty": "Burada henüz hiçbir şey söylenmedi. Aşağıya yazın: bu alandaki herkes mesajınızı ve yanıtı okur.",
+      "emptyRead": "Burada henüz hiçbir şey söylenmedi.",
+      "notIn": "Bu alanda değilsiniz, bu yüzden sohbetleri size gösterilmiyor.",
+      "off": "Alanların sohbetleri bu örnekte kullanılamıyor."
     },
     "history": {
       "intro": "Bu sayfadaki her değişiklik, sizin ya da Bragnan tarafından yapıldı. Resim, sayfayı hemen öncesindeki haliyle gösterir.",

@@ -192,7 +192,21 @@
     "moonTonight": "De maan vanavond",
     "sensorNow": "Wat de tuinsensor nu meet",
     "sensorHours": "Elk uur van vandaag",
-    "sensorOther": "Een andere sensor, bij naam"
+    "sensorOther": "Een andere sensor, bij naam",
+    "eachMorning": "Elke ochtend",
+    "morningBrief": "**Vandaag: de dakdekker komt om 14.00 uur.**\n\n- De zolder moet nog worden opgeruimd, onder het oude dakraam.\n- Het feest staat in de agenda, en niemand heeft de stoelen nog besteld.\n- Nora schreef over de dakgoten: een antwoord voor de middag zou helpen.\n\nHet blijft droog tot de avond.",
+    "paperName": "De Riverside Post",
+    "gardenName": "Notities van een tuinier",
+    "newsHall": "De oude markthal gaat in het voorjaar weer open",
+    "newsHallAbout": "Twintig kramen, een keuken voor iedereen en een dak van glas: de werkzaamheden eindigen in maart.",
+    "newsPaths": "Twaalf kilometer nieuwe fietspaden langs de rivier",
+    "newsPathsAbout": "Het eerste deel, van het station tot de molen, gaat deze maand open.",
+    "newsSundays": "De bibliotheek is nu ook op zondag open",
+    "newsSundaysAbout": "Van 10 tot 4, met om 11 uur een verhaal voor kinderen.",
+    "newsSow": "Wat te zaaien voor de laatste nachtvorst",
+    "newsSowAbout": "Tuinbonen, erwten en spinazie hebben geen moeite met de kou.",
+    "newsRoses": "Rozen: wanneer snoeien, en hoe kort",
+    "newsElse": "Wat deze site publiceert, zou hier staan: de demo leest geen site."
   },
   "life": {
     "gardenVisit": "Tuinplan met Leo",

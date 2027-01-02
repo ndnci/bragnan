@@ -305,3 +305,68 @@ async fn who_only_sees_a_page_passes_no_turn() {
         .unwrap_err();
     assert_eq!(refused.fields[0].field, "turn");
 }
+
+#[tokio::test]
+async fn a_conversation_on_a_page_is_one_of_its_space() {
+    let l = lab(true).await;
+    let of = |who: Scope| {
+        sqlx::query_scalar::<_, Uuid>("SELECT workspace_id FROM memberships WHERE user_id = $1")
+            .bind(who.user_id)
+    };
+    let space = of(l.ada).fetch_one(l.db.system()).await.unwrap();
+    let thread = Uuid::now_v7();
+    sqlx::query(
+        "INSERT INTO space_threads (id, tenant_id, workspace_id, title) VALUES ($1, $2, $3, 'The roof')",
+    )
+    .bind(thread)
+    .bind(l.ada.tenant_id)
+    .bind(space)
+    .execute(l.db.system())
+    .await
+    .unwrap();
+    let asked = async |who: Scope, page: Uuid, config: Value| {
+        let mut tx = l.db.scoped(who).await.unwrap();
+        let req = TileRequest {
+            kind: Some("space".into()),
+            config: Some(config),
+            ..TileRequest::default()
+        };
+        let made = add(&mut tx, page, &req).await;
+        made.map(|(page, id)| page.tiles.into_iter().find(|t| t.id == id).unwrap().config)
+            .map_err(|e| {
+                e.fields
+                    .first()
+                    .map_or_else(String::new, |f| format!("{}: {}", f.field, f.code))
+            })
+    };
+    for config in [
+        json!({ "space_id": space }),
+        json!({ "space_id": space, "thread_id": thread }),
+    ] {
+        assert_eq!(asked(l.ada, l.page, config.clone()).await.unwrap(), config);
+    }
+    for (wrong, said) in [
+        (json!({}), "space_id: required"),
+        (json!({ "space_id": Uuid::now_v7() }), "space_id: invalid"),
+        (
+            json!({ "space_id": space, "thread_id": Uuid::now_v7() }),
+            "thread_id: invalid",
+        ),
+    ] {
+        assert_eq!(asked(l.ada, l.page, wrong).await.unwrap_err(), said);
+    }
+    // Eve has a page of their own, and is not in the space.
+    let mut tx = l.db.scoped(l.eve).await.unwrap();
+    let req = PageRequest {
+        name: Some("Mine".into()),
+        ..PageRequest::default()
+    };
+    let theirs = create(&mut tx, &req, &Here::assistant()).await.unwrap().id;
+    tx.commit().await.unwrap();
+    assert_eq!(
+        asked(l.eve, theirs, json!({ "space_id": space }))
+            .await
+            .unwrap_err(),
+        "space_id: invalid"
+    );
+}

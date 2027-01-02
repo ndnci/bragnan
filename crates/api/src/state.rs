@@ -83,6 +83,8 @@ pub struct AppState {
     pub hosting: Arc<crate::hosting::Reader>,
     /// The weather of the places people put on their pages, as last read.
     pub weather: Arc<crate::weather::Reader>,
+    /// What the sites people follow publish, as last read.
+    pub news: Arc<bragnan_agent::news::Reader>,
     /// What currencies are worth, as last read.
     pub rates: Arc<crate::rates::Reader>,
     /// The addresses people look for, to put them on the map of a page.
@@ -144,6 +146,7 @@ impl AppState {
             usage: Arc::default(),
             hosting: Arc::default(),
             weather: Arc::default(),
+            news: Arc::default(),
             rates: Arc::default(),
             places: Arc::new(bragnan_agent::tools::places::PlaceFinder::new(
                 &cfg.research_sources,

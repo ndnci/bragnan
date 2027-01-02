@@ -12,6 +12,7 @@ import { cityOf } from "@bragnan/client/timeZone";
 import { placeOf } from "@bragnan/client/values";
 import { unwrap } from "@bragnan/sdk";
 import type { Page, PageTile } from "@/pages";
+import { useShared } from "@/spaces";
 import { useApi, useApp } from "@/state";
 import { Icon, type IconName } from "../icons";
 import { mix, useTheme } from "../theme";
@@ -41,6 +42,8 @@ export const TILE_ICONS: Record<TileKind, IconName> = {
   tasks: "tasks",
   inbox: "bell",
   automations: "repeat",
+  brief: "sunrise",
+  space: "chat",
   clock: "clock",
   ask: "ask",
   requests: "history",
@@ -61,6 +64,7 @@ export const TILE_ICONS: Record<TileKind, IconName> = {
   image: "picture",
   media: "play",
   scene: "cube",
+  news: "rss",
   site: "web",
   html: "code",
   spending: "budget",
@@ -148,6 +152,7 @@ export function useTileName() {
   const locale = useLocale();
   const tables = useTables().data;
   const apps = useInstalled().data?.apps;
+  const spaces = useShared()?.spaces;
   const fill = useFill();
   const { values } = usePageData();
   return (tile: Pick<PageTile, "kind" | "title" | "config">): string => {
@@ -161,6 +166,8 @@ export function useTileName() {
     // The words of a QR code are under it.
     const words = tile.kind === "qr" ? "" : firstWords(fill.plain(config.text ?? ""), 40);
     if (words) return words;
+    const space = spaces?.find((w) => w.id === config.space_id);
+    if (space) return space.name;
     if (tile.kind === "site" && config.url) return siteOf(config.url);
     // One value alone is called by its own name.
     if (config.values?.length === 1) {

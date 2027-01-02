@@ -192,7 +192,21 @@
     "moonTonight": "Månen i aften",
     "sensorNow": "Hvad havesensoren måler nu",
     "sensorHours": "Hver time i dag",
-    "sensorOther": "En anden sensor, efter navn"
+    "sensorOther": "En anden sensor, efter navn",
+    "eachMorning": "Hver morgen",
+    "morningBrief": "**I dag: tagdækkeren kommer kl. 14.**\n\n- Loftet skal stadig ryddes under det gamle ovenlysvindue.\n- Festen står i kalenderen, og ingen har bestilt stolene endnu.\n- Nora skrev om tagrenderne: et svar inden middag ville hjælpe.\n\nDet holder tørt indtil aftenen.",
+    "paperName": "The Riverside Post",
+    "gardenName": "Noter fra en gartner",
+    "newsHall": "Den gamle markedshal åbner igen til foråret",
+    "newsHallAbout": "Tyve boder, et køkken for alle og et tag af glas: arbejdet slutter i marts.",
+    "newsPaths": "Tolv kilometer nye cykelstier langs floden",
+    "newsPathsAbout": "Den første del, fra stationen til møllen, åbner i denne måned.",
+    "newsSundays": "Biblioteket åbner nu om søndagen",
+    "newsSundaysAbout": "Fra 10 til 16, med en historie for børn kl. 11.",
+    "newsSow": "Hvad man skal så før de sidste nattefrost",
+    "newsSowAbout": "Hestebønner, ærter og spinat har ikke noget imod kulden.",
+    "newsRoses": "Rosenbuske: hvornår skal de beskæres, og hvor kort",
+    "newsElse": "Det, som dette websted udgiver, ville stå her: demoen læser intet websted."
   },
   "life": {
     "gardenVisit": "Haveplan med Leo",

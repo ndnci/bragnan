@@ -192,7 +192,21 @@
     "moonTonight": "Der Mond heute Nacht",
     "sensorNow": "Was der Gartensensor jetzt misst",
     "sensorHours": "Jede Stunde von heute",
-    "sensorOther": "Ein anderer Sensor, nach seinem Namen"
+    "sensorOther": "Ein anderer Sensor, nach seinem Namen",
+    "eachMorning": "Jeden Morgen",
+    "morningBrief": "**Heute: Der Dachdecker kommt um 14 Uhr.**\n\n- Der Dachboden unter dem alten Dachfenster muss noch geräumt werden.\n- Die Feier steht im Kalender, und niemand hat bisher die Stühle bestellt.\n- Nora hat wegen der Dachrinnen geschrieben: Eine Antwort vor Mittag wäre hilfreich.\n\nBis zum Abend bleibt es trocken.",
+    "paperName": "Die Flusspost",
+    "gardenName": "Notizen eines Gärtners",
+    "newsHall": "Die alte Markthalle öffnet im Frühling wieder",
+    "newsHallAbout": "Zwanzig Stände, eine Küche für alle und ein Dach aus Glas: Die Arbeiten enden im März.",
+    "newsPaths": "Zwölf Kilometer neue Radwege entlang des Flusses",
+    "newsPathsAbout": "Der erste Abschnitt, vom Bahnhof bis zur Mühle, wird diesen Monat eröffnet.",
+    "newsSundays": "Die Bibliothek öffnet jetzt auch sonntags",
+    "newsSundaysAbout": "Von 10 bis 16 Uhr, mit einer Geschichte für Kinder um 11 Uhr.",
+    "newsSow": "Was man vor den letzten Frösten säen sollte",
+    "newsSowAbout": "Dicke Bohnen, Erbsen und Spinat stört die Kälte nicht.",
+    "newsRoses": "Rosen: Wann man sie schneidet und wie kurz",
+    "newsElse": "Was diese Seite veröffentlicht, stünde hier: Die Demo liest keine Seite."
   },
   "life": {
     "gardenVisit": "Gartenplan mit Leo",

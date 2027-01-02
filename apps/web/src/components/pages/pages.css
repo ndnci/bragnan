@@ -591,6 +591,24 @@
 .page-tiles:not([data-wide]) .page-ask[data-asked] {
   height: min(480px, 72dvh);
 }
+/* The conversations of a space: what was said scrolls, the box under it stays. */
+.page-talk {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+.page-talk-said {
+  min-height: 0;
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.page-tiles:not([data-wide]) .page-talk {
+  max-height: min(480px, 72dvh);
+}
 .page-ask .thread-frame {
   width: 100%;
   margin-top: 0;

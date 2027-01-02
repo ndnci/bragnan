@@ -14,6 +14,7 @@ import {
   type FileQuery,
 } from "@/lib/api";
 import { pageKeys } from "@/lib/pages";
+import { threadKeys } from "@/lib/spaces";
 import { tableKeys } from "@/lib/tables";
 import { valueKeys } from "@/lib/values";
 
@@ -31,6 +32,7 @@ const ANSWERS: readonly [QueryKey, (s: Samples, rest: QueryKey) => unknown][] = 
   [inboxKeys.count, (s) => s.inbox],
   [inboxKeys.subjects, (s) => s.subjects],
   [inboxKeys.reminders, (s) => s.reminders],
+  [[...automationKeys.all, "brief"], (s) => s.brief],
   [automationKeys.all, (s) => s.automations],
   [["runs", "recent"], (s) => s.requests],
   [["mail", "accounts", "unread"], (s) => s.mail],
@@ -43,7 +45,9 @@ const ANSWERS: readonly [QueryKey, (s: Samples, rest: QueryKey) => unknown][] = 
   [bankKeys.overview, (s) => s.bank],
   [["server", "use"], (s) => s.server],
   [["health"], (s) => s.checks],
+  [threadKeys.list(SAMPLE), (s) => s.threads],
   [["currency-rates"], (s) => s.rates],
+  [["news"], (s) => s.news],
   [["weather"], (s) => s.weather],
   [["files", "folders"], (s) => s.folders],
   [[...fileKeys.all, "one"], (s, [id]) => s.files.find((f) => f.id === id)],

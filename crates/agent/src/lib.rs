@@ -84,6 +84,7 @@ pub mod missing;
 pub mod model_choice;
 pub mod model_ends;
 pub mod moving;
+pub mod news;
 pub mod own_checks;
 pub mod packs;
 pub mod page_values;

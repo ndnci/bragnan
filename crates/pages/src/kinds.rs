@@ -21,6 +21,10 @@ const MAX_CODE: usize = 60_000;
 const MAX_LINKS: usize = 24;
 /// The address of a site, in bytes.
 const MAX_ADDRESS: usize = 2000;
+/// Sites whose news one widget gathers (`packages/client/src/news.ts`).
+const MAX_FEEDS: usize = 12;
+/// The longest address of one.
+const MAX_FEED: usize = 500;
 const MAX_MINUTES: i64 = 1440;
 /// Data that one widget names, and conditions of a table that follow some (ADR-0285).
 const MAX_NAMES: usize = 40;
@@ -44,6 +48,8 @@ const FILE: &str = "SELECT EXISTS (SELECT 1 FROM files WHERE id = $1 AND deleted
 const SCENE: &str = "SELECT EXISTS (SELECT 1 FROM files WHERE id = $1 AND deleted_at IS NULL
                                     AND (mime LIKE 'model/%' OR lower(name) LIKE '%.scene.json'))";
 const TABLE: &str = "SELECT EXISTS (SELECT 1 FROM data_tables WHERE id = $1)";
+/// A shared space of the caller, and one of its conversations.
+const SPACE: &str = "SELECT EXISTS (SELECT 1 FROM workspaces WHERE id = $1 AND kind <> 'personal')";
 const FOLDER: &str = "SELECT EXISTS (SELECT 1 FROM folders WHERE id = $1 AND deleted_at IS NULL)";
 
 #[derive(Debug, Deserialize)]
@@ -445,6 +451,32 @@ pub(crate) async fn checked(tx: &mut Tx, kind: &str, config: &Value) -> Result<V
                 kept.insert("way".into(), json!(way));
             }
         }
+        // What sites publish, read by the server. `outside`, as for a site: a person agreed to these addresses.
+        "news" => {
+            let feeds = feeds(given)?;
+            kept.insert("feeds".into(), json!(feeds));
+            if given.get("outside") == Some(&Value::Bool(true)) {
+                kept.insert("outside".into(), json!(true));
+            }
+        }
+        // The last conversations of a shared space, or one of them: whoever is not in the space sees none (ADR-0305).
+        "space" => {
+            let space = id("space_id")?.ok_or_else(|| Error::field("space_id", "required"))?;
+            there(tx, SPACE, space, "space_id").await?;
+            kept.insert("space_id".into(), json!(space));
+            if let Some(thread) = id("thread_id")? {
+                let of: Option<Uuid> =
+                    sqlx::query_scalar("SELECT workspace_id FROM space_threads WHERE id = $1")
+                        .bind(thread)
+                        .fetch_optional(&mut **tx)
+                        .await
+                        .map_err(db_err)?;
+                if of != Some(space) {
+                    return Err(Error::field("thread_id", "invalid"));
+                }
+                kept.insert("thread_id".into(), json!(thread));
+            }
+        }
         "checklist" => {
             kept.insert("items".into(), json!(items::checked(given, items::MAX_ITEMS)?));
         }
@@ -774,6 +806,43 @@ fn site(said: &str) -> Option<url::Url> {
             && u.username().is_empty()
             && u.password().is_none()
     })
+}
+
+/// The address of a site whose news are read, with what people leave out when they type it. Only `https`: what anyone on the way can
+/// change is not read.
+pub fn feed_address(typed: &str) -> Option<url::Url> {
+    let typed = typed.trim();
+    let bare = typed
+        .strip_prefix("feed:")
+        .map_or(typed, |t| t.trim_start_matches("//"));
+    let whole = match bare.split_once("://") {
+        Some((scheme, rest)) if scheme.eq_ignore_ascii_case("http") => format!("https://{rest}"),
+        Some(_) => bare.to_owned(),
+        None => format!("https://{bare}"),
+    };
+    site(&whole).filter(|u| {
+        u.scheme() == "https" && u.as_str().len() <= MAX_FEED && u.host_str().is_some_and(|h| h.contains('.'))
+    })
+}
+
+/// The addresses whose news are gathered, each once.
+fn feeds(given: &Map<String, Value>) -> Result<Vec<String>, Error> {
+    let mut all: Vec<String> = Vec::new();
+    for one in given.get("feeds").and_then(Value::as_array).into_iter().flatten() {
+        let said = one.as_str().map_or("", str::trim);
+        if said.is_empty() {
+            continue;
+        }
+        let url = feed_address(said).ok_or_else(|| Error::field("feeds", "invalid"))?;
+        if !all.iter().any(|a| a == url.as_str()) {
+            all.push(url.into());
+        }
+    }
+    match all.len() {
+        0 => Err(Error::field("feeds", "required")),
+        n if n > MAX_FEEDS => Err(Error::field("feeds", "too_many")),
+        _ => Ok(all),
+    }
 }
 
 /// A shortcut to a site.

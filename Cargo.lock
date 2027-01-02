@@ -619,6 +619,7 @@ dependencies = [
  "bragnan-ways-out",
  "bytes",
  "csv",
+ "encoding_rs",
  "flate2",
  "futures-util",
  "getrandom 0.4.4",

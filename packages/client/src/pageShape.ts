@@ -33,6 +33,7 @@ const SHAPES: Record<string, Waiting> = {
   album: "grid",
   memories: "grid",
   turns: "text",
+  brief: "text",
   table: "table",
   form: "ask",
   answer: "text",

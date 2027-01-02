@@ -192,7 +192,21 @@
     "moonTonight": "Månen i kveld",
     "sensorNow": "Hva hagesensoren måler nå",
     "sensorHours": "Hver time i dag",
-    "sensorOther": "En annen sensor, etter navnet"
+    "sensorOther": "En annen sensor, etter navnet",
+    "eachMorning": "Hver morgen",
+    "morningBrief": "**I dag: taktekkeren kommer klokken 14.**\n\n- Loftet må fortsatt ryddes, under det gamle takvinduet.\n- Festen står i kalenderen, og ingen har bestilt stolene ennå.\n- Nora skrev om takrennene: et svar før middag ville hjelpe.\n\nDet holder seg tørt til kvelden.",
+    "paperName": "Elveposten",
+    "gardenName": "En gartners notater",
+    "newsHall": "Den gamle markedshallen åpner igjen til våren",
+    "newsHallAbout": "Tjue boder, et kjøkken for alle og et tak av glass: arbeidet er ferdig i mars.",
+    "newsPaths": "Tolv kilometer med nye sykkelveier langs elva",
+    "newsPathsAbout": "Den første delen, fra stasjonen til mølla, åpner denne måneden.",
+    "newsSundays": "Biblioteket åpner nå på søndager",
+    "newsSundaysAbout": "Fra 10 til 16, med en historie for barn klokken 11.",
+    "newsSow": "Hva du bør så før de siste frostnettene",
+    "newsSowAbout": "Bønner, erter og spinat tåler kulden godt.",
+    "newsRoses": "Rosenbusker: når de skal beskjæres, og hvor kort",
+    "newsElse": "Det denne siden publiserer, ville stått her: demoen leser ingen side."
   },
   "life": {
     "gardenVisit": "Hageplan med Leo",

@@ -1996,6 +1996,7 @@
       "too_short": "Dit is te kort.",
       "destroys": "De service zegt dat deze actie iets vernietigt: sta het op zichzelf toe, niet met al het andere.",
       "invalid": "Deze waarde is niet geldig.",
+      "no_feed": "Deze site publiceert geen feed die Bragnan kan lezen. Zoek naar “RSS” op de site en geef dat adres op.",
       "unsupported": "Deze optie wordt niet ondersteund.",
       "contains_email": "Gebruik je e-mailadres niet in je wachtwoord.",
       "too_repetitive": "Dit wachtwoord is te repetitief.",
@@ -15476,6 +15477,12 @@
         "value_on": "Aan: het weer kan op een pagina worden gezet",
         "value_off": "Uit: er wordt niets aan Open-Meteo gevraagd"
       },
+      "feature_news": {
+        "name": "Nieuws",
+        "about": "Een pagina kan tonen wat de sites die mensen kiezen publiceren. Deze server leest hun RSS- of Atom-feeds: de sites komen nooit te weten wie ze leest.",
+        "value_on": "Aan: nieuws kan op een pagina worden gezet",
+        "value_off": "Uit: er wordt geen enkele site om nieuws gevraagd"
+      },
       "feature_currency_rates": {
         "name": "Valutakoersen",
         "about": "Een pagina kan een bedrag in andere valuta's tonen. Deze server leest de referentiekoersen van de Europese Centrale Bank, die elke werkdag worden gepubliceerd en gratis te gebruiken zijn: noch de bedragen noch de valuta's verlaten de server.",
@@ -17960,6 +17967,7 @@
       "buttonNew": "Voegt een knop toe aan deze widget: wanneer deze wordt ingedrukt, opent hij een pagina, wijzigt gegevens, vraagt Bragnan om hulp of voert een automatisering uit.",
       "stepNew": "Voegt een regel toe om te schrijven wat er gebeurt, met de dag, het tijdstip en een notitie.",
       "siteShow": "De site wordt gelezen telkens als iemand deze pagina opent, en ontvangt hun adres. Je kunt de widget op elk moment verwijderen.",
+      "newsRead": "Deze server leest deze adressen af en toe terwijl de pagina open is. Ze komen nooit te weten wie ernaar kijkt.",
       "htmlAlone": "De code blijft zoals hij nu is: hij laadt niets van elders. De instellingen ervan kunnen dit later veranderen.",
       "htmlOutside": "De code kan afbeeldingen, scripts en figuren van andere sites laden, via een beveiligde verbinding. Hij kan je account nog steeds niet lezen.",
       "keepChange": "Laat de pagina zoals Bragnan die heeft gemaakt en verbergt dit bericht. De geschiedenis kan het nog steeds terugdraaien.",
@@ -18304,6 +18312,14 @@
         "name": "Automatiseringen",
         "about": "Die aan staan, en wanneer elke volgende keer draait."
       },
+      "brief": {
+        "name": "Ochtendoverzicht",
+        "about": "Wat Bragnan je vanochtend vertelde, en wanneer het volgende komt."
+      },
+      "space": {
+        "name": "Gesprek van een ruimte",
+        "about": "Wat je familie of je team samen tegen Bragnan zegt. Je antwoordt zonder de pagina te verlaten."
+      },
       "clock": {
         "name": "Klok",
         "about": "De tijd en de datum, hier of in een andere stad."
@@ -18392,6 +18408,10 @@
         "name": "HTML",
         "about": "Je eigen code, of de code die een site geeft om te plakken: een teller, een badge, een klein hulpmiddel. Hij draait los van je account."
       },
+      "news": {
+        "name": "Nieuws",
+        "about": "De laatste artikelen van de sites die je kiest, allemaal in één lijst."
+      },
       "spending": {
         "name": "Uitgaven",
         "about": "Wat de modellen deze maand kosten, en hoe dicht je bij je limieten zit."
@@ -18441,6 +18461,7 @@
       "bank": "Je bank",
       "booksDue": "Je boeken moeten vrijdag terug",
       "breathe": "Adem langzaam",
+      "brief": "**Twee dingen vandaag**\n\n- De teamvergadering is om 14 uur: de cijfers van vorige maand staan in je bestanden.\n- De factuur moet vanavond betaald zijn.\n\nHet wordt 19 °C en zonnig: een goede dag om de planten water te geven.",
       "budget": "Budget",
       "call": "Bel de loodgieter",
       "cinema": "Bioscoop",
@@ -18466,6 +18487,10 @@
       "market": "Markt",
       "meeting": "Teamvergadering",
       "morning": "Overzicht van de ochtend",
+      "newsHall": "De oude markthal gaat in het voorjaar weer open",
+      "newsPaths": "Twaalf kilometer nieuwe fietspaden langs de rivier",
+      "newsSite": "De krant van de stad",
+      "newsSundays": "De bibliotheek is nu ook op zondag open",
       "oldTown": "Wandeling in de oude stad",
       "oneMore": "Nog één gast",
       "outside": "In de tuin",
@@ -18618,7 +18643,10 @@
       "app": "Deze app opent voorlopig op een computer.",
       "ask": "Eén druk op het berichtvak van het startscherm.",
       "play": "“{name}” afspelen",
-      "pause": "“{name}” pauzeren"
+      "pause": "“{name}” pauzeren",
+      "talk": "Dit gesprek openen",
+      "write": "Naar deze ruimte schrijven",
+      "brief": "Vraag Bragnan om een ochtendoverzicht, of stel het in op het web, in Mijn Bragnan."
     },
     "files": {
       "none": "Nog geen bestand."
@@ -19253,6 +19281,34 @@
       "none": "Geen foto van deze dag in eerdere jaren. Je foto's komen hier terug op de datum waarop ze zijn gemaakt.",
       "around": "Niets op die dag zelf: dit zijn foto's van de dagen eromheen.",
       "ago": "{years, plural, one {# jaar geleden} other {# jaar geleden}}"
+    },
+    "news": {
+      "feeds": "Sites",
+      "feedsAbout": "Het adres van een site is genoeg: Bragnan vindt het nieuws (de RSS- of Atom-feed). Deze server leest ze, zodat de site niet weet wie naar deze pagina kijkt.",
+      "looking": "Nieuws zoeken…",
+      "found": "Gevonden: {name}",
+      "none": "Deze sites hebben nog niets gepubliceerd.",
+      "off": "Een beheerder heeft nieuws op pagina's uitgeschakeld.",
+      "waits": "{count, plural, one {Bragnan heeft deze site hier gezet. Bekijk het adres: er wordt niets gelezen tot je akkoord gaat.} other {Bragnan heeft deze sites hier gezet. Bekijk hun adressen: er wordt niets gelezen tot je akkoord gaat.}}",
+      "waitsOther": "{count, plural, one {Bragnan heeft deze site hier gezet. Er wordt niets gelezen tot iemand die deze pagina kan wijzigen akkoord gaat.} other {Bragnan heeft deze sites hier gezet. Er wordt niets gelezen tot iemand die deze pagina kan wijzigen akkoord gaat.}}",
+      "read": "{count, plural, one {Deze site lezen} other {Deze sites lezen}}",
+      "silent": "Het antwoordt nu niet. Het wordt over een paar minuten opnieuw gevraagd."
+    },
+    "brief": {
+      "none": "Elke ochtend kan Bragnan je agenda, je taken en je e-mail bekijken en je hier vertellen wat vandaag belangrijk is.",
+      "set": "Mijn ochtendoverzicht instellen"
+    },
+    "space": {
+      "which": "Ruimte",
+      "whichAbout": "Wie niet in deze ruimte zit, ziet er niets van, zelfs niet als je deze pagina met hen deelt.",
+      "choose": "Een ruimte kiezen",
+      "shown": "Wat wordt getoond",
+      "all": "Alle gesprekken",
+      "allAbout": "De laatste eerst, en een vak om een nieuw gesprek te beginnen",
+      "empty": "Er is hier nog niets gezegd. Schrijf hieronder: iedereen in deze ruimte leest je bericht en het antwoord.",
+      "emptyRead": "Er is hier nog niets gezegd.",
+      "notIn": "Je zit niet in deze ruimte, dus de gesprekken worden niet aan je getoond.",
+      "off": "De gesprekken van ruimtes zijn niet beschikbaar op deze instantie."
     },
     "history": {
       "intro": "Elke wijziging van deze pagina, door jou of door Bragnan. De afbeelding toont de pagina net vóór de wijziging.",

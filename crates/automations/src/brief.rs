@@ -296,6 +296,34 @@ pub async fn get(tx: &mut Tx) -> Result<Option<Brief>, Error> {
     }))
 }
 
+/// What the last brief said.
+#[derive(Debug, Clone, Serialize, sqlx::FromRow, utoipa::ToSchema)]
+#[schema(as = MorningBriefText)]
+pub struct Said {
+    /// The request it was written by.
+    pub run_id: Uuid,
+    /// In Markdown, as it was written.
+    pub text: String,
+    #[serde(with = "time::serde::rfc3339")]
+    pub at: OffsetDateTime,
+}
+
+/// The last brief the caller was given, whatever it has become since: one that is being written shows the one before.
+pub async fn last(tx: &mut Tx) -> Result<Option<Said>, Error> {
+    sqlx::query_as(
+        "SELECT r.id AS run_id, m.content AS text, m.created_at AS at
+         FROM automations a
+         JOIN automation_runs o ON o.automation_id = a.id
+         JOIN runs r ON r.automation_run_id = o.id AND r.status = 'succeeded'
+         JOIN messages m ON m.run_id = r.id AND m.role = 'agent'
+         WHERE a.user_id = app_user() AND a.purpose = 'brief' AND m.content <> ''
+         ORDER BY o.created_at DESC, m.created_at DESC LIMIT 1",
+    )
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
 /// Sets the caller's brief up, or changes it. It is on afterwards: saving one is asking for it.
 pub async fn set(tx: &mut Tx, b: &NewBrief, by_agent: bool, now: OffsetDateTime) -> Result<Brief, Error> {
     let (mut kept, rule) = checked(b)?;

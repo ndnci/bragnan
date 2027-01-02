@@ -1996,6 +1996,7 @@
       "too_short": "Dette er for kort.",
       "destroys": "Tjenesten sier at denne handlingen ødelegger noe: tillat den alene, ikke sammen med alt annet.",
       "invalid": "Denne verdien er ikke gyldig.",
+      "no_feed": "Dette nettstedet publiserer ingen feed som Bragnan kan lese. Se etter «RSS» på det, og oppgi den adressen.",
       "unsupported": "Dette alternativet støttes ikke.",
       "contains_email": "Ikke inkluder e-posten din i passordet.",
       "too_repetitive": "Dette passordet er for repeterende.",
@@ -15476,6 +15477,12 @@
         "value_on": "På: været kan settes på en side",
         "value_off": "Av: det sendes ingen forespørsler til Open-Meteo"
       },
+      "feature_news": {
+        "name": "Nyheter",
+        "about": "En side kan vise hva nettstedene som personer velger publiserer. Denne serveren leser RSS- eller Atom-feedene deres: nettstedene får aldri vite hvem som leser dem.",
+        "value_on": "På: nyheter kan legges på en side",
+        "value_off": "Av: ingen nettsteder blir spurt om nyhetene sine"
+      },
       "feature_currency_rates": {
         "name": "Valutakurser",
         "about": "En side kan vise et beløp i andre valutaer. Denne serveren leser referansekursene fra Den europeiske sentralbanken, som publiseres hver virkedag og er gratis å bruke: verken beløpene eller valutaene forlater den.",
@@ -17960,6 +17967,7 @@
       "buttonNew": "Legger til en knapp i denne widgeten: den åpner en side, endrer data, spør Bragnan eller kjører en automatisering når den trykkes.",
       "stepNew": "Legger til en linje for å skrive hva som skjer, med dag, tid og et notat.",
       "siteShow": "Nettstedet leses hver gang noen åpner denne siden, og mottar adressen til vedkommende. Du kan fjerne widgeten når som helst.",
+      "newsRead": "Denne serveren leser disse adressene fra tid til annen mens siden er åpen. De får aldri vite hvem som ser på den.",
       "htmlAlone": "Koden forblir som den er nå: den laster ingenting fra andre steder. Innstillingene kan endre dette senere.",
       "htmlOutside": "Koden kan laste bilder, skript og figurer fra andre nettsteder, over en sikker tilkobling. Den kan fortsatt ikke lese kontoen din.",
       "keepChange": "Lar siden være slik Bragnan laget den, og skjuler denne meldingen. Historikken kan fortsatt hente den tilbake.",
@@ -18304,6 +18312,14 @@
         "name": "Automatiseringer",
         "about": "De som er på, og når hver av dem kjører neste gang."
       },
+      "brief": {
+        "name": "Morgenbrief",
+        "about": "Det Bragnan fortalte deg i morges, og når neste kommer."
+      },
+      "space": {
+        "name": "Samtale i et rom",
+        "about": "Det familien din eller teamet ditt sier til Bragnan sammen. Du svarer uten å forlate siden."
+      },
       "clock": {
         "name": "Klokke",
         "about": "Tiden og datoen, her eller i en annen by."
@@ -18392,6 +18408,10 @@
         "name": "HTML",
         "about": "Din egen kode, eller koden et nettsted gir deg for å lime inn: en teller, et merke, et lite verktøy. Den kjører atskilt fra kontoen din."
       },
+      "news": {
+        "name": "Nyheter",
+        "about": "De siste artiklene fra nettstedene du velger, alle i én liste."
+      },
       "spending": {
         "name": "Forbruk",
         "about": "Hva modellene kostet denne måneden, og hvor nær grensene dine er."
@@ -18441,6 +18461,7 @@
       "bank": "Banken din",
       "booksDue": "Bøkene dine skal leveres fredag",
       "breathe": "Pust rolig",
+      "brief": "**To ting i dag**\n\n- Teammøtet er kl. 14: tallene for forrige måned ligger i filene dine.\n- Fakturaen forfaller i kveld.\n\nDet blir 19 °C og sol: en god dag for å vanne plantene.",
       "budget": "Budsjett",
       "call": "Ring rørleggeren",
       "cinema": "Kino",
@@ -18466,6 +18487,10 @@
       "market": "Marked",
       "meeting": "Teammøte",
       "morning": "Oppsummering av morgenen",
+      "newsHall": "Den gamle markedshallen åpner igjen til våren",
+      "newsPaths": "Tolv kilometer med nye sykkelveier langs elva",
+      "newsSite": "Byens avis",
+      "newsSundays": "Biblioteket åpner nå på søndager",
       "oldTown": "Gå i gamlebyen",
       "oneMore": "Én gjest til",
       "outside": "I hagen",
@@ -18618,7 +18643,10 @@
       "app": "Denne appen åpnes foreløpig på en datamaskin.",
       "ask": "Ett trykk fører til meldingsboksen på startskjermen.",
       "play": "Spill av «{name}»",
-      "pause": "Sett «{name}» på pause"
+      "pause": "Sett «{name}» på pause",
+      "talk": "Åpne denne samtalen",
+      "write": "Skriv til dette rommet",
+      "brief": "Be Bragnan om et morgenbrief, eller sett det opp på nettet, i Min Bragnan."
     },
     "files": {
       "none": "Ingen filer ennå."
@@ -19253,6 +19281,34 @@
       "none": "Ingen bilder av denne dagen fra tidligere år. Bildene dine kommer tilbake hit etter datoen de ble tatt.",
       "around": "Ingenting akkurat denne dagen: disse er fra dagene rundt.",
       "ago": "{years, plural, one {# år siden} other {# år siden}}"
+    },
+    "news": {
+      "feeds": "Nettsteder",
+      "feedsAbout": "Adressen til et nettsted er nok: Bragnan finner nyhetene (RSS- eller Atom-feeden). Denne serveren leser dem, så nettstedet vet ikke hvem som ser på denne siden.",
+      "looking": "Leter etter nyhetene…",
+      "found": "Funnet: {name}",
+      "none": "Disse nettstedene har ikke publisert noe ennå.",
+      "off": "En administrator har slått av nyheter på sider.",
+      "waits": "{count, plural, one {Bragnan la inn dette nettstedet her. Se på adressen: ingenting leses før du godtar.} other {Bragnan la inn disse nettstedene her. Se på adressene: ingenting leses før du godtar.}}",
+      "waitsOther": "{count, plural, one {Bragnan la inn dette nettstedet her. Ingenting leses før noen som kan endre denne siden godtar.} other {Bragnan la inn disse nettstedene her. Ingenting leses før noen som kan endre denne siden godtar.}}",
+      "read": "{count, plural, one {Les dette nettstedet} other {Les disse nettstedene}}",
+      "silent": "Det svarer ikke nå. Det blir spurt igjen om noen minutter."
+    },
+    "brief": {
+      "none": "Hver morgen kan Bragnan se på kalenderen din, oppgavene dine og e-posten din og fortelle deg her hva som er viktig i dag.",
+      "set": "Sett opp morgenbriefet mitt"
+    },
+    "space": {
+      "which": "Rom",
+      "whichAbout": "Den som ikke er i dette rommet, ser ingenting av det, selv når du deler denne siden med vedkommende.",
+      "choose": "Velg et rom",
+      "shown": "Det som vises",
+      "all": "Alle samtalene i det",
+      "allAbout": "De siste først, og en boks for å begynne en ny",
+      "empty": "Ingenting er sagt her ennå. Skriv nedenfor: alle i dette rommet leser meldingen din og svaret.",
+      "emptyRead": "Ingenting er sagt her ennå.",
+      "notIn": "Du er ikke i dette rommet, så samtalene i det vises ikke for deg.",
+      "off": "Samtalene i rommene er ikke tilgjengelige på denne instansen."
     },
     "history": {
       "intro": "Hver endring av denne siden, gjort av deg eller av Bragnan. Bildet viser siden rett før endringen.",

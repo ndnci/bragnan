@@ -1996,6 +1996,7 @@
       "too_short": "Tämä on liian lyhyt.",
       "destroys": "Palvelu sanoo, että tämä toiminto tuhoaa jotain: salli se yksinään, ei kaiken muun kanssa.",
       "invalid": "Tämä arvo ei ole kelvollinen.",
+      "no_feed": "Tämä sivusto ei julkaise syötettä, jota Bragnan voi lukea. Etsi sivustolta ”RSS” ja anna se osoite.",
       "unsupported": "Tämä vaihtoehto ei ole tuettu.",
       "contains_email": "Älä sisällytä sähköpostiosoitettasi salasanaan.",
       "too_repetitive": "Tämä salasana on liian toisteinen.",
@@ -15476,6 +15477,12 @@
         "value_on": "Päällä: sää voidaan laittaa sivulle",
         "value_off": "Pois: Open-Meteolta ei kysytä mitään"
       },
+      "feature_news": {
+        "name": "Uutiset",
+        "about": "Sivu voi näyttää, mitä ihmisten valitsemat sivustot julkaisevat. Tämä palvelin lukee niiden RSS- tai Atom-syötteitä: sivustot eivät koskaan saa tietää, kuka niitä lukee.",
+        "value_on": "Päällä: uutisia voidaan laittaa sivulle",
+        "value_off": "Pois: miltään sivustolta ei pyydetä uutisia"
+      },
       "feature_currency_rates": {
         "name": "Valuuttakurssit",
         "about": "Sivulla voidaan näyttää summa muissa valuutoissa. Tämä palvelin lukee Euroopan keskuspankin viitekurssit, jotka julkaistaan jokaisena työpäivänä ja joita saa käyttää vapaasti: summat ja valuutat eivät poistu palvelimelta.",
@@ -17960,6 +17967,7 @@
       "buttonNew": "Lisää painikkeen tähän widgetiin: se avaa sivun, muuttaa dataa, kysyy Bragnanilta tai suorittaa automaation, kun sitä painetaan.",
       "stepNew": "Lisää rivin, johon voit kirjoittaa mitä tapahtuu, sekä sen päivän, kellonajan ja muistiinpanon.",
       "siteShow": "Sivusto luetaan aina, kun joku avaa tämän sivun, ja se saa hänen osoitteensa. Voit poistaa widgetin milloin tahansa.",
+      "newsRead": "Tämä palvelin lukee näitä osoitteita ajoittain, kun sivu on auki. Sivustot eivät koskaan saa tietää, kuka sivua katsoo.",
       "htmlAlone": "Koodi pysyy sellaisena kuin se nyt on: se ei lataa mitään muualta. Sen asetukset voivat muuttaa tätä myöhemmin.",
       "htmlOutside": "Koodi voi ladata kuvia, skriptejä ja lukuja muilta sivustoilta suojatun yhteyden kautta. Se ei silti voi lukea tiliäsi.",
       "keepChange": "Jättää sivun sellaiseksi kuin Bragnan on sen tehnyt ja piilottaa tämän viestin. Historia voi silti palauttaa sen.",
@@ -18304,6 +18312,14 @@
         "name": "Automaatiot",
         "about": "Ne, jotka ovat päällä, ja milloin kukin seuraavaksi suoritetaan."
       },
+      "brief": {
+        "name": "Aamukatsaus",
+        "about": "Mitä Bragnan kertoi sinulle tänä aamuna, ja milloin seuraava tulee."
+      },
+      "space": {
+        "name": "Tilan keskustelu",
+        "about": "Mitä perheesi tai tiimisi sanoo Bragnanille yhdessä. Vastaat poistumatta sivulta."
+      },
       "clock": {
         "name": "Kello",
         "about": "Aika ja päivämäärä täällä tai toisessa kaupungissa."
@@ -18392,6 +18408,10 @@
         "name": "HTML",
         "about": "Oma koodisi tai sivuston antama liitettävä koodi: laskuri, merkki, pieni työkalu. Se toimii erillään tilistäsi."
       },
+      "news": {
+        "name": "Uutiset",
+        "about": "Valitsemiesi sivustojen viimeisimmät artikkelit yhdessä listassa."
+      },
       "spending": {
         "name": "Kulut",
         "about": "Mitä mallit maksoivat tässä kuussa ja kuinka lähellä rajojasi olet."
@@ -18441,6 +18461,7 @@
       "bank": "Pankkisi",
       "booksDue": "Kirjasi on palautettava perjantaina",
       "breathe": "Hengitä hitaasti",
+      "brief": "**Kaksi asiaa tänään**\n\n- Tiimipalaveri on klo 14: viime kuun luvut ovat tiedostoissasi.\n- Lasku erääntyy tänä iltana.\n\nOn 19 °C ja aurinkoista: hyvä päivä kastella kasvit.",
       "budget": "Budjetti",
       "call": "Soita putkimiehelle",
       "cinema": "Elokuvateatteri",
@@ -18466,6 +18487,10 @@
       "market": "Tori",
       "meeting": "Tiimipalaveri",
       "morning": "Aamun yhteenveto",
+      "newsHall": "Vanha kauppahalli avautuu jälleen keväällä",
+      "newsPaths": "Kaksitoista kilometriä uusia pyöräteitä joen varrella",
+      "newsSite": "Kaupungin lehti",
+      "newsSundays": "Kirjasto on nyt auki sunnuntaisin",
       "oldTown": "Kävele vanhassa kaupungissa",
       "oneMore": "Vielä yksi vieras",
       "outside": "Puutarhassa",
@@ -18618,7 +18643,10 @@
       "app": "Tämä sovellus avautuu toistaiseksi tietokoneella.",
       "ask": "Yksi painallus kotinäytön viestikenttään.",
       "play": "Toista ”{name}”",
-      "pause": "Keskeytä ”{name}”"
+      "pause": "Keskeytä ”{name}”",
+      "talk": "Avaa tämä keskustelu",
+      "write": "Kirjoita tähän tilaan",
+      "brief": "Pyydä Bragnanilta aamukatsaus tai määritä se verkossa kohdassa Oma Bragnan."
     },
     "files": {
       "none": "Ei vielä tiedostoja."
@@ -19253,6 +19281,34 @@
       "none": "Ei kuvaa tästä päivästä aiempina vuosina. Kuvasi palaavat tänne sen mukaan, milloin ne on otettu.",
       "around": "Ei mitään juuri sinä päivänä: nämä ovat lähipäiviltä.",
       "ago": "{years, plural, one {# vuosi sitten} other {# vuotta sitten}}"
+    },
+    "news": {
+      "feeds": "Sivustot",
+      "feedsAbout": "Sivuston osoite riittää: Bragnan löytää sen uutiset (sen RSS- tai Atom-syötteen). Tämä palvelin lukee niitä, joten sivusto ei tiedä, kuka tätä sivua katsoo.",
+      "looking": "Etsitään sen uutisia…",
+      "found": "Löytyi: {name}",
+      "none": "Nämä sivustot eivät ole vielä julkaisseet mitään.",
+      "off": "Ylläpitäjä on poistanut uutiset käytöstä sivuilla.",
+      "waits": "{count, plural, one {Bragnan lisäsi tämän sivuston tänne. Katso sen osoite: mitään ei lueta ennen kuin hyväksyt.} other {Bragnan lisäsi nämä sivustot tänne. Katso niiden osoitteet: mitään ei lueta ennen kuin hyväksyt.}}",
+      "waitsOther": "{count, plural, one {Bragnan lisäsi tämän sivuston tänne. Mitään ei lueta ennen kuin joku, joka voi muuttaa tätä sivua, hyväksyy.} other {Bragnan lisäsi nämä sivustot tänne. Mitään ei lueta ennen kuin joku, joka voi muuttaa tätä sivua, hyväksyy.}}",
+      "read": "{count, plural, one {Lue tämä sivusto} other {Lue nämä sivustot}}",
+      "silent": "Se ei vastaa nyt. Sitä kysytään uudelleen muutaman minuutin kuluttua."
+    },
+    "brief": {
+      "none": "Joka aamu Bragnan voi katsoa kalenteriasi, tehtäviäsi ja sähköpostiasi ja kertoa sinulle täällä, mikä on tänään tärkeää.",
+      "set": "Määritä aamukatsaukseni"
+    },
+    "space": {
+      "which": "Tila",
+      "whichAbout": "Se, joka ei ole tässä tilassa, ei näe siitä mitään, vaikka jakaisit tämän sivun hänen kanssaan.",
+      "choose": "Valitse tila",
+      "shown": "Mitä näytetään",
+      "all": "Kaikki sen keskustelut",
+      "allAbout": "Viimeisimmät ensin, ja laatikko uuden aloittamiseen",
+      "empty": "Täällä ei ole vielä sanottu mitään. Kirjoita alle: kaikki tässä tilassa lukevat viestisi ja vastauksen.",
+      "emptyRead": "Täällä ei ole vielä sanottu mitään.",
+      "notIn": "Et ole tässä tilassa, joten sen keskusteluja ei näytetä sinulle.",
+      "off": "Tilojen keskustelut eivät ole käytettävissä tässä instanssissa."
     },
     "history": {
       "intro": "Jokainen tämän sivun muutos, sinun tai Bragnanin tekemä. Kuva näyttää sivun juuri ennen sitä.",

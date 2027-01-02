@@ -14,6 +14,8 @@ const ASKED_AGAIN: Record<string, string> = {
     "a mail server tells Bragnan nothing: every five minutes, while a page that shows it is open",
   "web/src/lib/api.ts › useWeather":
     "the weather tells nobody: every half hour, while a page that shows it is open",
+  "web/src/lib/api.ts › useNews":
+    "other sites tell nobody what they publish: every half hour, while a page that shows them is open",
   "web/src/lib/api.ts › useRunLimits": "the time a request has left goes by without anything changing",
   "web/src/lib/api.ts › useServerUse":
     "the processor and the memory now, while their screen or a page that shows them is open",

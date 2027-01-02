@@ -30,10 +30,13 @@ import { useFill, usePageData } from "./data";
 import { DayOf, Followed, PlaceOf } from "./follow";
 import { FileTile, FolderTile, useOpenFolder } from "./files";
 import { Failed, Line, LINES, styles } from "./parts";
+import { BriefTile } from "./BriefTile";
 import { ChartTile } from "./Chart";
 import { HtmlTile, SiteTile } from "./Embeds";
 import { HabitsTile } from "./HabitsTile";
 import { MemoriesTile } from "./MemoriesTile";
+import { NewsTile } from "./NewsTile";
+import { SpaceTile } from "./SpaceTile";
 import { TurnsTile } from "./TurnsTile";
 import { MediaTile } from "./MediaTile";
 import { FormTile } from "./FormTile";
@@ -95,6 +98,10 @@ export function useWayTo(tile: PageTile): (() => void) | null {
       return () => openFolder(config.folder_id ?? "");
     case "health":
       return () => router.push("/health");
+    case "space":
+      return config.thread_id
+        ? () => router.push({ pathname: "/thread/[id]", params: { id: config.thread_id! } })
+        : () => router.push({ pathname: "/spaces", params: { space: config.space_id } });
     case "image":
     case "media":
     case "scene":
@@ -192,6 +199,12 @@ export function TileBody({ page, tile, tone }: { page: Page; tile: PageTile; ton
       return <InboxTile tone={tone} />;
     case "automations":
       return <AutomationsTile />;
+    case "brief":
+      return <BriefTile />;
+    case "space":
+      return <SpaceTile config={config} />;
+    case "news":
+      return <NewsTile page={page} tile={tile} tone={tone} />;
     case "clock":
       return <ClockTile zone={config.zone} symbol={config.symbol} tone={tone} />;
     case "ask":

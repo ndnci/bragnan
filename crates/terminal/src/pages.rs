@@ -343,6 +343,19 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
                     json!(matches!(value.trim(), "yes" | "true" | "on")),
                 );
             }
+            // Whoever gives the address wants it to be read.
+            "feed" => {
+                let feeds = config.entry("feeds").or_insert_with(|| json!([]));
+                if let Some(feeds) = feeds.as_array_mut() {
+                    feeds.push(json!(value.trim()));
+                }
+                config.insert("outside".into(), json!(true));
+            }
+            "space" => {
+                let all = crate::spaces::shared(client).await?;
+                let space = text(pick(&all, value, "id", "name")?, "id").to_owned();
+                config.insert("space_id".into(), json!(space));
+            }
             "folder" => {
                 config.insert("folder_id".into(), json!(value.trim()));
             }
@@ -399,7 +412,7 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
             other => bail!(
                 "“{}” is not something a widget has: title, colour, text, table, app, zone, city, link, day, \
                  minutes, symbol, file, url, html, outside, data, where, chart, by, split, against, measure, period, way, step, when, what, note, coming, calendar, item, \
-                 every, each, first, many, folder or button",
+                 every, each, first, many, folder, feed, space or button",
                 clean(other)
             ),
         }

@@ -192,7 +192,21 @@
     "moonTonight": "La lune ce soir",
     "sensorNow": "Ce que mesure maintenant le capteur du jardin",
     "sensorHours": "Chaque heure de la journée",
-    "sensorOther": "Un autre capteur, par son nom"
+    "sensorOther": "Un autre capteur, par son nom",
+    "eachMorning": "Chaque matin",
+    "morningBrief": "**Aujourd’hui : le couvreur arrive à 14 h.**\n\n- Le grenier doit encore être vidé, sous l’ancienne verrière.\n- La fête est dans le calendrier, et personne n’a encore commandé les chaises.\n- Nora a écrit au sujet des gouttières : une réponse avant midi serait utile.\n\nIl reste sec jusqu’au soir.",
+    "paperName": "Le Journal des Rives",
+    "gardenName": "Notes d’un jardinier",
+    "newsHall": "La vieille halle du marché rouvre au printemps",
+    "newsHallAbout": "Vingt étals, une cuisine pour tous et un toit de verre : les travaux s’achèvent en mars.",
+    "newsPaths": "Douze kilomètres de nouvelles pistes cyclables le long de la rivière",
+    "newsPathsAbout": "La première partie, de la gare au moulin, ouvre ce mois-ci.",
+    "newsSundays": "La bibliothèque ouvre désormais le dimanche",
+    "newsSundaysAbout": "De 10 h à 16 h, avec une histoire pour les enfants à 11 h.",
+    "newsSow": "Que semer avant les dernières gelées",
+    "newsSowAbout": "Les fèves, les pois et les épinards ne craignent pas le froid.",
+    "newsRoses": "Roses : quand tailler, et à quelle hauteur",
+    "newsElse": "Ce que ce site publie figurerait ici : la démo ne lit aucun site."
   },
   "life": {
     "gardenVisit": "Plan du jardin avec Leo",

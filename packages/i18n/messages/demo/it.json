@@ -192,7 +192,21 @@
     "moonTonight": "La luna stasera",
     "sensorNow": "Cosa misura ora il sensore del giardino",
     "sensorHours": "Ogni ora di oggi",
-    "sensorOther": "Un altro sensore, per nome"
+    "sensorOther": "Un altro sensore, per nome",
+    "eachMorning": "Ogni mattina",
+    "morningBrief": "**Oggi: il lattoniere arriva alle 14.**\n\n- La soffitta va ancora sgomberata, sotto il vecchio lucernario.\n- La festa è in calendario, e nessuno ha ancora ordinato le sedie.\n- Nora ha scritto delle grondaie: una risposta prima di mezzogiorno sarebbe utile.\n\nResta asciutto fino a sera.",
+    "paperName": "Il Post del Fiume",
+    "gardenName": "Appunti di un giardiniere",
+    "newsHall": "Il vecchio mercato coperto riapre in primavera",
+    "newsHallAbout": "Venti bancarelle, una cucina per tutti e un tetto di vetro: i lavori finiscono a marzo.",
+    "newsPaths": "Dodici chilometri di nuove piste ciclabili lungo il fiume",
+    "newsPathsAbout": "Il primo tratto, dalla stazione al mulino, apre questo mese.",
+    "newsSundays": "La biblioteca ora apre la domenica",
+    "newsSundaysAbout": "Dalle 10 alle 16, con una storia per bambini alle 11.",
+    "newsSow": "Cosa seminare prima delle ultime gelate",
+    "newsSowAbout": "Fave, piselli e spinaci non temono il freddo.",
+    "newsRoses": "Rose: quando potare e quanto corto tagliare",
+    "newsElse": "Qui ci sarebbe ciò che pubblica questo sito: la demo non legge alcun sito."
   },
   "life": {
     "gardenVisit": "Piano del giardino con Leo",

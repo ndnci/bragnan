@@ -18,6 +18,7 @@ import {
 } from "@bragnan/client/pages";
 import { fold } from "@bragnan/client/table";
 import { gaugesReady } from "@bragnan/client/gauge";
+import { feedAddress } from "@bragnan/client/news";
 import { timelineReady } from "@bragnan/client/timeline";
 import { turnsReady } from "@bragnan/client/turns";
 import { cityOf, deviceZone } from "@bragnan/client/timeZone";
@@ -52,6 +53,8 @@ import { GaugeFields } from "./Gauges";
 import { HabitFields } from "./HabitsTile";
 import { QrField } from "./QrTile";
 import { MediaFields } from "./MediaTile";
+import { NewsFields } from "./NewsTile";
+import { SpaceFields } from "./SpaceTile";
 import { AlbumField, ButtonFields, LinesField, MapFields } from "./moreFields";
 import { ColourChoice, localized, TILE_ICONS, useInstalled } from "./looks";
 import { Preview } from "./Preview";
@@ -67,6 +70,7 @@ const NOTE = 10_000;
 const AT_ONCE: readonly TileKind[] = [
   "inbox",
   "automations",
+  "brief",
   "ask",
   "requests",
   "files",
@@ -97,6 +101,9 @@ const PART: Partial<Record<TileKind, string>> = {
 const SWITCH: Partial<Record<TileKind, string>> = {
   goals: "goals",
   weather: "weather",
+  news: "news",
+  brief: "morning_brief",
+  space: "space_threads",
   currencies: "currency_rates",
   health: "health_data",
   bank: "bank_accounts",
@@ -263,6 +270,8 @@ function Fields({
     ((kind === "image" || kind === "scene") && !config.file_id) ||
     (kind === "media" && !config.file_id && !siteAddress(config.url ?? "")) ||
     (kind === "site" && !frameAddress(config.url ?? "")) ||
+    (kind === "news" && !config.feeds?.some((f) => feedAddress(f))) ||
+    (kind === "space" && !config.space_id) ||
     (kind === "html" && !config.html?.trim()) ||
     (kind === "map" && !config.places?.length && !config.values?.length && !config.me) ||
     (kind === "timeline" && !timelineReady(config)) ||
@@ -285,11 +294,14 @@ function Fields({
         : kind === "site"
           ? // Whoever types the address of a site wants to see it.
             { url: frameAddress(config.url ?? ""), outside: true }
-          : kind === "html"
-            ? { html: config.html, outside: config.outside === true }
-            : kind === "habits"
-              ? { items: config.items?.filter((i) => i.text.trim()) }
-              : config;
+          : kind === "news"
+            ? // And whoever chooses sites wants to read them.
+              { feeds: config.feeds?.filter((f) => f.trim()), outside: true }
+            : kind === "html"
+              ? { html: config.html, outside: config.outside === true }
+              : kind === "habits"
+                ? { items: config.items?.filter((i) => i.text.trim()) }
+                : config;
   return (
     <Screen>
       {kind === "note" && (
@@ -399,6 +411,8 @@ function Fields({
       {kind === "album" && <AlbumField config={config} onChange={setConfig} />}
       {kind === "media" && <MediaFields config={config} onChange={setConfig} />}
       {kind === "site" && <SiteFields config={config} onChange={setConfig} />}
+      {kind === "news" && <NewsFields config={config} onChange={setConfig} />}
+      {kind === "space" && <SpaceFields config={config} onChange={setConfig} />}
       {kind === "html" && <HtmlFields config={config} onChange={setConfig} />}
       {kind === "scene" && <SceneField config={config} onChange={setConfig} />}
       {kind === "image" && <ImageField config={config} onChange={setConfig} />}

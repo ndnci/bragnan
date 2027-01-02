@@ -192,7 +192,21 @@
     "moonTonight": "Bu geceki ay",
     "sensorNow": "Bahçe sensörünün şu anda ölçtüğü değer",
     "sensorHours": "Bugünün her saati",
-    "sensorOther": "Adıyla başka bir sensör"
+    "sensorOther": "Adıyla başka bir sensör",
+    "eachMorning": "Her sabah",
+    "morningBrief": "**Bugün: çatı ustası saat 14.00'te geliyor.**\n\n- Eski çatı penceresinin altındaki çatı katı hâlâ boşaltılmalı.\n- Parti takvimde var ve kimse henüz sandalyeleri sipariş etmedi.\n- Nora oluklarla ilgili yazdı: öğleden önce bir yanıt iyi olurdu.\n\nAkşama kadar hava kuru kalacak.",
+    "paperName": "The Riverside Post",
+    "gardenName": "Bir bahçıvanın notları",
+    "newsHall": "Eski pazar salonu baharda yeniden açılıyor",
+    "newsHallAbout": "Yirmi tezgâh, herkese açık bir mutfak ve camdan bir çatı: çalışmalar martta bitiyor.",
+    "newsPaths": "Nehir boyunca on iki kilometre yeni bisiklet yolu",
+    "newsPathsAbout": "İstasyon ile değirmen arasındaki ilk bölüm bu ay açılıyor.",
+    "newsSundays": "Kütüphane artık pazar günleri de açık",
+    "newsSundaysAbout": "10.00'dan 16.00'a kadar; saat 11'de çocuklar için bir hikâye var.",
+    "newsSow": "Son donlardan önce ne ekilmeli",
+    "newsSowAbout": "Bakla, bezelye ve ıspanak soğuğa aldırmaz.",
+    "newsRoses": "Güller: ne zaman ve ne kadar kısa budanmalı",
+    "newsElse": "Bu sitenin yayımladıkları burada olurdu: demo hiçbir siteyi okumaz."
   },
   "life": {
     "gardenVisit": "Leo ile bahçe planı",

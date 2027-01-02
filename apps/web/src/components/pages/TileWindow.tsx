@@ -18,6 +18,7 @@ import {
   type TileKind,
 } from "@bragnan/client/pages";
 import { gaugesReady } from "@bragnan/client/gauge";
+import { feedAddress } from "@bragnan/client/news";
 import { timelineReady } from "@bragnan/client/timeline";
 import { turnsReady } from "@bragnan/client/turns";
 import { fold } from "@bragnan/client/table";
@@ -48,6 +49,8 @@ import { FollowField, FollowsField, NamesField, WhereField } from "./FollowField
 import { AlbumField, ButtonFields, LinesField, MapFields } from "./moreFields";
 import { HtmlFields, SiteFields } from "./EmbedTiles";
 import { MediaFields } from "./MediaTile";
+import { NewsFields } from "./NewsTile";
+import { SpaceFields } from "./SpaceTile";
 import { FileFields, FolderFields } from "./files";
 import { TILE_ICONS } from "./meta";
 import { Previewed } from "./Preview";
@@ -61,6 +64,7 @@ const NOTE = 10_000;
 const AT_ONCE: readonly TileKind[] = [
   "inbox",
   "automations",
+  "brief",
   "ask",
   "requests",
   "files",
@@ -91,6 +95,9 @@ const PART: Partial<Record<TileKind, string>> = {
 const SWITCH: Partial<Record<TileKind, string>> = {
   goals: "goals",
   weather: "weather",
+  news: "news",
+  brief: "morning_brief",
+  space: "space_threads",
   currencies: "currency_rates",
   health: "health_data",
   bank: "bank_accounts",
@@ -263,6 +270,8 @@ function TileForm({
     ((kind === "image" || kind === "scene") && !config.file_id) ||
     (kind === "media" && !config.file_id && !siteAddress(config.url ?? "")) ||
     (kind === "site" && !frameAddress(config.url ?? "")) ||
+    (kind === "news" && !config.feeds?.some((f) => feedAddress(f))) ||
+    (kind === "space" && !config.space_id) ||
     (kind === "html" && !config.html?.trim()) ||
     (kind === "map" && !config.places?.length && !config.values?.length && !config.me) ||
     (kind === "timeline" && !timelineReady(config)) ||
@@ -311,6 +320,9 @@ function TileForm({
     "note_field",
     "url",
     "html",
+    "feeds",
+    "space_id",
+    "thread_id",
     "group_by",
     "split_by",
     "against",
@@ -333,11 +345,14 @@ function TileForm({
               : kind === "site"
                 ? // Whoever types the address of a site wants to see it.
                   { url: frameAddress(config.url ?? ""), outside: true }
-                : kind === "html"
-                  ? { html: config.html, outside: config.outside === true }
-                  : kind === "habits"
-                    ? { items: config.items?.filter((i) => i.text.trim()) }
-                    : config;
+                : kind === "news"
+                  ? // And whoever chooses sites wants to read them.
+                    { feeds: config.feeds?.filter((f) => f.trim()), outside: true }
+                  : kind === "html"
+                    ? { html: config.html, outside: config.outside === true }
+                    : kind === "habits"
+                      ? { items: config.items?.filter((i) => i.text.trim()) }
+                      : config;
         const body = { title: title.trim(), colour: colour ?? "", config: sent as Record<string, never> };
         if (tile) update.mutate({ tile: tile.id, ...body }, { onSuccess: onClose });
         else add.mutate({ page: page.id, kind, ...body }, { onSuccess: onClose });
@@ -509,6 +524,8 @@ function TileForm({
       {kind === "site" && (
         <SiteFields config={config} errors={errors} onChange={setConfig} onKind={tile ? undefined : onKind} />
       )}
+      {kind === "news" && <NewsFields config={config} error={errors.feeds} onChange={setConfig} />}
+      {kind === "space" && <SpaceFields config={config} errors={errors} onChange={setConfig} />}
       {kind === "html" && (
         <HtmlFields config={config} errors={errors} onChange={setConfig} onKind={tile ? undefined : onKind} />
       )}

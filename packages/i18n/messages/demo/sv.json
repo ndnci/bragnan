@@ -192,7 +192,21 @@
     "moonTonight": "Månen i kväll",
     "sensorNow": "Vad trädgårdssensorn mäter nu",
     "sensorHours": "Varje timme i dag",
-    "sensorOther": "En annan sensor, efter namn"
+    "sensorOther": "En annan sensor, efter namn",
+    "eachMorning": "Varje morgon",
+    "morningBrief": "**I dag: takläggaren kommer klockan 14.**\n\n- Vinden måste fortfarande rensas, under det gamla takfönstret.\n- Festen finns i kalendern, och ingen har beställt stolarna än.\n- Nora skrev om hängrännorna: ett svar före klockan 12 skulle hjälpa.\n\nDet håller sig torrt till kvällen.",
+    "paperName": "The Riverside Post",
+    "gardenName": "En trädgårdsmästares anteckningar",
+    "newsHall": "Den gamla saluhallen öppnar igen i vår",
+    "newsHallAbout": "Tjugo stånd, ett kök för alla och ett tak av glas: arbetet avslutas i mars.",
+    "newsPaths": "Tolv kilometer nya cykelbanor längs floden",
+    "newsPathsAbout": "Den första delen, från stationen till kvarnen, öppnar den här månaden.",
+    "newsSundays": "Biblioteket har nu öppet på söndagar",
+    "newsSundaysAbout": "Från 10 till 16, med en saga för barn klockan 11.",
+    "newsSow": "Vad man ska så före de sista frostnätterna",
+    "newsSowAbout": "Bondbönor, ärtor och spenat bryr sig inte om kylan.",
+    "newsRoses": "Rosor: när man ska beskära, och hur kort",
+    "newsElse": "Det som den här webbplatsen publicerar skulle vara här: demon läser ingen webbplats."
   },
   "life": {
     "gardenVisit": "Trädgårdsplan med Leo",

@@ -27105,6 +27105,65 @@
         }
       }
     },
+    "/api/v1/news": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "operationId": "getNews",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "description": "The address of a feed, or of the site that has one.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Read at most twice an hour for an address",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/News"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Not an address, or a site without a feed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/notifications": {
       "get": {
         "tags": [
@@ -66128,6 +66187,30 @@
           }
         }
       },
+      "MorningBriefText": {
+        "type": "object",
+        "description": "What the last brief said.",
+        "required": [
+          "run_id",
+          "text",
+          "at"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The request it was written by."
+          },
+          "text": {
+            "type": "string",
+            "description": "In Markdown, as it was written."
+          }
+        }
+      },
       "MyMorningBrief": {
         "type": "object",
         "properties": {
@@ -66136,6 +66219,17 @@
               {
                 "$ref": "#/components/schemas/MorningBrief",
                 "description": "None until the person sets one up."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "last": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MorningBriefText",
+                "description": "What the last one said, kept when the brief is paused."
               },
               {
                 "type": "null"
@@ -67376,6 +67470,58 @@
               "null"
             ],
             "description": "The secret of the service, when it is the one that makes it (GitHub, Stripe, Standard Webhooks); otherwise\nBragnan makes one."
+          }
+        }
+      },
+      "News": {
+        "type": "object",
+        "required": [
+          "name",
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NewsItem"
+            },
+            "description": "What it published last, the last one first when it says its dates."
+          },
+          "name": {
+            "type": "string",
+            "description": "The name the site gives its feed, or its host."
+          }
+        }
+      },
+      "NewsItem": {
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "properties": {
+          "about": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Its first words."
+          },
+          "at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where it can be read whole."
           }
         }
       },

@@ -192,7 +192,21 @@
     "moonTonight": "La luna esta noche",
     "sensorNow": "Lo que mide ahora el sensor del jardín",
     "sensorHours": "Cada hora de hoy",
-    "sensorOther": "Otro sensor, por su nombre"
+    "sensorOther": "Otro sensor, por su nombre",
+    "eachMorning": "Cada mañana",
+    "morningBrief": "**Hoy: el techador viene a las 2 de la tarde.**\n\n- El ático aún hay que despejarlo, bajo la vieja claraboya.\n- La fiesta está en el calendario, y nadie ha pedido todavía las sillas.\n- Nora escribió sobre las canaletas: una respuesta antes del mediodía ayudaría.\n\nSigue seco hasta la noche.",
+    "paperName": "El Correo del Río",
+    "gardenName": "Notas de un jardinero",
+    "newsHall": "El viejo mercado cubierto vuelve a abrir en primavera",
+    "newsHallAbout": "Veinte puestos, una cocina para todos y un techo de cristal: las obras terminan en marzo.",
+    "newsPaths": "Doce kilómetros de nuevos carriles bici junto al río",
+    "newsPathsAbout": "El primer tramo, desde la estación hasta el molino, se inaugura este mes.",
+    "newsSundays": "La biblioteca ahora abre los domingos",
+    "newsSundaysAbout": "De 10 a 4, con un cuento para niños a las 11.",
+    "newsSow": "Qué sembrar antes de las últimas heladas",
+    "newsSowAbout": "Las habas, los guisantes y las espinacas no temen al frío.",
+    "newsRoses": "Rosas: cuándo podar y cuánto recortar",
+    "newsElse": "Lo que publica este sitio estaría aquí: la demo no lee ningún sitio."
   },
   "life": {
     "gardenVisit": "Plan del jardín con Leo",

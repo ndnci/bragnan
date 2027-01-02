@@ -399,7 +399,7 @@ fn beside(at: &str, address: &str) -> Option<String> {
 }
 
 /// A text of the page as one line of words, `most` characters at most.
-fn plain(text: &str, most: usize) -> Option<String> {
+pub(crate) fn plain(text: &str, most: usize) -> Option<String> {
     let text = unescaped(text);
     let line = text
         .split(|c: char| c.is_whitespace() || c.is_control())
@@ -468,7 +468,7 @@ fn unescaped(text: &str) -> String {
     out
 }
 
-fn character(name: &str) -> Option<char> {
+pub(crate) fn character(name: &str) -> Option<char> {
     if let Some(number) = name.strip_prefix('#') {
         let code = match number.strip_prefix(['x', 'X']) {
             Some(hex) => u32::from_str_radix(hex, 16).ok()?,

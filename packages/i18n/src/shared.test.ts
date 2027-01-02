@@ -20,6 +20,7 @@ interface Web {
     saved: string;
     done: string;
     currencies: { common: string };
+    showMore: string;
   };
   apps: { public: Texts };
   tools: { names: Record<string, string>; groups: Record<string, string> };
@@ -77,6 +78,7 @@ interface Web {
   tasks: Texts & { alone: { states: Texts } };
   memory: { statuses: Texts; people: { turns: string } };
   goals: Texts;
+  brief: Texts;
   settings: {
     timezone: string;
     accent: Texts;
@@ -417,7 +419,7 @@ function shared() {
               menu: (web.options.units as Record<string, Texts>).feature_pages!.name,
               ...only(
                 web.pages,
-                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts wish first kinds agenda inbox automations phone files file mail birthdays goals month weather rates countdown timer image spending health bank server terminal share public behind emptySeen settings data history map timeline chart media lines checklist poll buttons album site html groups preview samples when whenNone rework steps habits turns memories",
+                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts wish first kinds agenda inbox automations phone files file mail birthdays goals month weather rates countdown timer image spending health bank server terminal share public behind emptySeen settings data history map timeline chart media lines checklist poll buttons album site html groups preview samples when whenNone rework steps habits turns memories news brief space",
               ),
               // What the page of an app on the web says too.
               web: only(
@@ -428,6 +430,8 @@ function shared() {
               save: web.common.save,
               tile: web.pages.tile,
               use: only(web.work.use, "processor processors memory disk of"),
+              showMore: web.common.showMore,
+              nextBrief: only(web.brief, "next pausedHint"),
               ask: only(web.pages.ask, "label"),
               pin: web.pages.pin,
               arrangeInfo: web.tips.pages.arrange,
@@ -441,7 +445,7 @@ function shared() {
               currencies: web.common.currencies.common,
               refused: only(
                 web.errors.fields,
-                "required invalid length too_many out_of_range value_circle value_unknown value_computed value_needed",
+                "required invalid length too_many out_of_range value_circle value_unknown value_computed value_needed no_feed",
               ),
               cancel: web.common.cancel,
               age: web.memory.people.turns,

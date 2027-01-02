@@ -40,6 +40,8 @@ export const TILE_KINDS = [
   "inbox",
   "automations",
   "clock",
+  "brief",
+  "space",
   "ask",
   "requests",
   "files",
@@ -51,6 +53,7 @@ export const TILE_KINDS = [
   "birthdays",
   "goals",
   "month",
+  "news",
   "weather",
   "currencies",
   "links",
@@ -312,6 +315,11 @@ export interface TileConfig extends ChartLooks {
   /** Of a checklist on the web: what is ticked. */
   done?: string[];
   buttons?: TileButton[];
+  /** Of the news: the sites that are read, once a person agreed (`outside`). */
+  feeds?: string[];
+  /** Of the conversations of a shared space: that space, and one of them when it is always the same. */
+  space_id?: string;
+  thread_id?: string;
   /** Of an album, of the explorer, and of a shortcut to a folder. */
   folder_id?: string;
   /** Of the explorer: it opens on the folder left last, on this device. */

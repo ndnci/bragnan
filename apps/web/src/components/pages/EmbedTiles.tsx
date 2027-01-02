@@ -94,7 +94,7 @@ function SiteFrame({ url, title }: { url: string; title: string }) {
 }
 
 /** Whether somebody said yes or no to other sites, kept with the widget. */
-function useAnswer(page: Page, tile: PageTile) {
+export function useAnswer(page: Page, tile: PageTile) {
   const update = useUpdateTile(page.id);
   const notify = useNotify();
   return {

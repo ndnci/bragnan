@@ -117,7 +117,7 @@ function Code({ code, outside, height }: { code: string; outside: boolean; heigh
 }
 
 /** Whether somebody said yes or no to other sites, kept with the widget. */
-function useAnswer(page: Page, tile: PageTile) {
+export function useAnswer(page: Page, tile: PageTile) {
   const save = useSaveTile();
   return {
     save,
@@ -131,11 +131,11 @@ function useAnswer(page: Page, tile: PageTile) {
 }
 
 /** Turned off by an administrator since it was added: nothing of it runs. */
-function useOff() {
+export function useOff(feature = "page_embeds") {
   const api = useApi();
   const { instance } = useApp();
   const me = useQuery({ queryKey: ["me", instance?.id], queryFn: () => unwrap(api.GET("/api/v1/me")) }).data;
-  return !!me && !me.features?.includes("page_embeds");
+  return !!me && !me.features?.includes(feature);
 }
 
 export function SiteTile({ page, tile, tone }: { page: Page; tile: PageTile; tone: string }) {
