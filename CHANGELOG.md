@@ -8,6 +8,50 @@ its Conventional Commits.
 
 Nothing yet.
 
+## 0.37.0 — 2027-01-02
+
+### Your pages
+- **Eight pages are ready to use**: a trip, a budget, an event, a project, the home, an open-source project, and fuller ones for your day and your work. They come with examples you replace: change the destination of the trip and the weather, the map and the
+  sums follow; add an expense to the budget and its charts change.
+  ([What is on each](https://github.com/ndnci/bragnan/blob/main/docs/guide/pages.md#make-a-page))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/ba024ee8-8c44-4487-953e-0726c10072fb"><img src="https://github.com/user-attachments/assets/73b56c3a-0ac3-4560-ab22-bba5ec77413c" alt="A trip, as it is made: the weather, the map and the days left follow the form" width="720"></picture>
+
+- **A new page is made one step at a time**: what it begins with, its name and its look, then a picture if you want one. **Ask Bragnan** is the first choice.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/1f855c52-71e3-4999-a2a1-8e392e7dd340"><img src="https://github.com/user-attachments/assets/a3abbea8-9ecf-4553-9164-3a17d04647ea" alt="The first step of a new page: ask Bragnan, or begin with a page that is ready" width="720"></picture>
+
+- **Press the photo you chose again to take it off**, behind a page.
+- A widget that waits for data says which one, such as the city of the weather.
+- In the phone app, the photos to put behind a page no longer cover each other.
+
+### Files
+- **Choose a file by going through your folders**, wherever one is asked for: the picture of a page, a widget, a cell of a table, the files of a guidance, a sorting rule, "Move to"… It is the explorer of Files, in a window. A file you send from there, or a folder you make, is chosen at once.
+  ([Its page](https://github.com/ndnci/bragnan/blob/main/docs/guide/files.md#choosing-a-file-elsewhere))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/9d338ccd-c620-47a1-9b06-74c3008ba5d2"><img src="https://github.com/user-attachments/assets/071a2a23-d3e4-45df-ae14-688e599fc88e" alt="The window that chooses a file: the folders of Bragnan, with a file selected" width="720"></picture>
+
+- **Import a file that is in Bragnan already**: tables, contacts, bank statements, documents, skills, packs and the archive of another assistant ask whether the file is on your computer or in your files. It is only read.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/7565400d-a6dd-4e30-a115-7ffb77073dc3"><img src="https://github.com/user-attachments/assets/6c1ec981-28b9-4071-b0ed-37e5c03bfdfd" alt="Importing a table: from this computer, or from the files of Bragnan" width="720"></picture>
+
+- The phone app has the same window, at the same places.
+
+### Shared spaces
+- **Invite somebody by their name** when they have an account on your instance: press **Invite** in the card of a shared space, and look for them. They are told in Bragnan and join once they accept. You never see their email address.
+  ([Inviting into a space](https://github.com/ndnci/bragnan/blob/main/docs/guide/profile-and-spaces.md#inviting-into-a-space))
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/66a627ed-7d8d-4bba-99a6-1c331385779d"><img src="https://github.com/user-attachments/assets/b78dda2b-c002-4344-bedb-e399cdf36c95" alt="Inviting somebody who has an account, by their name" width="720"></picture>
+
+- **You find only people you know**: those you invited, and the members of the spaces you made. Administrators and managers find everyone, and **Administration, Members** has a setting that changes it for the others.
+- **Settings of a space** has its own button: the models that may be chosen there and its instructions are no longer above its members.
+
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/576e66cd-adbb-42cf-9c12-cb870807a14e"><img src="https://github.com/user-attachments/assets/5afdbaed-1c4b-4b99-84a0-a650f85f60c7" alt="A shared space, with its settings behind a button of their own" width="720"></picture>
+
+- **Invite someone**, in Invitations, no longer puts the person in a shared space unless you choose one.
+- In the phone app, a shared space shows its members and its settings. You invite people there, and answer the invitations you receive.
+- In the terminal: `bragnan spaces members`, `invite` and `invitations`.
+
 ## 0.36.0 — 2027-01-01
 
 ### Widgets of your pages
