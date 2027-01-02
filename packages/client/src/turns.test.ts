@@ -112,6 +112,10 @@ test("who takes turns is names, accounts after an @, and everyone of a group, ea
   // Two people of the same name are two lines; the same person twice is one.
   const twins = peopleIn("@Kim\n@Kim\n@Kim", [], [kim!, other!], [], offered);
   expect(twins.map((p) => p.user)).toEqual([kim!.user, other!.user]);
+  // A whole name typed by hand is the only account that has it; with two of them, one has to be chosen.
+  expect(peopleIn("@Kim", [], [], [], offered)).toEqual([lineOf(kim!)]);
+  const both = { page: [kim!], spaces: [{ id: "house", name: "House", people: [kim!, other!] }] };
+  expect(strangers(peopleIn("@Kim", [], [], [], both))).toHaveLength(1);
   const nobody = peopleIn("Gran\n@Somebody", [], [], [], offered);
   expect(strangers(nobody)).toEqual([{ text: "@Somebody" }]);
   expect(turnsReady({ text: "The bins", items: nobody })).toBe(false);

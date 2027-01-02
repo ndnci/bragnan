@@ -131,6 +131,12 @@ export function peopleIn(
   offered: PagePeople | undefined,
 ): TileItem[] {
   const known = [...was.flatMap((w) => (w.user ? [{ user: w.user, name: w.text }] : [])), ...picked];
+  const near = [...(offered?.page ?? []), ...(offered?.spaces ?? []).flatMap((s) => s.people)];
+  // A whole name typed by hand, when only one account has it.
+  const alone = (name: string) => {
+    const called = near.filter((p) => p.name === name);
+    return called.every((p) => p.user === called[0]?.user) ? called.slice(0, 1) : [];
+  };
   const taken = new Set<string>();
   const written = linesOf(
     text,
@@ -138,7 +144,7 @@ export function peopleIn(
   ).flatMap((line): TileItem[] => {
     if (!line.text.startsWith("@")) return [line];
     const name = line.text.slice(1).trim();
-    const same = known.filter((k) => k.name === name);
+    const same = [...known, ...alone(name)].filter((k) => k.name === name);
     // Two people with the same name: the first line is the first one.
     const who = same.find((k) => !taken.has(k.user));
     if (!who) return same.length ? [] : [{ text: line.text }];

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Menu, NumberInput, TextInput } from "@mantine/core";
+import { ActionIcon, Button, Menu, NumberInput, TextInput } from "@mantine/core";
 import {
   IconArrowsExchange,
   IconBell,
@@ -116,6 +116,7 @@ export function TurnsTile({ page, tile, config }: { page: Page; tile: PageTile; 
                   ))}
               </Menu.Dropdown>
             </Menu>
+            {tile.told != null && <Told page={page} tile={tile} told={tile.told} />}
           </div>
           <p role="status" className="m-0 flex flex-wrap items-center gap-x-2 text-xs text-muted">
             {did && (
@@ -144,36 +145,48 @@ export function TurnsTile({ page, tile, config }: { page: Page; tile: PageTile; 
           </p>
         </div>
       )}
-      {tile.told != null && <Told page={page} tile={tile} told={tile.told} alone={!mayChange(page)} />}
+      {!mayChange(page) && tile.told != null && (
+        <div className="mt-auto flex">
+          <Told page={page} tile={tile} told={tile.told} />
+        </div>
+      )}
     </div>
   );
 }
 
 /** Whoever takes part under their account is told of their turns, until they say otherwise, and again when they want. */
-function Told({ page, tile, told, alone }: { page: Page; tile: PageTile; told: boolean; alone: boolean }) {
+function Told({ page, tile, told }: { page: Page; tile: PageTile; told: boolean }) {
   const t = useTranslations("pages.turns");
   const tips = useTranslations("tips.pages");
   const tell = useTellTurns(page.id);
   const notify = useNotify();
   const Icon = told ? IconBell : IconBellOff;
+  const on = !told;
   return (
-    <div className={`flex items-center justify-between gap-2 text-xs text-muted ${alone ? "mt-auto" : ""}`}>
-      <span className="inline-flex min-w-0 items-center gap-1.5">
-        <Icon size={14} className="shrink-0" aria-hidden="true" />
-        {t(told ? "told" : "untold")}
-      </span>
-      <Explained info={tips(told ? "turnQuiet" : "turnTell")}>
-        <Button
-          size="compact-xs"
-          variant="subtle"
-          className="shrink-0"
-          loading={tell.isPending}
-          onClick={() => tell.mutate({ tile: tile.id, on: !told }, { onError: notify.error })}
-        >
-          {t(told ? "quiet" : "tell")}
-        </Button>
-      </Explained>
-    </div>
+    <Explained
+      info={
+        <>
+          <strong className="block">{t(told ? "quiet" : "tell")}</strong>
+          {tips(told ? "turnQuiet" : "turnTell")}
+        </>
+      }
+    >
+      <ActionIcon
+        size={30}
+        variant="default"
+        className="ms-auto"
+        aria-label={t(told ? "quiet" : "tell")}
+        loading={tell.isPending}
+        onClick={() =>
+          tell.mutate(
+            { tile: tile.id, on },
+            { onSuccess: () => notify.saved(t(on ? "told" : "untold")), onError: notify.error },
+          )
+        }
+      >
+        <Icon size={15} aria-hidden="true" />
+      </ActionIcon>
+    </Explained>
   );
 }
 

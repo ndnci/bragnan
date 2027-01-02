@@ -55,7 +55,7 @@ for (const theme of ["light", "dark"] as const)
     await names.fill("Gran\n@Nora Lind\n");
     await names.blur();
 
-    await window.getByLabel("Whole groups").first().click();
+    await window.getByText("None: only the names below").click();
     await shot(page, `people-groups-${theme}`);
     await page.getByRole("option", { name: "Everyone in Our house" }).click();
     await page.keyboard.press("Escape");
@@ -71,12 +71,15 @@ for (const theme of ["light", "dark"] as const)
 
     const turns = tile(page, "turns");
     await expect(turns.getByTestId("turn-now")).toHaveText("Gran");
-    await expect(turns.getByText("Bragnan tells you when it is your turn.")).toBeVisible();
-    await turns.scrollIntoViewIfNeeded();
+    const quiet = turns.getByRole("button", { name: "Stop telling me" });
+    await quiet.scrollIntoViewIfNeeded();
     await shot(page, `people-told-${theme}`);
-    await turns.getByRole("button", { name: "Stop telling me" }).click();
-    await expect(turns.getByText("Bragnan does not tell you when it is your turn.")).toBeVisible();
+    await quiet.hover();
+    await expect(page.getByRole("tooltip")).toContainText("You still take part");
+    await shot(page, `people-told-tip-${theme}`);
+    await quiet.click();
+    await expect(page.getByText("Bragnan does not tell you when it is your turn.")).toBeVisible();
     await shot(page, `people-untold-${theme}`);
     await turns.getByRole("button", { name: "Tell me" }).click();
-    await expect(turns.getByRole("button", { name: "Stop telling me" })).toBeVisible();
+    await expect(quiet).toBeVisible();
   });

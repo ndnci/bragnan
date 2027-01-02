@@ -80,7 +80,9 @@ export function PeopleField({
     if (!who || !mention) return;
     // The line says their name, and the cursor is on the one after.
     const before = `${text.slice(0, mention.from)}@${who.name}\n`;
-    write(before + text.slice(mention.to).replace(/^\n/, ""), before.length, [...picked, who]);
+    const chosen = [...picked, who];
+    setPicked(chosen);
+    write(before + text.slice(mention.to).replace(/^\n/, ""), before.length, chosen);
     list.closeDropdown();
     requestAnimationFrame(() => {
       field.current?.focus();

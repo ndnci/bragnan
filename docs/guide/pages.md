@@ -159,7 +159,7 @@ Those who may change the page press these buttons; the others see whose turn it 
 
 Everyone who can open the page sees these names. At most 50 people take part in one widget.
 
-When your turn begins, Bragnan tells you in the morning, or at once when somebody skips or swaps and it becomes yours. Under the widget, **Stop telling me** turns that off for this widget, and **Tell me** turns it on again. For all of them, choose where **Your turn** reaches you
+When your turn begins, Bragnan tells you in the morning, or at once when somebody skips or swaps and it becomes yours. The bell of the widget turns that off (**Stop telling me**) for this widget, and on again (**Tell me**). For all of them, choose where **Your turn** reaches you
 in **My Bragnan → Notifications**.
 
 ### On this day
