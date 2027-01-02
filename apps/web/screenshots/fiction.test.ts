@@ -36,7 +36,7 @@ describe("the fictional account", () => {
     const { tables, pages, life, spaces, home, ...recorded } = fiction;
     for (const [name, words] of Object.entries({ tables, pages, life, spaces, home })) {
       // The places of the map are beside its search, the API beside what it answers.
-      const made = [name, "around", "values"]
+      const made = [name, "around", "values", "kept"]
         .map((file) => readFileSync(join(__dirname, `../../../packages/demo/src/${file}.ts`), "utf8"))
         .join("\n");
       const absent = Object.values(words ?? {}).filter((word) => !made.includes(JSON.stringify(word)));

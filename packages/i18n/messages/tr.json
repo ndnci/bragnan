@@ -72,7 +72,8 @@
     "copyName": "{name} (kopya)",
     "duplicated": "Çoğaltıldı.",
     "notBrief": "Her kişinin tek bir sabah özeti vardır.",
-    "notScript": "Programı bu otomasyon için onaylandı. Bragnan’dan buna benzer bir tane daha isteyin."
+    "notScript": "Programı bu otomasyon için onaylandı. Bragnan’dan buna benzer bir tane daha isteyin.",
+    "notPage": "Bir sayfaya aittir. Başka bir metin için oraya bir bileşen ekleyin."
   },
   "presence": {
     "greeting": "Ne düşünüyorsunuz?",
@@ -5474,7 +5475,8 @@
         "webhook": "Webhook",
         "manual": "Siz",
         "retry": "Yeniden deneme",
-        "later": "Önceki çalıştırma"
+        "later": "Önceki çalıştırma",
+        "looked_at": "Geri döndünüz"
       },
       "statuses": {
         "queued": "Sırada",
@@ -5512,7 +5514,10 @@
         "script_invalid": "korumalı alan programı reddetti",
         "forbidden": "bu örnekte izin verilmiyor",
         "waits_for_brief": "onu içeren sabah özetini bekliyor",
-        "waits_for_spaces": "paylaşılan alanlarınızda yazılmakta olan yanıtları bekliyor"
+        "waits_for_spaces": "paylaşılan alanlarınızda yazılmakta olan yanıtları bekliyor",
+        "kept_texts_off": "güncel tutulan metinler bu örnekte kapalı",
+        "not_looked_at": "son metinlere kimse bakmadı: sayfaya geri döndüğünüzde devam eder",
+        "no_page": "artık hiçbir sayfa bunu göstermiyor"
       },
       "statusesInfo": {
         "queued": "Sırası gelir gelmez başlar.",
@@ -15472,6 +15477,12 @@
         "value_on": "Açık: herkes sayfa oluşturabilir",
         "value_off": "Kapalı: sayfalar korunur ve kimse onları açmaz"
       },
+      "feature_kept_texts": {
+        "name": "Güncel tutulan metinler",
+        "about": "Bir sayfada her kişi, belirttiği sıklıkta asistanın yeniden yazdığı bir metne sahip olabilir. Kişinin kendi modellerini kullanır ve belirlediği aylık sınır dahilinde kalır.",
+        "value_on": "Açık: her kişi bir sayfaya bir tane ekleyebilir",
+        "value_off": "Kapalı: hiçbir şey yazılmaz ve oradaki metinler bekler"
+      },
       "feature_weather": {
         "name": "Hava Durumu",
         "about": "Bir sayfa bir şehrin hava durumunu gösterebilir. Bu sunucu bunu Open-Meteo'dan okur; bu hizmet ticari olmayan kullanım için ücretsizdir: yalnızca şehir gönderilir, kimin sorduğu asla gönderilmez. Örneğiniz bir işletme içinse önce onların şartlarını okuyun ya da bu özelliği kapatın.",
@@ -17986,7 +17997,9 @@
       "dataTry": "API'yi anahtarınızla bir kez sorgular ve ne yanıt verdiğini gösterir. Yalnızca okur: orada hiçbir şey değişmez ve henüz hiçbir şey kaydedilmez.",
       "dataRead": "Bir sonraki seferi beklemek yerine API'yi hemen sorgular. Yalnızca okur.",
       "rework": "Bu sayfada neyin değişmesi gerektiğini kendi kelimelerinizle söyleyin. Bragnan isteği hazırlar ve siz gönderene kadar hiçbir şey değişmez.",
-      "pictureNext": "Sayfanın arkasındakine geçer: ücretsiz bir fotoğraf ya da kendi resminiz. Daha sonra sayfanın ayarlarından da seçilebilir."
+      "pictureNext": "Sayfanın arkasındakine geçer: ücretsiz bir fotoğraf ya da kendi resminiz. Daha sonra sayfanın ayarlarından da seçilebilir.",
+      "writeNow": "Bragnan hemen yeni bir metin yazar. Bu, bu bileşenin bir ayda ne kadar tutabileceğine sayılır; sonraki zamanlar aynı kalır.",
+      "writeAgain": "Bragnan bu metni bir sonraki zamanından itibaren, aylık sınırı dahilinde yeniden yazar."
     },
     "tryWebhook": "Otomasyonu, hizmet yeni çağırmış gibi başlatır. Yaptığı şey gerçektir: bir mesaj gönderilir, bir isteğin bir bedeli vardır.",
     "letSignIn": "Bu beklemeyi sonlandırır: bir sonraki deneme hemen kabul edilir. Sayım sıfırdan yeniden başlar.",
@@ -18327,6 +18340,10 @@
         "name": "Sabah özeti",
         "about": "Bragnan'ın bu sabah size söyledikleri ve bir sonrakinin ne zaman geleceği."
       },
+      "written": {
+        "name": "Güncel tutulan metin",
+        "about": "Sorduğunuz şey, Bragnan tarafından belirttiğiniz sıklıkta yeniden yazılır: şehirde neler var, bir özet, gün için bir fikir."
+      },
       "space": {
         "name": "Bir alanın sohbeti",
         "about": "Ailenizin veya ekibinizin Bragnan'a birlikte söyledikleri. Sayfadan ayrılmadan yanıtlarsınız."
@@ -18477,6 +18494,7 @@
       "booksDue": "Kitaplarınızın son günü Cuma",
       "breathe": "Yavaşça nefes alın",
       "brief": "**Bugün iki şey**\n\n- Ekip toplantısı saat 14.00'te: geçen ayın rakamları dosyalarınızda.\n- Fatura bu akşam ödenmeli.\n\nHava 19 °C ve güneşli olacak: bitkileri sulamak için güzel bir gün.",
+      "written": "**Bu hafta şehirde**\n\n- Cumartesi: nehir kenarında bitki pazarı\n- Pazar: müze bütün gün ücretsiz\n- Cuma'ya kadar: eski köprünün ışıkları",
       "budget": "Bütçe",
       "call": "Tesisatçıyı arayın",
       "cinema": "Sinema",
@@ -19478,6 +19496,45 @@
         "binary_sensor": "İki durumlu sensörler",
         "person": "Kişiler"
       }
+    },
+    "written": {
+      "source": "Bu bileşenin gösterdiği şey",
+      "new": "Yeni bir metin",
+      "mine": "Otomasyonlarımdan biri",
+      "asks": "Ne yazılacak",
+      "asksAbout": "Kendi kelimelerinizle. Her yeni metin öncekinin yerini alır.",
+      "asksExample": "Bu hafta şehirde neler var, en fazla beş satırda",
+      "every": "Ne sıklıkla",
+      "everyDays": "Seçtiğim günlerde ve saatte",
+      "everyHours": "{hours, plural, one {Her saat} other {Her # saatte}}",
+      "time": "Saat",
+      "days": "Günler",
+      "cap": "Bir ayda en fazla ne kadar tutabilir",
+      "capAbout": "Her metin sizin modellerinizi kullanır. Bu harcandığında Bragnan size bildirir ve sonraki aya kadar başka bir şey yazmaz.",
+      "rules": "İlk metin kaydettiğiniz anda yazılır. Bu sayfaya bakmayı bıraktığınızda Bragnan da yazmayı bırakır ve geri döndüğünüzde devam eder. Bu metni yalnızca siz görürsünüz, paylaştığınız bir sayfada bile.",
+      "which": "Otomasyon",
+      "whichAbout": "Bileşen en son yanıtladığı şeyi gösterir. Zamanlaması ve mesajları aynı kalır.",
+      "whichChoose": "Bir otomasyon seçin",
+      "whichNone": "Otomasyonlarınızdan hiçbiri Bragnan'dan yanıt istemiyor.",
+      "automations": "Otomasyonlarımı aç",
+      "first": "Bragnan ilk metni yazıyor. Kendiliğinden burada görünecek.",
+      "writing": "Yeni bir metin yazılıyor",
+      "written": "{ago} yazıldı",
+      "next": "sonraki: {when}",
+      "cost": "Bu ay {cap} tutarının {spent} kadarı",
+      "now": "Şimdi yaz",
+      "alreadyWriting": "Yazılıyor.",
+      "paused": "Duraklatıldı: yeni bir şey yazılmıyor.",
+      "gaveUp": "Bragnan bu metni duraklattı, çünkü art arda birkaç kez yazamadı.",
+      "goOn": "Yeniden yazın",
+      "see": "Ne olduğunu görün",
+      "spentAll": "Bu ay için ödeyebileceği en yüksek tutar harcandı. Bu bileşenin ayarlarından bu tutarı artırın veya sonraki ayı bekleyin.",
+      "failed": "Son metin yazılamadı: {why}.",
+      "others": "Bu metni yalnızca onu oluşturan kişi görür.",
+      "off": "Güncel tutulan metinler bu örnekte kapalı.",
+      "onPage": "Bu metin bir sayfa için yazılır. Ne sorulduğu, ne sıklıkla sorulduğu ve sınırı orada, bileşenin ayarlarında değiştirilir.",
+      "noPage": "Artık hiçbir sayfa bu metni göstermiyor: yeni bir şey yazılmıyor.",
+      "open": "“{page}” sayfasını açın"
     }
   },
   "signInProtection": {

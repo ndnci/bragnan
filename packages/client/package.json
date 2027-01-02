@@ -36,6 +36,7 @@
     "./habits": "./src/habits.ts",
     "./memories": "./src/memories.ts",
     "./home": "./src/home.ts",
+    "./kept": "./src/kept.ts",
     "./news": "./src/news.ts",
     "./turns": "./src/turns.ts",
     "./tileSamples": "./src/tileSamples.ts",

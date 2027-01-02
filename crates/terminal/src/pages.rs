@@ -14,6 +14,7 @@ use bragnan_paired::http::{Client, part};
 const PAGES: &str = "/api/v1/pages";
 const VALUES: &str = "/api/v1/values";
 const HOME: &str = "/api/v1/home";
+const KEPT: &str = "/api/v1/kept-texts";
 const PUBLIC: &str = "/api/v1/me/public-pages";
 const DOMAINS: &str = "/api/v1/me/page-domains";
 const APIS: &str = "/api/v1/apis";
@@ -90,6 +91,9 @@ fn holds(tile: &Value) -> String {
                 .join(" ")
         })
         .collect::<Vec<_>>();
+    if text(tile, "kind") == "written" {
+        return written_says(tile);
+    }
     if text(tile, "kind") == "devices" {
         let home = &tile["home"];
         let problem = text(home, "problem");
@@ -158,6 +162,39 @@ fn holds(tile: &Value) -> String {
     )
 }
 
+/// What a text kept up to date says, in one line, and why nothing new comes.
+fn written_says(tile: &Value) -> String {
+    let kept = &tile["kept"];
+    let title = text(tile, "title");
+    if kept.is_null() {
+        return if title.is_empty() {
+            "a text that only its owner reads".into()
+        } else {
+            title.to_owned()
+        };
+    }
+    let words = text(&kept["last"], "text").split_whitespace();
+    let mut says = words.collect::<Vec<_>>().join(" ").replace("**", "");
+    if says.is_empty() {
+        says = text(kept, "asks").to_owned();
+    }
+    if kept["writing"] == true {
+        says.push_str(" (being written)");
+    } else {
+        says.push_str(match text(kept, "state") {
+            "paused" => " (paused)",
+            "gave_up" => " (paused: it kept failing)",
+            "spent" => " (its limit of the month is spent)",
+            _ => "",
+        });
+    }
+    if title.is_empty() {
+        says
+    } else {
+        format!("{title}: {says}")
+    }
+}
+
 /// What a device of a home is at: `on, 60 %`, `heat, 19.5 °C, set to 20 °C`.
 fn device_says(device: &Value) -> String {
     let unit = text(device, "unit");
@@ -212,6 +249,14 @@ pub async fn show(client: &mut Client, said: &str, out: Out) -> Result<()> {
                 .filter(|i| rows(&days["days"][text(i, "id")]).contains(&json!(today())))
                 .map(|i| json!({ "item": i["id"] }))
                 .collect();
+        }
+        if text(tile, "kind") == "written" {
+            // That of somebody else is not read: the rest of the page is.
+            let id = part(text(&tile["config"], "automation_id"));
+            tile["kept"] = match client.get(&format!("{KEPT}/{id}")).await {
+                Ok(mut read) => read["text"].take(),
+                Err(_) => Value::Null,
+            };
         }
         if text(tile, "kind") == "devices" {
             let of = &tile["config"];
@@ -270,6 +315,8 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
     let mut home: Option<(String, Value)> = None;
     let mut tile = Map::from_iter([("kind".to_owned(), json!(kind))]);
     let mut config = Map::new();
+    // A new text that is kept up to date, before the widget that shows it.
+    let mut kept = Map::new();
     for pair in with {
         let (key, value) = pair
             .split_once('=')
@@ -284,6 +331,37 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
                     "table_id".into(),
                     json!(text(pick(rows(&all), value, "id", "name")?, "id")),
                 );
+            }
+            "ask" if kind == "written" => {
+                kept.insert("asks".into(), json!(value));
+            }
+            "every" if kind == "written" => {
+                let hours: u8 = value.trim().trim_end_matches('h').parse().ok().context(
+                    "every= is a number of hours: 1, 2, 3, 6 or 12. For a time of the day, at=08:00",
+                )?;
+                kept.insert("hours".into(), json!(hours));
+            }
+            "at" if kind == "written" => {
+                kept.insert("time".into(), json!(value.trim()));
+            }
+            "on" if kind == "written" => {
+                let days: Vec<String> = value.split(',').map(|d| d.trim().to_uppercase()).collect();
+                kept.insert("days".into(), json!(days));
+            }
+            "cap" if kind == "written" => {
+                let most: f64 = value
+                    .trim()
+                    .replace(',', ".")
+                    .parse()
+                    .ok()
+                    .filter(|n: &f64| n.is_finite() && *n > 0.0 && *n < 1e6)
+                    .context("cap= is the most it may cost in a month, such as 1.50")?;
+                kept.insert("monthly_budget_micros".into(), json!((most * 1e6).round() as i64));
+            }
+            "automation" if kind == "written" => {
+                let all = client.get("/api/v1/automations").await?;
+                let id = text(pick(rows(&all), value, "id", "name")?, "id").to_owned();
+                config.insert("automation_id".into(), json!(id));
             }
             // Since when it is the turn of the one named by `first`.
             "day" if kind == "turns" => {
@@ -494,10 +572,15 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
             other => bail!(
                 "“{}” is not something a widget has: title, colour, text, table, app, zone, city, link, day, \
                  minutes, symbol, file, url, html, outside, data, where, chart, by, split, against, measure, period, way, step, when, what, note, coming, calendar, item, \
-                 every, each, first, many, folder, feed, space, device or button",
+                 every, each, first, many, folder, feed, space, device, button, ask, at, on, cap or automation",
                 clean(other)
             ),
         }
+    }
+    if kind == "written" && !config.contains_key("automation_id") {
+        let kept = new_text(kept, tile.get("title"))?;
+        let made = client.post(KEPT, &kept).await?;
+        config.insert("automation_id".into(), made["text"]["automation_id"].clone());
     }
     tile.insert("config".into(), Value::Object(config));
     let now = client
@@ -505,6 +588,27 @@ pub async fn put(client: &mut Client, said: &str, kind: &str, with: &[String], o
         .await?;
     out.done(&now, &format!("Added to “{}”.", clean(text(&page, "name"))));
     Ok(())
+}
+
+/// A text to keep up to date, once all that it needs is there: every day at 8 when nothing is said of its rhythm.
+fn new_text(mut kept: Map<String, Value>, title: Option<&Value>) -> Result<Value> {
+    ensure!(
+        kept.contains_key("asks"),
+        "say what to write: --with ask=\"What is on in town this week\", or automation= for one of yours"
+    );
+    ensure!(
+        kept.contains_key("monthly_budget_micros"),
+        "say the most it may cost in a month: --with cap=1"
+    );
+    if !kept.contains_key("hours") {
+        kept.entry("time").or_insert_with(|| json!("08:00"));
+        kept.entry("days")
+            .or_insert_with(|| json!(["MO", "TU", "WE", "TH", "FR", "SA", "SU"]));
+    }
+    if let Some(title) = title {
+        kept.insert("name".into(), title.clone());
+    }
+    Ok(Value::Object(kept))
 }
 
 /// `2027-07-14 09:30 Train to Porto`: the day and the time may be left out.
@@ -1415,6 +1519,42 @@ mod tests {
         for wrong in ["140%", "-1%", "explode", "", "inf"] {
             assert!(command(wrong).is_err(), "{wrong}");
         }
+    }
+
+    #[test]
+    fn a_text_kept_up_to_date_needs_a_request_and_a_cap() {
+        let of = |v: Value| v.as_object().cloned().unwrap_or_default();
+        assert!(new_text(of(json!({ "monthly_budget_micros": 1 })), None).is_err());
+        assert!(new_text(of(json!({ "asks": "News" })), None).is_err());
+        let daily = new_text(
+            of(json!({ "asks": "News", "monthly_budget_micros": 1 })),
+            Some(&json!("Town")),
+        )
+        .unwrap_or_default();
+        assert_eq!(
+            (&daily["time"], &daily["name"]),
+            (&json!("08:00"), &json!("Town"))
+        );
+        assert_eq!(rows(&daily["days"]).len(), 7);
+        let hourly = new_text(
+            of(json!({ "asks": "News", "hours": 2, "monthly_budget_micros": 1 })),
+            None,
+        )
+        .unwrap_or_default();
+        assert!(hourly["time"].is_null() && hourly["hours"] == 2);
+    }
+
+    #[test]
+    fn a_text_kept_up_to_date_is_told_in_a_line() {
+        let tile = |kept: Value| json!({ "kind": "written", "title": null, "config": {}, "kept": kept });
+        let text = |state: &str| json!({ "asks": "News", "state": state, "last": { "text": "**Town**\n\n- A market" } });
+        assert_eq!(holds(&tile(text("on"))), "Town - A market");
+        assert_eq!(holds(&tile(text("paused"))), "Town - A market (paused)");
+        assert_eq!(
+            holds(&tile(json!({ "asks": "News", "state": "on", "writing": true }))),
+            "News (being written)"
+        );
+        assert_eq!(holds(&tile(Value::Null)), "a text that only its owner reads");
     }
 
     #[test]

@@ -206,7 +206,10 @@
     "newsSow": "What to sow before the last frosts",
     "newsSowAbout": "Broad beans, peas and spinach do not mind the cold.",
     "newsRoses": "Roses: when to prune, and how short",
-    "newsElse": "What this site publishes would be here: the demo reads no site."
+    "newsElse": "What this site publishes would be here: the demo reads no site.",
+    "townAsks": "What is on in town this week, in five lines at most",
+    "townText": "**This week in town**\n\n- Saturday: the plant market, by the river, from 9\n- Sunday: the museum is free all day\n- Until Friday: the lights of the old bridge\n- Tuesday: the library reads for children at 11",
+    "townNew": "This is the demo: no model works here. On your own Bragnan, what you asked would be written here, and written again as often as you say."
   },
   "life": {
     "gardenVisit": "Garden plan with Leo",

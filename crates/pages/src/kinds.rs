@@ -55,6 +55,8 @@ const TABLE: &str = "SELECT EXISTS (SELECT 1 FROM data_tables WHERE id = $1)";
 const SPACE: &str = "SELECT EXISTS (SELECT 1 FROM workspaces WHERE id = $1 AND kind <> 'personal')";
 /// An API that the caller connected.
 const CONNECTION: &str = "SELECT EXISTS (SELECT 1 FROM api_connections WHERE id = $1)";
+/// An automation of the caller that answers something.
+const WRITTEN: &str = "SELECT EXISTS (SELECT 1 FROM automations WHERE id = $1 AND user_id = app_user() AND action = 'agent_run')";
 const FOLDER: &str = "SELECT EXISTS (SELECT 1 FROM folders WHERE id = $1 AND deleted_at IS NULL)";
 
 #[derive(Debug, Deserialize)]
@@ -470,6 +472,12 @@ pub(crate) async fn checked(tx: &mut Tx, kind: &str, config: &Value) -> Result<V
             there(tx, CONNECTION, home, "connection_id").await?;
             kept.insert("connection_id".into(), json!(home));
             kept.insert("devices".into(), json!(devices(given)?));
+        }
+        // What an automation of the caller last wrote (ADR-0307): nobody else reads it, whoever sees the page.
+        "written" => {
+            let automation = id("automation_id")?.ok_or_else(|| Error::field("automation_id", "required"))?;
+            there(tx, WRITTEN, automation, "automation_id").await?;
+            kept.insert("automation_id".into(), json!(automation));
         }
         // The last conversations of a shared space, or one of them: whoever is not in the space sees none (ADR-0305).
         "space" => {

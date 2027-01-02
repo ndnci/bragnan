@@ -1508,6 +1508,10 @@
           "name": "Pages",
           "about": "People arrange screens of their own with what they want to see together: answers, tables, apps, notes, their calendar and their tasks. A button at the top turns Bragnan over to show them. Turning it off deletes nothing."
         },
+        "kept_texts": {
+          "name": "Texts kept up to date",
+          "about": "On a page, each person can have a text written again by the assistant as often as they say. It uses their models, under the monthly limit they set."
+        },
         "weather": {
           "name": "Weather",
           "about": "A page can show the weather of a city. This server reads it at Open-Meteo, a service that is free for what is not commercial: only the city is sent, never who asks. If your instance is for a business, read their terms first, or turn it off."
@@ -2899,6 +2903,10 @@
           "name": "Morning brief",
           "about": "What Bragnan told you this morning, and when the next one comes."
         },
+        "written": {
+          "name": "Text kept up to date",
+          "about": "What you ask, written again by Bragnan as often as you say: what is on in town, a summary, an idea for the day."
+        },
         "space": {
           "name": "Conversation of a space",
           "about": "What your family or your team says to Bragnan together. You answer without leaving the page."
@@ -3668,6 +3676,7 @@
         "booksDue": "Your books are due on Friday",
         "breathe": "Breathe slowly",
         "brief": "**Two things today**\n\n- The team meeting is at 2 pm: the figures of last month are in your files.\n- The invoice is due this evening.\n\nIt will be 19 °C and sunny: a good day to water the plants.",
+        "written": "**This week in town**\n\n- Saturday: the plant market, by the river\n- Sunday: the museum is free all day\n- Until Friday: the lights of the old bridge",
         "budget": "Budget",
         "call": "Call the plumber",
         "cinema": "Cinema",
@@ -3931,6 +3940,45 @@
           "person": "People"
         }
       },
+      "written": {
+        "source": "What this widget shows",
+        "new": "A new text",
+        "mine": "One of my automations",
+        "asks": "What to write",
+        "asksAbout": "In your own words. Each new text takes the place of the one before.",
+        "asksExample": "What is on in town this week, in five lines at most",
+        "every": "How often",
+        "everyDays": "On the days and at the time I choose",
+        "everyHours": "{hours, plural, one {Every hour} other {Every # hours}}",
+        "time": "At",
+        "days": "On",
+        "cap": "The most it may cost in a month",
+        "capAbout": "Each text uses your models. Once this is spent, Bragnan tells you and writes nothing more until the next month.",
+        "rules": "The first text is written as soon as you save. When you stop looking at this page, Bragnan stops writing too, and goes on when you come back. Only you see this text, even on a page you share.",
+        "which": "Automation",
+        "whichAbout": "The widget shows what it last answered. Its schedule and its messages stay as they are.",
+        "whichChoose": "Choose an automation",
+        "whichNone": "None of your automations asks Bragnan for an answer.",
+        "automations": "Open my automations",
+        "first": "Bragnan is writing the first text. It will appear here by itself.",
+        "writing": "A new text is being written",
+        "written": "Written {ago}",
+        "next": "next one: {when}",
+        "cost": "{spent} of {cap} this month",
+        "now": "Write it now",
+        "alreadyWriting": "It is being written.",
+        "paused": "Paused: nothing new is written.",
+        "gaveUp": "Bragnan paused this text, because it could not write it several times in a row.",
+        "goOn": "Write again",
+        "see": "See what happened",
+        "spentAll": "The most it may cost this month is spent. Raise it in the settings of this widget, or wait for the next month.",
+        "failed": "The last text could not be written: {why}.",
+        "others": "Only the person who made this text sees it.",
+        "off": "Texts kept up to date are turned off on this instance.",
+        "onPage": "This text is written for a page. What is asked, how often and its limit are changed there, in the settings of the widget.",
+        "noPage": "No page shows this text any more: nothing new is written.",
+        "open": "Open “{page}”"
+      },
       "web": {
         "put": "Put on the web",
         "address": "Address of the page",
@@ -4072,6 +4120,51 @@
         "skip": "The next person takes this turn, and the order goes on from them.",
         "swap": "Somebody else takes this turn, and gives theirs in exchange. The others keep theirs.",
         "undo": "Puts the turns back as they were before this press."
+      },
+      "writtenInfo": {
+        "again": "Bragnan writes this text again from its next time on, within its limit for the month.",
+        "why": {
+          "missed": "missed while offline",
+          "budget": "monthly budget reached",
+          "feature_off": "the morning brief is turned off on this instance",
+          "busy": "previous run still going",
+          "rate_limited": "too many runs this hour",
+          "paused": "automation paused",
+          "user_disabled": "account disabled",
+          "role": "your role no longer allows it",
+          "failed": "Bragnan's run failed",
+          "not_approved": "program not approved",
+          "script_error": "the program stopped on an error",
+          "script_timeout": "the program took too long",
+          "script_killed": "the program used too much memory",
+          "result_invalid": "its result could not be read",
+          "state_too_large": "it kept too much data (16 KB at most)",
+          "wake_limit": "daily limit of wakes reached",
+          "agent_busy": "Bragnan was already busy",
+          "kept_too_long": "it waited too long",
+          "wake_not_allowed": "this program may not wake Bragnan",
+          "internet_off": "the sandbox has no internet access",
+          "no_sandbox": "no code sandbox on this instance",
+          "no_workshop": "the workshop is turned off on this instance",
+          "interrupted": "the server stopped before its end",
+          "sandbox_unavailable": "the sandbox could not be reached",
+          "script_invalid": "the sandbox refused the program",
+          "forbidden": "not allowed on this instance",
+          "waits_for_brief": "waits for the morning brief, which tells it",
+          "waits_for_spaces": "waits for the answers being written in your shared spaces",
+          "kept_texts_off": "texts kept up to date are turned off on this instance",
+          "not_looked_at": "nobody looked at the last ones: it goes on when you come back to the page",
+          "no_page": "no page shows it any more"
+        },
+        "days": {
+          "MO": "Mon",
+          "TU": "Tue",
+          "WE": "Wed",
+          "TH": "Thu",
+          "FR": "Fri",
+          "SA": "Sat",
+          "SU": "Sun"
+        }
       },
       "measures": {
         "measureOf": {
@@ -6122,6 +6215,10 @@
           "name": "Pages",
           "about": "Les gens organisent leurs propres écrans avec ce qu’ils veulent voir ensemble : réponses, tableaux, apps, notes, leur calendrier et leurs tâches. Un bouton en haut retourne Bragnan pour les afficher. Le désactiver ne supprime rien."
         },
+        "kept_texts": {
+          "name": "Textes tenus à jour",
+          "about": "Sur une page, chaque personne peut faire réécrire un texte par l’assistant aussi souvent qu’elle le souhaite. Cela utilise ses modèles, dans la limite mensuelle qu’elle a fixée."
+        },
         "weather": {
           "name": "Météo",
           "about": "Une page peut afficher la météo d’une ville. Ce serveur la lit sur Open-Meteo, un service gratuit pour les usages non commerciaux : seule la ville est envoyée, jamais qui la demande. Si votre instance est destinée à une entreprise, lisez d’abord leurs conditions, ou désactivez cette option."
@@ -7513,6 +7610,10 @@
           "name": "Brief du matin",
           "about": "Ce que Bragnan vous a dit ce matin, et quand le prochain arrive."
         },
+        "written": {
+          "name": "Texte tenu à jour",
+          "about": "Ce que vous demandez, réécrit par Bragnan aussi souvent que vous le dites : ce qui se passe en ville, un résumé, une idée pour la journée."
+        },
         "space": {
           "name": "Conversation d’un espace",
           "about": "Ce que votre famille ou votre équipe dit à Bragnan ensemble. Vous répondez sans quitter la page."
@@ -8282,6 +8383,7 @@
         "booksDue": "Vos livres sont à rendre vendredi",
         "breathe": "Respirez lentement",
         "brief": "**Deux choses aujourd’hui**\n\n- La réunion d’équipe est à 14 h : les chiffres du mois dernier sont dans vos fichiers.\n- La facture est due ce soir.\n\nIl fera 19 °C et il y aura du soleil : une bonne journée pour arroser les plantes.",
+        "written": "**Cette semaine en ville**\n\n- Samedi : le marché aux plantes, au bord de la rivière\n- Dimanche : le musée est gratuit toute la journée\n- Jusqu’à vendredi : les lumières du vieux pont",
         "budget": "Budget",
         "call": "Appeler le plombier",
         "cinema": "Cinéma",
@@ -8545,6 +8647,45 @@
           "person": "Personnes"
         }
       },
+      "written": {
+        "source": "Ce que ce widget affiche",
+        "new": "Un nouveau texte",
+        "mine": "Une de mes automatisations",
+        "asks": "Quoi écrire",
+        "asksAbout": "Avec vos propres mots. Chaque nouveau texte prend la place du précédent.",
+        "asksExample": "Ce qui se passe en ville cette semaine, en cinq lignes au maximum",
+        "every": "À quelle fréquence",
+        "everyDays": "Les jours et à l’heure que je choisis",
+        "everyHours": "{hours, plural, one {Toutes les heures} other {Toutes les # heures}}",
+        "time": "À",
+        "days": "Jours",
+        "cap": "Le coût maximal par mois",
+        "capAbout": "Chaque texte utilise vos modèles. Une fois ce montant dépensé, Bragnan vous prévient et n’écrit plus rien jusqu’au mois suivant.",
+        "rules": "Le premier texte est écrit dès que vous enregistrez. Quand vous cessez de regarder cette page, Bragnan cesse aussi d’écrire, et reprend quand vous revenez. Vous seul voyez ce texte, même sur une page que vous partagez.",
+        "which": "Automatisation",
+        "whichAbout": "Le widget affiche ce qu’elle a répondu en dernier. Sa planification et ses messages restent inchangés.",
+        "whichChoose": "Choisir une automatisation",
+        "whichNone": "Aucune de vos automatisations ne demande de réponse à Bragnan.",
+        "automations": "Ouvrir mes automatisations",
+        "first": "Bragnan écrit le premier texte. Il apparaîtra ici tout seul.",
+        "writing": "Un nouveau texte est en cours d’écriture",
+        "written": "Écrit {ago}",
+        "next": "prochain : {when}",
+        "cost": "{spent} sur {cap} ce mois-ci",
+        "now": "L’écrire maintenant",
+        "alreadyWriting": "Il est en cours d’écriture.",
+        "paused": "En pause : rien de nouveau n’est écrit.",
+        "gaveUp": "Bragnan a mis ce texte en pause, car il n’a pas réussi à l’écrire plusieurs fois de suite.",
+        "goOn": "Reprendre",
+        "see": "Voir ce qui s’est passé",
+        "spentAll": "Le coût maximal pour ce mois est atteint. Augmentez-le dans les réglages de ce widget, ou attendez le mois suivant.",
+        "failed": "Le dernier texte n’a pas pu être écrit : {why}.",
+        "others": "Seule la personne qui a créé ce texte le voit.",
+        "off": "Les textes tenus à jour sont désactivés sur cette instance.",
+        "onPage": "Ce texte est écrit pour une page. Ce qui est demandé, la fréquence et sa limite se modifient sur cette page, dans les réglages du widget.",
+        "noPage": "Plus aucune page n’affiche ce texte : rien de nouveau n’est écrit.",
+        "open": "Ouvrir « {page} »"
+      },
       "web": {
         "put": "Mettre en ligne",
         "address": "Adresse de la page",
@@ -8686,6 +8827,51 @@
         "skip": "La personne suivante prend ce tour, et l’ordre continue à partir d’elle.",
         "swap": "Quelqu’un d’autre prend ce tour et donne le sien en échange. Les autres gardent le leur.",
         "undo": "Remet les tours tels qu’ils étaient avant cet appui."
+      },
+      "writtenInfo": {
+        "again": "Bragnan reprend l’écriture de ce texte à sa prochaine échéance, dans la limite du mois.",
+        "why": {
+          "missed": "manquée hors ligne",
+          "budget": "budget mensuel atteint",
+          "feature_off": "le résumé matinal est désactivé sur cette instance",
+          "busy": "exécution précédente en cours",
+          "rate_limited": "trop d’exécutions cette heure-ci",
+          "paused": "automatisation en pause",
+          "user_disabled": "compte désactivé",
+          "role": "votre rôle ne le permet plus",
+          "failed": "l’exécution de Bragnan a échoué",
+          "not_approved": "programme non approuvé",
+          "script_error": "le programme s’est arrêté sur une erreur",
+          "script_timeout": "le programme a pris trop de temps",
+          "script_killed": "le programme a utilisé trop de mémoire vive",
+          "result_invalid": "son résultat n’a pas pu être lu",
+          "state_too_large": "il a gardé trop de données (16 Ko au plus)",
+          "wake_limit": "limite quotidienne de réveils atteinte",
+          "agent_busy": "Bragnan était déjà occupé",
+          "kept_too_long": "il a attendu trop longtemps",
+          "wake_not_allowed": "ce programme ne peut pas réveiller Bragnan",
+          "internet_off": "le bac à sable n’a pas accès à internet",
+          "no_sandbox": "pas de bac à sable de code sur cette instance",
+          "no_workshop": "l’atelier est désactivé sur cette instance",
+          "interrupted": "le serveur s’est arrêté avant la fin",
+          "sandbox_unavailable": "le bac à sable n’a pas pu être joint",
+          "script_invalid": "le bac à sable a refusé le programme",
+          "forbidden": "non autorisé sur cette instance",
+          "waits_for_brief": "attend le résumé matinal, qui la donnera",
+          "waits_for_spaces": "attend les réponses en cours d’écriture dans vos espaces partagés",
+          "kept_texts_off": "les textes tenus à jour sont désactivés sur cette instance",
+          "not_looked_at": "personne n’a regardé les derniers : cela reprend quand vous revenez sur la page",
+          "no_page": "plus aucune page ne l’affiche"
+        },
+        "days": {
+          "MO": "lun.",
+          "TU": "mar.",
+          "WE": "mer.",
+          "TH": "jeu.",
+          "FR": "ven.",
+          "SA": "sam.",
+          "SU": "dim."
+        }
       },
       "measures": {
         "measureOf": {
@@ -10736,6 +10922,10 @@
           "name": "Páginas",
           "about": "Las personas organizan pantallas propias con lo que quieren ver junto: respuestas, tablas, apps, notas, su calendario y sus tareas. Un botón en la parte superior cambia a Bragnan para mostrarlas. Desactivarlo no elimina nada."
         },
+        "kept_texts": {
+          "name": "Textos mantenidos al día",
+          "about": "En una página, cada persona puede tener un texto reescrito por el asistente con la frecuencia que indique. Usa sus modelos, dentro del límite mensual que haya fijado."
+        },
         "weather": {
           "name": "Tiempo",
           "about": "Una página puede mostrar el tiempo de una ciudad. Este servidor lo consulta en Open-Meteo, un servicio gratuito para lo que no es comercial: solo se envía la ciudad, nunca quién pregunta. Si tu instancia es para un negocio, lee primero sus términos o desactívalo."
@@ -12127,6 +12317,10 @@
           "name": "Resumen matutino",
           "about": "Lo que Bragnan te dijo esta mañana y cuándo llega el siguiente."
         },
+        "written": {
+          "name": "Texto mantenido al día",
+          "about": "Lo que pides, reescrito por Bragnan con la frecuencia que indiques: qué hay en la ciudad, un resumen, una idea para el día."
+        },
         "space": {
           "name": "Conversación de un espacio",
           "about": "Lo que tu familia o tu equipo le dice a Bragnan en conjunto. Respondes sin salir de la página."
@@ -12896,6 +13090,7 @@
         "booksDue": "Tus libros vencen el viernes",
         "breathe": "Respira despacio",
         "brief": "**Dos cosas hoy**\n\n- La reunión del equipo es a las 2 de la tarde: las cifras del mes pasado están en tus archivos.\n- La factura vence esta noche.\n\nHará 19 °C y sol: un buen día para regar las plantas.",
+        "written": "**Esta semana en la ciudad**\n\n- Sábado: el mercado de plantas, junto al río\n- Domingo: el museo es gratis todo el día\n- Hasta el viernes: las luces del puente viejo",
         "budget": "Presupuesto",
         "call": "Llama al fontanero",
         "cinema": "Cine",
@@ -13159,6 +13354,45 @@
           "person": "Personas"
         }
       },
+      "written": {
+        "source": "Lo que muestra este widget",
+        "new": "Un texto nuevo",
+        "mine": "Una de mis automatizaciones",
+        "asks": "Qué escribir",
+        "asksAbout": "Con tus propias palabras. Cada texto nuevo ocupa el lugar del anterior.",
+        "asksExample": "Qué hay en la ciudad esta semana, en cinco líneas como máximo",
+        "every": "Con qué frecuencia",
+        "everyDays": "Los días y a la hora que elija",
+        "everyHours": "{hours, plural, one {Cada hora} other {Cada # horas}}",
+        "time": "A las",
+        "days": "El",
+        "cap": "Lo máximo que puede costar al mes",
+        "capAbout": "Cada texto usa tus modelos. Cuando se agote, Bragnan te avisa y no escribe más hasta el mes siguiente.",
+        "rules": "El primer texto se escribe en cuanto guardas. Cuando dejas de mirar esta página, Bragnan también deja de escribir y continúa cuando vuelves. Solo tú ves este texto, incluso en una página que compartes.",
+        "which": "Automatización",
+        "whichAbout": "El widget muestra lo que respondió por última vez. Su programación y sus mensajes quedan como están.",
+        "whichChoose": "Elegir una automatización",
+        "whichNone": "Ninguna de tus automatizaciones pide una respuesta a Bragnan.",
+        "automations": "Abrir mis automatizaciones",
+        "first": "Bragnan está escribiendo el primer texto. Aparecerá aquí por sí solo.",
+        "writing": "Se está escribiendo un texto nuevo",
+        "written": "Escrito {ago}",
+        "next": "próximo: {when}",
+        "cost": "{spent} de {cap} este mes",
+        "now": "Escribirlo ahora",
+        "alreadyWriting": "Se está escribiendo.",
+        "paused": "En pausa: no se escribe nada nuevo.",
+        "gaveUp": "Bragnan puso en pausa este texto porque no pudo escribirlo varias veces seguidas.",
+        "goOn": "Escribir de nuevo",
+        "see": "Ver qué pasó",
+        "spentAll": "Se ha gastado lo máximo que puede costar este mes. Auméntalo en la configuración de este widget o espera al mes siguiente.",
+        "failed": "No se pudo escribir el último texto: {why}.",
+        "others": "Solo la persona que creó este texto lo ve.",
+        "off": "Los textos que se mantienen actualizados están desactivados en esta instancia.",
+        "onPage": "Este texto se escribe para una página. Lo que se pide, la frecuencia y su límite se cambian allí, en la configuración del widget.",
+        "noPage": "Ninguna página muestra ya este texto: no se escribe nada nuevo.",
+        "open": "Abrir «{page}»"
+      },
       "web": {
         "put": "Publicar en la web",
         "address": "Dirección de la página",
@@ -13300,6 +13534,51 @@
         "skip": "La siguiente persona toma este turno y el orden continúa desde ella.",
         "swap": "Otra persona toma este turno y da el suyo a cambio. Los demás conservan los suyos.",
         "undo": "Devuelve los turnos a como estaban antes de esta pulsación."
+      },
+      "writtenInfo": {
+        "again": "Bragnan vuelve a escribir este texto a partir de su próxima vez, dentro de su límite para el mes.",
+        "why": {
+          "missed": "perdida sin conexión",
+          "budget": "presupuesto mensual alcanzado",
+          "feature_off": "el resumen matutino está desactivado en esta instancia",
+          "busy": "la ejecución anterior sigue en curso",
+          "rate_limited": "demasiadas ejecuciones esta hora",
+          "paused": "automatización en pausa",
+          "user_disabled": "cuenta desactivada",
+          "role": "tu rol ya no lo permite",
+          "failed": "la ejecución de Bragnan falló",
+          "not_approved": "programa no aprobado",
+          "script_error": "el programa se detuvo por un error",
+          "script_timeout": "el programa tardó demasiado",
+          "script_killed": "el programa usó demasiada memoria",
+          "result_invalid": "no se pudo leer su resultado",
+          "state_too_large": "guardó demasiados datos (16 KB como máximo)",
+          "wake_limit": "límite diario de despertares alcanzado",
+          "agent_busy": "Bragnan ya estaba ocupado",
+          "kept_too_long": "esperó demasiado tiempo",
+          "wake_not_allowed": "este programa no puede despertar a Bragnan",
+          "internet_off": "el entorno aislado no tiene acceso a internet",
+          "no_sandbox": "no hay entorno aislado de código en esta instancia",
+          "no_workshop": "el taller está desactivado en esta instancia",
+          "interrupted": "el servidor se detuvo antes de que terminara",
+          "sandbox_unavailable": "no se pudo acceder al entorno aislado",
+          "script_invalid": "el entorno aislado rechazó el programa",
+          "forbidden": "no permitido en esta instancia",
+          "waits_for_brief": "espera al resumen matutino, que la incluye",
+          "waits_for_spaces": "espera las respuestas que se están escribiendo en tus espacios compartidos",
+          "kept_texts_off": "los textos mantenidos al día están desactivados en esta instancia",
+          "not_looked_at": "nadie miró los últimos: continúa cuando vuelves a la página",
+          "no_page": "ninguna página lo muestra ya"
+        },
+        "days": {
+          "MO": "lun",
+          "TU": "mar",
+          "WE": "mié",
+          "TH": "jue",
+          "FR": "vie",
+          "SA": "sáb",
+          "SU": "dom"
+        }
       },
       "measures": {
         "measureOf": {
@@ -15350,6 +15629,10 @@
           "name": "Pagine",
           "about": "Le persone organizzano schermate proprie con ciò che vogliono vedere insieme: risposte, tabelle, app, note, il loro calendario e le loro attività. Un pulsante in alto capovolge Bragnan per mostrarle. Disattivarlo non elimina nulla."
         },
+        "kept_texts": {
+          "name": "Testi tenuti aggiornati",
+          "about": "In una pagina, ogni persona può avere un testo riscritto dall'assistente con la frequenza che indica. Usa i propri modelli, entro il limite mensile che ha impostato."
+        },
         "weather": {
           "name": "Meteo",
           "about": "Una pagina può mostrare il meteo di una città. Questo server lo legge da Open-Meteo, un servizio gratuito per gli usi non commerciali: viene inviata solo la città, mai chi fa la richiesta. Se la tua istanza è per un'azienda, leggi prima i loro termini, oppure disattivala."
@@ -16741,6 +17024,10 @@
           "name": "Riepilogo del mattino",
           "about": "Ciò che Bragnan ti ha detto stamattina e quando arriverà il prossimo."
         },
+        "written": {
+          "name": "Testo tenuto aggiornato",
+          "about": "Quello che chiedi, riscritto da Bragnan con la frequenza che indichi: cosa succede in città, un riassunto, un'idea per la giornata."
+        },
         "space": {
           "name": "Conversazione di uno spazio",
           "about": "Ciò che la tua famiglia o il tuo team dice a Bragnan insieme. Rispondi senza lasciare la pagina."
@@ -17510,6 +17797,7 @@
         "booksDue": "I tuoi libri vanno restituiti venerdì",
         "breathe": "Respira lentamente",
         "brief": "**Due cose oggi**\n\n- La riunione del team è alle 14: i dati del mese scorso sono nei tuoi file.\n- La fattura scade stasera.\n\nCi saranno 19 °C e sole: una buona giornata per annaffiare le piante.",
+        "written": "**Questa settimana in città**\n\n- Sabato: il mercato delle piante, vicino al fiume\n- Domenica: il museo è gratuito tutto il giorno\n- Fino a venerdì: le luci del vecchio ponte",
         "budget": "Budget",
         "call": "Chiama l'idraulico",
         "cinema": "Cinema",
@@ -17773,6 +18061,45 @@
           "person": "Persone"
         }
       },
+      "written": {
+        "source": "Cosa mostra questo widget",
+        "new": "Un nuovo testo",
+        "mine": "Una delle mie automazioni",
+        "asks": "Cosa scrivere",
+        "asksAbout": "Con parole tue. Ogni nuovo testo prende il posto di quello precedente.",
+        "asksExample": "Cosa succede in città questa settimana, in cinque righe al massimo",
+        "every": "Con quale frequenza",
+        "everyDays": "Nei giorni e all'ora che scelgo",
+        "everyHours": "{hours, plural, one {Ogni ora} other {Ogni # ore}}",
+        "time": "Alle",
+        "days": "Il",
+        "cap": "Il massimo che può costare in un mese",
+        "capAbout": "Ogni testo usa i tuoi modelli. Una volta esaurito questo importo, Bragnan te lo dice e non scrive più nulla fino al mese successivo.",
+        "rules": "Il primo testo viene scritto appena salvi. Quando smetti di guardare questa pagina, anche Bragnan smette di scrivere e riprende quando torni. Solo tu vedi questo testo, anche in una pagina che condividi.",
+        "which": "Automazione",
+        "whichAbout": "Il widget mostra l'ultima risposta che ha dato. La sua pianificazione e i suoi messaggi restano come sono.",
+        "whichChoose": "Scegli un'automazione",
+        "whichNone": "Nessuna delle tue automazioni chiede una risposta a Bragnan.",
+        "automations": "Apri le mie automazioni",
+        "first": "Bragnan sta scrivendo il primo testo. Apparirà qui da solo.",
+        "writing": "È in corso la scrittura di un nuovo testo",
+        "written": "Scritto {ago}",
+        "next": "prossimo: {when}",
+        "cost": "{spent} di {cap} questo mese",
+        "now": "Scrivilo ora",
+        "alreadyWriting": "È in corso la scrittura.",
+        "paused": "In pausa: non viene scritto nulla di nuovo.",
+        "gaveUp": "Bragnan ha messo in pausa questo testo, perché non è riuscito a scriverlo più volte di seguito.",
+        "goOn": "Scrivi di nuovo",
+        "see": "Vedi cosa è successo",
+        "spentAll": "Il massimo che può costare questo mese è esaurito. Aumentalo nelle impostazioni di questo widget o aspetta il mese successivo.",
+        "failed": "Non è stato possibile scrivere l'ultimo testo: {why}.",
+        "others": "Solo chi ha creato questo testo lo vede.",
+        "off": "I testi tenuti aggiornati sono disattivati su questa istanza.",
+        "onPage": "Questo testo viene scritto per una pagina. Cosa viene chiesto, con quale frequenza e il suo limite si modificano lì, nelle impostazioni del widget.",
+        "noPage": "Nessuna pagina mostra più questo testo: non viene scritto nulla di nuovo.",
+        "open": "Apri «{page}»"
+      },
       "web": {
         "put": "Metti sul web",
         "address": "Indirizzo della pagina",
@@ -17914,6 +18241,51 @@
         "skip": "La persona successiva prende questo turno e l'ordine prosegue da lì.",
         "swap": "Qualcun altro prende questo turno e dà il proprio in cambio. Gli altri mantengono i loro.",
         "undo": "Riporta i turni a come erano prima di aver premuto."
+      },
+      "writtenInfo": {
+        "again": "Bragnan riscrive questo testo dalla sua prossima volta in poi, entro il suo limite per il mese.",
+        "why": {
+          "missed": "persa mentre era offline",
+          "budget": "budget mensile raggiunto",
+          "feature_off": "il riepilogo mattutino è disattivato su questa istanza",
+          "busy": "esecuzione precedente ancora in corso",
+          "rate_limited": "troppe esecuzioni in quest'ora",
+          "paused": "automazione in pausa",
+          "user_disabled": "account disattivato",
+          "role": "il tuo ruolo non lo consente più",
+          "failed": "l'esecuzione di Bragnan non è riuscita",
+          "not_approved": "programma non approvato",
+          "script_error": "il programma si è fermato per un errore",
+          "script_timeout": "il programma ha impiegato troppo",
+          "script_killed": "il programma ha usato troppa memoria",
+          "result_invalid": "il suo risultato non è leggibile",
+          "state_too_large": "ha tenuto troppi dati (al massimo 16 KB)",
+          "wake_limit": "limite giornaliero di risvegli raggiunto",
+          "agent_busy": "Bragnan era già occupato",
+          "kept_too_long": "ha atteso troppo a lungo",
+          "wake_not_allowed": "questo programma non può svegliare Bragnan",
+          "internet_off": "la sandbox non ha accesso a internet",
+          "no_sandbox": "nessuna sandbox di codice su questa istanza",
+          "no_workshop": "l’officina è disattivata su questa istanza",
+          "interrupted": "il server si è fermato prima della fine",
+          "sandbox_unavailable": "la sandbox non è raggiungibile",
+          "script_invalid": "la sandbox ha rifiutato il programma",
+          "forbidden": "non consentito su questa istanza",
+          "waits_for_brief": "aspetta il riepilogo mattutino, che la include",
+          "waits_for_spaces": "aspetta le risposte in corso di scrittura nei tuoi spazi condivisi",
+          "kept_texts_off": "i testi tenuti aggiornati sono disattivati su questa istanza",
+          "not_looked_at": "nessuno ha guardato gli ultimi: riprende quando torni alla pagina",
+          "no_page": "nessuna pagina lo mostra più"
+        },
+        "days": {
+          "MO": "lun",
+          "TU": "mar",
+          "WE": "mer",
+          "TH": "gio",
+          "FR": "ven",
+          "SA": "sab",
+          "SU": "dom"
+        }
       },
       "measures": {
         "measureOf": {
@@ -19964,6 +20336,10 @@
           "name": "Seiten",
           "about": "Personen gestalten eigene Bildschirme mit dem, was sie zusammen sehen möchten: Antworten, Tabellen, Apps, Notizen, ihren Kalender und ihre Aufgaben. Eine Schaltfläche oben schaltet Bragnan um, um sie anzuzeigen. Wenn du sie ausschaltest, wird nichts gelöscht."
         },
+        "kept_texts": {
+          "name": "Aktuell gehaltene Texte",
+          "about": "Auf einer Seite kann jede Person einen Text vom Assistenten so oft wie gewünscht neu schreiben lassen. Dabei werden ihre Modelle innerhalb des von ihnen festgelegten Monatslimits verwendet."
+        },
         "weather": {
           "name": "Wetter",
           "about": "Eine Seite kann das Wetter einer Stadt anzeigen. Dieser Server liest es bei Open-Meteo, einem Dienst, der für nicht-kommerzielle Nutzung kostenlos ist: Es wird nur die Stadt gesendet, nie, wer fragt. Wenn deine Instanz für ein Unternehmen ist, lies zuerst deren Bedingungen oder schalte es aus."
@@ -21355,6 +21731,10 @@
           "name": "Morgenbriefing",
           "about": "Was Bragnan dir heute Morgen gesagt hat und wann das nächste kommt."
         },
+        "written": {
+          "name": "Aktuell gehaltener Text",
+          "about": "Was du fragst, von Bragnan so oft wie gewünscht neu geschrieben: was in der Stadt los ist, eine Zusammenfassung, eine Idee für den Tag."
+        },
         "space": {
           "name": "Unterhaltung eines Raums",
           "about": "Was deine Familie oder dein Team gemeinsam zu Bragnan sagt. Du antwortest, ohne die Seite zu verlassen."
@@ -22124,6 +22504,7 @@
         "booksDue": "Deine Bücher sind am Freitag fällig",
         "breathe": "Langsam atmen",
         "brief": "**Zwei Dinge heute**\n\n- Das Teamtreffen ist um 14 Uhr: Die Zahlen des letzten Monats sind in deinen Dateien.\n- Die Rechnung ist heute Abend fällig.\n\nEs wird 19 °C und sonnig: ein guter Tag, um die Pflanzen zu gießen.",
+        "written": "**Diese Woche in der Stadt**\n\n- Samstag: der Pflanzenmarkt am Fluss\n- Sonntag: Das Museum ist den ganzen Tag kostenlos\n- Bis Freitag: die Lichter der alten Brücke",
         "budget": "Budget",
         "call": "Den Klempner anrufen",
         "cinema": "Kino",
@@ -22387,6 +22768,45 @@
           "person": "Personen"
         }
       },
+      "written": {
+        "source": "Was dieses Widget anzeigt",
+        "new": "Ein neuer Text",
+        "mine": "Eine meiner Automatisierungen",
+        "asks": "Was geschrieben werden soll",
+        "asksAbout": "In deinen eigenen Worten. Jeder neue Text ersetzt den vorherigen.",
+        "asksExample": "Was diese Woche in der Stadt los ist, in höchstens fünf Zeilen",
+        "every": "Wie oft",
+        "everyDays": "An den Tagen und zur Uhrzeit meiner Wahl",
+        "everyHours": "{hours, plural, one {Jede Stunde} other {Alle # Stunden}}",
+        "time": "Um",
+        "days": "Am",
+        "cap": "Das Höchste, was es in einem Monat kosten darf",
+        "capAbout": "Jeder Text verwendet deine Modelle. Sobald dies aufgebraucht ist, sagt Bragnan es dir und schreibt bis zum nächsten Monat nichts mehr.",
+        "rules": "Der erste Text wird geschrieben, sobald du speicherst. Wenn du aufhörst, diese Seite anzusehen, hört auch Bragnan auf zu schreiben, und macht weiter, wenn du zurückkommst. Nur du siehst diesen Text, selbst auf einer Seite, die du teilst.",
+        "which": "Automatisierung",
+        "whichAbout": "Das Widget zeigt, was es zuletzt geantwortet hat. Sein Zeitplan und seine Nachrichten bleiben wie sie sind.",
+        "whichChoose": "Eine Automatisierung auswählen",
+        "whichNone": "Keine deiner Automatisierungen bittet Bragnan um eine Antwort.",
+        "automations": "Meine Automatisierungen öffnen",
+        "first": "Bragnan schreibt den ersten Text. Er erscheint von selbst hier.",
+        "writing": "Ein neuer Text wird geschrieben",
+        "written": "Geschrieben {ago}",
+        "next": "nächstes Mal: {when}",
+        "cost": "{spent} von {cap} diesen Monat",
+        "now": "Jetzt schreiben",
+        "alreadyWriting": "Er wird gerade geschrieben.",
+        "paused": "Pausiert: Nichts Neues wird geschrieben.",
+        "gaveUp": "Bragnan hat diesen Text pausiert, weil er ihn mehrmals hintereinander nicht schreiben konnte.",
+        "goOn": "Erneut schreiben",
+        "see": "Sehen, was passiert ist",
+        "spentAll": "Das Maximum, das es diesen Monat kosten darf, ist ausgeschöpft. Erhöhe es in den Einstellungen dieses Widgets oder warte auf den nächsten Monat.",
+        "failed": "Der letzte Text konnte nicht geschrieben werden: {why}.",
+        "others": "Nur die Person, die diesen Text erstellt hat, sieht ihn.",
+        "off": "Aktuell gehaltene Texte sind auf dieser Instanz ausgeschaltet.",
+        "onPage": "Dieser Text wird für eine Seite geschrieben. Was gefragt wird, wie oft und sein Limit werden dort geändert, in den Einstellungen des Widgets.",
+        "noPage": "Keine Seite zeigt diesen Text mehr an: Nichts Neues wird geschrieben.",
+        "open": "„{page}“ öffnen"
+      },
       "web": {
         "put": "Ins Netz stellen",
         "address": "Adresse der Seite",
@@ -22528,6 +22948,51 @@
         "skip": "Die nächste Person übernimmt diese Reihe, und die Reihenfolge geht von ihr aus weiter.",
         "swap": "Jemand anderes übernimmt diese Reihe und gibt seine im Gegenzug ab. Die anderen behalten ihre.",
         "undo": "Stellt die Reihenfolge wieder so her, wie sie vor diesem Klick war."
+      },
+      "writtenInfo": {
+        "again": "Bragnan schreibt diesen Text ab seinem nächsten Mal erneut, innerhalb seines Limits für den Monat.",
+        "why": {
+          "missed": "offline verpasst",
+          "budget": "Monatsbudget erreicht",
+          "feature_off": "Das Morgenbriefing ist auf dieser Instanz deaktiviert",
+          "busy": "vorherige Ausführung läuft noch",
+          "rate_limited": "zu viele Ausführungen in dieser Stunde",
+          "paused": "Automation pausiert",
+          "user_disabled": "Konto deaktiviert",
+          "role": "Deine Rolle erlaubt es nicht mehr",
+          "failed": "die Ausführung von Bragnan ist fehlgeschlagen",
+          "not_approved": "Programm nicht freigegeben",
+          "script_error": "das Programm brach mit einem Fehler ab",
+          "script_timeout": "das Programm brauchte zu lange",
+          "script_killed": "das Programm brauchte zu viel Speicher",
+          "result_invalid": "sein Ergebnis war nicht lesbar",
+          "state_too_large": "es hat zu viele Daten behalten (höchstens 16 KB)",
+          "wake_limit": "Tageslimit an Weckrufen erreicht",
+          "agent_busy": "Bragnan war bereits beschäftigt",
+          "kept_too_long": "es hat zu lange gewartet",
+          "wake_not_allowed": "dieses Programm darf Bragnan nicht wecken",
+          "internet_off": "die Sandbox hat keinen Internetzugang",
+          "no_sandbox": "keine Code-Sandbox auf dieser Instanz",
+          "no_workshop": "die Werkstatt ist auf dieser Instanz ausgeschaltet",
+          "interrupted": "Der Server wurde gestoppt, bevor er fertig war",
+          "sandbox_unavailable": "die Sandbox war nicht erreichbar",
+          "script_invalid": "die Sandbox hat das Programm abgelehnt",
+          "forbidden": "auf dieser Instanz nicht erlaubt",
+          "waits_for_brief": "wartet auf das Morgenbriefing, das sie enthält",
+          "waits_for_spaces": "wartet auf die Antworten, die gerade in deinen geteilten Bereichen geschrieben werden",
+          "kept_texts_off": "Aktuell gehaltene Texte sind auf dieser Instanz ausgeschaltet",
+          "not_looked_at": "Niemand hat die letzten angesehen: Es geht weiter, wenn du zur Seite zurückkehrst",
+          "no_page": "Keine Seite zeigt ihn mehr an"
+        },
+        "days": {
+          "MO": "Mo",
+          "TU": "Di",
+          "WE": "Mi",
+          "TH": "Do",
+          "FR": "Fr",
+          "SA": "Sa",
+          "SU": "So"
+        }
       },
       "measures": {
         "measureOf": {
@@ -24578,6 +25043,10 @@
           "name": "Pagina's",
           "about": "Mensen stellen hun eigen schermen samen met wat ze samen willen zien: antwoorden, tabellen, apps, notities, hun agenda en hun taken. Een knop bovenaan schakelt Bragnan om om ze te tonen. Uitschakelen verwijdert niets."
         },
+        "kept_texts": {
+          "name": "Actueel gehouden teksten",
+          "about": "Op een pagina kan iedereen een tekst laten herschrijven door de assistent, zo vaak als ze aangeven. Het gebruikt hun modellen, binnen de maandelijkse limiet die ze instellen."
+        },
         "weather": {
           "name": "Weer",
           "about": "Een pagina kan het weer van een stad tonen. Deze server leest het bij Open-Meteo, een dienst die gratis is voor niet-commercieel gebruik: alleen de stad wordt verzonden, nooit wie er vraagt. Als je instantie voor een bedrijf is, lees dan eerst hun voorwaarden, of schakel het uit."
@@ -25969,6 +26438,10 @@
           "name": "Ochtendoverzicht",
           "about": "Wat Bragnan je vanochtend vertelde, en wanneer het volgende komt."
         },
+        "written": {
+          "name": "Actueel gehouden tekst",
+          "about": "Wat je vraagt, opnieuw geschreven door Bragnan zo vaak als je zegt: wat er in de stad te doen is, een samenvatting, een idee voor de dag."
+        },
         "space": {
           "name": "Gesprek van een ruimte",
           "about": "Wat je familie of je team samen tegen Bragnan zegt. Je antwoordt zonder de pagina te verlaten."
@@ -26738,6 +27211,7 @@
         "booksDue": "Je boeken moeten vrijdag terug",
         "breathe": "Adem langzaam",
         "brief": "**Twee dingen vandaag**\n\n- De teamvergadering is om 14 uur: de cijfers van vorige maand staan in je bestanden.\n- De factuur moet vanavond betaald zijn.\n\nHet wordt 19 °C en zonnig: een goede dag om de planten water te geven.",
+        "written": "**Deze week in de stad**\n\n- Zaterdag: de plantenmarkt, aan de rivier\n- Zondag: het museum is de hele dag gratis\n- Tot vrijdag: de lichten van de oude brug",
         "budget": "Budget",
         "call": "Bel de loodgieter",
         "cinema": "Bioscoop",
@@ -27001,6 +27475,45 @@
           "person": "Mensen"
         }
       },
+      "written": {
+        "source": "Wat deze widget toont",
+        "new": "Een nieuwe tekst",
+        "mine": "Een van mijn automatiseringen",
+        "asks": "Wat te schrijven",
+        "asksAbout": "In je eigen woorden. Elke nieuwe tekst neemt de plaats in van de vorige.",
+        "asksExample": "Wat er deze week in de stad te doen is, in maximaal vijf regels",
+        "every": "Hoe vaak",
+        "everyDays": "Op de dagen en het tijdstip dat ik kies",
+        "everyHours": "{hours, plural, one {Elk uur} other {Elke # uur}}",
+        "time": "Om",
+        "days": "Op",
+        "cap": "Het maximum dat het in een maand mag kosten",
+        "capAbout": "Elke tekst gebruikt je modellen. Zodra dit is besteed, vertelt Bragnan het je en schrijft niets meer tot de volgende maand.",
+        "rules": "De eerste tekst wordt geschreven zodra je opslaat. Wanneer je stopt met naar deze pagina te kijken, stopt Bragnan ook met schrijven en gaat verder wanneer je terugkomt. Alleen jij ziet deze tekst, zelfs op een pagina die je deelt.",
+        "which": "Automatisering",
+        "whichAbout": "De widget toont wat deze het laatst heeft geantwoord. Het schema en de berichten blijven zoals ze zijn.",
+        "whichChoose": "Een automatisering kiezen",
+        "whichNone": "Geen van je automatiseringen vraagt Bragnan om een antwoord.",
+        "automations": "Mijn automatiseringen openen",
+        "first": "Bragnan schrijft de eerste tekst. Deze verschijnt hier vanzelf.",
+        "writing": "Er wordt een nieuwe tekst geschreven",
+        "written": "Geschreven {ago}",
+        "next": "volgende: {when}",
+        "cost": "{spent} van {cap} deze maand",
+        "now": "Nu schrijven",
+        "alreadyWriting": "Het wordt geschreven.",
+        "paused": "Gepauzeerd: er wordt niets nieuws geschreven.",
+        "gaveUp": "Bragnan heeft deze tekst gepauzeerd, omdat het hem meerdere keren achter elkaar niet kon schrijven.",
+        "goOn": "Opnieuw schrijven",
+        "see": "Zien wat er is gebeurd",
+        "spentAll": "Het maximum dat het deze maand mag kosten, is opgebruikt. Verhoog het in de instellingen van deze widget, of wacht op de volgende maand.",
+        "failed": "De laatste tekst kon niet worden geschreven: {why}.",
+        "others": "Alleen de persoon die deze tekst heeft gemaakt, ziet hem.",
+        "off": "Teksten die actueel worden gehouden, zijn uitgeschakeld op deze instantie.",
+        "onPage": "Deze tekst wordt geschreven voor een pagina. Wat er wordt gevraagd, hoe vaak en de limiet worden daar gewijzigd, in de instellingen van de widget.",
+        "noPage": "Geen enkele pagina toont deze tekst meer: er wordt niets nieuws geschreven.",
+        "open": "Openen “{page}”"
+      },
       "web": {
         "put": "Op het web zetten",
         "address": "Adres van de pagina",
@@ -27142,6 +27655,51 @@
         "skip": "De volgende persoon neemt deze beurt over en de volgorde gaat vanaf die persoon verder.",
         "swap": "Iemand anders neemt deze beurt over en geeft de eigen beurt in ruil. De anderen houden de hunne.",
         "undo": "Zet de beurten terug zoals ze waren voordat je hierop drukte."
+      },
+      "writtenInfo": {
+        "again": "Bragnan schrijft deze tekst opnieuw vanaf de volgende keer, binnen de limiet voor de maand.",
+        "why": {
+          "missed": "gemist terwijl offline",
+          "budget": "maandelijks budget bereikt",
+          "feature_off": "de ochtendbriefing is uitgeschakeld op deze instantie",
+          "busy": "vorige uitvoering loopt nog",
+          "rate_limited": "te veel uitvoeringen dit uur",
+          "paused": "automatisering gepauzeerd",
+          "user_disabled": "account uitgeschakeld",
+          "role": "je rol staat het niet langer toe",
+          "failed": "Bragnan's uitvoering mislukt",
+          "not_approved": "programma niet goedgekeurd",
+          "script_error": "het programma stopte vanwege een fout",
+          "script_timeout": "het programma duurde te lang",
+          "script_killed": "het programma gebruikte te veel geheugen",
+          "result_invalid": "het resultaat kon niet worden gelezen",
+          "state_too_large": "het bewaarde te veel gegevens (maximaal 16 KB)",
+          "wake_limit": "dagelijkse limiet van wekkingen bereikt",
+          "agent_busy": "Bragnan was al bezig",
+          "kept_too_long": "het heeft te lang gewacht",
+          "wake_not_allowed": "dit programma mag Bragnan niet wekken",
+          "internet_off": "de sandbox heeft geen internettoegang",
+          "no_sandbox": "geen code-sandbox op deze instantie",
+          "no_workshop": "de werkplaats is uitgeschakeld op deze instantie",
+          "interrupted": "de server is gestopt voordat het einde was bereikt",
+          "sandbox_unavailable": "de sandbox kon niet worden bereikt",
+          "script_invalid": "de sandbox weigerde het programma",
+          "forbidden": "niet toegestaan op deze instantie",
+          "waits_for_brief": "wacht op de ochtendbriefing, die haar vertelt",
+          "waits_for_spaces": "wacht op de antwoorden die in je gedeelde ruimtes worden geschreven",
+          "kept_texts_off": "teksten die actueel worden gehouden, zijn uitgeschakeld op deze instantie",
+          "not_looked_at": "niemand keek naar de laatste teksten: het gaat verder wanneer je terugkomt op de pagina",
+          "no_page": "geen enkele pagina toont het nog"
+        },
+        "days": {
+          "MO": "ma",
+          "TU": "di",
+          "WE": "wo",
+          "TH": "do",
+          "FR": "vr",
+          "SA": "za",
+          "SU": "zo"
+        }
       },
       "measures": {
         "measureOf": {
@@ -29192,6 +29750,10 @@
           "name": "Páginas",
           "about": "As pessoas organizam ecrãs próprios com o que querem ver em conjunto: respostas, tabelas, aplicações, notas, o seu calendário e as suas tarefas. Um botão no topo vira o Bragnan para os mostrar. Desativá-lo não elimina nada."
         },
+        "kept_texts": {
+          "name": "Textos mantidos atualizados",
+          "about": "Numa página, cada pessoa pode ter um texto reescrito pelo assistente com a frequência que definir. Usa os modelos dela, dentro do limite mensal que ela estabelecer."
+        },
         "weather": {
           "name": "Clima",
           "about": "Uma página pode mostrar o clima de uma cidade. Este servidor lê os dados no Open-Meteo, um serviço gratuito para uso não comercial: apenas a cidade é enviada, nunca quem pergunta. Se sua instância for para uma empresa, leia os termos deles primeiro ou desative esta opção."
@@ -30583,6 +31145,10 @@
           "name": "Resumo matinal",
           "about": "O que o Bragnan lhe disse esta manhã e quando chega o próximo."
         },
+        "written": {
+          "name": "Texto mantido atualizado",
+          "about": "O que pede, reescrito por Bragnan com a frequência que definir: o que se passa na cidade, um resumo, uma ideia para o dia."
+        },
         "space": {
           "name": "Conversa de um espaço",
           "about": "O que a sua família ou a sua equipa diz ao Bragnan em conjunto. Responda sem sair da página."
@@ -31352,6 +31918,7 @@
         "booksDue": "Os seus livros devem ser devolvidos na sexta-feira",
         "breathe": "Respire devagar",
         "brief": "**Duas coisas hoje**\n\n- A reunião da equipa é às 14h: os números do mês passado estão nos seus ficheiros.\n- A fatura vence esta noite.\n\nVão estar 19 °C e sol: um bom dia para regar as plantas.",
+        "written": "**Esta semana na cidade**\n\n- Sábado: a feira de plantas, junto ao rio\n- Domingo: o museu é gratuito o dia todo\n- Até sexta-feira: as luzes da ponte antiga",
         "budget": "Orçamento",
         "call": "Ligar ao canalizador",
         "cinema": "Cinema",
@@ -31615,6 +32182,45 @@
           "person": "Pessoas"
         }
       },
+      "written": {
+        "source": "O que este widget mostra",
+        "new": "Um novo texto",
+        "mine": "Uma das minhas automações",
+        "asks": "O que escrever",
+        "asksAbout": "Com as suas próprias palavras. Cada novo texto substitui o anterior.",
+        "asksExample": "O que se passa na cidade esta semana, em cinco linhas no máximo",
+        "every": "Com que frequência",
+        "everyDays": "Nos dias e no horário que eu escolher",
+        "everyHours": "{hours, plural, one {A cada hora} other {A cada # horas}}",
+        "time": "Às",
+        "days": "Em",
+        "cap": "O máximo que pode custar num mês",
+        "capAbout": "Cada texto usa os seus modelos. Quando isso se esgotar, Bragnan avisa-o e não escreve mais até ao próximo mês.",
+        "rules": "O primeiro texto é escrito assim que guardar. Quando deixar de olhar para esta página, Bragnan também deixa de escrever, e continua quando voltar. Só o utilizador vê este texto, mesmo numa página que partilhar.",
+        "which": "Automação",
+        "whichAbout": "O widget mostra o que ela respondeu por último. A programação e as mensagens dela permanecem como estão.",
+        "whichChoose": "Escolha uma automação",
+        "whichNone": "Nenhuma das suas automações pede uma resposta a Bragnan.",
+        "automations": "Abrir as minhas automações",
+        "first": "Bragnan está a escrever o primeiro texto. Ele aparecerá aqui sozinho.",
+        "writing": "Um novo texto está a ser escrito",
+        "written": "Escrito {ago}",
+        "next": "próximo: {when}",
+        "cost": "{spent} de {cap} este mês",
+        "now": "Escrever agora",
+        "alreadyWriting": "Está a ser escrito.",
+        "paused": "Pausado: nada novo é escrito.",
+        "gaveUp": "Bragnan pausou este texto, porque não conseguiu escrevê-lo várias vezes seguidas.",
+        "goOn": "Escrever novamente",
+        "see": "Ver o que aconteceu",
+        "spentAll": "O máximo que pode custar este mês foi gasto. Aumente-o nas definições deste widget, ou aguarde o próximo mês.",
+        "failed": "O último texto não pôde ser escrito: {why}.",
+        "others": "Somente a pessoa que criou este texto o vê.",
+        "off": "Os textos mantidos atualizados estão desativados nesta instância.",
+        "onPage": "Este texto é escrito para uma página. O que é pedido, a frequência e o limite são alterados lá, nas definições do widget.",
+        "noPage": "Já nenhuma página mostra este texto: nada novo é escrito.",
+        "open": "Abrir “{page}”"
+      },
       "web": {
         "put": "Colocar na web",
         "address": "Endereço da página",
@@ -31756,6 +32362,51 @@
         "skip": "A próxima pessoa assume esta vez, e a ordem continua a partir dela.",
         "swap": "Outra pessoa assume esta vez e dá a sua em troca. As demais mantêm as suas.",
         "undo": "Devolve as vezes ao estado em que estavam antes deste toque."
+      },
+      "writtenInfo": {
+        "again": "Bragnan reescreve este texto a partir da próxima vez, dentro do limite mensal.",
+        "why": {
+          "missed": "perdido enquanto offline",
+          "budget": "orçamento mensal atingido",
+          "feature_off": "o resumo matinal está desativado nesta instância",
+          "busy": "execução anterior ainda em curso",
+          "rate_limited": "muitas execuções nesta hora",
+          "paused": "automação pausada",
+          "user_disabled": "conta desativada",
+          "role": "o seu cargo já não o permite",
+          "failed": "execução de Bragnan falhou",
+          "not_approved": "programa não aprovado",
+          "script_error": "o programa parou com um erro",
+          "script_timeout": "o programa demorou muito",
+          "script_killed": "o programa usou muita memória",
+          "result_invalid": "o resultado não pôde ser lido",
+          "state_too_large": "manteve muitos dados (máx. 16 KB)",
+          "wake_limit": "limite diário de ativações atingido",
+          "agent_busy": "Bragnan já estava ocupado",
+          "kept_too_long": "esperou demasiado tempo",
+          "wake_not_allowed": "este programa não pode acordar Bragnan",
+          "internet_off": "o sandbox não tem acesso à internet",
+          "no_sandbox": "nenhum sandbox nesta instância",
+          "no_workshop": "a oficina está desativada nesta instância",
+          "interrupted": "o servidor parou antes do fim",
+          "sandbox_unavailable": "o sandbox não pôde ser acedido",
+          "script_invalid": "o sandbox recusou o programa",
+          "forbidden": "não permitido nesta instância",
+          "waits_for_brief": "aguarda o resumo matinal, que a inclui",
+          "waits_for_spaces": "aguarda as respostas que estão a ser escritas nos seus espaços partilhados",
+          "kept_texts_off": "os textos mantidos atualizados estão desativados nesta instância",
+          "not_looked_at": "ninguém olhou para os últimos: continua quando voltar à página",
+          "no_page": "nenhuma página o exibe mais"
+        },
+        "days": {
+          "MO": "Seg",
+          "TU": "Ter",
+          "WE": "Qua",
+          "TH": "Qui",
+          "FR": "Sex",
+          "SA": "Sáb",
+          "SU": "Dom"
+        }
       },
       "measures": {
         "measureOf": {
@@ -33806,6 +34457,10 @@
           "name": "Sidor",
           "about": "Personer ordnar egna skärmar med det de vill se tillsammans: svar, tabeller, appar, anteckningar, sin kalender och sina uppgifter. En knapp högst upp vänder Bragnan för att visa dem. Att stänga av den raderar ingenting."
         },
+        "kept_texts": {
+          "name": "Texter som hålls uppdaterade",
+          "about": "På en sida kan varje person få en text skriven igen av assistenten så ofta personen säger. Den använder personens modeller, inom den månadsgräns personen har satt."
+        },
         "weather": {
           "name": "Väder",
           "about": "En sida kan visa vädret i en stad. Den här servern läser det hos Open-Meteo, en tjänst som är gratis för det som inte är kommersiellt: bara staden skickas, aldrig vem som frågar. Om din instans är för ett företag, läs deras villkor först, eller stäng av det."
@@ -35197,6 +35852,10 @@
           "name": "Morgonbrief",
           "about": "Vad Bragnan berättade för dig i morse, och när nästa kommer."
         },
+        "written": {
+          "name": "Text som hålls uppdaterad",
+          "about": "Det du ber om, skrivet igen av Bragnan så ofta du säger: vad som händer i stan, en sammanfattning, en idé för dagen."
+        },
         "space": {
           "name": "Konversation i ett utrymme",
           "about": "Vad din familj eller ditt team säger till Bragnan tillsammans. Du svarar utan att lämna sidan."
@@ -35966,6 +36625,7 @@
         "booksDue": "Dina böcker ska lämnas tillbaka på fredag",
         "breathe": "Andas långsamt",
         "brief": "**Två saker i dag**\n\n- Teammötet är klockan 14: siffrorna för förra månaden finns i dina filer.\n- Fakturan förfaller i kväll.\n\nDet blir 19 °C och soligt: en bra dag att vattna växterna.",
+        "written": "**Den här veckan i stan**\n\n- Lördag: växtmarknaden, vid floden\n- Söndag: museet är gratis hela dagen\n- Till fredag: den gamla brons ljus",
         "budget": "Budget",
         "call": "Ring rörmokaren",
         "cinema": "Bio",
@@ -36229,6 +36889,45 @@
           "person": "Personer"
         }
       },
+      "written": {
+        "source": "Vad den här widgeten visar",
+        "new": "En ny text",
+        "mine": "En av mina automatiseringar",
+        "asks": "Vad som ska skrivas",
+        "asksAbout": "Med dina egna ord. Varje ny text tar platsen för den föregående.",
+        "asksExample": "Vad som händer i stan den här veckan, i högst fem rader",
+        "every": "Hur ofta",
+        "everyDays": "På de dagar och vid den tid jag väljer",
+        "everyHours": "{hours, plural, one {Varje timme} other {Var # timmar}}",
+        "time": "Klockan",
+        "days": "På",
+        "cap": "Det mesta den får kosta i månaden",
+        "capAbout": "Varje text använder dina modeller. När detta är förbrukat säger Bragnan till dig och skriver inget mer förrän nästa månad.",
+        "rules": "Den första texten skrivs så snart du sparar. När du slutar titta på den här sidan slutar Bragnan skriva också, och fortsätter när du kommer tillbaka. Bara du ser den här texten, även på en sida du delar.",
+        "which": "Automatisering",
+        "whichAbout": "Widgeten visar vad den senast svarade. Dess schema och dess meddelanden förblir som de är.",
+        "whichChoose": "Välj en automatisering",
+        "whichNone": "Ingen av dina automatiseringar ber Bragnan om ett svar.",
+        "automations": "Öppna mina automatiseringar",
+        "first": "Bragnan skriver den första texten. Den kommer att visas här av sig själv.",
+        "writing": "En ny text skrivs",
+        "written": "Skriven {ago}",
+        "next": "nästa: {when}",
+        "cost": "{spent} av {cap} den här månaden",
+        "now": "Skriv den nu",
+        "alreadyWriting": "Den skrivs.",
+        "paused": "Pausad: inget nytt skrivs.",
+        "gaveUp": "Bragnan pausade den här texten, eftersom den inte kunde skriva den flera gånger i rad.",
+        "goOn": "Skriv igen",
+        "see": "Se vad som hände",
+        "spentAll": "Det högsta den får kosta den här månaden är förbrukat. Höj det i inställningarna för den här widgeten, eller vänta till nästa månad.",
+        "failed": "Den senaste texten kunde inte skrivas: {why}.",
+        "others": "Bara personen som gjorde den här texten ser den.",
+        "off": "Texter som hålls uppdaterade är avstängda på den här instansen.",
+        "onPage": "Den här texten skrivs för en sida. Vad som efterfrågas, hur ofta och dess gräns ändras där, i inställningarna för widgeten.",
+        "noPage": "Ingen sida visar den här texten längre: inget nytt skrivs.",
+        "open": "Öppna ”{page}”"
+      },
       "web": {
         "put": "Lägg upp på webben",
         "address": "Sidans adress",
@@ -36370,6 +37069,51 @@
         "skip": "Nästa person tar den här turen och ordningen fortsätter från den personen.",
         "swap": "Någon annan tar den här turen och ger sin i utbyte. De andra behåller sina.",
         "undo": "Ställer tillbaka turerna som de var innan den här knapptryckningen."
+      },
+      "writtenInfo": {
+        "again": "Bragnan skriver den här texten igen från nästa gång och framåt, inom sin gräns för månaden.",
+        "why": {
+          "missed": "missades medan offline",
+          "budget": "månadsbudget nådd",
+          "feature_off": "morgonbriefingen är avstängd på denna instans",
+          "busy": "föregående körning pågår fortfarande",
+          "rate_limited": "för många körningar denna timme",
+          "paused": "automatisering pausad",
+          "user_disabled": "konto inaktiverat",
+          "role": "din roll tillåter det inte längre",
+          "failed": "Bragnans körning misslyckades",
+          "not_approved": "program inte godkänt",
+          "script_error": "programmet stannade på ett fel",
+          "script_timeout": "programmet tog för lång tid",
+          "script_killed": "programmet använde för mycket minne",
+          "result_invalid": "dess resultat kunde inte läsas",
+          "state_too_large": "det behöll för mycket data (max 16 KB)",
+          "wake_limit": "daglig gräns för uppvaknanden nådd",
+          "agent_busy": "Bragnan var redan upptagen",
+          "kept_too_long": "det väntade för länge",
+          "wake_not_allowed": "detta program får inte väcka Bragnan",
+          "internet_off": "sandlådan har ingen internetåtkomst",
+          "no_sandbox": "ingen kod-sandlåda på denna instans",
+          "no_workshop": "verkstaden är avstängd på den här instansen",
+          "interrupted": "servern stoppades innan den hann slutföras",
+          "sandbox_unavailable": "sandlådan kunde inte nås",
+          "script_invalid": "sandlådan avvisade programmet",
+          "forbidden": "inte tillåten på denna instans",
+          "waits_for_brief": "väntar på morgonbriefingen, som har den med",
+          "waits_for_spaces": "väntar på svaren som skrivs på dina delade platser",
+          "kept_texts_off": "texter som hålls uppdaterade är avstängda på den här instansen",
+          "not_looked_at": "ingen tittade på de senaste: det fortsätter när du kommer tillbaka till sidan",
+          "no_page": "ingen sida visar den längre"
+        },
+        "days": {
+          "MO": "Mån",
+          "TU": "Tis",
+          "WE": "Ons",
+          "TH": "Tor",
+          "FR": "Fre",
+          "SA": "Lör",
+          "SU": "Sön"
+        }
       },
       "measures": {
         "measureOf": {
@@ -38420,6 +39164,10 @@
           "name": "Sider",
           "about": "Folk arrangerer deres egne skærme med det, de vil se sammen: svar, tabeller, apps, noter, deres kalender og deres opgaver. En knap øverst vender Bragnan om for at vise dem. At slå den fra sletter intet."
         },
+        "kept_texts": {
+          "name": "Tekster, der holdes opdateret",
+          "about": "På en side kan hver person få en tekst skrevet igen af assistenten så ofte, som de siger. Det bruger deres modeller, inden for den månedlige grænse, de har sat."
+        },
         "weather": {
           "name": "Vejr",
           "about": "En side kan vise vejret i en by. Denne server læser det hos Open-Meteo, en tjeneste, der er gratis til ikke-kommerciel brug: kun byen sendes, aldrig hvem der spørger. Hvis din instans er til en virksomhed, så læs deres vilkår først, eller slå det fra."
@@ -39811,6 +40559,10 @@
           "name": "Morgenbriefing",
           "about": "Hvad Bragnan fortalte dig i morges, og hvornår den næste kommer."
         },
+        "written": {
+          "name": "Tekst, der holdes opdateret",
+          "about": "Det, du beder om, skrevet igen af Bragnan så ofte, som du siger: hvad der sker i byen, et resumé, en idé til dagen."
+        },
         "space": {
           "name": "Samtale i et rum",
           "about": "Hvad din familie eller dit team siger til Bragnan sammen. Du svarer uden at forlade siden."
@@ -40580,6 +41332,7 @@
         "booksDue": "Dine bøger skal afleveres fredag",
         "breathe": "Træk vejret langsomt",
         "brief": "**To ting i dag**\n\n- Teammødet er kl. 14: tallene for sidste måned ligger i dine filer.\n- Fakturaen forfalder i aften.\n\nDet bliver 19 °C og solrigt: en god dag at vande planterne.",
+        "written": "**Denne uge i byen**\n\n- Lørdag: plantemarkedet ved floden\n- Søndag: museet er gratis hele dagen\n- Indtil fredag: lysene på den gamle bro",
         "budget": "Budget",
         "call": "Ring til blikkenslageren",
         "cinema": "Biograf",
@@ -40843,6 +41596,45 @@
           "person": "Personer"
         }
       },
+      "written": {
+        "source": "Hvad denne widget viser",
+        "new": "En ny tekst",
+        "mine": "En af mine automatiseringer",
+        "asks": "Hvad der skal skrives",
+        "asksAbout": "Med dine egne ord. Hver ny tekst erstatter den foregående.",
+        "asksExample": "Hvad der sker i byen denne uge, i højst fem linjer",
+        "every": "Hvor ofte",
+        "everyDays": "På de dage og det tidspunkt, jeg vælger",
+        "everyHours": "{hours, plural, one {Hver time} other {Hver # timer}}",
+        "time": "Kl.",
+        "days": "På",
+        "cap": "Det højeste, det må koste om måneden",
+        "capAbout": "Hver tekst bruger dine modeller. Når dette er brugt, siger Bragnan det til dig og skriver ikke mere, før den næste måned begynder.",
+        "rules": "Den første tekst skrives, så snart du gemmer. Når du holder op med at se på denne side, holder Bragnan også op med at skrive og fortsætter, når du kommer tilbage. Kun du ser denne tekst, selv på en side, du deler.",
+        "which": "Automatisering",
+        "whichAbout": "Widgetten viser, hvad den sidst svarede. Dens tidsplan og dens beskeder forbliver som de er.",
+        "whichChoose": "Vælg en automatisering",
+        "whichNone": "Ingen af dine automatiseringer beder Bragnan om et svar.",
+        "automations": "Åbn mine automatiseringer",
+        "first": "Bragnan skriver den første tekst. Den vises her af sig selv.",
+        "writing": "En ny tekst bliver skrevet",
+        "written": "Skrevet {ago}",
+        "next": "næste: {when}",
+        "cost": "{spent} af {cap} denne måned",
+        "now": "Skriv den nu",
+        "alreadyWriting": "Den bliver skrevet.",
+        "paused": "Sat på pause: intet nyt skrives.",
+        "gaveUp": "Bragnan satte denne tekst på pause, fordi den ikke kunne skrive den flere gange i træk.",
+        "goOn": "Skriv igen",
+        "see": "Se, hvad der skete",
+        "spentAll": "Det højeste, det må koste denne måned, er brugt. Hæv det i indstillingerne for denne widget, eller vent til næste måned.",
+        "failed": "Den sidste tekst kunne ikke skrives: {why}.",
+        "others": "Kun personen, der lavede denne tekst, ser den.",
+        "off": "Tekster, der holdes opdateret, er slået fra på denne instans.",
+        "onPage": "Denne tekst er skrevet til en side. Hvad der spørges om, hvor ofte og dens grænse ændres der, i indstillingerne for widgetten.",
+        "noPage": "Ingen side viser denne tekst længere: intet nyt skrives.",
+        "open": "Åbn “{page}”"
+      },
       "web": {
         "put": "Læg på nettet",
         "address": "Sidens adresse",
@@ -40984,6 +41776,51 @@
         "skip": "Den næste person tager denne tur, og rækkefølgen fortsætter fra vedkommende.",
         "swap": "En anden tager denne tur og giver sin tur i bytte. De andre beholder deres.",
         "undo": "Sætter turene tilbage, som de var før dette tryk."
+      },
+      "writtenInfo": {
+        "again": "Bragnan skriver denne tekst igen fra dens næste gang, inden for dens grænse for måneden.",
+        "why": {
+          "missed": "misset, mens offline",
+          "budget": "månedligt budget nået",
+          "feature_off": "morgenbriefingen er slået fra på denne instans",
+          "busy": "forrige kørsel kører stadig",
+          "rate_limited": "for mange kørsler denne time",
+          "paused": "automatisering sat på pause",
+          "user_disabled": "konto deaktiveret",
+          "role": "din rolle tillader det ikke længere",
+          "failed": "Bragnans kørsel mislykkedes",
+          "not_approved": "program ikke godkendt",
+          "script_error": "programmet stoppede på grund af en fejl",
+          "script_timeout": "programmet tog for lang tid",
+          "script_killed": "programmet brugte for meget hukommelse",
+          "result_invalid": "dets resultat kunne ikke læses",
+          "state_too_large": "det gemte for meget data (højst 16 KB)",
+          "wake_limit": "daglig grænse for vækninger nået",
+          "agent_busy": "Bragnan var allerede optaget",
+          "kept_too_long": "det ventede for længe",
+          "wake_not_allowed": "dette program må ikke vække Bragnan",
+          "internet_off": "sandkassen har ingen internetadgang",
+          "no_sandbox": "ingen kodesandkasse på denne instans",
+          "no_workshop": "værkstedet er slået fra på denne instans",
+          "interrupted": "serveren stoppede før dens afslutning",
+          "sandbox_unavailable": "sandkassen kunne ikke nås",
+          "script_invalid": "sandkassen afviste programmet",
+          "forbidden": "ikke tilladt på denne instans",
+          "waits_for_brief": "venter på morgenbriefingen, som har den med",
+          "waits_for_spaces": "venter på de svar, der er ved at blive skrevet i dine delte rum",
+          "kept_texts_off": "Tekster, der holdes opdateret, er slået fra på denne instans",
+          "not_looked_at": "ingen har set de sidste: det fortsætter, når du kommer tilbage til siden",
+          "no_page": "ingen side viser den længere"
+        },
+        "days": {
+          "MO": "Man",
+          "TU": "Tir",
+          "WE": "Ons",
+          "TH": "Tor",
+          "FR": "Fre",
+          "SA": "Lør",
+          "SU": "Søn"
+        }
       },
       "measures": {
         "measureOf": {
@@ -43034,6 +43871,10 @@
           "name": "Sider",
           "about": "Personer setter opp egne skjermer med det de vil se sammen: svar, tabeller, apper, notater, kalenderen og oppgavene sine. En knapp øverst snur Bragnan for å vise dem. Å slå den av sletter ingenting."
         },
+        "kept_texts": {
+          "name": "Tekster som holdes oppdatert",
+          "about": "På en side kan hver person få en tekst skrevet på nytt av assistenten så ofte de sier. Den bruker deres modeller, innenfor den månedlige grensen de har satt."
+        },
         "weather": {
           "name": "Vær",
           "about": "En side kan vise været i en by. Denne serveren leser det hos Open-Meteo, en tjeneste som er gratis for det som ikke er kommersielt: bare byen sendes, aldri hvem som spør. Hvis din instans er for en bedrift, les vilkårene deres først, eller slå det av."
@@ -44425,6 +45266,10 @@
           "name": "Morgenbrief",
           "about": "Det Bragnan fortalte deg i morges, og når neste kommer."
         },
+        "written": {
+          "name": "Tekst som holdes oppdatert",
+          "about": "Det du ber om, skrevet på nytt av Bragnan så ofte du sier: hva som skjer i byen, et sammendrag, en idé for dagen."
+        },
         "space": {
           "name": "Samtale i et rom",
           "about": "Det familien din eller teamet ditt sier til Bragnan sammen. Du svarer uten å forlate siden."
@@ -45194,6 +46039,7 @@
         "booksDue": "Bøkene dine skal leveres fredag",
         "breathe": "Pust rolig",
         "brief": "**To ting i dag**\n\n- Teammøtet er kl. 14: tallene for forrige måned ligger i filene dine.\n- Fakturaen forfaller i kveld.\n\nDet blir 19 °C og sol: en god dag for å vanne plantene.",
+        "written": "**Denne uken i byen**\n\n- Lørdag: plantemarkedet, ved elven\n- Søndag: museet er gratis hele dagen\n- Frem til fredag: lysene på den gamle broen",
         "budget": "Budsjett",
         "call": "Ring rørleggeren",
         "cinema": "Kino",
@@ -45457,6 +46303,45 @@
           "person": "Personer"
         }
       },
+      "written": {
+        "source": "Hva denne widgeten viser",
+        "new": "En ny tekst",
+        "mine": "En av mine automatiseringer",
+        "asks": "Hva som skal skrives",
+        "asksAbout": "Med dine egne ord. Hver nye tekst tar plassen til den forrige.",
+        "asksExample": "Hva som skjer i byen denne uken, i høyst fem linjer",
+        "every": "Hvor ofte",
+        "everyDays": "På dagene og på det tidspunktet jeg velger",
+        "everyHours": "{hours, plural, one {Hver time} other {Hver # timer}}",
+        "time": "Klokken",
+        "days": "På",
+        "cap": "Det meste det kan koste i en måned",
+        "capAbout": "Hver tekst bruker dine modeller. Når dette er brukt opp, sier Bragnan fra og skriver ikke mer før neste måned.",
+        "rules": "Den første teksten skrives så snart du lagrer. Når du slutter å se på denne siden, slutter Bragnan også å skrive, og fortsetter når du kommer tilbake. Bare du ser denne teksten, selv på en side du deler.",
+        "which": "Automatisering",
+        "whichAbout": "Widgeten viser det den sist svarte. Tidsplanen og meldingene forblir som de er.",
+        "whichChoose": "Velg en automatisering",
+        "whichNone": "Ingen av automatiseringene dine ber Bragnan om et svar.",
+        "automations": "Åpne mine automatiseringer",
+        "first": "Bragnan skriver den første teksten. Den vil dukke opp her av seg selv.",
+        "writing": "En ny tekst blir skrevet",
+        "written": "Skrevet {ago}",
+        "next": "neste: {when}",
+        "cost": "{spent} av {cap} denne måneden",
+        "now": "Skriv den nå",
+        "alreadyWriting": "Den blir skrevet.",
+        "paused": "Satt på pause: ingenting nytt skrives.",
+        "gaveUp": "Bragnan satte denne teksten på pause, fordi den ikke kunne skrive den flere ganger på rad.",
+        "goOn": "Skriv igjen",
+        "see": "Se hva som skjedde",
+        "spentAll": "Det meste det kan koste denne måneden er brukt opp. Øk det i innstillingene for denne widgeten, eller vent til neste måned.",
+        "failed": "Den siste teksten kunne ikke skrives: {why}.",
+        "others": "Bare personen som laget denne teksten ser den.",
+        "off": "Tekster som holdes oppdatert er slått av på denne instansen.",
+        "onPage": "Denne teksten skrives for en side. Det som spørres om, hvor ofte det spørres og grensen for det, endres der, i innstillingene for widgeten.",
+        "noPage": "Ingen side viser denne teksten lenger: ingenting nytt skrives.",
+        "open": "Åpne «{page}»"
+      },
       "web": {
         "put": "Legg ut på nettet",
         "address": "Adresse til siden",
@@ -45598,6 +46483,51 @@
         "skip": "Neste person tar denne turen, og rekkefølgen fortsetter fra vedkommende.",
         "swap": "Noen andre tar denne turen og gir sin i bytte. De andre beholder sine.",
         "undo": "Setter turene tilbake slik de var før dette trykket."
+      },
+      "writtenInfo": {
+        "again": "Bragnan skriver denne teksten på nytt fra neste gang av, innenfor grensen for måneden.",
+        "why": {
+          "missed": "gikk glipp av mens den var offline",
+          "budget": "månedlig budsjett nådd",
+          "feature_off": "morgenbriefingen er slått av på denne instansen",
+          "busy": "forrige kjøring pågår fortsatt",
+          "rate_limited": "for mange kjøringer denne timen",
+          "paused": "automatisering satt på pause",
+          "user_disabled": "konto deaktivert",
+          "role": "rollen din tillater det ikke lenger",
+          "failed": "Bragnans kjøring mislyktes",
+          "not_approved": "program ikke godkjent",
+          "script_error": "programmet stoppet på grunn av en feil",
+          "script_timeout": "programmet tok for lang tid",
+          "script_killed": "programmet brukte for mye minne",
+          "result_invalid": "resultatet kunne ikke leses",
+          "state_too_large": "det beholdt for mye data (maks 16 KB)",
+          "wake_limit": "daglig grense for vekkinger nådd",
+          "agent_busy": "Bragnan var allerede opptatt",
+          "kept_too_long": "det ventet for lenge",
+          "wake_not_allowed": "dette programmet kan ikke vekke Bragnan",
+          "internet_off": "sandkassen har ingen internettilgang",
+          "no_sandbox": "ingen kodesandkasse på denne instansen",
+          "no_workshop": "verkstedet er slått av på denne instansen",
+          "interrupted": "serveren stoppet før den var ferdig",
+          "sandbox_unavailable": "sandkassen kunne ikke nås",
+          "script_invalid": "sandkassen avviste programmet",
+          "forbidden": "ikke tillatt på denne instansen",
+          "waits_for_brief": "venter på morgenbriefingen, som har den med",
+          "waits_for_spaces": "venter på svarene som skrives i de delte områdene dine",
+          "kept_texts_off": "tekster som holdes oppdatert er slått av på denne instansen",
+          "not_looked_at": "ingen så på de siste: den fortsetter når du kommer tilbake til siden",
+          "no_page": "ingen side viser den lenger"
+        },
+        "days": {
+          "MO": "Man",
+          "TU": "Tir",
+          "WE": "Ons",
+          "TH": "Tor",
+          "FR": "Fre",
+          "SA": "Lør",
+          "SU": "Søn"
+        }
       },
       "measures": {
         "measureOf": {
@@ -47648,6 +48578,10 @@
           "name": "Sivut",
           "about": "Ihmiset järjestävät omia näyttöjään haluamillaan asioilla, jotka he haluavat nähdä yhdessä: vastaukset, taulukot, sovellukset, muistiinpanot, kalenterinsa ja tehtävänsä. Ylhäällä oleva painike kääntää Bragnanin näyttämään ne. Sen poistaminen käytöstä ei poista mitään."
         },
+        "kept_texts": {
+          "name": "Ajantasaiset tekstit",
+          "about": "Sivulla jokainen voi antaa avustajan kirjoittaa tekstin uudelleen niin usein kuin he sanovat. Se käyttää heidän mallejaan heidän asettamansa kuukausirajan puitteissa."
+        },
         "weather": {
           "name": "Sää",
           "about": "Sivulla voidaan näyttää kaupungin sää. Tämä palvelin lukee sen Open-Meteosta, palvelusta, joka on ilmainen ei-kaupalliseen käyttöön: vain kaupunki lähetetään, ei koskaan sitä, kuka kysyy. Jos instanssisi on yrityskäytössä, lue ensin heidän ehdot tai poista ominaisuus käytöstä."
@@ -49039,6 +49973,10 @@
           "name": "Aamukatsaus",
           "about": "Mitä Bragnan kertoi sinulle tänä aamuna, ja milloin seuraava tulee."
         },
+        "written": {
+          "name": "Ajantasainen teksti",
+          "about": "Mitä pyydät, Bragnan kirjoittaa uudelleen niin usein kuin sanot: mitä kaupungissa on meneillään, yhteenveto, idea päivälle."
+        },
         "space": {
           "name": "Tilan keskustelu",
           "about": "Mitä perheesi tai tiimisi sanoo Bragnanille yhdessä. Vastaat poistumatta sivulta."
@@ -49808,6 +50746,7 @@
         "booksDue": "Kirjasi on palautettava perjantaina",
         "breathe": "Hengitä hitaasti",
         "brief": "**Kaksi asiaa tänään**\n\n- Tiimipalaveri on klo 14: viime kuun luvut ovat tiedostoissasi.\n- Lasku erääntyy tänä iltana.\n\nOn 19 °C ja aurinkoista: hyvä päivä kastella kasvit.",
+        "written": "**Tällä viikolla kaupungissa**\n\n- Lauantai: kasvimarkkinat joen rannalla\n- Sunnuntai: museo on ilmainen koko päivän\n- Perjantaihin asti: vanhan sillan valot",
         "budget": "Budjetti",
         "call": "Soita putkimiehelle",
         "cinema": "Elokuvateatteri",
@@ -50071,6 +51010,45 @@
           "person": "Ihmiset"
         }
       },
+      "written": {
+        "source": "Mitä tämä widget näyttää",
+        "new": "Uusi teksti",
+        "mine": "Yksi automaatioistasi",
+        "asks": "Mitä kirjoitetaan",
+        "asksAbout": "Omin sanoin. Jokainen uusi teksti korvaa edellisen.",
+        "asksExample": "Mitä kaupungissa on tällä viikolla, enintään viidellä rivillä",
+        "every": "Kuinka usein",
+        "everyDays": "Valitseminasi päivinä ja valitsemanasi kellonaikana",
+        "everyHours": "{hours, plural, one {Joka tunti} other {Joka # tuntia}}",
+        "time": "Kello",
+        "days": "Päivinä",
+        "cap": "Enimmäismäärä, jonka se saa kuukaudessa maksaa",
+        "capAbout": "Jokainen teksti käyttää mallejasi. Kun tämä on käytetty, Bragnan kertoo sinulle eikä kirjoita enää mitään seuraavaan kuukauteen asti.",
+        "rules": "Ensimmäinen teksti kirjoitetaan heti, kun tallennat. Kun lakkaat katsomasta tätä sivua, Bragnan lakkaa myös kirjoittamasta ja jatkaa, kun palaat. Vain sinä näet tämän tekstin, myös jakamallasi sivulla.",
+        "which": "Automaatio",
+        "whichAbout": "Widget näyttää sen viimeisimmän vastauksen. Sen aikataulu ja viestit pysyvät ennallaan.",
+        "whichChoose": "Valitse automaatio",
+        "whichNone": "Yksikään automaatioistasi ei pyydä Bragnanilta vastausta.",
+        "automations": "Avaa automaatiosi",
+        "first": "Bragnan kirjoittaa ensimmäistä tekstiä. Se ilmestyy tänne itsestään.",
+        "writing": "Uutta tekstiä kirjoitetaan",
+        "written": "Kirjoitettu {ago}",
+        "next": "seuraava: {when}",
+        "cost": "{spent} / {cap} tässä kuussa",
+        "now": "Kirjoita se nyt",
+        "alreadyWriting": "Sitä kirjoitetaan parhaillaan.",
+        "paused": "Keskeytetty: mitään uutta ei kirjoiteta.",
+        "gaveUp": "Bragnan keskeytti tämän tekstin, koska se ei pystynyt kirjoittamaan sitä useita kertoja peräkkäin.",
+        "goOn": "Kirjoita uudelleen",
+        "see": "Katso, mitä tapahtui",
+        "spentAll": "Tämän kuukauden enimmäismäärä on käytetty. Nosta sitä tämän widgetin asetuksissa tai odota seuraavaa kuukautta.",
+        "failed": "Viimeistä tekstiä ei voitu kirjoittaa: {why}.",
+        "others": "Vain tämän tekstin tehnyt henkilö näkee sen.",
+        "off": "Ajantasaiset tekstit on poistettu käytöstä tässä instanssissa.",
+        "onPage": "Tämä teksti kirjoitetaan sivulle. Mitä pyydetään, kuinka usein ja sen raja muutetaan siellä, widgetin asetuksissa.",
+        "noPage": "Mikään sivu ei näytä tätä tekstiä enää: mitään uutta ei kirjoiteta.",
+        "open": "Avaa ”{page}”"
+      },
       "web": {
         "put": "Laita verkkoon",
         "address": "Sivun osoite",
@@ -50212,6 +51190,51 @@
         "skip": "Seuraava henkilö ottaa tämän vuoron, ja järjestys jatkuu hänestä.",
         "swap": "Joku muu ottaa tämän vuoron ja antaa omansa vaihdossa. Muut pitävät omansa.",
         "undo": "Palauttaa vuorot sellaisiksi kuin ne olivat ennen tätä painallusta."
+      },
+      "writtenInfo": {
+        "again": "Bragnan kirjoittaa tämän tekstin uudelleen seuraavasta kerrastaan alkaen kuukauden rajan puitteissa.",
+        "why": {
+          "missed": "jäänyt väliin ollessasi offline-tilassa",
+          "budget": "kuukausibudjetti saavutettu",
+          "feature_off": "aamukatsaus on poistettu käytöstä tässä instanssissa",
+          "busy": "edellinen suoritus on vielä käynnissä",
+          "rate_limited": "liian monta suoritusta tällä tunnilla",
+          "paused": "automaatio keskeytetty",
+          "user_disabled": "tili poistettu käytöstä",
+          "role": "roolisi ei enää salli sitä",
+          "failed": "Bragnanin suoritus epäonnistui",
+          "not_approved": "ohjelmaa ei hyväksytty",
+          "script_error": "ohjelma pysähtyi virheeseen",
+          "script_timeout": "ohjelma kesti liian kauan",
+          "script_killed": "ohjelma käytti liikaa muistia",
+          "result_invalid": "sen tulosta ei voitu lukea",
+          "state_too_large": "se säilytti liikaa tietoa (enintään 16 kt)",
+          "wake_limit": "päivittäinen herätysraja saavutettu",
+          "agent_busy": "Bragnan oli jo kiireinen",
+          "kept_too_long": "se odotti liian kauan",
+          "wake_not_allowed": "tämä ohjelma ei saa herättää Bragnania",
+          "internet_off": "hiekkalaatikolla ei ole internetyhteyttä",
+          "no_sandbox": "tässä instanssissa ei ole koodihiekkalaatikkoa",
+          "no_workshop": "verstas on poistettu käytöstä tässä instanssissa",
+          "interrupted": "palvelin pysähtyi ennen sen päättymistä",
+          "sandbox_unavailable": "hiekkalaatikkoon ei saatu yhteyttä",
+          "script_invalid": "hiekkalaatikko hylkäsi ohjelman",
+          "forbidden": "ei sallittu tässä instanssissa",
+          "waits_for_brief": "odottaa aamukatsausta, joka kertoo sen",
+          "waits_for_spaces": "odottaa vastauksia, joita jaetuissa tiloissasi kirjoitetaan",
+          "kept_texts_off": "ajantasaiset tekstit on poistettu käytöstä tässä instanssissa",
+          "not_looked_at": "kukaan ei katsonut viimeisimpiä: se jatkuu, kun palaat sivulle",
+          "no_page": "mikään sivu ei näytä sitä enää"
+        },
+        "days": {
+          "MO": "Ma",
+          "TU": "Ti",
+          "WE": "Ke",
+          "TH": "To",
+          "FR": "Pe",
+          "SA": "La",
+          "SU": "Su"
+        }
       },
       "measures": {
         "measureOf": {
@@ -52262,6 +53285,10 @@
           "name": "页面",
           "about": "人们可以用自己想一起查看的内容来安排自己的屏幕：回答、表格、应用、笔记、日历和任务。顶部的按钮可将 Bragnan 切换为显示这些内容。关闭它不会删除任何内容。"
         },
+        "kept_texts": {
+          "name": "保持文本更新",
+          "about": "在页面上，每个人都可以让助手按自己指定的频率重写一段文本。它使用他们的模型，并受他们设置的每月限额约束。"
+        },
         "weather": {
           "name": "天气",
           "about": "页面可以显示某个城市的天气。此服务器从 Open-Meteo 读取数据，该服务对非商业用途免费：只会发送城市名称，绝不会发送请求者身份。如果您的实例用于商业用途，请先阅读其条款，或将其关闭。"
@@ -53653,6 +54680,10 @@
           "name": "晨间简报",
           "about": "Bragnan 今天早上告诉您的内容，以及下一份简报何时到来。"
         },
+        "written": {
+          "name": "保持更新的文本",
+          "about": "您要求的内容，由 Bragnan 按您指定的频率重写：城里正在发生什么、一份摘要、今日灵感。"
+        },
         "space": {
           "name": "空间的对话",
           "about": "您的家人或团队一起对 Bragnan 说的话。您无需离开页面即可回复。"
@@ -54422,6 +55453,7 @@
         "booksDue": "您的书周五到期",
         "breathe": "慢慢呼吸",
         "brief": "**今天的两件事**\n\n- 团队会议在下午 2 点：上个月的数据在您的文件里。\n- 发票今晚到期。\n\n气温 19 °C，晴天：适合给植物浇水的好日子。",
+        "written": "**本周城里活动**\n\n- 周六：河边的植物市集\n- 周日：博物馆全天免费\n- 截至周五：老桥的灯光",
         "budget": "预算",
         "call": "给水管工打电话",
         "cinema": "电影院",
@@ -54685,6 +55717,45 @@
           "person": "人物"
         }
       },
+      "written": {
+        "source": "此小组件显示的内容",
+        "new": "一段新文本",
+        "mine": "我的一个自动化",
+        "asks": "要写什么",
+        "asksAbout": "用您自己的话描述。每段新文本都会取代前一段。",
+        "asksExample": "本周城里有什么活动，最多五行",
+        "every": "频率",
+        "everyDays": "在我选择的日期和时间",
+        "everyHours": "{hours, plural, one {每小时} other {每 # 小时}}",
+        "time": "时间",
+        "days": "日期",
+        "cap": "每月最高费用",
+        "capAbout": "每段文本都会使用您的模型。费用用完后，Bragnan 会通知您，并在下个月之前不再写入任何内容。",
+        "rules": "保存后会立即写入第一段文本。当您不再查看此页面时，Bragnan 也会停止写入，并在您回来时继续。即使在您分享的页面上，也只有您能看到这段文本。",
+        "which": "自动化",
+        "whichAbout": "小组件显示它上次给出的回答。其计划和消息保持不变。",
+        "whichChoose": "选择一个自动化",
+        "whichNone": "您的自动化中没有向 Bragnan 请求回答的。",
+        "automations": "打开我的自动化",
+        "first": "Bragnan 正在写第一段文本。它会自动出现在这里。",
+        "writing": "正在写一段新文本",
+        "written": "写于 {ago}",
+        "next": "下一次：{when}",
+        "cost": "本月已用 {spent}，上限 {cap}",
+        "now": "立即写入",
+        "alreadyWriting": "正在写入。",
+        "paused": "已暂停：不会写入新内容。",
+        "gaveUp": "Bragnan 暂停了这段文本，因为它连续多次无法写入。",
+        "goOn": "再次写入",
+        "see": "查看发生了什么",
+        "spentAll": "本月费用上限已用完。请在此小组件的设置中提高上限，或等待下个月。",
+        "failed": "上一段文本无法写入：{why}。",
+        "others": "只有创建这段文本的人能看到它。",
+        "off": "此实例已关闭保持文本更新功能。",
+        "onPage": "这段文本是为某个页面写的。要写什么、频率和限额都在该页面的小组件设置中更改。",
+        "noPage": "不再有页面显示这段文本：不会写入新内容。",
+        "open": "打开“{page}”"
+      },
       "web": {
         "put": "发布到网上",
         "address": "页面地址",
@@ -54826,6 +55897,51 @@
         "skip": "下一个人接替本轮，顺序从该人继续。",
         "swap": "由另一个人接替本轮，并把自己的轮次交换给对方。其他人的轮次保持不变。",
         "undo": "将轮次恢复到按下此按钮之前的状态。"
+      },
+      "writtenInfo": {
+        "again": "Bragnan 会从下一次起重新写这段文本，并受其每月限额约束。",
+        "why": {
+          "missed": "离线时错过",
+          "budget": "月度预算已用尽",
+          "feature_off": "此实例上的晨间简报已关闭",
+          "busy": "上次运行仍在进行中",
+          "rate_limited": "本小时运行次数过多",
+          "paused": "自动化已暂停",
+          "user_disabled": "账户已禁用",
+          "role": "您的角色不再允许此操作",
+          "failed": "Bragnan 运行失败",
+          "not_approved": "程序未获批准",
+          "script_error": "程序因错误停止",
+          "script_timeout": "程序运行时间过长",
+          "script_killed": "程序占用内存过多",
+          "result_invalid": "无法读取其结果",
+          "state_too_large": "保存的数据过多（最多 16 KB）",
+          "wake_limit": "每日唤醒次数已达上限",
+          "agent_busy": "Bragnan 当时正忙",
+          "kept_too_long": "它等待太久了",
+          "wake_not_allowed": "此程序不得唤醒 Bragnan",
+          "internet_off": "沙箱无网络访问权限",
+          "no_sandbox": "此实例无代码沙箱",
+          "no_workshop": "此实例上的工坊已关闭",
+          "interrupted": "服务器在结束前停止了",
+          "sandbox_unavailable": "无法访问沙箱",
+          "script_invalid": "沙箱拒绝该程序",
+          "forbidden": "此实例不允许",
+          "waits_for_brief": "等待晨间简报，由简报来告知",
+          "waits_for_spaces": "正在等待您的共享空间中正在撰写的回复",
+          "kept_texts_off": "此实例已关闭保持文本更新功能",
+          "not_looked_at": "最近几次无人查看：当您回到该页面时它会继续",
+          "no_page": "不再有页面显示它"
+        },
+        "days": {
+          "MO": "周一",
+          "TU": "周二",
+          "WE": "周三",
+          "TH": "周四",
+          "FR": "周五",
+          "SA": "周六",
+          "SU": "周日"
+        }
       },
       "measures": {
         "measureOf": {
@@ -56876,6 +57992,10 @@
           "name": "ページ",
           "about": "ユーザーは、回答、表、アプリ、メモ、カレンダー、タスクなど、一緒に見たいものを自分の画面に配置できます。上部のボタンで Bragnan を切り替えて表示します。オフにしても何も削除されません。"
         },
+        "kept_texts": {
+          "name": "最新に保たれるテキスト",
+          "about": "ページ上で、各ユーザーは指定した頻度でアシスタントにテキストを書き直させることができます。各自のモデルを使用し、設定した月間上限の範囲内で行われます。"
+        },
         "weather": {
           "name": "天気",
           "about": "ページに都市の天気を表示できます。このサーバーはOpen-Meteoから天気を取得します。Open-Meteoは非商用であれば無料のサービスで、送信されるのは都市名のみで、誰が尋ねたかは決して送信されません。ビジネス用途のインスタンスの場合は、まず利用規約をお読みいただくか、この機能をオフにしてください。"
@@ -58267,6 +59387,10 @@
           "name": "朝のブリーフ",
           "about": "今朝Bragnanが伝えたことと、次回の配信時刻。"
         },
+        "written": {
+          "name": "最新に保たれるテキスト",
+          "about": "あなたが尋ねたことを、指定した頻度でBragnanが書き直します: 街のイベント、要約、今日のアイデアなど。"
+        },
         "space": {
           "name": "スペースの会話",
           "about": "家族やチームがBragnanに一緒に話す内容です。ページを離れずに返信できます。"
@@ -59036,6 +60160,7 @@
         "booksDue": "あなたの本の返却期限は金曜日です。",
         "breathe": "ゆっくり呼吸してください",
         "brief": "**今日の2つのこと**\n\n- チームミーティングは午後2時：先月の数字はファイルにあります。\n- 請求書の支払期限は今夜です。\n\n19 °Cで晴れ：植物に水をやるのに良い日です。",
+        "written": "**今週の街のイベント**\n\n- 土曜日: 川沿いの植物マーケット\n- 日曜日: 博物館は終日無料\n- 金曜日まで: 古い橋のライトアップ",
         "budget": "予算",
         "call": "配管工に電話してください",
         "cinema": "映画館",
@@ -59299,6 +60424,45 @@
           "person": "人物"
         }
       },
+      "written": {
+        "source": "このウィジェットが表示するもの",
+        "new": "新しいテキスト",
+        "mine": "自分の自動化の1つ",
+        "asks": "書く内容",
+        "asksAbout": "自分の言葉で。新しいテキストは前のものを置き換えます。",
+        "asksExample": "今週の街のイベントを最大5行で",
+        "every": "頻度",
+        "everyDays": "選んだ曜日と時刻に",
+        "everyHours": "{hours, plural, one {毎時} other {#時間ごと}}",
+        "time": "時刻",
+        "days": "曜日",
+        "cap": "月間の最大コスト",
+        "capAbout": "各テキストはあなたのモデルを使用します。これを使い切ると、Bragnanは通知し、翌月まで何も書きません。",
+        "rules": "最初のテキストは保存するとすぐに書かれます。このページを見なくなるとBragnanも書き込みを停止し、戻ると再開します。共有ページでもこのテキストはあなたにしか見えません。",
+        "which": "自動化",
+        "whichAbout": "ウィジェットは最後の回答を表示します。スケジュールとメッセージはそのままです。",
+        "whichChoose": "自動化を選択",
+        "whichNone": "Bragnanに回答を求める自動化がありません。",
+        "automations": "自動化を開く",
+        "first": "Bragnanが最初のテキストを書いています。自動的にここに表示されます。",
+        "writing": "新しいテキストが書かれています",
+        "written": "{ago}に書かれました",
+        "next": "次回: {when}",
+        "cost": "今月 {spent} / {cap}",
+        "now": "今すぐ書いてください",
+        "alreadyWriting": "書かれています。",
+        "paused": "一時停止中: 新しい内容は書き込まれません。",
+        "gaveUp": "Bragnanは、このテキストを何度も続けて書けなかったため、一時停止しました。",
+        "goOn": "再開する",
+        "see": "何が起きたか見る",
+        "spentAll": "今月のコストの上限を使い切りました。このウィジェットの設定で上限を引き上げるか、来月まで待ってください。",
+        "failed": "最後のテキストを書けませんでした: {why}。",
+        "others": "このテキストを作成した人にしか見えません。",
+        "off": "このインスタンスでは、最新の状態に保たれるテキストはオフになっています。",
+        "onPage": "このテキストはページ用に書かれています。リクエスト内容、頻度、上限は、そのページのウィジェット設定で変更できます。",
+        "noPage": "このテキストを表示するページはもうありません: 新しい内容は書き込まれません。",
+        "open": "「{page}」を開く"
+      },
       "web": {
         "put": "ウェブに公開",
         "address": "ページのアドレス",
@@ -59440,6 +60604,51 @@
         "skip": "次の人がこの番を引き受け、そこから順番が続きます。",
         "swap": "別の人がこの番を引き受け、代わりに自分の番を渡します。他の人の番はそのままです。",
         "undo": "このボタンを押す前の順番に戻します。"
+      },
+      "writtenInfo": {
+        "again": "Bragnanは次回からこのテキストを月間上限の範囲内で書き直します。",
+        "why": {
+          "missed": "オフライン中に実行されませんでした",
+          "budget": "月間予算に達しました",
+          "feature_off": "このインスタンスでは朝のブリーフがオフになっています",
+          "busy": "前回の実行がまだ進行中です",
+          "rate_limited": "1時間あたりの実行回数制限を超えました",
+          "paused": "オートメーションが一時停止されています",
+          "user_disabled": "アカウントが無効です",
+          "role": "あなたのロールでは許可されなくなりました",
+          "failed": "Bragnanの実行が失敗しました",
+          "not_approved": "プログラムが承認されていません",
+          "script_error": "プログラムがエラーで停止しました",
+          "script_timeout": "プログラムの実行がタイムアウトしました",
+          "script_killed": "プログラムがメモリを使いすぎました",
+          "result_invalid": "結果を読み取れませんでした",
+          "state_too_large": "保持しているデータが多すぎます（最大16 KB）",
+          "wake_limit": "1日のウェイク回数制限に達しました",
+          "agent_busy": "Bragnanはすでに作業中でした",
+          "kept_too_long": "待機時間が長すぎました",
+          "wake_not_allowed": "このプログラムはBragnanをウェイクできません",
+          "internet_off": "サンドボックスはインターネットにアクセスできません",
+          "no_sandbox": "このインスタンスにはコードサンドボックスがありません",
+          "no_workshop": "このインスタンスでは工房がオフになっています",
+          "interrupted": "終了する前にサーバーが停止しました",
+          "sandbox_unavailable": "サンドボックスにアクセスできませんでした",
+          "script_invalid": "サンドボックスがプログラムを拒否しました",
+          "forbidden": "このインスタンスでは許可されていません",
+          "waits_for_brief": "朝のブリーフを待っており、そこで伝えられます",
+          "waits_for_spaces": "共有スペースで作成中の回答を待っています",
+          "kept_texts_off": "このインスタンスでは最新に保たれるテキストがオフにされています",
+          "not_looked_at": "最後のものは誰も見ていません: ページに戻ると続行されます",
+          "no_page": "表示しているページがもうありません"
+        },
+        "days": {
+          "MO": "月",
+          "TU": "火",
+          "WE": "水",
+          "TH": "木",
+          "FR": "金",
+          "SA": "土",
+          "SU": "日"
+        }
       },
       "measures": {
         "measureOf": {
@@ -61490,6 +62699,10 @@
           "name": "페이지",
           "about": "사람들이 함께 보고 싶은 것(답변, 표, 앱, 메모, 캘린더, 할 일)으로 자신만의 화면을 구성합니다. 상단의 버튼으로 Bragnan을 전환하여 표시합니다. 끄더라도 아무것도 삭제되지 않습니다."
         },
+        "kept_texts": {
+          "name": "최신 상태로 유지되는 텍스트",
+          "about": "페이지에서 각 사람은 원하는 만큼 자주 어시스턴트가 텍스트를 다시 쓰게 할 수 있습니다. 이는 그들이 설정한 월 한도 내에서 그들의 모델을 사용합니다."
+        },
         "weather": {
           "name": "날씨",
           "about": "페이지에 도시의 날씨를 표시할 수 있습니다. 이 서버는 비상업적 용도로 무료인 Open-Meteo에서 날씨를 읽어옵니다. 도시 이름만 전송되며, 요청한 사람은 절대 전송되지 않습니다. 비즈니스 용도로 사용하는 인스턴스라면 먼저 해당 약관을 확인하거나 이 기능을 끄세요."
@@ -62881,6 +64094,10 @@
           "name": "아침 브리핑",
           "about": "오늘 아침 Bragnan이 알려 준 내용과 다음 브리핑이 오는 시각입니다."
         },
+        "written": {
+          "name": "최신 상태로 유지되는 텍스트",
+          "about": "요청하신 내용을 Bragnan이 원하는 만큼 자주 다시 씁니다: 동네에서 열리는 일, 요약, 오늘의 아이디어."
+        },
         "space": {
           "name": "스페이스 대화",
           "about": "가족이나 팀이 Bragnan에게 함께 말하는 내용입니다. 페이지를 떠나지 않고 답할 수 있습니다."
@@ -63650,6 +64867,7 @@
         "booksDue": "책 반납일은 금요일입니다",
         "breathe": "천천히 숨 쉬기",
         "brief": "**오늘의 두 가지**\n\n- 팀 회의는 오후 2시입니다. 지난달 수치는 파일에 있습니다.\n- 청구서는 오늘 저녁까지입니다.\n\n19 °C이고 맑겠습니다: 식물에 물을 주기 좋은 날입니다.",
+        "written": "**이번 주 동네 소식**\n\n- 토요일: 강가의 식물 시장\n- 일요일: 박물관 종일 무료\n- 금요일까지: 오래된 다리의 불빛",
         "budget": "예산",
         "call": "배관공에게 전화하기",
         "cinema": "영화관",
@@ -63913,6 +65131,45 @@
           "person": "사람"
         }
       },
+      "written": {
+        "source": "이 위젯이 표시하는 것",
+        "new": "새 텍스트",
+        "mine": "내 자동화 중 하나",
+        "asks": "무엇을 쓸지",
+        "asksAbout": "직접 말씀해 주세요. 각 새 텍스트는 이전 것을 대체합니다.",
+        "asksExample": "이번 주 동네에서 열리는 일을 최대 다섯 줄로",
+        "every": "빈도",
+        "everyDays": "내가 선택한 요일과 시간에",
+        "everyHours": "{hours, plural, one {매시간} other {#시간마다}}",
+        "time": "시간",
+        "days": "요일",
+        "cap": "한 달에 들 수 있는 최대 비용",
+        "capAbout": "각 텍스트는 귀하의 모델을 사용합니다. 이 금액이 소진되면 Bragnan이 알려주고 다음 달까지 더 이상 쓰지 않습니다.",
+        "rules": "첫 텍스트는 저장하는 즉시 작성됩니다. 이 페이지를 보지 않게 되면 Bragnan도 쓰기를 멈추고, 돌아오면 계속합니다. 공유한 페이지에서도 이 텍스트는 본인만 볼 수 있습니다.",
+        "which": "자동화",
+        "whichAbout": "위젯은 마지막으로 답한 내용을 표시합니다. 일정과 메시지는 그대로 유지됩니다.",
+        "whichChoose": "자동화 선택",
+        "whichNone": "Bragnan에게 답을 요청하는 자동화가 없습니다.",
+        "automations": "내 자동화 열기",
+        "first": "Bragnan이 첫 텍스트를 쓰고 있습니다. 여기에 자동으로 나타납니다.",
+        "writing": "새 텍스트를 쓰는 중",
+        "written": "{ago}에 작성됨",
+        "next": "다음: {when}",
+        "cost": "이번 달 {spent} / {cap}",
+        "now": "지금 쓰기",
+        "alreadyWriting": "작성 중입니다.",
+        "paused": "일시 중지되었습니다: 새로 쓰이지 않습니다.",
+        "gaveUp": "Bragnan이 이 텍스트를 일시 중지했습니다. 연속으로 여러 번 쓸 수 없었기 때문입니다.",
+        "goOn": "다시 쓰세요",
+        "see": "무슨 일이 있었는지 보세요",
+        "spentAll": "이번 달에 허용된 최대 비용이 모두 소진되었습니다. 이 위젯의 설정에서 한도를 늘리거나 다음 달을 기다리세요.",
+        "failed": "마지막 텍스트를 쓸 수 없었습니다: {why}.",
+        "others": "이 텍스트를 만든 사람만 볼 수 있습니다.",
+        "off": "이 인스턴스에서는 최신 상태로 유지되는 텍스트가 꺼져 있습니다.",
+        "onPage": "이 텍스트는 페이지용으로 작성됩니다. 요청 내용, 빈도 및 한도는 해당 페이지의 위젯 설정에서 변경됩니다.",
+        "noPage": "더 이상 이 텍스트를 표시하는 페이지가 없습니다: 새로 쓰이지 않습니다.",
+        "open": "“{page}” 열어 주세요"
+      },
       "web": {
         "put": "웹에 올리기",
         "address": "페이지 주소",
@@ -64054,6 +65311,51 @@
         "skip": "다음 사람이 이번 차례를 가져가고, 순서는 그 사람부터 이어집니다.",
         "swap": "다른 사람이 이번 차례를 가져가고, 대신 자신의 차례를 줍니다. 나머지는 그대로 유지됩니다.",
         "undo": "이 버튼을 누르기 전의 차례로 되돌립니다."
+      },
+      "writtenInfo": {
+        "again": "Bragnan이 다음 번부터 이 텍스트를 다시 쓰며, 한 달 한도 내에서 진행됩니다.",
+        "why": {
+          "missed": "오프라인 상태에서 놓침",
+          "budget": "월 예산 도달",
+          "feature_off": "이 인스턴스에서 아침 브리핑이 꺼져 있습니다",
+          "busy": "이전 실행이 아직 진행 중",
+          "rate_limited": "이 시간에 실행이 너무 많음",
+          "paused": "자동화가 일시 중지됨",
+          "user_disabled": "계정이 비활성화됨",
+          "role": "당신의 역할이 더 이상 허용하지 않습니다",
+          "failed": "Bragnan의 실행 실패",
+          "not_approved": "프로그램이 승인되지 않음",
+          "script_error": "프로그램이 오류로 중지됨",
+          "script_timeout": "프로그램이 너무 오래 걸림",
+          "script_killed": "프로그램이 너무 많은 메모리를 사용함",
+          "result_invalid": "결과를 읽을 수 없음",
+          "state_too_large": "데이터를 너무 많이 보관함 (최대 16KB)",
+          "wake_limit": "일일 깨우기 한계 도달",
+          "agent_busy": "Bragnan이 이미 바빴습니다",
+          "kept_too_long": "너무 오래 기다렸습니다",
+          "wake_not_allowed": "이 프로그램은 Bragnan을 깨울 수 없음",
+          "internet_off": "샌드박스에 인터넷 접속이 없음",
+          "no_sandbox": "이 인스턴스에 코드 샌드박스가 없음",
+          "no_workshop": "이 인스턴스에서 작업실이 꺼져 있습니다",
+          "interrupted": "서버가 끝나기 전에 중지되었습니다",
+          "sandbox_unavailable": "샌드박스에 연결할 수 없음",
+          "script_invalid": "샌드박스가 프로그램을 거부함",
+          "forbidden": "이 인스턴스에서 허용되지 않음",
+          "waits_for_brief": "이 내용을 알려 줄 아침 브리핑을 기다립니다",
+          "waits_for_spaces": "공유 공간에서 작성 중인 답을 기다립니다",
+          "kept_texts_off": "이 인스턴스에서는 최신 상태로 유지되는 텍스트가 꺼져 있습니다",
+          "not_looked_at": "아무도 마지막 것들을 보지 않았습니다: 페이지로 돌아오면 계속됩니다",
+          "no_page": "더 이상 이를 표시하는 페이지가 없습니다"
+        },
+        "days": {
+          "MO": "월",
+          "TU": "화",
+          "WE": "수",
+          "TH": "목",
+          "FR": "금",
+          "SA": "토",
+          "SU": "일"
+        }
       },
       "measures": {
         "measureOf": {
@@ -66104,6 +67406,10 @@
           "name": "الصفحات",
           "about": "يرتّب الأشخاص شاشات خاصة بهم بما يريدون رؤيته معًا: إجابات، وجداول، وتطبيقات، وملاحظات، وتقويمهم ومهامهم. زر في الأعلى يقلب Bragnan لعرضها. إيقافه لا يحذف شيئًا."
         },
+        "kept_texts": {
+          "name": "نصوص مُبقاة محدّثة",
+          "about": "في صفحة ما، يمكن لكل شخص أن يجعل المساعد يكتب نصًا من جديد بالوتيرة التي يحددها. يستخدم نماذجه، ضمن الحد الشهري الذي يضعه."
+        },
         "weather": {
           "name": "الطقس",
           "about": "يمكن للصفحة أن تعرض طقس مدينة. يقرأ هذا الخادم البيانات من Open-Meteo، وهي خدمة مجانية للاستخدام غير التجاري: لا يُرسل سوى اسم المدينة، ولا يُرسل أبدًا من يطلب. إذا كانت نسختك للاستخدام التجاري، فاقرأ شروطهم أولًا، أو أوقف هذه الميزة."
@@ -67495,6 +68801,10 @@
           "name": "الموجز الصباحي",
           "about": "ما أخبرك به Bragnan هذا الصباح، ومتى يأتي الموجز التالي."
         },
+        "written": {
+          "name": "نص مُبقى محدّث",
+          "about": "ما تطلبه، يُكتب من جديد بواسطة Bragnan بالوتيرة التي تحددها: ما يجري في المدينة، ملخص، فكرة لليوم."
+        },
         "space": {
           "name": "محادثة مساحة",
           "about": "ما تقوله عائلتك أو فريقك لـ Bragnan معًا. تجيب دون مغادرة الصفحة."
@@ -68264,6 +69574,7 @@
         "booksDue": "كتبك مستحقة يوم الجمعة",
         "breathe": "تنفس ببطء",
         "brief": "**شيئان اليوم**\n\n- اجتماع الفريق الساعة 2 ظهرًا: أرقام الشهر الماضي في ملفاتك.\n- الفاتورة مستحقة هذا المساء.\n\nستكون الحرارة 19 °م ومشمسة: يوم جيد لسقي النباتات.",
+        "written": "**هذا الأسبوع في المدينة**\n\n- السبت: سوق النباتات، بجانب النهر\n- الأحد: المتحف مجاني طوال اليوم\n- حتى الجمعة: أضواء الجسر القديم",
         "budget": "الميزانية",
         "call": "اتصال بالسباك",
         "cinema": "السينما",
@@ -68527,6 +69838,45 @@
           "person": "الأشخاص"
         }
       },
+      "written": {
+        "source": "ما تعرضه هذه الأداة",
+        "new": "نص جديد",
+        "mine": "إحدى أتمتاتي",
+        "asks": "ما الذي يُكتب",
+        "asksAbout": "بكلماتك الخاصة. كل نص جديد يحل محل الذي قبله.",
+        "asksExample": "ما يجري في المدينة هذا الأسبوع، في خمسة أسطر كحد أقصى",
+        "every": "كم مرة",
+        "everyDays": "في الأيام والوقت الذي أختاره",
+        "everyHours": "{hours, plural, one {كل ساعة} two {كل ساعتين} few {كل # ساعات} many {كل # ساعة} other {كل # ساعة}}",
+        "time": "في",
+        "days": "في",
+        "cap": "أقصى ما قد يكلّفه في الشهر",
+        "capAbout": "يستخدم كل نص نماذجك. بمجرد استنفاد هذا، يخبرك Bragnan ولا يكتب المزيد حتى الشهر التالي.",
+        "rules": "يُكتب النص الأول بمجرد الحفظ. عندما تتوقف عن النظر إلى هذه الصفحة، يتوقف Bragnan عن الكتابة أيضًا، ويستأنف عند عودتك. أنت وحدك ترى هذا النص، حتى في صفحة تشاركها.",
+        "which": "الأتمتة",
+        "whichAbout": "تعرض الأداة آخر ما أجابت به. يبقى جدولها ورسائلها كما هي.",
+        "whichChoose": "اختيار أتمتة",
+        "whichNone": "لا تطلب أي من أتمتاتك من Bragnan إجابة.",
+        "automations": "فتح أتمتاتي",
+        "first": "يكتب Bragnan النص الأول. سيظهر هنا من تلقاء نفسه.",
+        "writing": "يجري كتابة نص جديد",
+        "written": "كُتب {ago}",
+        "next": "التالي: {when}",
+        "cost": "{spent} من {cap} هذا الشهر",
+        "now": "كتابته الآن",
+        "alreadyWriting": "يجري كتابته.",
+        "paused": "متوقف مؤقتًا: لا يُكتب شيء جديد.",
+        "gaveUp": "أوقف Bragnan هذا النص مؤقتًا، لأنه لم يستطع كتابته عدة مرات متتالية.",
+        "goOn": "كتابة مرة أخرى",
+        "see": "عرض ما حدث",
+        "spentAll": "استُنفد أقصى ما قد يكلّفه هذا الشهر. ارفعه في إعدادات هذه الأداة، أو انتظر الشهر التالي.",
+        "failed": "تعذّر كتابة النص الأخير: {why}.",
+        "others": "يرى هذا النص فقط الشخص الذي أنشأه.",
+        "off": "النصوص التي تُبقى محدّثة مُعطّلة على هذا المثيل.",
+        "onPage": "يُكتب هذا النص لصفحة. يُغيَّر ما يُطلب ووتيرته وحدّه هناك، في إعدادات الأداة.",
+        "noPage": "لم تعد أي صفحة تعرض هذا النص: لا يُكتب شيء جديد.",
+        "open": "فتح “{page}”"
+      },
       "web": {
         "put": "نشر على الويب",
         "address": "عنوان الصفحة",
@@ -68668,6 +70018,51 @@
         "skip": "يتولى الشخص التالي هذا الدور، ويستمر الترتيب من عنده.",
         "swap": "يتولى شخص آخر هذا الدور، ويعطي دوره في المقابل. يحتفظ الآخرون بأدوارهم.",
         "undo": "يعيد الأدوار كما كانت قبل هذا الضغط."
+      },
+      "writtenInfo": {
+        "again": "يكتب Bragnan هذا النص من جديد بدءًا من موعده التالي، ضمن حده الشهري.",
+        "why": {
+          "missed": "فات أثناء عدم الاتصال",
+          "budget": "تم الوصول إلى الحد الشهري",
+          "feature_off": "موجز الصباح معطل على هذه النسخة",
+          "busy": "التشغيل السابق لا يزال جارياً",
+          "rate_limited": "عدد كبير جداً من التشغيلات في هذه الساعة",
+          "paused": "تم إيقاف التشغيل الآلي مؤقتاً",
+          "user_disabled": "الحساب معطل",
+          "role": "دورك لم يعد يسمح به",
+          "failed": "فشل تشغيل Bragnan",
+          "not_approved": "البرنامج غير معتمد",
+          "script_error": "توقف البرنامج بسبب خطأ",
+          "script_timeout": "استغرق البرنامج وقتاً طويلاً",
+          "script_killed": "استخدم البرنامج ذاكرة كبيرة جداً",
+          "result_invalid": "تعذر قراءة نتيجته",
+          "state_too_large": "احتفظ بكمية كبيرة جداً من البيانات (16 كيلوبايت كحد أقصى)",
+          "wake_limit": "تم الوصول إلى الحد اليومي للتنبيهات",
+          "agent_busy": "كان Bragnan مشغولاً بالفعل",
+          "kept_too_long": "انتظر وقتًا طويلاً جدًا",
+          "wake_not_allowed": "هذا البرنامج لا يجوز له تنبيه Bragnan",
+          "internet_off": "الصندوق الرملي لا يتوفر على اتصال بالإنترنت",
+          "no_sandbox": "لا يوجد صندوق رملي للكود في هذه النسخة",
+          "no_workshop": "الورشة معطلة في هذه النسخة",
+          "interrupted": "توقف الخادم قبل انتهائه",
+          "sandbox_unavailable": "تعذر الوصول إلى الصندوق الرملي",
+          "script_invalid": "رفض الصندوق الرملي البرنامج",
+          "forbidden": "غير مسموح به في هذه النسخة",
+          "waits_for_brief": "تنتظر الموجز الصباحي الذي سيذكرها",
+          "waits_for_spaces": "تنتظر الإجابات التي تُكتب في مساحاتك المشتركة",
+          "kept_texts_off": "ميزة “نصوص مُبقاة محدّثة” معطّلة على هذا المثيل.",
+          "not_looked_at": "لم ينظر أحد إلى النصوص الأخيرة: يستمر الأمر عند عودتك إلى الصفحة",
+          "no_page": "لم تعد أي صفحة تعرضه"
+        },
+        "days": {
+          "MO": "الإثنين",
+          "TU": "الثلاثاء",
+          "WE": "الأربعاء",
+          "TH": "الخميس",
+          "FR": "الجمعة",
+          "SA": "السبت",
+          "SU": "الأحد"
+        }
       },
       "measures": {
         "measureOf": {
@@ -70718,6 +72113,10 @@
           "name": "पेज",
           "about": "लोग अपनी स्क्रीनें उन चीज़ों से व्यवस्थित करते हैं जिन्हें वे साथ देखना चाहते हैं: उत्तर, तालिकाएँ, ऐप्स, नोट्स, उनका कैलेंडर और उनके कार्य। ऊपर का एक बटन Bragnan को पलटकर उन्हें दिखाता है। इसे बंद करने से कुछ भी नहीं हटता।"
         },
+        "kept_texts": {
+          "name": "अद्यतित रखे गए टेक्स्ट",
+          "about": "एक पृष्ठ पर, हर व्यक्ति सहायक से अपना टेक्स्ट जितनी बार कहे उतनी बार फिर से लिखवा सकता है। यह उनके मॉडल का उपयोग करता है, उनकी निर्धारित मासिक सीमा के भीतर।"
+        },
         "weather": {
           "name": "मौसम",
           "about": "एक पृष्ठ किसी शहर का मौसम दिखा सकता है। यह सर्वर इसे Open-Meteo से पढ़ता है, जो गैर-व्यावसायिक उपयोग के लिए मुफ़्त सेवा है: केवल शहर भेजा जाता है, कौन पूछ रहा है यह कभी नहीं। यदि आपका इंस्टेंस किसी व्यवसाय के लिए है, तो पहले उनकी शर्तें पढ़ें, या इसे बंद कर दें।"
@@ -72109,6 +73508,10 @@
           "name": "सुबह की संक्षिप्त जानकारी",
           "about": "Bragnan ने आज सुबह आपको क्या बताया, और अगली कब आएगी।"
         },
+        "written": {
+          "name": "अद्यतित रखा गया टेक्स्ट",
+          "about": "आप जो पूछते हैं, Bragnan द्वारा जितनी बार आप कहें उतनी बार फिर से लिखा गया: शहर में क्या चल रहा है, एक सारांश, दिन का एक विचार।"
+        },
         "space": {
           "name": "किसी स्पेस की बातचीत",
           "about": "आपका परिवार या आपकी टीम मिलकर Bragnan से क्या कहती है। आप पृष्ठ छोड़े बिना उत्तर देते हैं।"
@@ -72878,6 +74281,7 @@
         "booksDue": "आपकी किताबें शुक्रवार को लौटानी हैं",
         "breathe": "धीरे-धीरे सांस लें",
         "brief": "**आज दो बातें**\n\n- टीम की बैठक दोपहर 2 बजे है: पिछले महीने के आँकड़े आपकी फ़ाइलों में हैं।\n- बिल आज शाम देय है।\n\n19 °C रहेगा और धूप रहेगी: पौधों को पानी देने के लिए अच्छा दिन।",
+        "written": "**इस सप्ताह शहर में**\n\n- शनिवार: पौधों का बाज़ार, नदी के किनारे\n- रविवार: संग्रहालय पूरे दिन मुफ़्त है\n- शुक्रवार तक: पुराने पुल की रोशनियाँ",
         "budget": "बजट",
         "call": "प्लंबर को बुलाएं",
         "cinema": "सिनेमा",
@@ -73141,6 +74545,45 @@
           "person": "लोग"
         }
       },
+      "written": {
+        "source": "यह विजेट क्या दिखाता है",
+        "new": "एक नया टेक्स्ट",
+        "mine": "मेरे ऑटोमेशन में से एक",
+        "asks": "क्या लिखना है",
+        "asksAbout": "अपने शब्दों में। हर नया टेक्स्ट पिछले वाले की जगह लेता है।",
+        "asksExample": "इस सप्ताह शहर में क्या चल रहा है, अधिकतम पाँच पंक्तियों में",
+        "every": "कितनी बार",
+        "everyDays": "मेरे चुने दिनों और समय पर",
+        "everyHours": "{hours, plural, one {हर घंटे} other {हर # घंटे}}",
+        "time": "समय",
+        "days": "दिन",
+        "cap": "एक महीने में अधिकतम कितना खर्च हो सकता है",
+        "capAbout": "हर टेक्स्ट आपके मॉडल का उपयोग करता है। यह खर्च हो जाने पर, Bragnan आपको बताएगा और अगले महीने तक कुछ नहीं लिखेगा।",
+        "rules": "पहला टेक्स्ट सहेजते ही लिखा जाता है। जब आप इस पृष्ठ को देखना बंद करते हैं, तो Bragnan भी लिखना बंद कर देता है, और आपके वापस आने पर जारी रखता है। यह टेक्स्ट केवल आप ही देखते हैं, भले ही पृष्ठ साझा हो।",
+        "which": "ऑटोमेशन",
+        "whichAbout": "विजेट वही दिखाता है जो उसने आख़िरी बार उत्तर दिया था। उसका शेड्यूल और संदेश वैसे ही रहते हैं।",
+        "whichChoose": "एक ऑटोमेशन चुनें",
+        "whichNone": "आपके किसी भी ऑटोमेशन में Bragnan से उत्तर नहीं माँगा जाता।",
+        "automations": "मेरे ऑटोमेशन खोलें",
+        "first": "Bragnan पहला टेक्स्ट लिख रहा है। यह अपने आप यहाँ दिखाई देगा।",
+        "writing": "एक नया टेक्स्ट लिखा जा रहा है",
+        "written": "{ago} लिखा गया",
+        "next": "अगला: {when}",
+        "cost": "इस महीने {cap} में से {spent}",
+        "now": "अभी लिखें",
+        "alreadyWriting": "यह लिखा जा रहा है।",
+        "paused": "रुका हुआ: कुछ नया नहीं लिखा जा रहा।",
+        "gaveUp": "Bragnan ने इस टेक्स्ट को रोक दिया, क्योंकि वह इसे लगातार कई बार नहीं लिख सका।",
+        "goOn": "फिर से लिखें",
+        "see": "देखें क्या हुआ",
+        "spentAll": "इस महीने की अधिकतम लागत खर्च हो गई है। इसे इस विजेट की सेटिंग्स में बढ़ाएँ, या अगले महीने की प्रतीक्षा करें।",
+        "failed": "आख़िरी टेक्स्ट नहीं लिखा जा सका: {why}।",
+        "others": "इस टेक्स्ट को केवल वही व्यक्ति देखता है जिसने इसे बनाया है।",
+        "off": "इस इंस्टेंस पर अद्यतन रखे गए टेक्स्ट बंद हैं।",
+        "onPage": "यह टेक्स्ट एक पृष्ठ के लिए लिखा जाता है। क्या पूछा जाता है, कितनी बार पूछा जाता है और इसकी सीमा—ये सब वहीं, विजेट की सेटिंग्स में बदले जाते हैं।",
+        "noPage": "अब कोई पृष्ठ यह टेक्स्ट नहीं दिखाता: कुछ नया नहीं लिखा जाता।",
+        "open": "“{page}” खोलें"
+      },
       "web": {
         "put": "वेब पर डालें",
         "address": "पेज का पता",
@@ -73282,6 +74725,51 @@
         "skip": "अगला व्यक्ति यह बारी लेता है, और क्रम उसी से आगे बढ़ता है।",
         "swap": "कोई और यह बारी लेता है, और बदले में अपनी बारी देता है। बाकी अपनी बारी रखते हैं।",
         "undo": "बारियों को इस दबाने से पहले जैसी थीं, वैसी वापस कर देता है।"
+      },
+      "writtenInfo": {
+        "again": "Bragnan इस टेक्स्ट को अगली बार से फिर से लिखेगा, महीने की अपनी सीमा के भीतर।",
+        "why": {
+          "missed": "ऑफ़लाइन रहने के दौरान मिस हुआ",
+          "budget": "मासिक बजट पूरा हुआ",
+          "feature_off": "इस इंस्टेंस पर सुबह का सारांश बंद है",
+          "busy": "पिछला रन अभी भी चल रहा है",
+          "rate_limited": "इस घंटे में बहुत सारे रन",
+          "paused": "ऑटोमेशन रोक दिया गया",
+          "user_disabled": "खाता अक्षम कर दिया गया",
+          "role": "आपकी भूमिका अब इसकी अनुमति नहीं देती",
+          "failed": "Bragnan का रन विफल हुआ",
+          "not_approved": "प्रोग्राम स्वीकृत नहीं है",
+          "script_error": "प्रोग्राम एक त्रुटि पर रुक गया",
+          "script_timeout": "प्रोग्राम ने बहुत समय लिया",
+          "script_killed": "प्रोग्राम ने बहुत अधिक मेमोरी का उपयोग किया",
+          "result_invalid": "इसका परिणाम पढ़ा नहीं जा सका",
+          "state_too_large": "इसने बहुत अधिक डेटा रखा (अधिकतम 16 KB)",
+          "wake_limit": "दैनिक वेक की सीमा पूरी हो गई",
+          "agent_busy": "Bragnan पहले से व्यस्त था",
+          "kept_too_long": "यह बहुत देर तक प्रतीक्षा में रहा",
+          "wake_not_allowed": "यह प्रोग्राम Bragnan को वेक नहीं कर सकता",
+          "internet_off": "सैंडबॉक्स के पास इंटरनेट की सुविधा नहीं है",
+          "no_sandbox": "इस इंस्टेंस पर कोई कोड सैंडबॉक्स नहीं है",
+          "no_workshop": "इस इंस्टेंस पर कार्यशाला बंद है",
+          "interrupted": "इसके समाप्त होने से पहले सर्वर रुक गया",
+          "sandbox_unavailable": "सैंडबॉक्स तक नहीं पहुँचा जा सका",
+          "script_invalid": "सैंडबॉक्स ने प्रोग्राम को अस्वीकार कर दिया",
+          "forbidden": "इस इंस्टेंस पर अनुमति नहीं है",
+          "waits_for_brief": "सुबह के सारांश का इंतज़ार करता है, जो इसे बताएगा",
+          "waits_for_spaces": "आपके साझा स्थानों में लिखे जा रहे जवाबों का इंतज़ार करता है",
+          "kept_texts_off": "इस इंस्टेंस पर अद्यतित रखे गए टेक्स्ट बंद हैं",
+          "not_looked_at": "पिछले टेक्स्ट किसी ने नहीं देखे: जब आप पृष्ठ पर वापस आएँगे तो यह जारी रहेगा",
+          "no_page": "अब कोई पृष्ठ इसे नहीं दिखाता"
+        },
+        "days": {
+          "MO": "सोम",
+          "TU": "मंगल",
+          "WE": "बुध",
+          "TH": "गुरु",
+          "FR": "शुक्र",
+          "SA": "शनि",
+          "SU": "रवि"
+        }
       },
       "measures": {
         "measureOf": {
@@ -75332,6 +76820,10 @@
           "name": "Səhifələr",
           "about": "İnsanlar birlikdə görmək istədikləri ilə öz ekranlarını təşkil edirlər: cavablar, cədvəllər, tətbiqlər, qeydlər, təqvimləri və tapşırıqları. Yuxarıdakı düymə Bragnanı onları göstərmək üçün çevirir. Onu söndürmək heç nəyi silmir."
         },
+        "kept_texts": {
+          "name": "Güncəl saxlanılan mətnlər",
+          "about": "Bir səhifədə hər kəs köməkçinin dediyi qədər tez-tez yenidən yazdığı mətnə sahib ola bilər. Bu, hər kəsin öz modellərindən istifadə edir, təyin etdiyi aylıq limit daxilində."
+        },
         "weather": {
           "name": "Hava",
           "about": "Səhifə bir şəhərin havasını göstərə bilər. Bu server onu Open-Meteo-dan oxuyur; bu, kommersiya olmayan istifadə üçün pulsuz olan bir xidmətdir: yalnız şəhər göndərilir, soruşan heç vaxt göndərilmir. Əgər instansınız biznes üçündürsə, əvvəlcə onların şərtlərini oxuyun və ya onu söndürün."
@@ -76723,6 +78215,10 @@
           "name": "Səhər xülasəsi",
           "about": "Bragnanın bu səhər sizə nə dediyi və növbətinin nə vaxt gələcəyi."
         },
+        "written": {
+          "name": "Güncəl saxlanılan mətn",
+          "about": "Sorduğunuz şey, Bragnan tərəfindən dediyiniz qədər tez-tez yenidən yazılır: şəhərdə nə var, bir xülasə, gün üçün bir fikir."
+        },
         "space": {
           "name": "Məkanın söhbəti",
           "about": "Ailənizin və ya komandanızın Bragnana birlikdə nə dediyi. Səhifədən çıxmadan cavab verirsiniz."
@@ -77492,6 +78988,7 @@
         "booksDue": "Kitablarınızı cümə günü qaytarmalısınız",
         "breathe": "Yavaş nəfəs alın",
         "brief": "**Bu gün iki şey**\n\n- Komanda görüşü saat 14:00-dadır: keçən ayın rəqəmləri fayllarınızdadır.\n- Faktura bu axşam ödənilməlidir.\n\n19 °C olacaq və günəşli olacaq: bitkiləri sulamaq üçün yaxşı gündür.",
+        "written": "**Bu həftə şəhərdə**\n\n- Şənbə: çay kənarında bitki bazarı\n- Bazar: muzey bütün gün pulsuzdur\n- Cüməyə qədər: köhnə körpünün işıqları",
         "budget": "Büdcə",
         "call": "Santexniki çağır",
         "cinema": "Kino",
@@ -77755,6 +79252,45 @@
           "person": "İnsanlar"
         }
       },
+      "written": {
+        "source": "Bu vidjet nəyi göstərir",
+        "new": "Yeni mətn",
+        "mine": "Avtomatlaşdırmalarımdan biri",
+        "asks": "Nə yazılsın",
+        "asksAbout": "Öz sözlərinizlə. Hər yeni mətn əvvəlkinin yerini tutur.",
+        "asksExample": "Bu həftə şəhərdə nə var, ən çoxu beş sətirdə",
+        "every": "Nə qədər tez-tez",
+        "everyDays": "Seçdiyim günlərdə və vaxtda",
+        "everyHours": "{hours, plural, one {Hər saat} other {Hər # saat}}",
+        "time": "Vaxt",
+        "days": "Günlər",
+        "cap": "Ayda ən çox nə qədər xərcləyə bilər",
+        "capAbout": "Hər mətn sizin modellərinizdən istifadə edir. Bu xərcləndikdən sonra Bragnan sizə bildirir və növbəti aya qədər başqa heç nə yazmır.",
+        "rules": "İlk mətn saxladığınız kimi yazılır. Bu səhifəyə baxmağı dayandırdığınızda Bragnan da yazmağı dayandırır və qayıtdığınızda davam edir. Bu mətni yalnız siz görürsünüz, hətta paylaşdığınız səhifədə belə.",
+        "which": "Avtomatlaşdırma",
+        "whichAbout": "Vidjet ən son nə cavab verdiyini göstərir. Onun cədvəli və mesajları olduğu kimi qalır.",
+        "whichChoose": "Avtomatlaşdırma seçin",
+        "whichNone": "Avtomatlaşdırmalarınızdan heç biri Bragnandan cavab istəmir.",
+        "automations": "Avtomatlaşdırmalarımı aç",
+        "first": "Bragnan ilk mətni yazır. O, özü burada görünəcək.",
+        "writing": "Yeni mətn yazılır",
+        "written": "{ago} yazıldı",
+        "next": "növbəti: {when}",
+        "cost": "Bu ay {cap}-dən {spent}",
+        "now": "İndi yaz",
+        "alreadyWriting": "Yazılır.",
+        "paused": "Fasilə verilib: yeni heç nə yazılmır.",
+        "gaveUp": "Bragnan bu mətni dayandırdı, çünki onu ardıcıl bir neçə dəfə yaza bilmədi.",
+        "goOn": "Yenidən yaz",
+        "see": "Nə baş verdiyinə bax",
+        "spentAll": "Bu ay xərcləyə biləcəyi ən çox məbləğ xərclənib. Onu bu vidjetin parametrlərində artırın və ya növbəti ayı gözləyin.",
+        "failed": "Son mətn yazıla bilmədi: {why}.",
+        "others": "Bu mətni yalnız onu yaradan şəxs görür.",
+        "off": "Bu instansiyada aktual saxlanılan mətnlər söndürülüb.",
+        "onPage": "Bu mətn bir səhifə üçün yazılır. Nə soruşulduğu, nə qədər tez-tez və limiti orada, vidjetin parametrlərində dəyişdirilir.",
+        "noPage": "Artıq heç bir səhifə bu mətni göstərmir: yeni heç nə yazılmır.",
+        "open": "“{page}” səhifəsini aç"
+      },
       "web": {
         "put": "İnternetə qoy",
         "address": "Səhifənin ünvanı",
@@ -77896,6 +79432,51 @@
         "skip": "Növbəti şəxs bu növbəni götürür və sıra ondan davam edir.",
         "swap": "Başqası bu növbəni götürür və əvəzində öz növbəsini verir. Digərləri öz növbələrini saxlayırlar.",
         "undo": "Növbələri bu basmadan əvvəlki vəziyyətə qaytarır."
+      },
+      "writtenInfo": {
+        "again": "Bragnan bu mətni növbəti dəfəsindən etibarən, ay üçün limiti daxilində yenidən yazır.",
+        "why": {
+          "missed": "oflaynda ikən qaçırıldı",
+          "budget": "aylıq büdcəyə çatıldı",
+          "feature_off": "bu instansiyada səhər brifinqi söndürülüb",
+          "busy": "əvvəlki işləmə hələ davam edir",
+          "rate_limited": "bu saatda çox sayda işləmə",
+          "paused": "avtomatlaşdırma dayandırıldı",
+          "user_disabled": "hesab deaktiv edildi",
+          "role": "rolunuz artıq buna icazə vermir",
+          "failed": "Bragnanın işləməsi uğursuz oldu",
+          "not_approved": "proqram təsdiqlənmədi",
+          "script_error": "proqram xəta səbəbindən dayandı",
+          "script_timeout": "proqram çox uzun çəkdi",
+          "script_killed": "proqram çox yaddaş istifadə etdi",
+          "result_invalid": "nəticəsi oxuna bilmədi",
+          "state_too_large": "çox məlumat saxladı (ən çoxu 16 KB)",
+          "wake_limit": "gündəlik oyanma limitinə çatıldı",
+          "agent_busy": "Bragnan artıq məşğul idi",
+          "kept_too_long": "çox uzun gözlədi",
+          "wake_not_allowed": "bu proqram Bragnanı oyada bilməz",
+          "internet_off": "sandboxun internetə çıxışı yoxdur",
+          "no_sandbox": "bu nüsxədə kod sandboxu yoxdur",
+          "no_workshop": "bu instansiyada emalatxana söndürülüb",
+          "interrupted": "server bitməzdən əvvəl dayandı",
+          "sandbox_unavailable": "sandboxa çatmaq mümkün olmadı",
+          "script_invalid": "sandbox proqramı rədd etdi",
+          "forbidden": "bu nüsxədə icazə verilmir",
+          "waits_for_brief": "onu da deyəcək səhər brifinqini gözləyir",
+          "waits_for_spaces": "paylaşılan məkanlarınızda yazılan cavabları gözləyir",
+          "kept_texts_off": "bu instansiyada güncəl saxlanılan mətnlər söndürülüb",
+          "not_looked_at": "sonunculara heç kim baxmadı: səhifəyə qayıtdığınızda davam edir",
+          "no_page": "artıq heç bir səhifə onu göstərmir"
+        },
+        "days": {
+          "MO": "B.e.",
+          "TU": "Ç.a.",
+          "WE": "Ç.r.",
+          "TH": "C.a.",
+          "FR": "C.",
+          "SA": "Ş.",
+          "SU": "B."
+        }
       },
       "measures": {
         "measureOf": {
@@ -79946,6 +81527,10 @@
           "name": "Էջեր",
           "about": "Մարդիկ կազմակերպում են իրենց սեփական էկրանները այն ամենով, ինչ ուզում են տեսնել միասին՝ պատասխաններ, աղյուսակներ, հավելվածներ, գրառումներ, իրենց օրացույցը և առաջադրանքները։ Վերևի կոճակը շրջում է Bragnan-ը՝ դրանք ցույց տալու համար։ Այն անջատելը ոչինչ չի ջնջում։"
         },
+        "kept_texts": {
+          "name": "Թարմացվող տեքստեր",
+          "about": "Էջում յուրաքանչյուր անձ կարող է ունենալ տեքստ, որը օգնականը վերագրում է այնքան հաճախ, որքան նրանք նշում են։ Այն օգտագործում է նրանց մոդելները՝ նրանց սահմանած ամսական սահմանաչափի շրջանակներում։"
+        },
         "weather": {
           "name": "Եղանակ",
           "about": "Էջը կարող է ցույց տալ քաղաքի եղանակը։ Այս սերվերը այն կարդում է Open-Meteo-ից՝ ծառայություն, որն անվճար է ոչ առևտրային օգտագործման համար։ Ուղարկվում է միայն քաղաքը, երբեք՝ ով է հարցնում։ Եթե ձեր օրինակը բիզնեսի համար է, նախ կարդացեք նրանց պայմանները կամ անջատեք այն։"
@@ -81337,6 +82922,10 @@
           "name": "Առավոտյան ամփոփում",
           "about": "Ինչ որ Bragnan-ը ձեզ ասաց այս առավոտ, և երբ կգա հաջորդը։"
         },
+        "written": {
+          "name": "Թարմացվող տեքստ",
+          "about": "Այն, ինչ դուք խնդրում եք, վերագրվում է Bragnan-ի կողմից այնքան հաճախ, որքան դուք նշում եք. ինչ է կատարվում քաղաքում, ամփոփում, օրվա գաղափար։"
+        },
         "space": {
           "name": "Տարածքի զրույց",
           "about": "Ինչ որ ձեր ընտանիքը կամ թիմը միասին ասում է Bragnan-ին։ Դուք պատասխանում եք՝ չլքելով էջը։"
@@ -82106,6 +83695,7 @@
         "booksDue": "Ձեր գրքերը պետք է վերադարձվեն ուրբաթ։",
         "breathe": "Շնչեք դանդաղ",
         "brief": "**Այսօր երկու բան**\n\n- Թիմի հանդիպումը ժամը 14:00-ին է։ Անցած ամսվա թվերը ձեր ֆայլերում են։\n- Հաշիվը վճարման ենթակա է այս երեկո։\n\nԿլինի 19 °C և արևոտ։ Լավ օր է բույսերը ջրելու համար։",
+        "written": "**Այս շաբաթ քաղաքում**\n\n- Շաբաթ. բույսերի շուկան, գետի մոտ\n- Կիրակի. թանգարանը ամբողջ օրը անվճար է\n- Մինչև ուրբաթ. հին կամրջի լույսերը",
         "budget": "Բյուջե",
         "call": "Զանգահարեք սանտեխնիկին",
         "cinema": "Կինո",
@@ -82369,6 +83959,45 @@
           "person": "Մարդիկ"
         }
       },
+      "written": {
+        "source": "Ինչ է ցուցադրում այս վիջեթը",
+        "new": "Նոր տեքստ",
+        "mine": "Իմ ավտոմատացումներից մեկը",
+        "asks": "Ինչ գրել",
+        "asksAbout": "Ձեր իսկ բառերով։ Յուրաքանչյուր նոր տեքստ զբաղեցնում է նախորդի տեղը։",
+        "asksExample": "Ինչ է կատարվում քաղաքում այս շաբաթ, առավելագույնը հինգ տողով",
+        "every": "Որքան հաճախ",
+        "everyDays": "Իմ ընտրած օրերին և ժամին",
+        "everyHours": "{hours, plural, one {Ամեն ժամ} other {Ամեն # ժամը}}",
+        "time": "Ժամը",
+        "days": "Օրերը",
+        "cap": "Առավելագույնը, ինչ կարող է արժենալ մեկ ամսում",
+        "capAbout": "Յուրաքանչյուր տեքստ օգտագործում է ձեր մոդելները։ Երբ սա սպառվի, Bragnan-ը կտեղեկացնի ձեզ և ոչինչ չի գրի մինչև հաջորդ ամիս։",
+        "rules": "Առաջին տեքստը գրվում է հենց որ դուք պահպանեք։ Երբ դուք դադարեք նայել այս էջին, Bragnan-ը նույնպես կդադարի գրել և կշարունակի, երբ դուք վերադառնաք։ Միայն դուք եք տեսնում այս տեքստը, նույնիսկ ձեր կիսած էջում։",
+        "which": "Ավտոմատացում",
+        "whichAbout": "Վիջեթը ցուցադրում է այն, ինչ վերջին անգամ պատասխանել է։ Նրա ժամանակացույցը և հաղորդագրությունները մնում են ինչպես կան։",
+        "whichChoose": "Ընտրեք ավտոմատացում",
+        "whichNone": "Ձեր ավտոմատացումներից ոչ մեկը Bragnan-ից պատասխան չի խնդրում։",
+        "automations": "Բացել իմ ավտոմատացումները",
+        "first": "Bragnan-ը գրում է առաջին տեքստը։ Այն ինքն իրեն կհայտնվի այստեղ։",
+        "writing": "Նոր տեքստ է գրվում",
+        "written": "Գրված է {ago}",
+        "next": "հաջորդը՝ {when}",
+        "cost": "{spent} {cap}-ից այս ամիս",
+        "now": "Գրել հիմա",
+        "alreadyWriting": "Այն գրվում է։",
+        "paused": "Դադարեցված է։ Նոր բան չի գրվում։",
+        "gaveUp": "Bragnan-ը դադարեցրել է այս տեքստը, քանի որ չկարողացավ գրել այն մի քանի անգամ անընդմեջ։",
+        "goOn": "Գրել նորից",
+        "see": "Տեսնել, թե ինչ է պատահել",
+        "spentAll": "Այս ամսվա առավելագույն արժեքը սպառված է։ Բարձրացրեք այն այս վիջեթի կարգավորումներում կամ սպասեք հաջորդ ամսին։",
+        "failed": "Վերջին տեքստը չհաջողվեց գրել՝ {why}։",
+        "others": "Միայն այս տեքստը ստեղծող անձն է տեսնում այն։",
+        "off": "Թարմացվող տեքստերը անջատված են այս ինստանսում։",
+        "onPage": "Այս տեքստը գրվում է էջի համար։ Ինչ է խնդրվում, որքան հաճախ և դրա սահմանափակումը փոխվում են այնտեղ՝ վիջեթի կարգավորումներում։",
+        "noPage": "Ոչ մի էջ այլևս չի ցուցադրում այս տեքստը։ Նոր բան չի գրվում։",
+        "open": "Բացել «{page}»"
+      },
       "web": {
         "put": "Տեղադրել ցանցում",
         "address": "Էջի հասցեն",
@@ -82510,6 +84139,51 @@
         "skip": "Հաջորդ անձը վերցնում է այս հերթը, և հերթականությունը շարունակվում է նրանից։",
         "swap": "Ուրիշ մեկը վերցնում է այս հերթը և փոխարենը տալիս իր հերթը։ Մյուսները պահում են իրենց հերթերը։",
         "undo": "Հերթերը վերադարձնում է այն վիճակին, որում եղել են այս սեղմումից առաջ։"
+      },
+      "writtenInfo": {
+        "again": "Bragnan-ը վերագրում է այս տեքստը իր հաջորդ անգամից սկսած՝ ամսվա իր սահմանաչափի շրջանակներում։",
+        "why": {
+          "missed": "բաց է թողնվել անցանց ժամանակ",
+          "budget": "ամսական բյուջեն սպառվել է",
+          "feature_off": "Առավոտյան ամփոփումն անջատված է այս հավելվածում։",
+          "busy": "նախորդ գործարկումը դեռ շարունակվում է",
+          "rate_limited": "այս ժամում չափազանց շատ գործարկումներ",
+          "paused": "ավտոմատացումը դադարեցված է",
+          "user_disabled": "հաշիվն անջատված է",
+          "role": "ձեր դերն այլևս թույլ չի տալիս դա",
+          "failed": "Bragnan-ի գործարկումը ձախողվեց",
+          "not_approved": "ծրագիրը հաստատված չէ",
+          "script_error": "ծրագիրը կանգ առավ սխալի պատճառով",
+          "script_timeout": "ծրագիրը չափազանց երկար տևեց",
+          "script_killed": "ծրագիրը չափազանց շատ հիշողություն օգտագործեց",
+          "result_invalid": "դրա արդյունքը հնարավոր չէր կարդալ",
+          "state_too_large": "այն պահպանեց չափազանց շատ տվյալներ (առավելագույնը 16 ԿԲ)",
+          "wake_limit": "արթնացումների օրական սահմանաչափը հասել է",
+          "agent_busy": "Bragnan-ը արդեն զբաղված էր",
+          "kept_too_long": "այն սպասել է չափազանց երկար",
+          "wake_not_allowed": "այս ծրագիրը չի կարող արթնացնել Bragnan-ին",
+          "internet_off": "sandbox-ը ինտերնետ հասանելիություն չունի",
+          "no_sandbox": "այս օրինակում կոդի sandbox չկա",
+          "no_workshop": "արհեստանոցն անջատված է այս օրինակում",
+          "interrupted": "սերվերը կանգ է առել դրա ավարտից առաջ",
+          "sandbox_unavailable": "sandbox-ը հասանելի չէր",
+          "script_invalid": "sandbox-ը մերժեց ծրագիրը",
+          "forbidden": "թույլատրված չէ այս օրինակում",
+          "waits_for_brief": "սպասում է առավոտյան ամփոփմանը, որը կներառի այն",
+          "waits_for_spaces": "սպասում է պատասխաններին, որոնք գրվում են ձեր համօգտագործվող տարածքներում",
+          "kept_texts_off": "թարմացվող տեքստերը անջատված են այս ինստանսում",
+          "not_looked_at": "ոչ ոք չի նայել վերջիններին. այն շարունակվում է, երբ դուք վերադառնում եք էջ",
+          "no_page": "ոչ մի էջ այլևս չի ցուցադրում այն"
+        },
+        "days": {
+          "MO": "Երկ",
+          "TU": "Երք",
+          "WE": "Չրք",
+          "TH": "Հնգ",
+          "FR": "Ուրբ",
+          "SA": "Շբթ",
+          "SU": "Կիր"
+        }
       },
       "measures": {
         "measureOf": {
@@ -84560,6 +86234,10 @@
           "name": "გვერდები",
           "about": "ადამიანები აწყობენ საკუთარ ეკრანებს იმით, რისი ერთად ნახვაც სურთ: პასუხები, ცხრილები, აპები, შენიშვნები, მათი კალენდარი და დავალებები. ზედა ღილაკი Bragnan-ს აბრუნებს მათ საჩვენებლად. გამორთვა არაფერს შლის."
         },
+        "kept_texts": {
+          "name": "განახლებული ტექსტები",
+          "about": "გვერდზე თითოეულ ადამიანს შეუძლია ჰქონდეს ტექსტი, რომელსაც ასისტენტი ხელახლა დაწერს იმდენჯერ, რამდენჯერაც იტყვის. ის იყენებს მის მოდელებს, მის მიერ დაყენებული თვიური ლიმიტის ფარგლებში."
+        },
         "weather": {
           "name": "ამინდი",
           "about": "გვერდს შეუძლია ქალაქის ამინდის ჩვენება. ეს სერვერი მას Open-Meteo-დან კითხულობს, სერვისიდან, რომელიც უფასოა არაკომერციული გამოყენებისთვის: იგზავნება მხოლოდ ქალაქი, არასოდეს — ვინც ითხოვს. თუ თქვენი ინსტანცია ბიზნესისთვისაა, ჯერ მათი პირობები წაიკითხეთ, ან გამორთეთ."
@@ -85951,6 +87629,10 @@
           "name": "დილის მიმოხილვა",
           "about": "რაც Bragnan-მა დღეს დილით გითხრათ და როდის მოვა შემდეგი."
         },
+        "written": {
+          "name": "განახლებული ტექსტი",
+          "about": "რასაც ითხოვთ, Bragnan ხელახლა დაწერს იმდენჯერ, რამდენჯერაც იტყვით: რა ხდება ქალაქში, შეჯამება, დღის იდეა."
+        },
         "space": {
           "name": "სივრცის საუბარი",
           "about": "რას ეუბნება თქვენი ოჯახი ან გუნდი Bragnan-ს ერთად. თქვენ პასუხობთ გვერდის დატოვების გარეშე."
@@ -86720,6 +88402,7 @@
         "booksDue": "თქვენი წიგნები პარასკევს უნდა დაბრუნდეს",
         "breathe": "ისუნთქეთ ნელა",
         "brief": "**დღეს ორი რამ**\n\n- გუნდის შეხვედრა 14:00 საათზეა: გასული თვის მაჩვენებლები თქვენს ფაილებშია.\n- ინვოისის ვადა დღეს საღამოს იწურება.\n\nიქნება 19 °C და მზიანი: კარგი დღეა მცენარეების მოსარწყავად.",
+        "written": "**ამ კვირაში ქალაქში**\n\n- შაბათი: მცენარეების ბაზარი, მდინარის პირას\n- კვირა: მუზეუმი მთელი დღე უფასოა\n- პარასკევამდე: ძველი ხიდის ნათურები",
         "budget": "ბიუჯეტი",
         "call": "დაურეკეთ სანტექნიკოსს",
         "cinema": "კინო",
@@ -86983,6 +88666,45 @@
           "person": "ადამიანები"
         }
       },
+      "written": {
+        "source": "რას აჩვენებს ეს ვიჯეტი",
+        "new": "ახალი ტექსტი",
+        "mine": "ჩემი ერთ-ერთი ავტომატიზაცია",
+        "asks": "რა უნდა დაიწეროს",
+        "asksAbout": "თქვენი სიტყვებით. ყოველი ახალი ტექსტი წინას ადგილს იკავებს.",
+        "asksExample": "რა ხდება ქალაქში ამ კვირაში, მაქსიმუმ ხუთ სტრიქონში",
+        "every": "რამდენად ხშირად",
+        "everyDays": "იმ დღეებში და იმ დროს, რომელსაც ავირჩევ",
+        "everyHours": "{hours, plural, one {ყოველ საათს} other {ყოველ # საათს}}",
+        "time": "დრო",
+        "days": "დღეები",
+        "cap": "მაქსიმალური თვიური ხარჯი",
+        "capAbout": "თითოეული ტექსტი იყენებს თქვენს მოდელებს. როცა ეს დაიხარჯება, Bragnan შეგატყობინებთ და მომდევნო თვემდე მეტს არაფერს დაწერს.",
+        "rules": "პირველი ტექსტი იწერება შენახვისთანავე. როცა ამ გვერდზე ყურებას შეწყვეტთ, Bragnan-იც წერას წყვეტს და განაგრძობს, როცა დაბრუნდებით. ამ ტექსტს მხოლოდ თქვენ ხედავთ, თუნდაც გაზიარებულ გვერდზე.",
+        "which": "ავტომატიზაცია",
+        "whichAbout": "ვიჯეტი აჩვენებს მის ბოლო პასუხს. მისი განრიგი და შეტყობინებები უცვლელი რჩება.",
+        "whichChoose": "ავტომატიზაციის არჩევა",
+        "whichNone": "არცერთი თქვენი ავტომატიზაცია არ სთხოვს Bragnan-ს პასუხს.",
+        "automations": "ჩემი ავტომატიზაციების გახსნა",
+        "first": "Bragnan წერს პირველ ტექსტს. ის აქ თავისით გამოჩნდება.",
+        "writing": "იწერება ახალი ტექსტი",
+        "written": "დაწერილია {ago}",
+        "next": "შემდეგი: {when}",
+        "cost": "{spent} / {cap} ამ თვეში",
+        "now": "ახლა დაწერა",
+        "alreadyWriting": "მიმდინარეობს წერა.",
+        "paused": "შეჩერებულია: ახალი არ იწერება.",
+        "gaveUp": "Bragnan-მა ეს ტექსტი შეაჩერა, რადგან ზედიზედ რამდენჯერმე ვერ დაწერა.",
+        "goOn": "ხელახლა დაწერა",
+        "see": "მომხდარის ნახვა",
+        "spentAll": "ამ თვის მაქსიმალური ხარჯი ამოიწურა. გაზარდეთ იგი ამ ვიჯეტის პარამეტრებში ან დაელოდეთ მომდევნო თვეს.",
+        "failed": "ბოლო ტექსტის დაწერა ვერ მოხერხდა: {why}.",
+        "others": "ამ ტექსტს მხოლოდ მისი შემქმნელი ხედავს.",
+        "off": "ამ ინსტანციაზე განახლებული ტექსტები გამორთულია.",
+        "onPage": "ეს ტექსტი გვერდისთვის იწერება. რა ითხოვება, რამდენად ხშირად და მისი ლიმიტი იქ იცვლება, ვიჯეტის პარამეტრებში.",
+        "noPage": "არცერთი გვერდი აღარ აჩვენებს ამ ტექსტს: ახალი არ იწერება.",
+        "open": "„{page}“-ის გახსნა"
+      },
       "web": {
         "put": "ვებზე განთავსება",
         "address": "გვერდის მისამართი",
@@ -87124,6 +88846,51 @@
         "skip": "შემდეგი ადამიანი იღებს ამ რიგს და თანმიმდევრობა მისგან გრძელდება.",
         "swap": "სხვა ადამიანი იღებს ამ რიგს და თავისას სანაცვლოდ აძლევს. დანარჩენები თავიანთ რიგებს ინარჩუნებენ.",
         "undo": "რიგებს აბრუნებს იმ მდგომარეობაში, როგორიც ამ დაჭერამდე იყო."
+      },
+      "writtenInfo": {
+        "again": "Bragnan ამ ტექსტს ხელახლა დაწერს მისი შემდეგი ჯერიდან, თვიური ლიმიტის ფარგლებში.",
+        "why": {
+          "missed": "გამოტოვებული ოფლაინში ყოფნისას",
+          "budget": "თვიური ბიუჯეტი ამოწურულია",
+          "feature_off": "დილის მოკლე ინფორმაცია გამორთულია ამ ინსტანციაზე",
+          "busy": "წინა გაშვება ჯერ კიდევ მიმდინარეობს",
+          "rate_limited": "ძალიან ბევრი გაშვება ამ საათში",
+          "paused": "ავტომატიზაცია შეჩერებულია",
+          "user_disabled": "ანგარიში გამორთულია",
+          "role": "თქვენი როლი აღარ იძლევა ამის საშუალებას",
+          "failed": "Bragnan-ის გაშვება ჩაიშალა",
+          "not_approved": "პროგრამა არ არის დამტკიცებული",
+          "script_error": "პროგრამა შეჩერდა შეცდომაზე",
+          "script_timeout": "პროგრამამ ძალიან დიდი დრო დახარჯა",
+          "script_killed": "პროგრამამ ძალიან ბევრი მეხსიერება გამოიყენა",
+          "result_invalid": "მისი შედეგის წაკითხვა ვერ მოხერხდა",
+          "state_too_large": "მან ძალიან ბევრი მონაცემი შეინახა (მაქსიმუმ 16 KB)",
+          "wake_limit": "გაღვიძების ყოველდღიური ლიმიტი ამოწურულია",
+          "agent_busy": "Bragnan უკვე დაკავებული იყო",
+          "kept_too_long": "ძალიან დიდხანს ელოდა",
+          "wake_not_allowed": "ამ პროგრამას არ შეუძლია Bragnan-ის გაღვიძება",
+          "internet_off": "საქვიშო გარემოს არ აქვს ინტერნეტი",
+          "no_sandbox": "ამ ინსტანციაზე კოდის საქვიშო გარემო არ არის",
+          "no_workshop": "სახელოსნო გამორთულია ამ ინსტანციაზე",
+          "interrupted": "სერვერი გაჩერდა მის დასრულებამდე",
+          "sandbox_unavailable": "საქვიშო გარემოსთან დაკავშირება ვერ მოხერხდა",
+          "script_invalid": "საქვიშო გარემომ უარყო პროგრამა",
+          "forbidden": "ამ ინსტანციაზე არ არის ნებადართული",
+          "waits_for_brief": "ელოდება დილის მიმოხილვას, რომელიც მასაც გეტყვით",
+          "waits_for_spaces": "ელოდება პასუხებს, რომლებიც თქვენს გაზიარებულ სივრცეებში იწერება",
+          "kept_texts_off": "ამ ინსტანციაზე განახლებული ტექსტები გამორთულია",
+          "not_looked_at": "ბოლო ტექსტებს არავინ უყურებდა: გაგრძელდება, როცა გვერდზე დაბრუნდებით",
+          "no_page": "არცერთი გვერდი აღარ აჩვენებს მას"
+        },
+        "days": {
+          "MO": "ორშ",
+          "TU": "სამ",
+          "WE": "ოთხ",
+          "TH": "ხუთ",
+          "FR": "პარ",
+          "SA": "შაბ",
+          "SU": "კვი"
+        }
       },
       "measures": {
         "measureOf": {
@@ -89174,6 +90941,10 @@
           "name": "Sayfalar",
           "about": "Kişiler, birlikte görmek istedikleriyle kendi ekranlarını düzenler: yanıtlar, tablolar, uygulamalar, notlar, takvimleri ve görevleri. Üstteki bir düğme Bragnan'ı bunları göstermek üzere çevirir. Kapatmak hiçbir şeyi silmez."
         },
+        "kept_texts": {
+          "name": "Güncel tutulan metinler",
+          "about": "Bir sayfada her kişi, belirttiği sıklıkta asistanın yeniden yazdığı bir metne sahip olabilir. Kişinin kendi modellerini kullanır ve belirlediği aylık sınır dahilinde kalır."
+        },
         "weather": {
           "name": "Hava Durumu",
           "about": "Bir sayfa bir şehrin hava durumunu gösterebilir. Bu sunucu bunu Open-Meteo'dan okur; bu hizmet ticari olmayan kullanım için ücretsizdir: yalnızca şehir gönderilir, kimin sorduğu asla gönderilmez. Örneğiniz bir işletme içinse önce onların şartlarını okuyun ya da bu özelliği kapatın."
@@ -90565,6 +92336,10 @@
           "name": "Sabah özeti",
           "about": "Bragnan'ın bu sabah size söyledikleri ve bir sonrakinin ne zaman geleceği."
         },
+        "written": {
+          "name": "Güncel tutulan metin",
+          "about": "Sorduğunuz şey, Bragnan tarafından belirttiğiniz sıklıkta yeniden yazılır: şehirde neler var, bir özet, gün için bir fikir."
+        },
         "space": {
           "name": "Bir alanın sohbeti",
           "about": "Ailenizin veya ekibinizin Bragnan'a birlikte söyledikleri. Sayfadan ayrılmadan yanıtlarsınız."
@@ -91334,6 +93109,7 @@
         "booksDue": "Kitaplarınızın son günü Cuma",
         "breathe": "Yavaşça nefes alın",
         "brief": "**Bugün iki şey**\n\n- Ekip toplantısı saat 14.00'te: geçen ayın rakamları dosyalarınızda.\n- Fatura bu akşam ödenmeli.\n\nHava 19 °C ve güneşli olacak: bitkileri sulamak için güzel bir gün.",
+        "written": "**Bu hafta şehirde**\n\n- Cumartesi: nehir kenarında bitki pazarı\n- Pazar: müze bütün gün ücretsiz\n- Cuma'ya kadar: eski köprünün ışıkları",
         "budget": "Bütçe",
         "call": "Tesisatçıyı arayın",
         "cinema": "Sinema",
@@ -91597,6 +93373,45 @@
           "person": "Kişiler"
         }
       },
+      "written": {
+        "source": "Bu bileşenin gösterdiği şey",
+        "new": "Yeni bir metin",
+        "mine": "Otomasyonlarımdan biri",
+        "asks": "Ne yazılacak",
+        "asksAbout": "Kendi kelimelerinizle. Her yeni metin öncekinin yerini alır.",
+        "asksExample": "Bu hafta şehirde neler var, en fazla beş satırda",
+        "every": "Ne sıklıkla",
+        "everyDays": "Seçtiğim günlerde ve saatte",
+        "everyHours": "{hours, plural, one {Her saat} other {Her # saatte}}",
+        "time": "Saat",
+        "days": "Günler",
+        "cap": "Bir ayda en fazla ne kadar tutabilir",
+        "capAbout": "Her metin sizin modellerinizi kullanır. Bu harcandığında Bragnan size bildirir ve sonraki aya kadar başka bir şey yazmaz.",
+        "rules": "İlk metin kaydettiğiniz anda yazılır. Bu sayfaya bakmayı bıraktığınızda Bragnan da yazmayı bırakır ve geri döndüğünüzde devam eder. Bu metni yalnızca siz görürsünüz, paylaştığınız bir sayfada bile.",
+        "which": "Otomasyon",
+        "whichAbout": "Bileşen en son yanıtladığı şeyi gösterir. Zamanlaması ve mesajları aynı kalır.",
+        "whichChoose": "Bir otomasyon seçin",
+        "whichNone": "Otomasyonlarınızdan hiçbiri Bragnan'dan yanıt istemiyor.",
+        "automations": "Otomasyonlarımı aç",
+        "first": "Bragnan ilk metni yazıyor. Kendiliğinden burada görünecek.",
+        "writing": "Yeni bir metin yazılıyor",
+        "written": "{ago} yazıldı",
+        "next": "sonraki: {when}",
+        "cost": "Bu ay {cap} tutarının {spent} kadarı",
+        "now": "Şimdi yaz",
+        "alreadyWriting": "Yazılıyor.",
+        "paused": "Duraklatıldı: yeni bir şey yazılmıyor.",
+        "gaveUp": "Bragnan bu metni duraklattı, çünkü art arda birkaç kez yazamadı.",
+        "goOn": "Yeniden yazın",
+        "see": "Ne olduğunu görün",
+        "spentAll": "Bu ay için ödeyebileceği en yüksek tutar harcandı. Bu bileşenin ayarlarından bu tutarı artırın veya sonraki ayı bekleyin.",
+        "failed": "Son metin yazılamadı: {why}.",
+        "others": "Bu metni yalnızca onu oluşturan kişi görür.",
+        "off": "Güncel tutulan metinler bu örnekte kapalı.",
+        "onPage": "Bu metin bir sayfa için yazılır. Ne sorulduğu, ne sıklıkla sorulduğu ve sınırı orada, bileşenin ayarlarında değiştirilir.",
+        "noPage": "Artık hiçbir sayfa bu metni göstermiyor: yeni bir şey yazılmıyor.",
+        "open": "“{page}” sayfasını açın"
+      },
       "web": {
         "put": "Web'e koy",
         "address": "Sayfanın adresi",
@@ -91738,6 +93553,51 @@
         "skip": "Bu sırayı bir sonraki kişi alır ve sıra ondan devam eder.",
         "swap": "Bu sırayı başka biri alır ve karşılığında kendi sırasını verir. Diğerleri kendi sıralarını korur.",
         "undo": "Sıraları bu basıştan önceki hallerine geri döndürür."
+      },
+      "writtenInfo": {
+        "again": "Bragnan bu metni bir sonraki zamanından itibaren, aylık sınırı dahilinde yeniden yazar.",
+        "why": {
+          "missed": "çevrimdışıyken kaçırıldı",
+          "budget": "aylık bütçeye ulaşıldı",
+          "feature_off": "bu örnekte sabah özeti kapalı",
+          "busy": "önceki çalışma hala devam ediyor",
+          "rate_limited": "bu saatte çok fazla çalışma",
+          "paused": "otomasyon duraklatıldı",
+          "user_disabled": "hesap devre dışı",
+          "role": "rolünüz artık buna izin vermiyor",
+          "failed": "Bragnan'ın çalışması başarısız oldu",
+          "not_approved": "program onaylanmadı",
+          "script_error": "program bir hatayla durdu",
+          "script_timeout": "program çok uzun sürdü",
+          "script_killed": "program çok fazla bellek kullandı",
+          "result_invalid": "sonucu okunamadı",
+          "state_too_large": "çok fazla veri tuttu (en fazla 16 KB)",
+          "wake_limit": "günlük uyandırma sınırına ulaşıldı",
+          "agent_busy": "Bragnan zaten meşguldü",
+          "kept_too_long": "çok uzun süre bekledi",
+          "wake_not_allowed": "bu program Bragnan'ı uyandıramaz",
+          "internet_off": "korumalı alanın internet erişimi yok",
+          "no_sandbox": "bu örnekte kod korumalı alanı yok",
+          "no_workshop": "bu örnekte atölye kapalı",
+          "interrupted": "sunucu bitmeden önce durdu",
+          "sandbox_unavailable": "korumalı alana ulaşılamadı",
+          "script_invalid": "korumalı alan programı reddetti",
+          "forbidden": "bu örnekte izin verilmiyor",
+          "waits_for_brief": "onu içeren sabah özetini bekliyor",
+          "waits_for_spaces": "paylaşılan alanlarınızda yazılmakta olan yanıtları bekliyor",
+          "kept_texts_off": "güncel tutulan metinler bu örnekte kapalı",
+          "not_looked_at": "son metinlere kimse bakmadı: sayfaya geri döndüğünüzde devam eder",
+          "no_page": "artık hiçbir sayfa bunu göstermiyor"
+        },
+        "days": {
+          "MO": "Pzt",
+          "TU": "Sal",
+          "WE": "Çar",
+          "TH": "Per",
+          "FR": "Cum",
+          "SA": "Cmt",
+          "SU": "Paz"
+        }
       },
       "measures": {
         "measureOf": {
@@ -93788,6 +95648,10 @@
           "name": "Страницы",
           "about": "Люди создают собственные экраны с тем, что хотят видеть вместе: ответами, таблицами, приложениями, заметками, своим календарём и задачами. Кнопка вверху переключает Bragnan, чтобы показать их. Отключение ничего не удаляет."
         },
+        "kept_texts": {
+          "name": "Поддерживаемые тексты",
+          "about": "На странице каждый человек может завести текст, который ассистент переписывает так часто, как он скажет. Используются его модели в пределах установленного им месячного лимита."
+        },
         "weather": {
           "name": "Погода",
           "about": "Страница может показывать погоду в городе. Этот сервер получает её от Open-Meteo — сервиса, бесплатного для некоммерческого использования: отправляется только название города, а данные о том, кто спрашивает, — никогда. Если ваш экземпляр используется для бизнеса, сначала ознакомьтесь с их условиями или отключите эту функцию."
@@ -95179,6 +97043,10 @@
           "name": "Утренняя сводка",
           "about": "Что Bragnan рассказал вам этим утром и когда будет следующая."
         },
+        "written": {
+          "name": "Поддерживаемый текст",
+          "about": "То, что вы просите, переписывается Bragnan так часто, как вы скажете: что происходит в городе, сводка, идея на день."
+        },
         "space": {
           "name": "Беседа пространства",
           "about": "Что ваша семья или ваша команда вместе говорит Bragnan. Вы отвечаете, не покидая страницу."
@@ -95948,6 +97816,7 @@
         "booksDue": "Ваши книги нужно вернуть в пятницу",
         "breathe": "Дышите медленно",
         "brief": "**Два дела на сегодня**\n\n- Совещание команды в 14:00: цифры за прошлый месяц в ваших файлах.\n- Счёт нужно оплатить сегодня вечером.\n\nБудет 19 °C и солнечно: хороший день, чтобы полить растения.",
+        "written": "**На этой неделе в городе**\n\n- Суббота: рынок растений у реки\n- Воскресенье: музей бесплатный весь день\n- До пятницы: огни старого моста",
         "budget": "Бюджет",
         "call": "Позвонить сантехнику",
         "cinema": "Кино",
@@ -96211,6 +98080,45 @@
           "person": "Люди"
         }
       },
+      "written": {
+        "source": "Что показывает этот виджет",
+        "new": "Новый текст",
+        "mine": "Одна из моих автоматизаций",
+        "asks": "Что написать",
+        "asksAbout": "Своими словами. Каждый новый текст занимает место предыдущего.",
+        "asksExample": "Что происходит в городе на этой неделе, не более пяти строк",
+        "every": "Как часто",
+        "everyDays": "В выбранные мной дни и время",
+        "everyHours": "{hours, plural, one {Каждый час} few {Каждые # часа} many {Каждые # часов} other {Каждые # часа}}",
+        "time": "В",
+        "days": "В дни",
+        "cap": "Максимум, сколько это может стоить за месяц",
+        "capAbout": "Каждый текст использует ваши модели. Когда это потрачено, Bragnan сообщает вам и больше ничего не пишет до следующего месяца.",
+        "rules": "Первый текст пишется сразу после сохранения. Когда вы перестаёте смотреть на эту страницу, Bragnan тоже перестаёт писать и продолжает, когда вы возвращаетесь. Этот текст видите только вы, даже на странице, которой вы делитесь.",
+        "which": "Автоматизация",
+        "whichAbout": "Виджет показывает то, что она ответила в последний раз. Её расписание и сообщения остаются как есть.",
+        "whichChoose": "Выбрать автоматизацию",
+        "whichNone": "Ни одна из ваших автоматизаций не просит у Bragnan ответа.",
+        "automations": "Открыть мои автоматизации",
+        "first": "Bragnan пишет первый текст. Он появится здесь сам.",
+        "writing": "Пишется новый текст",
+        "written": "Написано {ago}",
+        "next": "следующий: {when}",
+        "cost": "{spent} из {cap} в этом месяце",
+        "now": "Написать сейчас",
+        "alreadyWriting": "Он уже пишется.",
+        "paused": "Приостановлено: ничего нового не пишется.",
+        "gaveUp": "Bragnan приостановил этот текст, потому что не смог написать его несколько раз подряд.",
+        "goOn": "Написать снова",
+        "see": "Посмотреть, что произошло",
+        "spentAll": "Лимит расходов на этот месяц исчерпан. Увеличьте его в настройках этого виджета или дождитесь следующего месяца.",
+        "failed": "Последний текст не удалось написать: {why}.",
+        "others": "Этот текст видит только тот, кто его создал.",
+        "off": "Тексты, поддерживаемые в актуальном состоянии, отключены на этом экземпляре.",
+        "onPage": "Этот текст пишется для страницы. Что запрашивается, как часто и его лимит — всё это меняется там, в настройках виджета.",
+        "noPage": "Ни одна страница больше не показывает этот текст: ничего нового не пишется.",
+        "open": "Открыть «{page}»"
+      },
       "web": {
         "put": "Опубликовать в вебе",
         "address": "Адрес страницы",
@@ -96352,6 +98260,51 @@
         "skip": "Следующий человек берёт эту очередь, и порядок продолжается с него.",
         "swap": "Кто-то другой берёт эту очередь и отдаёт свою взамен. Остальные сохраняют свои.",
         "undo": "Возвращает очереди в состояние до этого нажатия."
+      },
+      "writtenInfo": {
+        "again": "Bragnan перепишет этот текст со следующего раза, в пределах его лимита на месяц.",
+        "why": {
+          "missed": "пропущено в офлайн-режиме",
+          "budget": "месячный бюджет исчерпан",
+          "feature_off": "утренняя сводка отключена в этом экземпляре",
+          "busy": "предыдущий запуск ещё выполняется",
+          "rate_limited": "слишком много запусков за этот час",
+          "paused": "автоматизация приостановлена",
+          "user_disabled": "учётная запись отключена",
+          "role": "Ваша роль больше этого не позволяет",
+          "failed": "запуск Bragnan не удался",
+          "not_approved": "программа не одобрена",
+          "script_error": "программа остановилась с ошибкой",
+          "script_timeout": "программа выполнялась слишком долго",
+          "script_killed": "программа использовала слишком много памяти",
+          "result_invalid": "его результат не удалось прочитать",
+          "state_too_large": "он сохранил слишком много данных (не более 16 КБ)",
+          "wake_limit": "достигнут суточный лимит пробуждений",
+          "agent_busy": "Bragnan уже был занят",
+          "kept_too_long": "ожидание заняло слишком много времени",
+          "wake_not_allowed": "эта программа не может пробудить Bragnan",
+          "internet_off": "у песочницы нет доступа в интернет",
+          "no_sandbox": "на этом экземпляре нет песочницы для кода",
+          "no_workshop": "мастерская отключена на этом экземпляре",
+          "interrupted": "сервер остановился до его завершения",
+          "sandbox_unavailable": "не удалось подключиться к песочнице",
+          "script_invalid": "песочница отклонила программу",
+          "forbidden": "не допускается на этом экземпляре",
+          "waits_for_brief": "ждёт утреннюю сводку, которая о ней расскажет",
+          "waits_for_spaces": "ждёт ответов, которые пишутся в ваших общих пространствах",
+          "kept_texts_off": "поддерживаемые тексты отключены на этом экземпляре",
+          "not_looked_at": "никто не смотрел на последние тексты: работа продолжится, когда вы вернётесь на страницу",
+          "no_page": "ни одна страница больше его не показывает"
+        },
+        "days": {
+          "MO": "Пн",
+          "TU": "Вт",
+          "WE": "Ср",
+          "TH": "Чт",
+          "FR": "Пт",
+          "SA": "Сб",
+          "SU": "Вс"
+        }
       },
       "measures": {
         "measureOf": {
@@ -98402,6 +100355,10 @@
           "name": "Сторінки",
           "about": "Люди створюють власні екрани з тим, що хочуть бачити разом: відповідями, таблицями, застосунками, нотатками, своїм календарем і завданнями. Кнопка вгорі перемикає Bragnan, щоб показати їх. Вимкнення нічого не видаляє."
         },
+        "kept_texts": {
+          "name": "Тексти, що підтримуються в актуальному стані",
+          "about": "На сторінці кожна людина може мати текст, який помічник переписує так часто, як вона вкаже. Використовуються її моделі в межах встановленого нею місячного ліміту."
+        },
         "weather": {
           "name": "Погода",
           "about": "Сторінка може показувати погоду в місті. Цей сервер отримує її з Open-Meteo — сервісу, безкоштовного для некомерційного використання: надсилається лише місто, ніколи не вказується, хто запитує. Якщо ваш екземпляр призначено для бізнесу, спершу прочитайте їхні умови або вимкніть цю функцію."
@@ -99793,6 +101750,10 @@
           "name": "Ранковий огляд",
           "about": "Що Bragnan розповів вам цього ранку і коли буде наступний."
         },
+        "written": {
+          "name": "Текст, що підтримується в актуальному стані",
+          "about": "Те, що ви просите, переписується Bragnan так часто, як ви вкажете: що відбувається в місті, підсумок, ідея на день."
+        },
         "space": {
           "name": "Розмова простору",
           "about": "Що ваша родина або ваша команда каже Bragnan разом. Ви відповідаєте, не залишаючи сторінку."
@@ -100562,6 +102523,7 @@
         "booksDue": "Ваші книги треба повернути в п’ятницю",
         "breathe": "Дихайте повільно",
         "brief": "**Дві справи на сьогодні**\n\n- Зустріч команди о 14:00: цифри за минулий місяць у ваших файлах.\n- Рахунок треба сплатити сьогодні ввечері.\n\nБуде 19 °C і сонячно: гарний день, щоб полити рослини.",
+        "written": "**Цього тижня в місті**\n\n- Субота: ринок рослин, біля річки\n- Неділя: музей безкоштовний увесь день\n- До п’ятниці: вогні старого мосту",
         "budget": "Бюджет",
         "call": "Зателефонувати сантехніку",
         "cinema": "Кіно",
@@ -100825,6 +102787,45 @@
           "person": "Люди"
         }
       },
+      "written": {
+        "source": "Що показує цей віджет",
+        "new": "Новий текст",
+        "mine": "Одна з моїх автоматизацій",
+        "asks": "Що написати",
+        "asksAbout": "Своїми словами. Кожен новий текст замінює попередній.",
+        "asksExample": "Що відбувається в місті цього тижня, не більше п’яти рядків",
+        "every": "Як часто",
+        "everyDays": "У вибрані мною дні та час",
+        "everyHours": "{hours, plural, one {Щогодини} few {Кожні # години} many {Кожні # годин} other {Кожні # години}}",
+        "time": "О",
+        "days": "У",
+        "cap": "Максимальна вартість за місяць",
+        "capAbout": "Кожен текст використовує ваші моделі. Коли цю суму витрачено, Bragnan повідомляє вам і більше нічого не пише до наступного місяця.",
+        "rules": "Перший текст пишеться одразу після збереження. Коли ви перестаєте дивитися на цю сторінку, Bragnan також перестає писати й продовжує, коли ви повертаєтеся. Цей текст бачите лише ви, навіть на спільній сторінці.",
+        "which": "Автоматизація",
+        "whichAbout": "Віджет показує те, що вона відповіла останнього разу. Її розклад і повідомлення залишаються без змін.",
+        "whichChoose": "Виберіть автоматизацію",
+        "whichNone": "Жодна з ваших автоматизацій не просить у Bragnan відповіді.",
+        "automations": "Відкрити мої автоматизації",
+        "first": "Bragnan пише перший текст. Він з’явиться тут сам.",
+        "writing": "Пишеться новий текст",
+        "written": "Написано {ago}",
+        "next": "наступний: {when}",
+        "cost": "{spent} з {cap} цього місяця",
+        "now": "Написати зараз",
+        "alreadyWriting": "Він пишеться.",
+        "paused": "Призупинено: нічого нового не пишеться.",
+        "gaveUp": "Bragnan призупинив цей текст, бо не зміг написати його кілька разів поспіль.",
+        "goOn": "Написати знову",
+        "see": "Подивитися, що сталося",
+        "spentAll": "Максимальну суму витрат за цей місяць вичерпано. Збільште її в налаштуваннях цього віджета або зачекайте наступного місяця.",
+        "failed": "Останній текст не вдалося написати: {why}.",
+        "others": "Цей текст бачить лише людина, яка його створила.",
+        "off": "Тексти, що підтримуються в актуальному стані, вимкнено на цьому екземплярі.",
+        "onPage": "Цей текст пишеться для сторінки. Запит, частоту та його ліміт змінюють там, у налаштуваннях віджета.",
+        "noPage": "Жодна сторінка більше не показує цей текст: нічого нового не пишеться.",
+        "open": "Відкрити «{page}»"
+      },
       "web": {
         "put": "Опублікувати в мережі",
         "address": "Адреса сторінки",
@@ -100966,6 +102967,51 @@
         "skip": "Наступна людина бере цю чергу, і порядок продовжується від неї.",
         "swap": "Хтось інший бере цю чергу й віддає свою натомість. Інші зберігають свої.",
         "undo": "Повертає черги до стану, який був перед цим натисканням."
+      },
+      "writtenInfo": {
+        "again": "Bragnan перепише цей текст, починаючи з наступного разу, у межах місячного ліміту.",
+        "why": {
+          "missed": "пропущено через офлайн",
+          "budget": "досягнуто місячного бюджету",
+          "feature_off": "ранкове зведення вимкнено на цьому екземплярі",
+          "busy": "попередній запуск ще триває",
+          "rate_limited": "забагато запусків за цю годину",
+          "paused": "автоматизацію призупинено",
+          "user_disabled": "обліковий запис вимкнено",
+          "role": "Ваша роль більше цього не дозволяє",
+          "failed": "Запуск Bragnan зазнав невдачі",
+          "not_approved": "програму не схвалено",
+          "script_error": "програма зупинилася через помилку",
+          "script_timeout": "програма виконалася занадто довго",
+          "script_killed": "програма використала занадто багато пам’яті",
+          "result_invalid": "її результат не вдалося прочитати",
+          "state_too_large": "вона зберігала занадто багато даних (щонайбільше 16 КБ)",
+          "wake_limit": "досягнуто денного ліміту пробуджень",
+          "agent_busy": "Bragnan уже був зайнятий",
+          "kept_too_long": "вона чекала занадто довго",
+          "wake_not_allowed": "ця програма не може будити Bragnan",
+          "internet_off": "пісочниця не має доступу до інтернету",
+          "no_sandbox": "немає пісочниці коду на цьому екземплярі",
+          "no_workshop": "майстерня вимкнена на цьому екземплярі",
+          "interrupted": "сервер зупинився до завершення",
+          "sandbox_unavailable": "пісочниця недоступна",
+          "script_invalid": "пісочниця відхилила програму",
+          "forbidden": "не дозволено на цьому екземплярі",
+          "waits_for_brief": "чекає на ранкове зведення, яке про неї розповість",
+          "waits_for_spaces": "чекає на відповіді, які пишуться у ваших спільних просторах",
+          "kept_texts_off": "тексти, що підтримуються в актуальному стані, вимкнено на цьому екземплярі",
+          "not_looked_at": "ніхто не дивився на останні: це продовжиться, коли ви повернетеся на сторінку",
+          "no_page": "жодна сторінка більше його не показує"
+        },
+        "days": {
+          "MO": "Пн",
+          "TU": "Вт",
+          "WE": "Ср",
+          "TH": "Чт",
+          "FR": "Пт",
+          "SA": "Сб",
+          "SU": "Нд"
+        }
       },
       "measures": {
         "measureOf": {

@@ -41,7 +41,7 @@ pub enum Day {
 impl Day {
     pub const ALL: [Day; 7] = [Day::Mo, Day::Tu, Day::We, Day::Th, Day::Fr, Day::Sa, Day::Su];
 
-    fn rule(self) -> &'static str {
+    pub(crate) fn rule(self) -> &'static str {
         match self {
             Day::Mo => "MO",
             Day::Tu => "TU",
@@ -193,7 +193,7 @@ fn fe(field: &str, code: &str) -> FieldError {
 }
 
 /// `HH:MM` as hour and minute.
-fn clock(v: &str) -> Option<(u8, u8)> {
+pub(crate) fn clock(v: &str) -> Option<(u8, u8)> {
     let (h, m) = v.trim().split_once(':')?;
     if h.len() != 2 || m.len() != 2 {
         return None;

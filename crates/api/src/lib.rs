@@ -917,6 +917,11 @@ pub fn router(state: AppState) -> Router {
         .route("/framing", get(routes::framing::get))
         .route("/news", get(routes::news::get))
         .route("/home/{id}", get(routes::home::get))
+        .route("/kept-texts", post(routes::kept::create))
+        .route(
+            "/kept-texts/{id}",
+            get(routes::kept::get).put(routes::kept::update),
+        )
         .route("/home/{id}/command", post(routes::home::command))
         .route("/weather", get(routes::weather::get))
         .route("/weather/places", get(routes::weather::places))

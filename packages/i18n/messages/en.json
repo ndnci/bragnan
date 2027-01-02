@@ -72,7 +72,8 @@
     "copyName": "{name} (copy)",
     "duplicated": "Duplicated.",
     "notBrief": "Each person has one morning brief.",
-    "notScript": "Its program was approved for this automation. Ask Bragnan for another one like it."
+    "notScript": "Its program was approved for this automation. Ask Bragnan for another one like it.",
+    "notPage": "It belongs to a page. Add a widget there for another text."
   },
   "presence": {
     "greeting": "What’s on your mind?",
@@ -5474,7 +5475,8 @@
         "webhook": "Webhook",
         "manual": "You",
         "retry": "Retry",
-        "later": "Earlier run"
+        "later": "Earlier run",
+        "looked_at": "You came back"
       },
       "statuses": {
         "queued": "Queued",
@@ -5512,7 +5514,10 @@
         "script_invalid": "the sandbox refused the program",
         "forbidden": "not allowed on this instance",
         "waits_for_brief": "waits for the morning brief, which tells it",
-        "waits_for_spaces": "waits for the answers being written in your shared spaces"
+        "waits_for_spaces": "waits for the answers being written in your shared spaces",
+        "kept_texts_off": "texts kept up to date are turned off on this instance",
+        "not_looked_at": "nobody looked at the last ones: it goes on when you come back to the page",
+        "no_page": "no page shows it any more"
       },
       "statusesInfo": {
         "queued": "It starts as soon as its turn comes.",
@@ -15472,6 +15477,12 @@
         "value_on": "On: everyone can make pages",
         "value_off": "Off: the pages are kept, and nobody opens them"
       },
+      "feature_kept_texts": {
+        "name": "Texts kept up to date",
+        "about": "On a page, each person can have a text written again by the assistant as often as they say. It uses their models, under the monthly limit they set.",
+        "value_on": "On: each person can add one to a page",
+        "value_off": "Off: nothing is written, and the texts that are there wait"
+      },
       "feature_weather": {
         "name": "Weather",
         "about": "A page can show the weather of a city. This server reads it at Open-Meteo, a service that is free for what is not commercial: only the city is sent, never who asks. If your instance is for a business, read their terms first, or turn it off.",
@@ -17986,7 +17997,9 @@
       "dataTry": "Asks the API once, with your key, and shows what it answers. It only reads: nothing changes there, and nothing is saved yet.",
       "dataRead": "Asks the API at once instead of waiting for the next time. It only reads.",
       "rework": "Say in your own words what should change on this page. Bragnan prepares the request, and nothing changes until you send it.",
-      "pictureNext": "Goes on to what is behind the page: a free photo, or a picture of yours. It can also be chosen later, in the settings of the page."
+      "pictureNext": "Goes on to what is behind the page: a free photo, or a picture of yours. It can also be chosen later, in the settings of the page.",
+      "writeNow": "Bragnan writes a new text at once. It counts in what this widget may cost in a month; the next times stay as they are.",
+      "writeAgain": "Bragnan writes this text again from its next time on, within its limit for the month."
     },
     "tryWebhook": "Starts the automation as if the service had just called. What it does is real: a message is sent, a request costs its price.",
     "letSignIn": "Ends this wait: the next try is accepted at once. The count starts again from zero.",
@@ -18327,6 +18340,10 @@
         "name": "Morning brief",
         "about": "What Bragnan told you this morning, and when the next one comes."
       },
+      "written": {
+        "name": "Text kept up to date",
+        "about": "What you ask, written again by Bragnan as often as you say: what is on in town, a summary, an idea for the day."
+      },
       "space": {
         "name": "Conversation of a space",
         "about": "What your family or your team says to Bragnan together. You answer without leaving the page."
@@ -18477,6 +18494,7 @@
       "booksDue": "Your books are due on Friday",
       "breathe": "Breathe slowly",
       "brief": "**Two things today**\n\n- The team meeting is at 2 pm: the figures of last month are in your files.\n- The invoice is due this evening.\n\nIt will be 19 °C and sunny: a good day to water the plants.",
+      "written": "**This week in town**\n\n- Saturday: the plant market, by the river\n- Sunday: the museum is free all day\n- Until Friday: the lights of the old bridge",
       "budget": "Budget",
       "call": "Call the plumber",
       "cinema": "Cinema",
@@ -19478,6 +19496,45 @@
         "binary_sensor": "Sensors with two states",
         "person": "People"
       }
+    },
+    "written": {
+      "source": "What this widget shows",
+      "new": "A new text",
+      "mine": "One of my automations",
+      "asks": "What to write",
+      "asksAbout": "In your own words. Each new text takes the place of the one before.",
+      "asksExample": "What is on in town this week, in five lines at most",
+      "every": "How often",
+      "everyDays": "On the days and at the time I choose",
+      "everyHours": "{hours, plural, one {Every hour} other {Every # hours}}",
+      "time": "At",
+      "days": "On",
+      "cap": "The most it may cost in a month",
+      "capAbout": "Each text uses your models. Once this is spent, Bragnan tells you and writes nothing more until the next month.",
+      "rules": "The first text is written as soon as you save. When you stop looking at this page, Bragnan stops writing too, and goes on when you come back. Only you see this text, even on a page you share.",
+      "which": "Automation",
+      "whichAbout": "The widget shows what it last answered. Its schedule and its messages stay as they are.",
+      "whichChoose": "Choose an automation",
+      "whichNone": "None of your automations asks Bragnan for an answer.",
+      "automations": "Open my automations",
+      "first": "Bragnan is writing the first text. It will appear here by itself.",
+      "writing": "A new text is being written",
+      "written": "Written {ago}",
+      "next": "next one: {when}",
+      "cost": "{spent} of {cap} this month",
+      "now": "Write it now",
+      "alreadyWriting": "It is being written.",
+      "paused": "Paused: nothing new is written.",
+      "gaveUp": "Bragnan paused this text, because it could not write it several times in a row.",
+      "goOn": "Write again",
+      "see": "See what happened",
+      "spentAll": "The most it may cost this month is spent. Raise it in the settings of this widget, or wait for the next month.",
+      "failed": "The last text could not be written: {why}.",
+      "others": "Only the person who made this text sees it.",
+      "off": "Texts kept up to date are turned off on this instance.",
+      "onPage": "This text is written for a page. What is asked, how often and its limit are changed there, in the settings of the widget.",
+      "noPage": "No page shows this text any more: nothing new is written.",
+      "open": "Open “{page}”"
     }
   },
   "signInProtection": {

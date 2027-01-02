@@ -401,6 +401,15 @@
       "tools": ["list_pages", "change_page"]
     },
     {
+      "id": "kept_texts",
+      "name": "Texts kept up to date",
+      "about": "Texts that the assistant writes again on a page, as often as each person says and under the monthly cap they set",
+      "group": "work",
+      "switch": "own",
+      "default": true,
+      "section": "features"
+    },
+    {
       "id": "weather",
       "name": "Weather",
       "about": "The weather of a city on a page, read at Open-Meteo, which is free for what is not commercial",

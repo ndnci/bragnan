@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "use-intl";
 import { frameAddress } from "@bragnan/client/embeds";
+import { keptReady } from "@bragnan/client/kept";
 import {
   addable,
   buttonsReady,
@@ -64,6 +65,7 @@ import { TimelineFields } from "./TimelineFields";
 import { FileFields, FolderFields } from "./files";
 import { TurnFields } from "./TurnsTile";
 import { PutIn } from "./ValueForm";
+import { useWritten, WrittenFields } from "./WrittenTile";
 
 /** The words of a note at most (`MAX_NOTE`). */
 const NOTE = 10_000;
@@ -104,6 +106,7 @@ const SWITCH: Partial<Record<TileKind, string>> = {
   weather: "weather",
   news: "news",
   brief: "morning_brief",
+  written: "kept_texts",
   space: "space_threads",
   currencies: "currency_rates",
   health: "health_data",
@@ -112,8 +115,12 @@ const SWITCH: Partial<Record<TileKind, string>> = {
   site: "page_embeds",
   html: "page_embeds",
 };
-/** Those for who runs the instance. */
-const RUNS_IT: readonly TileKind[] = ["server", "terminal"];
+/** What the role of the person must allow. */
+const ROLE: Partial<Record<TileKind, string>> = {
+  server: "server",
+  terminal: "server",
+  written: "automations",
+};
 /** The parts that are always there when the instance does not name them. */
 const NAMED = ["tables"];
 
@@ -162,7 +169,8 @@ function Kinds({
     const part = PART[k];
     const here = !part || !NAMED.includes(part) || !!me.data?.features?.includes(part);
     const needs = SWITCH[k];
-    if (RUNS_IT.includes(k) && !me.data?.role.capabilities.includes("server")) return false;
+    const role = ROLE[k];
+    if (role && !me.data?.role.capabilities.some((c) => c === role)) return false;
     const text = fold(`${t(`kinds.${k}.name`)} ${aboutOf(k)}`);
     return here && (!needs || !!me.data?.features?.includes(needs)) && words.every((w) => text.includes(w));
   });
@@ -254,6 +262,7 @@ function Fields({
   const [colour, setColour] = useState<string | null>(tile?.colour ?? null);
   const [config, setConfig] = useState<TileConfig>(configOf(tile?.config));
   const { values } = usePageData();
+  const written = useWritten(tile, config);
   /** What stays when the time it is before changes. */
   const symbol = config.symbol ? { symbol: config.symbol } : {};
   /** Where what is put in a note goes. */
@@ -274,6 +283,9 @@ function Fields({
     (kind === "news" && !config.feeds?.some((f) => feedAddress(f))) ||
     (kind === "space" && !config.space_id) ||
     (kind === "devices" && !config.devices?.length) ||
+    (kind === "written" &&
+      !written.others &&
+      (written.waiting || (written.mine ? !config.automation_id : !keptReady(written.draft)))) ||
     (kind === "html" && !config.html?.trim()) ||
     (kind === "map" && !config.places?.length && !config.values?.length && !config.me) ||
     (kind === "timeline" && !timelineReady(config)) ||
@@ -304,6 +316,26 @@ function Fields({
               : kind === "habits"
                 ? { items: config.items?.filter((i) => i.text.trim()) }
                 : config;
+  const keep = async () => {
+    const looks = { title: title.trim(), colour: colour ?? "" };
+    let shown: object | undefined = sent;
+    if (kind === "written" && written.others) shown = undefined;
+    else if (kind === "written" && !written.mine) {
+      const id = await written.save(title).catch(() => null);
+      if (!id) return;
+      shown = { automation_id: id };
+    }
+    save.mutate(
+      {
+        page: page.id,
+        ...(tile ? { tile: tile.id } : { kind }),
+        ...looks,
+        // The document of the API says that it is any object, which its types cannot.
+        ...(shown && { config: shown as Record<string, never> }),
+      },
+      { onSuccess: onClose },
+    );
+  };
   return (
     <Screen>
       {kind === "note" && (
@@ -415,6 +447,7 @@ function Fields({
       {kind === "site" && <SiteFields config={config} onChange={setConfig} />}
       {kind === "news" && <NewsFields config={config} onChange={setConfig} />}
       {kind === "devices" && <DevicesFields config={config} onChange={setConfig} />}
+      {kind === "written" && <WrittenFields written={written} config={config} onChange={setConfig} />}
       {kind === "space" && <SpaceFields config={config} onChange={setConfig} />}
       {kind === "html" && <HtmlFields config={config} onChange={setConfig} />}
       {kind === "scene" && <SceneField config={config} onChange={setConfig} />}
@@ -430,26 +463,16 @@ function Fields({
         />
       )}
       <ColourChoice label={t("colour")} colour={colour} onChange={setColour} />
-      {save.isError && <Notice tone="danger">{failure(save.error)}</Notice>}
+      {(save.error ?? written.error) && (
+        <Notice tone="danger">{failure(save.error ?? written.error)}</Notice>
+      )}
       <Actions>
         <Button kind="neutral" label={tc("cancel")} onPress={tile ? onClose : onBack} />
         <Button
           label={tile ? tc("save") : t("add")}
           disabled={lacks}
-          busy={save.isPending}
-          onPress={() =>
-            save.mutate(
-              {
-                page: page.id,
-                ...(tile ? { tile: tile.id } : { kind }),
-                title: title.trim(),
-                colour: colour ?? "",
-                // The document of the API says that it is any object, which its types cannot.
-                config: sent as Record<string, never>,
-              },
-              { onSuccess: onClose },
-            )
-          }
+          busy={save.isPending || written.saving}
+          onPress={() => void keep()}
         />
       </Actions>
     </Screen>

@@ -72,7 +72,8 @@
     "copyName": "{name} (surət)",
     "duplicated": "Surəti yaradıldı.",
     "notBrief": "Hər kəsin bir səhər brifinqi var.",
-    "notScript": "Proqramı bu avtomatlaşdırma üçün təsdiqlənib. Bragnan-dan buna bənzər birini də istəyin."
+    "notScript": "Proqramı bu avtomatlaşdırma üçün təsdiqlənib. Bragnan-dan buna bənzər birini də istəyin.",
+    "notPage": "Bu bir səhifəyə aiddir. Başqa mətn üçün orada vidjet əlavə edin."
   },
   "presence": {
     "greeting": "Nə düşünürsünüz?",
@@ -5474,7 +5475,8 @@
         "webhook": "Vebhook",
         "manual": "Siz",
         "retry": "Təkrar cəhd",
-        "later": "Əvvəlki işə salma"
+        "later": "Əvvəlki işə salma",
+        "looked_at": "Siz qayıtdınız"
       },
       "statuses": {
         "queued": "Növbədə",
@@ -5512,7 +5514,10 @@
         "script_invalid": "sandbox proqramı rədd etdi",
         "forbidden": "bu nüsxədə icazə verilmir",
         "waits_for_brief": "onu da deyəcək səhər brifinqini gözləyir",
-        "waits_for_spaces": "paylaşılan məkanlarınızda yazılan cavabları gözləyir"
+        "waits_for_spaces": "paylaşılan məkanlarınızda yazılan cavabları gözləyir",
+        "kept_texts_off": "bu instansiyada güncəl saxlanılan mətnlər söndürülüb",
+        "not_looked_at": "sonunculara heç kim baxmadı: səhifəyə qayıtdığınızda davam edir",
+        "no_page": "artıq heç bir səhifə onu göstərmir"
       },
       "statusesInfo": {
         "queued": "Növbəsi gələn kimi başlayır.",
@@ -15472,6 +15477,12 @@
         "value_on": "Açıq: hər kəs səhifə yarada bilər",
         "value_off": "Bağlı: səhifələr saxlanılır və heç kim onları açmır"
       },
+      "feature_kept_texts": {
+        "name": "Güncəl saxlanılan mətnlər",
+        "about": "Bir səhifədə hər kəs köməkçinin dediyi qədər tez-tez yenidən yazdığı mətnə sahib ola bilər. Bu, hər kəsin öz modellərindən istifadə edir, təyin etdiyi aylıq limit daxilində.",
+        "value_on": "Açıq: hər kəs səhifəyə birini əlavə edə bilər",
+        "value_off": "Bağlı: heç nə yazılmır və orada olan mətnlər gözləyir"
+      },
       "feature_weather": {
         "name": "Hava",
         "about": "Səhifə bir şəhərin havasını göstərə bilər. Bu server onu Open-Meteo-dan oxuyur; bu, kommersiya olmayan istifadə üçün pulsuz olan bir xidmətdir: yalnız şəhər göndərilir, soruşan heç vaxt göndərilmir. Əgər instansınız biznes üçündürsə, əvvəlcə onların şərtlərini oxuyun və ya onu söndürün.",
@@ -17986,7 +17997,9 @@
       "dataTry": "API-dən açarınızla bir dəfə soruşur və nə cavab verdiyini göstərir. O, yalnız oxuyur: orada heç nə dəyişmir və hələ heç nə saxlanılmır.",
       "dataRead": "Növbəti dəfəni gözləmək əvəzinə API-dən dərhal soruşur. O, yalnız oxuyur.",
       "rework": "Bu səhifədə nəyin dəyişməli olduğunu öz sözlərinizlə deyin. Bragnan sorğunu hazırlayır və siz onu göndərənə qədər heç nə dəyişmir.",
-      "pictureNext": "Səhifənin arxasındakına keçir: pulsuz foto və ya öz şəkliniz. Sonradan səhifənin parametrlərində də seçilə bilər."
+      "pictureNext": "Səhifənin arxasındakına keçir: pulsuz foto və ya öz şəkliniz. Sonradan səhifənin parametrlərində də seçilə bilər.",
+      "writeNow": "Bragnan dərhal yeni mətn yazır. Bu, bu vidjetin ayda nə qədər xərcləyə biləcəyinə daxildir; növbəti dəfələr olduğu kimi qalır.",
+      "writeAgain": "Bragnan bu mətni növbəti dəfəsindən etibarən, ay üçün limiti daxilində yenidən yazır."
     },
     "tryWebhook": "Avtomatlaşdırmanı sanki xidmət indicə zəng edibmiş kimi başladır. Etdiyi şey realdır: mesaj göndərilir, sorğu öz qiymətinə başa gəlir.",
     "letSignIn": "Bu gözləməni bitirir: növbəti cəhd dərhal qəbul edilir. Sayma yenidən sıfırdan başlayır.",
@@ -18327,6 +18340,10 @@
         "name": "Səhər xülasəsi",
         "about": "Bragnanın bu səhər sizə nə dediyi və növbətinin nə vaxt gələcəyi."
       },
+      "written": {
+        "name": "Güncəl saxlanılan mətn",
+        "about": "Sorduğunuz şey, Bragnan tərəfindən dediyiniz qədər tez-tez yenidən yazılır: şəhərdə nə var, bir xülasə, gün üçün bir fikir."
+      },
       "space": {
         "name": "Məkanın söhbəti",
         "about": "Ailənizin və ya komandanızın Bragnana birlikdə nə dediyi. Səhifədən çıxmadan cavab verirsiniz."
@@ -18477,6 +18494,7 @@
       "booksDue": "Kitablarınızı cümə günü qaytarmalısınız",
       "breathe": "Yavaş nəfəs alın",
       "brief": "**Bu gün iki şey**\n\n- Komanda görüşü saat 14:00-dadır: keçən ayın rəqəmləri fayllarınızdadır.\n- Faktura bu axşam ödənilməlidir.\n\n19 °C olacaq və günəşli olacaq: bitkiləri sulamaq üçün yaxşı gündür.",
+      "written": "**Bu həftə şəhərdə**\n\n- Şənbə: çay kənarında bitki bazarı\n- Bazar: muzey bütün gün pulsuzdur\n- Cüməyə qədər: köhnə körpünün işıqları",
       "budget": "Büdcə",
       "call": "Santexniki çağır",
       "cinema": "Kino",
@@ -19478,6 +19496,45 @@
         "binary_sensor": "İki vəziyyətli sensorlar",
         "person": "İnsanlar"
       }
+    },
+    "written": {
+      "source": "Bu vidjet nəyi göstərir",
+      "new": "Yeni mətn",
+      "mine": "Avtomatlaşdırmalarımdan biri",
+      "asks": "Nə yazılsın",
+      "asksAbout": "Öz sözlərinizlə. Hər yeni mətn əvvəlkinin yerini tutur.",
+      "asksExample": "Bu həftə şəhərdə nə var, ən çoxu beş sətirdə",
+      "every": "Nə qədər tez-tez",
+      "everyDays": "Seçdiyim günlərdə və vaxtda",
+      "everyHours": "{hours, plural, one {Hər saat} other {Hər # saat}}",
+      "time": "Vaxt",
+      "days": "Günlər",
+      "cap": "Ayda ən çox nə qədər xərcləyə bilər",
+      "capAbout": "Hər mətn sizin modellərinizdən istifadə edir. Bu xərcləndikdən sonra Bragnan sizə bildirir və növbəti aya qədər başqa heç nə yazmır.",
+      "rules": "İlk mətn saxladığınız kimi yazılır. Bu səhifəyə baxmağı dayandırdığınızda Bragnan da yazmağı dayandırır və qayıtdığınızda davam edir. Bu mətni yalnız siz görürsünüz, hətta paylaşdığınız səhifədə belə.",
+      "which": "Avtomatlaşdırma",
+      "whichAbout": "Vidjet ən son nə cavab verdiyini göstərir. Onun cədvəli və mesajları olduğu kimi qalır.",
+      "whichChoose": "Avtomatlaşdırma seçin",
+      "whichNone": "Avtomatlaşdırmalarınızdan heç biri Bragnandan cavab istəmir.",
+      "automations": "Avtomatlaşdırmalarımı aç",
+      "first": "Bragnan ilk mətni yazır. O, özü burada görünəcək.",
+      "writing": "Yeni mətn yazılır",
+      "written": "{ago} yazıldı",
+      "next": "növbəti: {when}",
+      "cost": "Bu ay {cap}-dən {spent}",
+      "now": "İndi yaz",
+      "alreadyWriting": "Yazılır.",
+      "paused": "Fasilə verilib: yeni heç nə yazılmır.",
+      "gaveUp": "Bragnan bu mətni dayandırdı, çünki onu ardıcıl bir neçə dəfə yaza bilmədi.",
+      "goOn": "Yenidən yaz",
+      "see": "Nə baş verdiyinə bax",
+      "spentAll": "Bu ay xərcləyə biləcəyi ən çox məbləğ xərclənib. Onu bu vidjetin parametrlərində artırın və ya növbəti ayı gözləyin.",
+      "failed": "Son mətn yazıla bilmədi: {why}.",
+      "others": "Bu mətni yalnız onu yaradan şəxs görür.",
+      "off": "Bu instansiyada aktual saxlanılan mətnlər söndürülüb.",
+      "onPage": "Bu mətn bir səhifə üçün yazılır. Nə soruşulduğu, nə qədər tez-tez və limiti orada, vidjetin parametrlərində dəyişdirilir.",
+      "noPage": "Artıq heç bir səhifə bu mətni göstərmir: yeni heç nə yazılmır.",
+      "open": "“{page}” səhifəsini aç"
     }
   },
   "signInProtection": {

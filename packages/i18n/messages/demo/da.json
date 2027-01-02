@@ -206,7 +206,10 @@
     "newsSow": "Hvad man skal så før de sidste nattefrost",
     "newsSowAbout": "Hestebønner, ærter og spinat har ikke noget imod kulden.",
     "newsRoses": "Rosenbuske: hvornår skal de beskæres, og hvor kort",
-    "newsElse": "Det, som dette websted udgiver, ville stå her: demoen læser intet websted."
+    "newsElse": "Det, som dette websted udgiver, ville stå her: demoen læser intet websted.",
+    "townAsks": "Hvad sker der i byen i denne uge, i højst fem linjer",
+    "townText": "**Denne uge i byen**\n\n- Lørdag: plantemarkedet, ved floden, fra kl. 9\n- Søndag: museet er gratis hele dagen\n- Indtil fredag: lysene på den gamle bro\n- Tirsdag: biblioteket læser højt for børn kl. 11",
+    "townNew": "Dette er demoen: ingen model virker her. På din egen Bragnan ville det, du spurgte om, blive skrevet her og skrevet igen, så ofte som du siger det."
   },
   "life": {
     "gardenVisit": "Haveplan med Leo",

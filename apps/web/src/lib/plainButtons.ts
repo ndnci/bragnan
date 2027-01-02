@@ -309,6 +309,7 @@ export const PLAIN_BUTTONS: ReadonlySet<string> = new Set([
   "Open {channel}",
   "Open {name}",
   "Open {site}",
+  "Open “{page}”",
   "Other camera",
   "Other choices",
   "Output",

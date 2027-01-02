@@ -21677,6 +21677,181 @@
         }
       }
     },
+    "/api/v1/kept-texts": {
+      "post": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "Makes one, and has its first text written at once.",
+        "operationId": "createKeptText",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewKeptText"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeptTextHere"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/kept-texts/{id}": {
+      "get": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "What an automation of the caller last wrote. Reading it says that somebody looks: one that waited for that is written again.",
+        "operationId": "getKeptText",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The automation",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "unseen",
+            "in": "query",
+            "description": "It is read by a window in the background: nobody looks at it.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeptTextHere"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "None, or somebody else's",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "pages"
+        ],
+        "summary": "Changes one that was made for a page.",
+        "operationId": "updateKeptText",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The automation",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewKeptText"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeptTextHere"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/mail/accounts": {
       "get": {
         "tags": [
@@ -50225,7 +50400,7 @@
           },
           "purpose": {
             "type": "string",
-            "description": "`automation`; `reminder` (sends its text at its time) or `alert` (a program that watches\nsomething), each with its messages in a subject of its own (ADR-0068); `brief`: what matters\ntoday (ADR-0159), set with `/me/brief`."
+            "description": "`automation`; `reminder` (sends its text at its time) or `alert` (a program that watches\nsomething), each with its messages in a subject of its own (ADR-0068); `brief`: what matters\ntoday (ADR-0159), set with `/me/brief`; `page`: a text kept up to date on a page (ADR-0307), set with `/kept-texts`."
           },
           "run_at": {
             "type": [
@@ -62529,6 +62704,155 @@
           }
         }
       },
+      "KeptText": {
+        "type": "object",
+        "required": [
+          "automation_id",
+          "name",
+          "own",
+          "asks",
+          "days",
+          "timezone",
+          "spent_micros",
+          "state",
+          "writing",
+          "pages"
+        ],
+        "properties": {
+          "asks": {
+            "type": "string",
+            "description": "What is asked."
+          },
+          "automation_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The automation it is: its history, its pause and \"run now\" are there."
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BriefDay"
+            }
+          },
+          "failed": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the last one could not be written, when nothing was written since."
+          },
+          "hours": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Written every so many hours; otherwise at `time`, on `days`. None of them for another automation.",
+            "minimum": 0
+          },
+          "last": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MorningBriefText"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "monthly_budget_micros": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The most it may cost in a month, in millionths of the currency of the instance, and what it cost in this one."
+          },
+          "name": {
+            "type": "string"
+          },
+          "next_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "own": {
+            "type": "boolean",
+            "description": "It was made for a page, and is changed there. Otherwise it is another automation of the person, with its own screen."
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KeptTextPage"
+            },
+            "description": "The pages of the person that show it."
+          },
+          "spent_micros": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "state": {
+            "$ref": "#/components/schemas/KeptTextState"
+          },
+          "time": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "writing": {
+            "type": "boolean",
+            "description": "One is being written now."
+          }
+        }
+      },
+      "KeptTextHere": {
+        "type": "object",
+        "required": [
+          "text",
+          "currency"
+        ],
+        "properties": {
+          "currency": {
+            "type": "string",
+            "description": "The currency of what it costs."
+          },
+          "text": {
+            "$ref": "#/components/schemas/KeptText"
+          }
+        }
+      },
+      "KeptTextPage": {
+        "type": "object",
+        "description": "A page that shows it.",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "KeptTextState": {
+        "type": "string",
+        "enum": [
+          "on",
+          "paused",
+          "gave_up",
+          "spent"
+        ]
+      },
       "KitFit": {
         "type": "string",
         "description": "How well a kit would fit on this server: green, orange or red on the screen.",
@@ -67138,6 +67462,56 @@
           "link": {
             "type": "string",
             "description": "Send this link to the person. It works once, for 7 days."
+          }
+        }
+      },
+      "NewKeptText": {
+        "type": "object",
+        "description": "What a person chooses.",
+        "required": [
+          "asks",
+          "monthly_budget_micros"
+        ],
+        "properties": {
+          "asks": {
+            "type": "string",
+            "description": "What to write, in their own words.",
+            "maxLength": 2000,
+            "minLength": 1
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BriefDay"
+            }
+          },
+          "hours": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Every 1, 2, 3, 6 or 12 hours. Without it: at `time`, on `days`.",
+            "minimum": 0
+          },
+          "monthly_budget_micros": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The most it may cost in a month, in millionths of the currency of the instance. There is always one."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "How it is called in the lists of automations. Left out: the beginning of what is asked."
+          },
+          "time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`HH:MM`, in the time zone of the profile."
           }
         }
       },

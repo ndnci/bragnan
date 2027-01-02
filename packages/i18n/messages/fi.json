@@ -72,7 +72,8 @@
     "copyName": "{name} (kopio)",
     "duplicated": "Kahdennettu.",
     "notBrief": "Jokaisella on yksi aamukatsaus.",
-    "notScript": "Sen ohjelma hyväksyttiin tälle automaatiolle. Pyydä Bragnanilta toinen samanlainen."
+    "notScript": "Sen ohjelma hyväksyttiin tälle automaatiolle. Pyydä Bragnanilta toinen samanlainen.",
+    "notPage": "Se kuuluu sivulle. Lisää sinne widget toista tekstiä varten."
   },
   "presence": {
     "greeting": "Mitä mielessäsi on?",
@@ -5474,7 +5475,8 @@
         "webhook": "Webhook",
         "manual": "Sinä",
         "retry": "Uudelleenyritys",
-        "later": "Aiempi ajo"
+        "later": "Aiempi ajo",
+        "looked_at": "Tulit takaisin"
       },
       "statuses": {
         "queued": "Jonossa",
@@ -5512,7 +5514,10 @@
         "script_invalid": "hiekkalaatikko hylkäsi ohjelman",
         "forbidden": "ei sallittu tässä instanssissa",
         "waits_for_brief": "odottaa aamukatsausta, joka kertoo sen",
-        "waits_for_spaces": "odottaa vastauksia, joita jaetuissa tiloissasi kirjoitetaan"
+        "waits_for_spaces": "odottaa vastauksia, joita jaetuissa tiloissasi kirjoitetaan",
+        "kept_texts_off": "ajantasaiset tekstit on poistettu käytöstä tässä instanssissa",
+        "not_looked_at": "kukaan ei katsonut viimeisimpiä: se jatkuu, kun palaat sivulle",
+        "no_page": "mikään sivu ei näytä sitä enää"
       },
       "statusesInfo": {
         "queued": "Se alkaa heti, kun sen vuoro tulee.",
@@ -15472,6 +15477,12 @@
         "value_on": "Päällä: kaikki voivat tehdä sivuja",
         "value_off": "Pois: sivut säilytetään, eikä kukaan avaa niitä"
       },
+      "feature_kept_texts": {
+        "name": "Ajantasaiset tekstit",
+        "about": "Sivulla jokainen voi antaa avustajan kirjoittaa tekstin uudelleen niin usein kuin he sanovat. Se käyttää heidän mallejaan heidän asettamansa kuukausirajan puitteissa.",
+        "value_on": "Päällä: jokainen voi lisätä sellaisen sivulle",
+        "value_off": "Pois: mitään ei kirjoiteta, ja siellä olevat tekstit odottavat"
+      },
       "feature_weather": {
         "name": "Sää",
         "about": "Sivulla voidaan näyttää kaupungin sää. Tämä palvelin lukee sen Open-Meteosta, palvelusta, joka on ilmainen ei-kaupalliseen käyttöön: vain kaupunki lähetetään, ei koskaan sitä, kuka kysyy. Jos instanssisi on yrityskäytössä, lue ensin heidän ehdot tai poista ominaisuus käytöstä.",
@@ -17986,7 +17997,9 @@
       "dataTry": "Kysyy API:lta kerran omalla avaimellasi ja näyttää, mitä se vastaa. Se vain lukee: mikään ei muutu siellä, eikä mitään tallenneta vielä.",
       "dataRead": "Kysyy API:lta heti sen sijaan, että odottaisi seuraavaa kertaa. Se vain lukee.",
       "rework": "Kerro omin sanoin, mitä tällä sivulla pitäisi muuttaa. Bragnan valmistelee pyynnön, eikä mikään muutu ennen kuin lähetät sen.",
-      "pictureNext": "Siirtyy sivun taustalla olevaan: ilmaiseen kuvaan tai omaan kuvaasi. Sen voi valita myös myöhemmin sivun asetuksista."
+      "pictureNext": "Siirtyy sivun taustalla olevaan: ilmaiseen kuvaan tai omaan kuvaasi. Sen voi valita myös myöhemmin sivun asetuksista.",
+      "writeNow": "Bragnan kirjoittaa uuden tekstin heti. Se lasketaan siihen, mitä tämä widget saa kuukaudessa maksaa; seuraavat kerrat pysyvät ennallaan.",
+      "writeAgain": "Bragnan kirjoittaa tämän tekstin uudelleen seuraavasta kerrastaan alkaen kuukauden rajan puitteissa."
     },
     "tryWebhook": "Käynnistää automaation ikään kuin palvelu olisi juuri kutsunut. Se, mitä se tekee, on todellista: viesti lähetetään, pyyntö maksaa hintansa.",
     "letSignIn": "Lopettaa tämän odotuksen: seuraava yritys hyväksytään heti. Laskenta alkaa uudelleen nollasta.",
@@ -18327,6 +18340,10 @@
         "name": "Aamukatsaus",
         "about": "Mitä Bragnan kertoi sinulle tänä aamuna, ja milloin seuraava tulee."
       },
+      "written": {
+        "name": "Ajantasainen teksti",
+        "about": "Mitä pyydät, Bragnan kirjoittaa uudelleen niin usein kuin sanot: mitä kaupungissa on meneillään, yhteenveto, idea päivälle."
+      },
       "space": {
         "name": "Tilan keskustelu",
         "about": "Mitä perheesi tai tiimisi sanoo Bragnanille yhdessä. Vastaat poistumatta sivulta."
@@ -18477,6 +18494,7 @@
       "booksDue": "Kirjasi on palautettava perjantaina",
       "breathe": "Hengitä hitaasti",
       "brief": "**Kaksi asiaa tänään**\n\n- Tiimipalaveri on klo 14: viime kuun luvut ovat tiedostoissasi.\n- Lasku erääntyy tänä iltana.\n\nOn 19 °C ja aurinkoista: hyvä päivä kastella kasvit.",
+      "written": "**Tällä viikolla kaupungissa**\n\n- Lauantai: kasvimarkkinat joen rannalla\n- Sunnuntai: museo on ilmainen koko päivän\n- Perjantaihin asti: vanhan sillan valot",
       "budget": "Budjetti",
       "call": "Soita putkimiehelle",
       "cinema": "Elokuvateatteri",
@@ -19478,6 +19496,45 @@
         "binary_sensor": "Kaksitilaiset anturit",
         "person": "Ihmiset"
       }
+    },
+    "written": {
+      "source": "Mitä tämä widget näyttää",
+      "new": "Uusi teksti",
+      "mine": "Yksi automaatioistasi",
+      "asks": "Mitä kirjoitetaan",
+      "asksAbout": "Omin sanoin. Jokainen uusi teksti korvaa edellisen.",
+      "asksExample": "Mitä kaupungissa on tällä viikolla, enintään viidellä rivillä",
+      "every": "Kuinka usein",
+      "everyDays": "Valitseminasi päivinä ja valitsemanasi kellonaikana",
+      "everyHours": "{hours, plural, one {Joka tunti} other {Joka # tuntia}}",
+      "time": "Kello",
+      "days": "Päivinä",
+      "cap": "Enimmäismäärä, jonka se saa kuukaudessa maksaa",
+      "capAbout": "Jokainen teksti käyttää mallejasi. Kun tämä on käytetty, Bragnan kertoo sinulle eikä kirjoita enää mitään seuraavaan kuukauteen asti.",
+      "rules": "Ensimmäinen teksti kirjoitetaan heti, kun tallennat. Kun lakkaat katsomasta tätä sivua, Bragnan lakkaa myös kirjoittamasta ja jatkaa, kun palaat. Vain sinä näet tämän tekstin, myös jakamallasi sivulla.",
+      "which": "Automaatio",
+      "whichAbout": "Widget näyttää sen viimeisimmän vastauksen. Sen aikataulu ja viestit pysyvät ennallaan.",
+      "whichChoose": "Valitse automaatio",
+      "whichNone": "Yksikään automaatioistasi ei pyydä Bragnanilta vastausta.",
+      "automations": "Avaa automaatiosi",
+      "first": "Bragnan kirjoittaa ensimmäistä tekstiä. Se ilmestyy tänne itsestään.",
+      "writing": "Uutta tekstiä kirjoitetaan",
+      "written": "Kirjoitettu {ago}",
+      "next": "seuraava: {when}",
+      "cost": "{spent} / {cap} tässä kuussa",
+      "now": "Kirjoita se nyt",
+      "alreadyWriting": "Sitä kirjoitetaan parhaillaan.",
+      "paused": "Keskeytetty: mitään uutta ei kirjoiteta.",
+      "gaveUp": "Bragnan keskeytti tämän tekstin, koska se ei pystynyt kirjoittamaan sitä useita kertoja peräkkäin.",
+      "goOn": "Kirjoita uudelleen",
+      "see": "Katso, mitä tapahtui",
+      "spentAll": "Tämän kuukauden enimmäismäärä on käytetty. Nosta sitä tämän widgetin asetuksissa tai odota seuraavaa kuukautta.",
+      "failed": "Viimeistä tekstiä ei voitu kirjoittaa: {why}.",
+      "others": "Vain tämän tekstin tehnyt henkilö näkee sen.",
+      "off": "Ajantasaiset tekstit on poistettu käytöstä tässä instanssissa.",
+      "onPage": "Tämä teksti kirjoitetaan sivulle. Mitä pyydetään, kuinka usein ja sen raja muutetaan siellä, widgetin asetuksissa.",
+      "noPage": "Mikään sivu ei näytä tätä tekstiä enää: mitään uutta ei kirjoiteta.",
+      "open": "Avaa ”{page}”"
     }
   },
   "signInProtection": {

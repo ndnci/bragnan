@@ -6496,6 +6496,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/kept-texts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Makes one, and has its first text written at once. */
+        post: operations["createKeptText"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/kept-texts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What an automation of the caller last wrote. Reading it says that somebody looks: one that waited for that is written again. */
+        get: operations["getKeptText"];
+        /** Changes one that was made for a page. */
+        put: operations["updateKeptText"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/mail/accounts": {
         parameters: {
             query?: never;
@@ -15001,7 +15036,7 @@ export interface components {
             /**
              * @description `automation`; `reminder` (sends its text at its time) or `alert` (a program that watches
              *     something), each with its messages in a subject of its own (ADR-0068); `brief`: what matters
-             *     today (ADR-0159), set with `/me/brief`.
+             *     today (ADR-0159), set with `/me/brief`; `page`: a text kept up to date on a page (ADR-0307), set with `/kept-texts`.
              */
             purpose: string;
             /** Format: date-time */
@@ -19398,6 +19433,56 @@ export interface components {
              */
             refused_here_only: boolean;
         };
+        KeptText: {
+            /** @description What is asked. */
+            asks: string;
+            /**
+             * Format: uuid
+             * @description The automation it is: its history, its pause and "run now" are there.
+             */
+            automation_id: string;
+            days: components["schemas"]["BriefDay"][];
+            /** @description Why the last one could not be written, when nothing was written since. */
+            failed?: string | null;
+            /**
+             * Format: int32
+             * @description Written every so many hours; otherwise at `time`, on `days`. None of them for another automation.
+             */
+            hours?: number | null;
+            last?: components["schemas"]["MorningBriefText"] | null;
+            /**
+             * Format: int64
+             * @description The most it may cost in a month, in millionths of the currency of the instance, and what it cost in this one.
+             */
+            monthly_budget_micros?: number | null;
+            name: string;
+            /** Format: date-time */
+            next_at?: string | null;
+            /** @description It was made for a page, and is changed there. Otherwise it is another automation of the person, with its own screen. */
+            own: boolean;
+            /** @description The pages of the person that show it. */
+            pages: components["schemas"]["KeptTextPage"][];
+            /** Format: int64 */
+            spent_micros: number;
+            state: components["schemas"]["KeptTextState"];
+            time?: string | null;
+            timezone: string;
+            /** @description One is being written now. */
+            writing: boolean;
+        };
+        KeptTextHere: {
+            /** @description The currency of what it costs. */
+            currency: string;
+            text: components["schemas"]["KeptText"];
+        };
+        /** @description A page that shows it. */
+        KeptTextPage: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        /** @enum {string} */
+        KeptTextState: "on" | "paused" | "gave_up" | "spent";
         /**
          * @description How well a kit would fit on this server: green, orange or red on the screen.
          * @enum {string}
@@ -21083,6 +21168,26 @@ export interface components {
             invitation: components["schemas"]["Invitation"];
             /** @description Send this link to the person. It works once, for 7 days. */
             link: string;
+        };
+        /** @description What a person chooses. */
+        NewKeptText: {
+            /** @description What to write, in their own words. */
+            asks: string;
+            days?: components["schemas"]["BriefDay"][];
+            /**
+             * Format: int32
+             * @description Every 1, 2, 3, 6 or 12 hours. Without it: at `time`, on `days`.
+             */
+            hours?: number | null;
+            /**
+             * Format: int64
+             * @description The most it may cost in a month, in millionths of the currency of the instance. There is always one.
+             */
+            monthly_budget_micros: number;
+            /** @description How it is called in the lists of automations. Left out: the beginning of what is asked. */
+            name?: string | null;
+            /** @description `HH:MM`, in the time zone of the profile. */
+            time?: string | null;
         };
         /** @description What a person chooses. */
         NewMorningBrief: {
@@ -44747,6 +44852,137 @@ export interface operations {
                 };
             };
             502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createKeptText: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewKeptText"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KeptTextHere"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getKeptText: {
+        parameters: {
+            query?: {
+                /** @description It is read by a window in the background: nobody looks at it. */
+                unseen?: boolean;
+            };
+            header?: never;
+            path: {
+                /** @description The automation */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KeptTextHere"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description None, or somebody else's */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateKeptText: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The automation */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewKeptText"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KeptTextHere"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

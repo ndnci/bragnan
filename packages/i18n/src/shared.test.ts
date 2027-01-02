@@ -419,7 +419,7 @@ function shared() {
               menu: (web.options.units as Record<string, Texts>).feature_pages!.name,
               ...only(
                 web.pages,
-                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts wish first kinds agenda inbox automations phone files file mail birthdays goals month weather rates countdown timer image spending health bank server terminal share public behind emptySeen settings data history map timeline chart media lines checklist poll buttons album site html groups preview samples when whenNone rework steps habits turns memories news brief space devices",
+                "title intro open all new search noneFound full fullPage holds more delete arrange done empty list form starts wish first kinds agenda inbox automations phone files file mail birthdays goals month weather rates countdown timer image spending health bank server terminal share public behind emptySeen settings data history map timeline chart media lines checklist poll buttons album site html groups preview samples when whenNone rework steps habits turns memories news brief space devices written",
               ),
               // What the page of an app on the web says too.
               web: only(
@@ -440,6 +440,11 @@ function shared() {
                 skip: web.tips.pages.turnSkip,
                 swap: web.tips.pages.turnSwap,
                 undo: web.tips.pages.turnUndo,
+              },
+              writtenInfo: {
+                again: web.tips.pages.writeAgain,
+                why: (web.automations.history as Texts).errors,
+                days: web.automations.weekdays,
               },
               measures: only(web.tables.looks, "measureOf"),
               currencies: web.common.currencies.common,

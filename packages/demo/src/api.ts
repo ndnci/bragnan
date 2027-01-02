@@ -8,6 +8,7 @@
 import pageTiles from "../../../contracts/page-tiles.json";
 import { around } from "./around";
 import { DemoHome } from "./home";
+import { DemoKept } from "./kept";
 import { DemoBoard } from "./board";
 import { Contract, isItem, type ApiDocument, type Item, type Operation } from "./contract";
 import { daysSince, shiftDates } from "./dates";
@@ -215,6 +216,7 @@ export class DemoApi {
   private readonly pages: DemoPages;
   private readonly life: DemoLife;
   private readonly home: DemoHome;
+  private readonly kept: DemoKept;
   private readonly spaces: DemoSpaces;
   private signedIn = true;
   private readonly now: () => number;
@@ -265,9 +267,15 @@ export class DemoApi {
       (path, input) =>
         this.tables.answer("POST", new URL(`https://demo.example.test/api/v1/tables${path}`), input),
       options.starts,
+      () => this.kept.first(),
     );
     this.life = new DemoLife(this.state);
     this.home = new DemoHome(this.now);
+    this.kept = new DemoKept(
+      this.now,
+      () => this.state.uuid(),
+      () => String(this.state.object("/api/v1/budgets")?.currency ?? "EUR"),
+    );
     this.spaces = new DemoSpaces(this.state);
     if (options.cards) {
       this.deal();
@@ -317,6 +325,7 @@ export class DemoApi {
     if (m === "POST" && path === VISIT) return this.visit(isItem(input) ? input : {});
     if (path === PAGES || path.startsWith(`${PAGES}/`)) return this.page(m, url, isItem(input) ? input : {});
     if (this.spaces.has(m, path)) return this.thread(m, url, isItem(input) ? input : {});
+    if (this.kept.has(m, path)) return this.written(m, url, isItem(input) ? input : {});
     if (path.startsWith(HOME)) return this.devices(m, url, isItem(input) ? input : {});
     if (path === VALUES || path.startsWith(`${VALUES}/`))
       return this.value(m, url, isItem(input) ? input : {});
@@ -398,6 +407,20 @@ export class DemoApi {
   /** Something that changes when one of these conversations does. */
   said(): string {
     return this.spaces.signature();
+  }
+
+  /** The texts kept up to date on a page (ADR-0307). */
+  private written(method: string, url: URL, input: Item): Response {
+    const op = this.contract.find(method, url.pathname);
+    const answer = this.kept.answer(method, url.pathname, input);
+    return answer === undefined || !op
+      ? problem(404, "No such text.", "not_found")
+      : json(op.status, this.inWords(answer));
+  }
+
+  /** Something that changes when one of them has been written. */
+  wrote(): string {
+    return this.kept.signature();
   }
 
   /** The lights, the heating and the shutters of the fictional home (ADR-0306). */

@@ -206,7 +206,10 @@
     "newsSow": "Que semer avant les dernières gelées",
     "newsSowAbout": "Les fèves, les pois et les épinards ne craignent pas le froid.",
     "newsRoses": "Roses : quand tailler, et à quelle hauteur",
-    "newsElse": "Ce que ce site publie figurerait ici : la démo ne lit aucun site."
+    "newsElse": "Ce que ce site publie figurerait ici : la démo ne lit aucun site.",
+    "townAsks": "Qu’y a-t-il en ville cette semaine, en cinq lignes au maximum",
+    "townText": "**Cette semaine en ville**\n\n- Samedi : le marché aux plantes, au bord de la rivière, à partir de 9 h\n- Dimanche : le musée est gratuit toute la journée\n- Jusqu’à vendredi : les lumières du vieux pont\n- Mardi : la bibliothèque fait la lecture aux enfants à 11 h",
+    "townNew": "Ceci est la démo : aucun modèle ne fonctionne ici. Sur votre propre Bragnan, ce que vous avez demandé serait écrit ici, et réécrit aussi souvent que vous le dites."
   },
   "life": {
     "gardenVisit": "Plan du jardin avec Leo",

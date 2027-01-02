@@ -105,6 +105,7 @@ the widget from there. On a phone, press the eye of a widget.
 | Video or music | One of your files, or the page of a video, a song or a playlist: see [below](#a-video-or-music) |
 | 3D object | A `.glb` or `.stl` model of your files, or a scene that Bragnan made, to turn around: see [below](#a-3d-object) |
 | News | The last articles of the sites you choose, in one list: see [below](#news) |
+| Text kept up to date | Words that Bragnan writes again as often as you say, within what you let it cost: see [below](#a-text-kept-up-to-date) |
 | Connected home | The lights, the shutters, the heating and the sensors of your Home Assistant, with their buttons: see [below](#a-connected-home) |
 | Website | The page of another site, inside yours: see [below](#a-site-or-your-own-code) |
 | HTML | Code you write, or the code a site gives to paste: see [below](#a-site-or-your-own-code) |
@@ -297,6 +298,24 @@ What you can do with it:
 
 The widget looks at your home every few seconds while the page is open, and not at all otherwise.
 
+### A text kept up to date
+
+What is on in town this week, where a project stands, what the press says of a subject: you say what to write, and Bragnan writes it again by itself. Each new text takes the place of the one before.
+
+1. Add **Text kept up to date** and say what to write, in your own words.
+2. Choose how often: every few hours, or at a time on the days you choose.
+3. Choose **the most it may cost in a month**. Each text uses your models, so there is always a limit. Under the text, the widget says what this month cost so far.
+
+The first text is written as soon as you save, and the button under the text writes another one at once. Then:
+
+- **Bragnan does not write for nobody.** When you have not looked at the last three texts, it stops. It writes a new one when you come back to the page, and goes on from there. A text that no page shows any more is paused.
+- **Once the limit of the month is spent**, it says so and waits for the next month, or for a higher limit.
+- **You are not notified** of a new text: it is on your page.
+- **Only you see it**, even on a page you share: the others read that it is somebody else's.
+- While it writes, Bragnan has the same permissions as in your other automations, and its history is in **Automations** with theirs.
+
+With **One of my automations**, the widget shows what an automation you already have last answered. Its schedule and its messages stay as they are.
+
 ### The weather
 
 It comes from [Open-Meteo](https://open-meteo.com/). Your server asks for it, never your browser nor your phone: only the city you look for,
@@ -451,6 +470,9 @@ bragnan pages put "Work" site --with "url=https://status.example.org"
 bragnan pages put "Morning" news --with feed=example.org --with feed=blog.example.com/rss
 bragnan pages put "Morning" brief
 bragnan pages put "Morning" space --with "space=Home"
+bragnan pages put "Morning" written --with "ask=What is on in town this week" --with every=6h --with cap=1
+bragnan pages put "Work" written --with "ask=Where the project stands" --with at=08:30 --with on=MO,TH --with cap=2
+bragnan pages put "Work" written --with "automation=Weekly report"   # what it last answered
 bragnan pages put "Evening" devices --with "device=Living room lamp" --with device=lock.front_door
 bragnan pages press "Evening" <widget> "Living room lamp" off    # or 40%, 20.5 degrees, open, lock…
 bragnan pages put "Work" html --with html=counter.html   # --with outside=yes lets it reach other sites
@@ -509,5 +531,5 @@ Take it off at any time, in the same window or in **My Bragnan → Devices**, wh
 
 ## What administrators decide
 
-An administrator can turn pages off for everyone, pages on the web alone, the **News** widget alone, or the **Website** and **HTML** widgets alone ([settings](../operations/settings.md)). Those people made are kept, and come
+An administrator can turn pages off for everyone, pages on the web alone, the **News** widget alone, the **Text kept up to date** widget alone, or the **Website** and **HTML** widgets alone ([settings](../operations/settings.md)). Those people made are kept, and come
 back with the switch.

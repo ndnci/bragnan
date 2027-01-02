@@ -989,6 +989,9 @@ impl Registry {
         if self.asks_for_features() {
             self.tools.insert(features::REQUEST, self.asking(true));
         }
+        let kept_texts = self.setup.switches.has(bragnan_automations::kept::FEATURE);
+        self.tools
+            .insert(automations::CREATE_AUTOMATION, automations::create(kept_texts));
         let about = about::tool(
             self.sandbox_initial,
             self.here(self.sandbox_initial),

@@ -1058,7 +1058,9 @@ enum PageCmd {
         /// for turns, text= for what there is to do, item= once for each person, every= (day, week, month or done), each=2,
         /// first= for whose turn it is and day= for since when; for an album, folder=<id>;
         /// for news, feed=example.org once for each site; for the conversations of a shared space, space=Home;
-        /// for your Home Assistant, device= once for each, by its name or as light.kitchen; for buttons,
+        /// for your Home Assistant, device= once for each, by its name or as light.kitchen; for a text that Bragnan keeps up to
+        /// date (written), ask= for what to write, every=3h or at=08:00 and on=MO,FR, and cap=1 for the most it may cost in a
+        /// month, or automation= for what one of yours last answered; for buttons,
         /// button="Name=page:Trip", run:, ask: or data:guests+1; title= and colour= for its looks
         #[arg(long, value_name = "WHAT=VALUE")]
         with: Vec<String>,

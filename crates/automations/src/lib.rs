@@ -18,6 +18,7 @@ pub mod brief;
 pub mod care;
 pub mod engine;
 pub mod gather;
+pub mod kept;
 pub mod later;
 pub mod of_spaces;
 pub mod reminders;
@@ -235,7 +236,7 @@ pub struct Automation {
     pub script_always: bool,
     /// `automation`; `reminder` (sends its text at its time) or `alert` (a program that watches
     /// something), each with its messages in a subject of its own (ADR-0068); `brief`: what matters
-    /// today (ADR-0159), set with `/me/brief`.
+    /// today (ADR-0159), set with `/me/brief`; `page`: a text kept up to date on a page (ADR-0307), set with `/kept-texts`.
     pub purpose: String,
     /// The service whose events start it (`mcp.event`); absent once the service is removed.
     #[schema(value_type = Option<Followed>)]
@@ -982,6 +983,8 @@ pub enum Purpose {
     Alert,
     /// What matters today, at the time the person chose (see [`brief`]).
     Brief,
+    /// A text that stays up to date on a page (see [`kept`]).
+    Page,
 }
 
 impl Purpose {
@@ -991,6 +994,7 @@ impl Purpose {
             Purpose::Reminder => "reminder",
             Purpose::Alert => "alert",
             Purpose::Brief => "brief",
+            Purpose::Page => "page",
         }
     }
 }
@@ -1098,8 +1102,11 @@ pub async fn create_for(
 /// Replaces the definition. The next run is computed again from now.
 pub async fn update(tx: &mut Tx, id: Uuid, d: &Definition, now: OffsetDateTime) -> Result<Automation, Error> {
     let current = get(tx, id).await?;
-    // A brief is changed by what the person ticks, never by its sentence.
-    if current.purpose == Purpose::Brief.as_str() {
+    // A brief is changed by what the person ticks, never by its sentence; a text on a page, where it is, with its cap.
+    if [Purpose::Brief, Purpose::Page]
+        .iter()
+        .any(|p| current.purpose == p.as_str())
+    {
         return Err(Error::field("action", "invalid"));
     }
     replace(tx, current, d, now).await
@@ -1382,8 +1389,26 @@ pub async fn run_now(
             "This automation waits for your approval of its program.",
         ));
     }
-    let id = Uuid::now_v7();
     // One manual run per automation and second: a double click does not run twice.
+    begin(
+        tx,
+        automation_id,
+        trigger,
+        now,
+        &format!("{trigger}:{}", now.unix_timestamp()),
+    )
+    .await
+}
+
+/// Puts a run in the queue, to start at once. `dedup`: there is one of each.
+async fn begin(
+    tx: &mut Tx,
+    automation_id: Uuid,
+    trigger: &str,
+    now: OffsetDateTime,
+    dedup: &str,
+) -> Result<AutomationRun, Error> {
+    let id = Uuid::now_v7();
     sqlx::query(
         "INSERT INTO automation_runs (id, tenant_id, automation_id, user_id, trigger, scheduled_for, next_attempt_at, dedup_key)
          VALUES ($1, app_tenant(), $2, app_user(), $3, $4, $4, $5)",
@@ -1392,7 +1417,7 @@ pub async fn run_now(
     .bind(automation_id)
     .bind(trigger)
     .bind(now)
-    .bind(format!("{trigger}:{}", now.unix_timestamp()))
+    .bind(dedup)
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;

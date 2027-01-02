@@ -27,6 +27,7 @@ use uuid::Uuid;
 use bragnan_sandbox::{RunRequest, RunResult};
 
 use crate::gather;
+use crate::kept;
 use crate::later::{self, Work};
 use crate::of_spaces;
 use crate::script::{self, End, Place};
@@ -78,6 +79,11 @@ pub trait RunStarter: Send + Sync {
 
     /// Whether the instance has the morning brief (ADR-0159).
     fn briefs(&self) -> bool {
+        true
+    }
+
+    /// Whether the instance keeps texts up to date on pages (ADR-0307).
+    fn kept_texts(&self) -> bool {
         true
     }
 
@@ -653,10 +659,22 @@ async fn run_one(
                     gather::Place::With(run) => return Ok(Outcome::WithBrief(run)),
                 }
             }
+            if c.purpose == "page" {
+                if !starter.kept_texts() {
+                    return Ok(Outcome::Skip("kept_texts_off"));
+                }
+                if matches!(c.trigger.as_str(), "schedule" | "catch_up")
+                    && let Some(why) = kept::held(pool, c.automation_id, now).await?
+                {
+                    return Ok(Outcome::Skip(why));
+                }
+            }
             if over_budget(pool, c, now).await? {
                 return Ok(Outcome::Skip("budget"));
             }
-            let asked = if c.purpose == "brief" {
+            let asked = if c.purpose == "page" {
+                Some(kept::ask(&c.action_config))
+            } else if c.purpose == "brief" {
                 if !starter.briefs() {
                     return Ok(Outcome::Skip("feature_off"));
                 }
@@ -1583,8 +1601,10 @@ pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error>
             continue;
         }
         // One that answers a space, and its owner does not want to hear of it: the others are told all the same (ADR-0271).
+        // A text of a page is read there (ADR-0307).
         let silent: bool = sqlx::query_scalar(
-            "SELECT EXISTS (SELECT 1 FROM space_automation_told WHERE automation_id = $1 AND user_id = $2 AND NOT told)
+            "SELECT EXISTS (SELECT 1 FROM automations WHERE id = $1 AND purpose = 'page')
+                OR EXISTS (SELECT 1 FROM space_automation_told WHERE automation_id = $1 AND user_id = $2 AND NOT told)
                 AND EXISTS (SELECT 1 FROM automations WHERE id = $1 AND action_config -> 'for_space' = 'true'::jsonb)",
         )
         .bind(automation)

@@ -206,7 +206,10 @@
     "newsSow": "Cosa seminare prima delle ultime gelate",
     "newsSowAbout": "Fave, piselli e spinaci non temono il freddo.",
     "newsRoses": "Rose: quando potare e quanto corto tagliare",
-    "newsElse": "Qui ci sarebbe ciò che pubblica questo sito: la demo non legge alcun sito."
+    "newsElse": "Qui ci sarebbe ciò che pubblica questo sito: la demo non legge alcun sito.",
+    "townAsks": "Cosa c'è in città questa settimana, in cinque righe al massimo",
+    "townText": "**Questa settimana in città**\n\n- Sabato: il mercato delle piante, vicino al fiume, dalle 9\n- Domenica: il museo è gratuito tutto il giorno\n- Fino a venerdì: le luci del vecchio ponte\n- Martedì: la biblioteca legge ai bambini alle 11",
+    "townNew": "Questa è la demo: qui nessun modello funziona. Sul tuo Bragnan, quello che hai chiesto verrebbe scritto qui, e riscritto ogni volta che lo dici."
   },
   "life": {
     "gardenVisit": "Piano del giardino con Leo",

@@ -118,13 +118,24 @@ export class DemoPages {
     private readonly tables: (path: string, input: Item) => unknown = () => undefined,
     /** What the pages to begin with say, in the language of the page. */
     private readonly texts: () => StartTexts = () => ({}),
+    /** Makes the text that is kept up to date on the page of the morning. */
+    private readonly kept: () => string = () => "",
   ) {
     this.values = new DemoValues(state, () => this.pages, counted);
     // A recording made before them says nothing of these.
     const { features, preferences } = this.person();
     if (preferences) preferences.first_page ??= "";
     if (Array.isArray(features))
-      for (const one of ["pages", "public_pages", "weather", "news", "maps", "page_embeds", "currency_rates"])
+      for (const one of [
+        "pages",
+        "public_pages",
+        "weather",
+        "news",
+        "maps",
+        "page_embeds",
+        "currency_rates",
+        "kept_texts",
+      ])
         if (!features.includes(one)) features.push(one);
   }
 
@@ -332,7 +343,8 @@ export class DemoPages {
     this.morning();
   }
 
-  /** What the morning begins with: the brief of the day, what the members of the house said, the news, the lights and the shutters. */
+  /** What the morning begins with: the brief of the day, what the members of the house said, the news, the lights, the
+   *  shutters and what is on in town. */
   private morning() {
     const now = Date.parse(this.state.now());
     const at = (minutes: number) => new Date(now + minutes * 60_000).toISOString();
@@ -361,11 +373,13 @@ export class DemoPages {
       title: "At home",
       config: { connection_id: this.values.connect(HOME_ASSISTANT), devices: SHOWN },
     });
+    this.add(page, { kind: "written", config: { automation_id: this.kept() } });
     this.place(page, [
       [0, 0, 6, 7],
       [6, 0, 6, 8],
       [0, 7, 6, 9],
       [6, 8, 6, 8],
+      [0, 16, 6, 6],
     ]);
   }
 

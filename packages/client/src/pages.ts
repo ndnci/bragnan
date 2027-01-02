@@ -53,6 +53,7 @@ export const TILE_KINDS = [
   "birthdays",
   "goals",
   "month",
+  "written",
   "devices",
   "news",
   "weather",
@@ -318,6 +319,8 @@ export interface TileConfig extends ChartLooks {
   buttons?: TileButton[];
   /** Of the news: the sites that are read, once a person agreed (`outside`). */
   feeds?: string[];
+  /** Of a text kept up to date: the automation that writes it. */
+  automation_id?: string;
   /** Of the devices of a home: the connection to its Home Assistant, and which ones (`light.kitchen`). */
   connection_id?: string;
   devices?: string[];
